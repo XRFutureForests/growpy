@@ -5,6 +5,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### 2026-11-28 — Vendor intake and tree masters under TreeLibrary
+
+#### Changed
+
+- **Vendor intake** (XRFF-705): `data/input/vendor_intake.toml` lists the 105 vendor
+  textures, meshes and material instances the library trees use, each with its pack path,
+  licence and our target under `TreeLibrary/<Twigs|Materials>/<species|_shared>/`. All are
+  imported: files exported from the pack and re-imported under our names (static meshes from
+  their source model, geometry identical to the pack's), pack MIs converted onto the same
+  plugin master. The Greenleaf packs ("AI usage: No") have no rows.
+- `bark_master_material`, the bark zone master and the intake bark MIs
+  (`material_intake` catalog) now live under `TreeLibrary/Materials`; the copied
+  TrunkDBH masters and functions point only at library content.
+- The Scots pine MegaPlants twig entries name our copies (`source_ref`), the pack path
+  moves to `vendor_source`, which the component index reports as origin.
+- The USD route's reference instances are our converted spruce MIs.
+
 ### 2026-11-28 — Library status and origin, DT_TreeLibrary
 
 #### Added

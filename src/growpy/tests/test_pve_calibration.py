@@ -1048,7 +1048,7 @@ def test_young_bark_needs_a_tile_pair_and_picks_thin_trees(tmp_path):
 class TestBarkMaster:
     """2026-11-19 (decision (a)): each species names the parent of its bark MIs."""
 
-    TRUNK_DBH = "/Game/00_XRFF/30_Forest/Materials/MA_Foliage_Trees_TrunkDBH"
+    TRUNK_DBH = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/MA_Foliage_Trees_TrunkDBH"
 
     def test_the_shipped_default_reaches_blocks_and_derived_species(self):
         shipped = load_pve_calibration()

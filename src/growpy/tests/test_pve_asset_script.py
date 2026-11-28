@@ -615,7 +615,7 @@ class TestBarkTilePair:
         assert "MI_fab_oak_bark'" in script
 
 
-TRUNK_DBH = "/Game/00_XRFF/30_Forest/Materials/MA_Foliage_Trees_TrunkDBH"
+TRUNK_DBH = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/MA_Foliage_Trees_TrunkDBH"
 
 
 class _Asset:

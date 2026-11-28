@@ -15,7 +15,7 @@ source_ref = "megascans:vmgkdjxg"
 licence = "Fab Standard License"
 redistributable = false
 part = "trunk"
-instance = "/Game/00_XRFF/30_Forest/Materials/Bark/fab_ash_bark/MI_fab_ash_bark"
+instance = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/fab_ash_bark/MI_fab_ash_bark"
 
 [materials.fab_beech_bark_maple_branch]
 species = "sycamore_maple"
@@ -28,7 +28,7 @@ source_ref = "megascans:wmohcgfn"
 licence = "Fab Standard License"
 redistributable = false
 part = "branch"
-instance = "/Game/00_XRFF/30_Forest/Materials/Bark/fab_beech_bark_maple_branch/MI_fab_beech_bark_maple_branch"
+instance = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/fab_beech_bark_maple_branch/MI_fab_beech_bark_maple_branch"
 
 [materials.fab_beech_bark_silver_fir]
 species = "silver_fir"
@@ -41,7 +41,7 @@ source_ref = "megascans:wmohcgfn"
 licence = "Fab Standard License"
 redistributable = false
 part = "trunk"
-instance = "/Game/00_XRFF/30_Forest/Materials/Bark/fab_beech_bark_silver_fir/MI_fab_beech_bark_silver_fir"
+instance = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/fab_beech_bark_silver_fir/MI_fab_beech_bark_silver_fir"
 
 [materials.fab_beech_bark_smooth]
 species = "european_beech"
@@ -54,7 +54,7 @@ source_ref = "megascans:wmnkdi3lw"
 licence = "Fab Standard License"
 redistributable = false
 part = "trunk"
-instance = "/Game/00_XRFF/30_Forest/Materials/Bark/fab_beech_bark_smooth/MI_fab_beech_bark_smooth"
+instance = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/fab_beech_bark_smooth/MI_fab_beech_bark_smooth"
 
 [materials.fab_chestnut_bark_oak_branch]
 species = "european_oak"
@@ -67,7 +67,7 @@ source_ref = "megascans:th5iaejk"
 licence = "Fab Standard License"
 redistributable = false
 part = "branch"
-instance = "/Game/00_XRFF/30_Forest/Materials/Bark/fab_chestnut_bark_oak_branch/MI_fab_chestnut_bark_oak_branch"
+instance = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/fab_chestnut_bark_oak_branch/MI_fab_chestnut_bark_oak_branch"
 
 [materials.fab_douglas_fir_bark]
 species = "douglas_fir"
@@ -80,7 +80,7 @@ source_ref = "megascans:tipkfjes"
 licence = "Fab Standard License"
 redistributable = false
 part = "trunk"
-instance = "/Game/00_XRFF/30_Forest/Materials/Bark/fab_douglas_fir_bark/MI_fab_douglas_fir_bark"
+instance = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/fab_douglas_fir_bark/MI_fab_douglas_fir_bark"
 
 [materials.fab_nordic_spruce_bark]
 species = "norway_spruce"
@@ -93,7 +93,7 @@ source_ref = "megascans:xlooabxlw"
 licence = "Fab Standard License"
 redistributable = false
 part = "branch"
-instance = "/Game/00_XRFF/30_Forest/Materials/Bark/fab_nordic_spruce_bark/MI_fab_nordic_spruce_bark"
+instance = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/fab_nordic_spruce_bark/MI_fab_nordic_spruce_bark"
 
 [materials.fab_nordic_spruce_detail_bark]
 species = "norway_spruce"
@@ -106,7 +106,7 @@ source_ref = "megascans:xkmicazn"
 licence = "Fab Standard License"
 redistributable = false
 part = "trunk"
-instance = "/Game/00_XRFF/30_Forest/Materials/Bark/fab_nordic_spruce_detail_bark/MI_fab_nordic_spruce_detail_bark"
+instance = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/fab_nordic_spruce_detail_bark/MI_fab_nordic_spruce_detail_bark"
 
 [materials.fab_oak_bark]
 species = "european_oak"
@@ -119,7 +119,7 @@ source_ref = "megascans:thqpeg2s"
 licence = "Fab Standard License"
 redistributable = false
 part = "trunk"
-instance = "/Game/00_XRFF/30_Forest/Materials/Bark/fab_oak_bark/MI_fab_oak_bark"
+instance = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/fab_oak_bark/MI_fab_oak_bark"
 
 [materials.fab_pine_bark_orange_branch]
 species = "scots_pine"
@@ -132,7 +132,7 @@ source_ref = "megascans:sf4nfh0b"
 licence = "Fab Standard License"
 redistributable = false
 part = "branch"
-instance = "/Game/00_XRFF/30_Forest/Materials/Bark/fab_pine_bark_orange_branch/MI_fab_pine_bark_orange_branch"
+instance = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/fab_pine_bark_orange_branch/MI_fab_pine_bark_orange_branch"
 
 [materials.fab_pine_bark_plated]
 species = "scots_pine"
@@ -145,7 +145,7 @@ source_ref = "megascans:tfdmafdu"
 licence = "Fab Standard License"
 redistributable = false
 part = "trunk"
-instance = "/Game/00_XRFF/30_Forest/Materials/Bark/fab_pine_bark_plated/MI_fab_pine_bark_plated"
+instance = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/fab_pine_bark_plated/MI_fab_pine_bark_plated"
 
 [materials.fab_silver_birch_bark]
 species = "silver_birch"
@@ -158,7 +158,7 @@ source_ref = "megascans:tdnifdqt"
 licence = "Fab Standard License"
 redistributable = false
 part = "trunk"
-instance = "/Game/00_XRFF/30_Forest/Materials/Bark/fab_silver_birch_bark/MI_fab_silver_birch_bark"
+instance = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/fab_silver_birch_bark/MI_fab_silver_birch_bark"
 
 [materials.fab_spruce_bark_young]
 species = "norway_spruce"
@@ -171,7 +171,7 @@ source_ref = "megascans:ugineitn"
 licence = "Fab Standard License"
 redistributable = false
 part = "trunk"
-instance = "/Game/00_XRFF/30_Forest/Materials/Bark/fab_spruce_bark_young/MI_fab_spruce_bark_young"
+instance = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/fab_spruce_bark_young/MI_fab_spruce_bark_young"
 
 [materials.grove_fir_70]
 species = "silver_fir"
@@ -184,7 +184,7 @@ source_ref = "grove:fir_70_bark"
 licence = "The Grove 2.3 bundled bark texture (thegrove3d.com licence)"
 redistributable = false
 part = "trunk"
-instance = "/Game/00_XRFF/30_Forest/Materials/Bark/grove_fir_70/MI_grove_fir_70"
+instance = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/grove_fir_70/MI_grove_fir_70"
 
 [materials.grove_maple_a60]
 species = "sycamore_maple"
@@ -197,4 +197,4 @@ source_ref = "grove:maple_a60_bark"
 licence = "The Grove 2.3 bundled bark texture (thegrove3d.com licence)"
 redistributable = false
 part = "trunk"
-instance = "/Game/00_XRFF/30_Forest/Materials/Bark/grove_maple_a60/MI_grove_maple_a60"
+instance = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/grove_maple_a60/MI_grove_maple_a60"
