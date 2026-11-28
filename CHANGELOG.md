@@ -5,6 +5,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### 2026-11-28 — Tree library boundary check
+
+#### Added
+
+- **`growpy-library-check`** (XRFF-703): byte scan of every package under the tree library
+  roots (`TreeLibrary` and, during the migration, `Generated/Trees`). A library package may
+  reference only its own root, `/Engine`, engine-plugin content and
+  `/Game/00_XRFF/20_DigitalTwinDatabase`; every other reference (experiment folders, vendor
+  packs, `30_Forest/Materials`) is listed per referencing package, FName-numbered names
+  resolved, and the command exits 1.
+
 ### 2026-11-26 — Leaf materials follow the season, conifers on an evergreen curve
 
 #### Changed
