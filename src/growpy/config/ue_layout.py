@@ -26,8 +26,9 @@ LEGACY_TREES_ROOT = "/Game/Generated/Trees"
 # Subfolders under a content root (TREES_ROOT or a sandbox root).
 STRUCTURES_DIR = "Structures"  # PVE graphs
 STRUCTURES_STATIC_DIR = "StructuresStatic"
-TWIGS_DIR = "Twigs"  # foliage parts, <species>/ and ThirdParty/<pack>/
-THIRD_PARTY_DIR = "ThirdParty"
+# foliage parts, <species>/ or _shared/; vendor parts are re-imported copies filed
+# the same way, never a ThirdParty folder (decision 2026-11-28)
+TWIGS_DIR = "Twigs"
 MATERIALS_DIR = "Materials"  # leaf/bark MIs, <species>/ and Bark/
 BARK_DIR = "Bark"
 TREES_DIR = "Trees"  # exported SK assemblies, <species>/
@@ -47,11 +48,6 @@ WIND_PATH = f"{TREES_ROOT}/{WIND_DIR}"
 def content_relpath(package_path: str) -> str:
     """The folder on disk under the project: ``/Game/X`` -> ``Content/X``."""
     return "Content" + package_path.removeprefix("/Game")
-
-
-def third_party_twigs_path(pack: str) -> str:
-    """Where copies of a vendor pack's parts used in our trees live."""
-    return f"{TWIGS_PATH}/{THIRD_PARTY_DIR}/{pack}"
 
 
 # Schema, never wiped: ST_TreeCatalogEntry, DT_TreeCatalogTemplate (the empty
