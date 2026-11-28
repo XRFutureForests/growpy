@@ -635,7 +635,7 @@ class GrowPyConfig:
     # survive it. SCHEMA_ROOT (config/ue_layout.py) is the stable home for
     # schema-only assets.
     unreal_db_path: str = SCHEMA_ROOT
-    # The PCG graph growpy-pve-catalog points at DT_TreeCatalog. Where it sits
+    # The PCG graph growpy-pve-catalog points at DT_TreeLibrary. Where it sits
     # differs per project, so it is config like db_path.
     unreal_pcg_trees_graph: str = PCG_TREES_GRAPH
     unreal_generate_pve_presets: bool = True

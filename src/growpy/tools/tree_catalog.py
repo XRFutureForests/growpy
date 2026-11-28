@@ -1,9 +1,13 @@
-"""Tree catalog manifest (XRFF-678): a generated record of every catalog tree asset.
+"""Library manifest (XRFF-678): a generated record of every tree library asset.
 
     growpy-tree-catalog build --plan <unreal_scripts dir> [--plan ...]
                               [--bones bones.json]
                               [--scores target_score.csv ...]
+    growpy-tree-catalog status    # re-apply tree_status.toml, no rebuild
     growpy-tree-catalog check
+
+(Called the tree catalog manifest until 2026-11-27; the tree library is the set of
+finished trees, the catalogs are the part inventories it is built from.)
 
 ``build`` reads the PVE plan manifests (``pve_export_manifest.json``) and writes one
 entry per tree asset: structure (generator, growth JSON, stand radius, height, DBH),
@@ -16,9 +20,17 @@ Each entry also names its trunk and branch bark as material catalog ids and its
 structure settings (the species' ``config/preset_patches.json`` entry, since when it
 holds, and when the growth JSON was written).
 
+Every tree carries ``status`` (candidate / accepted / retired) and ``origin`` (the
+register row ``E###``, ``pack:<path>``, or ``legacy-r46`` for trees shipped in XRFFTwin
+r46) from ``data/input/tree_status.toml`` (XRFF-704, decision 2026-11-28). A tree is
+accepted after the owner look and the release gate; a tree with a release hold is a
+candidate whatever the file says. The port carries accepted trees only
+(:func:`accepted_meshes`).
+
 ``build`` also writes ``catalog_index.toml`` beside the manifest: one row per catalog
 component (structure, twig, spray, compound, material, tree) with source, licence,
-path, cost fields where known and status.
+path, cost fields where known, status and origin. A part is accepted while an
+accepted tree uses it, retired when its twig entry says so, else a candidate.
 
 ``check`` lists every asset with a missing entry or a pass/fail trait outside the real
 p25-p75 of its height row, and every tree grown before its structure settings last
@@ -53,12 +65,17 @@ PRESET_PATCHES = Path("config/preset_patches.json")
 FOREST = Path("data/output/forest")
 # species (or "species.tree_id") = "<release>: why"
 HOLDS = Path("data/input/release_holds.toml")
+# species (or "species.tree_id") = { status = ..., origin = ... }
+STATUS = Path("data/input/tree_status.toml")
+STATUSES = ("candidate", "accepted", "retired")
+# a part from before 2026-11-28 whose experiment row was not recorded
+LEGACY_ORIGIN = "legacy"
 PASS_FAIL = (
     "dbh_m",
     "crown_base_m",
     "crown_radius_m",
 )  # owner Q57: height only picks the row
-REQUIRED = ("growth_json", "twig_set", "material", "mesh")
+REQUIRED = ("growth_json", "twig_set", "material", "mesh", "origin")
 
 
 def plan_rows(plan_dir: Path) -> list[dict]:
@@ -232,6 +249,44 @@ def entry(
     return {k: v for k, v in out.items() if v is not None}
 
 
+def read_status(path: Path) -> dict[str, dict]:
+    """The status file; refuses an unknown status value."""
+    table = tomllib.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+    for key, value in table.items():
+        if value.get("status", "candidate") not in STATUSES:
+            raise ValueError(f"{path}: {key}: status must be one of {STATUSES}")
+    return table
+
+
+def apply_status(trees: dict[str, dict], table: dict[str, dict]) -> None:
+    """Stamp status and origin on ``{"species.tree_id": entry}`` in place.
+
+    A tree key wins over its species key; a held tree is a candidate.
+    """
+    for key, tree in trees.items():
+        st = table.get(key, table.get(tree["species"], {}))
+        tree["status"] = st.get("status", "candidate")
+        if tree.get("release_hold") and tree["status"] == "accepted":
+            tree["status"] = "candidate"
+        tree.pop("origin", None)
+        if st.get("origin"):
+            tree["origin"] = st["origin"]
+
+
+def accepted_meshes(manifest: Path = MANIFEST) -> list[str]:
+    """Port filter: the meshes (skeletal and static) of the accepted trees."""
+    with manifest.open("rb") as fh:
+        species = tomllib.load(fh).get("trees", {})
+    return sorted(
+        mesh
+        for trees in species.values()
+        for t in trees.values()
+        if t.get("status") == "accepted"
+        for mesh in (t.get("mesh"), t.get("static_mesh"))
+        if mesh
+    )
+
+
 def build(
     plans,
     bones_path=None,
@@ -241,6 +296,7 @@ def build(
     holds: Path = HOLDS,
     twigs: Path = TWIG_ROOT,
     forest: Path = FOREST,
+    status: Path = STATUS,
 ) -> dict:
     """Write the manifest; a later plan of the same tree replaces an earlier one.
 
@@ -276,17 +332,42 @@ def build(
             del trees[key]
         if dropped:
             print(f"{len(dropped)} planned trees not in the UE catalog: {dropped}")
+    apply_status(trees, read_status(status))
+    write_manifest(trees, out, twigs, forest)
+    return trees
+
+
+def restamp(
+    out: Path = MANIFEST,
+    status: Path = STATUS,
+    twigs: Path = TWIG_ROOT,
+    forest: Path = FOREST,
+) -> dict:
+    """Re-apply the status file to an existing manifest (an owner acceptance needs
+    no re-plan); rewrites the manifest and the index."""
+    with out.open("rb") as fh:
+        species = tomllib.load(fh).get("trees", {})
+    trees = {f"{sp}.{tid}": t for sp, ts in species.items() for tid, t in ts.items()}
+    apply_status(trees, read_status(status))
+    write_manifest(trees, out, twigs, forest)
+    return trees
+
+
+def write_manifest(trees: dict[str, dict], out: Path, twigs: Path, forest: Path):
     lines = [
         "# GENERATED by growpy-tree-catalog build -- do not edit; re-plan, export,",
-        "# then rebuild. One entry per catalog tree asset (XRFF-678): structure,",
-        "# twig set, bark material, variant, exported meshes, twigs, bones and the",
-        "# target-sheet result. bark_trunk/bark_branch: material catalog ids (or",
-        "# grove) from pve_calibration.toml at build time -- a species exported",
-        "# before its bark source changed shows the new source until re-export.",
+        "# then rebuild. Library manifest, one entry per tree asset (XRFF-678):",
+        "# structure, twig set, bark material, variant, exported meshes, twigs,",
+        "# bones and the target-sheet result. bark_trunk/bark_branch: material",
+        "# catalog ids (or grove) from pve_calibration.toml at build time -- a",
+        "# species exported before its bark source changed shows the new source",
+        "# until re-export.",
         "# structure_settings: the species' preset_patches.json entry; check flags",
         "# a tree grown before that entry last changed (STALE).",
         "# release_hold: the species is held out of that release",
         "# (data/input/release_holds.toml); the asset is not shipped from it.",
+        "# status/origin: data/input/tree_status.toml (XRFF-704); the port takes",
+        "# accepted trees only. growpy-tree-catalog status re-applies that file.",
         "",
     ]
     for key in sorted(trees):
@@ -301,7 +382,6 @@ def build(
     out.write_text("\n".join(lines), encoding="utf-8")
     rows = index_rows(trees, twigs, MATERIAL_CATALOG, forest)
     write_index(rows, out.with_name("catalog_index.toml"))
-    return trees
 
 
 def _disk_mb(path: Path) -> float | None:
@@ -316,6 +396,18 @@ def index_rows(
     assets: Path = TWIG_ASSETS,
 ) -> list[dict]:
     """One row per catalog component: structures, twig parts, materials, trees."""
+    used = set()  # ids of the parts accepted trees use (structure, twig, bark)
+    for t in trees.values():
+        if t.get("status") == "accepted":
+            used.add(Path(t.get("growth_json", "")).name)
+            used.update(t.get("twig_entries", []))
+            used.update(filter(None, (t.get("bark_trunk"), t.get("bark_branch"))))
+
+    def status(part_id, own=None):
+        if str(own or "").startswith("retired"):
+            return "retired"
+        return "accepted" if part_id in used else "candidate"
+
     rows = []
     for growth in sorted(forest.glob("*/r??/*_full_growth_data.json")):
         rows.append({
@@ -324,21 +416,24 @@ def index_rows(
             "species": growth.parent.parent.name, "source": "grove",
             "licence": "own (Grove growth)", "path": growth.as_posix(),
             "disk_mb": _disk_mb(growth),
+            "status": status(growth.name), "origin": LEGACY_ORIGIN,
         })  # fmt: skip
     for entry_toml in sorted(twigs.glob("*/twig.toml")):
         e = tomllib.loads(entry_toml.read_text(encoding="utf-8"))
         kind = e.get("part_kind")
+        tid = e.get("id", entry_toml.parent.name)
         ref = str(e.get("source_ref", ""))
         on_disk = not ref.startswith(("/Game/", "pack:"))
         rows.append({
             "kind": kind if kind in ("spray", "compound") else "twig",
-            "id": e.get("id", entry_toml.parent.name), "species": e.get("species"),
+            "id": tid, "species": e.get("species"),
             "source": e.get("source"), "licence": e.get("licence"), "path": ref,
             "source_faces": e.get("faces"),
             "nanite_triangles": e.get("nanite_triangles"),
             "textures": e.get("textures"),
             "disk_mb": _disk_mb(assets / ref) if on_disk and ref else None,
-            "status": e.get("status"),
+            "status": status(tid, e.get("status")),
+            "origin": ref if ref.startswith("pack:") else LEGACY_ORIGIN,
         })  # fmt: skip
     if materials_catalog.is_file():
         materials = tomllib.loads(materials_catalog.read_text(encoding="utf-8"))
@@ -347,14 +442,14 @@ def index_rows(
                 "kind": "material", "id": mid, "species": m.get("species"),
                 "source": m.get("source"), "licence": m.get("licence"),
                 "path": m.get("instance"),
+                "status": status(mid), "origin": LEGACY_ORIGIN,
             })  # fmt: skip
     for key, t in sorted(trees.items()):
-        hold = t.get("release_hold")
         rows.append({
             "kind": "tree", "id": key, "species": t.get("species"), "source": "own",
             "licence": "own (parts and bark: see their rows)", "path": t.get("mesh"),
             "bones": t.get("bones"),
-            "status": f"held {hold.split(':', 1)[0]}" if hold else None,
+            "status": t.get("status"), "origin": t.get("origin"),
         })  # fmt: skip
     return [{k: v for k, v in r.items() if v is not None} for r in rows]
 
@@ -444,13 +539,19 @@ def main(argv: list[str] | None = None) -> int:
         help="target-sheet score CSV",
     )
     b.add_argument("--out", type=Path, default=MANIFEST)
+    s = sub.add_parser("status", help=f"re-apply {STATUS} to the manifest")
+    s.add_argument("--manifest", type=Path, default=MANIFEST)
     c = sub.add_parser("check", help="list missing entries and out-of-target traits")
     c.add_argument("--manifest", type=Path, default=MANIFEST)
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(message)s")
-    if args.command == "build":
-        trees = build(args.plan, args.bones, args.scores, args.out)
-        logger.info("%d tree assets -> %s", len(trees), args.out)
+    if args.command in ("build", "status"):
+        if args.command == "build":
+            out, trees = args.out, build(args.plan, args.bones, args.scores, args.out)
+        else:
+            out, trees = args.manifest, restamp(args.manifest)
+        counts = {s: sum(t["status"] == s for t in trees.values()) for s in STATUSES}
+        logger.info("%d tree assets %s -> %s", len(trees), counts, out)
         return 0
     missing, out_of_target = check(args.manifest)
     for line in missing:

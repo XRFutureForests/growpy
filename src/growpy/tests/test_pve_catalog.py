@@ -104,7 +104,7 @@ class TestEditorScript:
         assert main([str(manifest_path), "--script-only"]) == 0
         text = (tmp_path / "growpy_pve_catalog.py").read_text(encoding="utf-8")
         assert "TEMPLATE_STRUCT = '/Game/Schema/ST_TreeCatalogEntry'" in text
-        assert "CATALOG = '/Game/Trees/DT_TreeCatalog'" in text
+        assert "CATALOG = '/Game/Trees/DT_TreeLibrary'" in text
         assert "PCG_GRAPH = '/Game/Forest/PCG_Trees'" in text
 
     def test_load_asset_sits_behind_the_switch(self, tmp_path):

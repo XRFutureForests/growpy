@@ -84,7 +84,7 @@ The DataTable batch script (`import_batch_*_datatable.py`) requires a
    - **Height** -- Float (or Double)
    - **DBH** -- Float (or Double)
    - **Competition** -- Boolean
-4. Save the struct, then run the datatable batch script to populate `DT_TreeCatalog`
+4. Save the struct, then run the datatable batch script to populate `DT_TreeLibrary`
 
 ## Output Files
 

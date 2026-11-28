@@ -1,7 +1,10 @@
-"""Tree catalog manifest (XRFF-678): build from plans, bones, scores; check gaps."""
+"""Library manifest (XRFF-678): build from plans, bones, scores; check gaps; status."""
 
 import json
+import re
 import tomllib
+
+import pytest
 
 from growpy.tools import tree_catalog
 
@@ -25,6 +28,12 @@ def _plan(folder, tree_id, growth, instances=1592, bark="/Game/M/MI_bark"):
     manifest = {"graphs": [{"bark_material": bark, "meshes": [mesh]}]}
     (folder / "pve_export_manifest.json").write_text(json.dumps(manifest))
     return folder
+
+
+def _status(tmp_path, text='norway_spruce = { status = "accepted", origin = "E1" }\n'):
+    path = tmp_path / "tree_status.toml"
+    path.write_text(text)
+    return path
 
 
 def _scores(path, growth_name, base_inside):
@@ -72,9 +81,8 @@ def test_check_reports_gaps_and_out_of_target_traits(tmp_path):
     growth.write_text("{}")
     plan = _plan(tmp_path / "p", "r07_h20m", growth)
     out = tmp_path / "tree_catalog.toml"
-    tree_catalog.build(
-        [plan], None, [_scores(tmp_path / "s.csv", growth.name, False)], out
-    )
+    scores = _scores(tmp_path / "s.csv", growth.name, False)
+    tree_catalog.build([plan], None, [scores], out, status=_status(tmp_path))
 
     missing, out_of_target = tree_catalog.check(out)
 
@@ -110,7 +118,7 @@ def test_a_tree_without_scores_is_a_finding_not_a_gap(tmp_path):
     bones = tmp_path / "bones.json"
     bones.write_text(json.dumps({"SK_NorwaySpruce_r10_h05m": 877}))
     out = tmp_path / "tree_catalog.toml"
-    tree_catalog.build([plan], bones, [], out)
+    tree_catalog.build([plan], bones, [], out, status=_status(tmp_path))
 
     missing, out_of_target = tree_catalog.check(out)
 
@@ -225,3 +233,99 @@ def test_build_writes_a_catalog_index_row_of_each_kind(tmp_path, monkeypatch):
     assert by_kind["compound"]["status"] == "candidate"
     assert by_kind["material"]["path"] == "/Game/M/MI_fab_x"
     assert by_kind["tree"]["id"] == "norway_spruce.r07_h20m"
+
+
+def test_status_and_origin_from_the_status_file_a_hold_demotes(tmp_path):
+    plans = []
+    for tid in ("r07_h20m", "r07_h30m", "r10_h20m"):
+        growth = tmp_path / f"Norway_Spruce_{tid}_full_growth_data.json"
+        growth.write_text("{}")
+        plans.append(_plan(tmp_path / tid, tid, growth))
+    holds = tmp_path / "holds.toml"
+    holds.write_text('"norway_spruce.r07_h30m" = "2: look failed"\n')
+    status = _status(
+        tmp_path,
+        'norway_spruce = { status = "accepted", origin = "legacy-r46" }\n'
+        '"norway_spruce.r10_h20m" = { status = "retired", origin = "E150" }\n',
+    )
+    out = tmp_path / "tree_catalog.toml"
+
+    tree_catalog.build(plans, None, [], out, holds=holds, status=status)
+
+    trees = tomllib.loads(out.read_text(encoding="utf-8"))["trees"]["norway_spruce"]
+    got = {tid: (t["status"], t["origin"]) for tid, t in trees.items()}
+    assert got == {
+        "r07_h20m": ("accepted", "legacy-r46"),
+        "r07_h30m": ("candidate", "legacy-r46"),  # held
+        "r10_h20m": ("retired", "E150"),  # the tree key wins
+    }
+    # the port filter: accepted trees only, skeletal and static mesh
+    assert tree_catalog.accepted_meshes(out) == [
+        "/Game/C/SK_NorwaySpruce_r07_h20m",
+        "/Game/CS/SM_NorwaySpruce_r07_h20m",
+    ]
+
+
+def test_a_tree_without_origin_is_missing_and_a_bad_status_is_refused(tmp_path):
+    growth = tmp_path / "g.json"
+    growth.write_text("{}")
+    plan = _plan(tmp_path / "p", "r10_h05m", growth)
+    bones = tmp_path / "bones.json"
+    bones.write_text(json.dumps({"SK_NorwaySpruce_r10_h05m": 877}))
+    out = tmp_path / "tree_catalog.toml"
+    tree_catalog.build([plan], bones, [], out, status=_status(tmp_path, ""))
+
+    tree = tomllib.loads(out.read_text(encoding="utf-8"))["trees"]["norway_spruce"]
+    assert tree["r10_h05m"]["status"] == "candidate"
+    assert tree_catalog.check(out)[0] == ["norway_spruce.r10_h05m: no origin"]
+    assert tree_catalog.accepted_meshes(out) == []
+    bad = _status(tmp_path, 'norway_spruce = { status = "shipped" }\n')
+    with pytest.raises(ValueError, match="status must be one of"):
+        tree_catalog.build([plan], bones, [], out, status=bad)
+
+
+def test_status_restamps_the_manifest_and_the_index_follows(tmp_path):
+    growth = tmp_path / "forest" / "norway_spruce" / "r07" / (
+        "Norway_Spruce_r07_h20m_d27cm_full_growth_data.json"
+    )
+    growth.parent.mkdir(parents=True)
+    growth.write_text("{}")
+    plan = _plan(tmp_path / "plan", "r07_h20m", growth)
+    twigs = tmp_path / "twigs"
+    own_status = (("used", "shipped 1.2"), ("spare", "candidate"), ("old", "retired"))
+    for tid, own in own_status:
+        (twigs / tid).mkdir(parents=True)
+        (twigs / tid / "twig.toml").write_text(
+            f'id = "{tid}"\nspecies = "norway_spruce"\npart_kind = "twig"\n'
+            f'source = "megaplants"\nsource_ref = "pack:P/{tid}"\nstatus = "{own}"\n'
+        )
+    out = tmp_path / "tree_catalog.toml"
+    forest = tmp_path / "forest"
+    status = _status(tmp_path, "")
+    tree_catalog.build([plan], None, [], out, twigs=twigs, forest=forest, status=status)
+    index = tmp_path / "catalog_index.toml"
+
+    def rows():
+        components = tomllib.loads(index.read_text("utf-8"))["components"]
+        return {r["id"]: r for r in components}
+
+    assert rows()["norway_spruce.r07_h20m"]["status"] == "candidate"
+    # make the tree wear "used", then accept it
+    text = out.read_text(encoding="utf-8")
+    text = re.sub(r"^twig_entries = .*\n", "", text, flags=re.M)
+    wears = 'twig_set = "twigs"\ntwig_entries = ["used"]'
+    text = text.replace('twig_set = "twigs"', wears)
+    out.write_text(text, encoding="utf-8")
+    _status(tmp_path)  # norway_spruce accepted, origin E1
+    tree_catalog.restamp(out, status, twigs, forest)
+
+    tree = tomllib.loads(out.read_text(encoding="utf-8"))["trees"]["norway_spruce"]
+    t = tree["r07_h20m"]
+    assert (t["status"], t["origin"]) == ("accepted", "E1")
+    assert tree["r07_h20m"]["twig_entries"] == ["used"]  # the rest survives
+    got = {k: (r["status"], r["origin"]) for k, r in rows().items()}
+    assert got["norway_spruce.r07_h20m"] == ("accepted", "E1")
+    assert got["used"] == ("accepted", "pack:P/used")
+    assert got["spare"] == ("candidate", "pack:P/spare")
+    assert got["old"] == ("retired", "pack:P/old")
+    assert got["Norway_Spruce_r07_h20m_d27cm"] == ("accepted", "legacy")
