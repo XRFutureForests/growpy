@@ -68,8 +68,9 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help=(
             "UE folder for graphs, exports and the species' assets (default: "
-            "[unreal] pve_content_root, the catalog); a sandbox root keeps a "
-            "test plan off the catalog meshes"
+            "[unreal] pve_content_root, the tree library); an experiment exports "
+            "to /Game/Experiments/E###_slug, named after its register row "
+            "(decision 2026-11-28), never to a new /Game/PVE_* folder"
         ),
     )
     parser.add_argument(
