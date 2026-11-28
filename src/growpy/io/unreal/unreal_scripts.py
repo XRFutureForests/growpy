@@ -345,7 +345,7 @@ print("=" * 60)
 IMPORT_PATH = "{project_path}"
 DB_PATH = "{db_path}"
 STRUCT_NAME = "ST_TreeCatalogEntry"
-DATATABLE_NAME = "DT_TreeCatalog"
+DATATABLE_NAME = "DT_TreeLibrary"
 STRUCT_PATH = DB_PATH + "/" + STRUCT_NAME
 # The struct is the reusable schema and stays in DB_PATH (Templates). The
 # DataTable is per-dataset working data, not template data -- it is never
@@ -378,7 +378,7 @@ for asset_data in all_assets:
         continue
     pkg = str(asset_data.package_name)
     # Skip the shared foliage library (twigs and sprays, not tree assemblies).
-    # This guard is what keeps them out of DT_TreeCatalog -- it must track the
+    # This guard is what keeps them out of DT_TreeLibrary -- it must track the
     # folder name, or every twig is catalogued as a tree.
     if "/{TWIGS_DIR}/" in pkg:
         continue

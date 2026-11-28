@@ -1,4 +1,4 @@
-"""Consolidate PVE exports into ``DT_TreeCatalog`` and audit coverage (XRFF-420).
+"""Consolidate PVE exports into ``DT_TreeLibrary`` and audit coverage (XRFF-420).
 
 After the graphs have been exported, three things have to be true before the
 twin can spawn a tree: the skeletal mesh the manifest expected actually
@@ -9,7 +9,7 @@ coverage manifest ``plan_pve_graphs`` wrote, in the running editor:
 
 1. every expected mesh is loaded; a missing one is reported, never invented,
    and the bounds height is read back beside the stage it was grown to;
-2. ``DT_TreeCatalog`` is (re)built under the PVE content root by duplicating
+2. ``DT_TreeLibrary`` is (re)built under the PVE content root by duplicating
    the schema template in ``[unreal] db_path`` (default ``SCHEMA_ROOT``) and
    filling it from CSV, one row per exported mesh;
 3. ``PCG_Trees``' ``TreeCatalogDataTable`` graph parameter is pointed at it
@@ -30,7 +30,7 @@ collapsed r00 and r07 onto one key and called the open-grown tree competed.
 Usage::
 
     growpy-pve-catalog data/output/forest/unreal_scripts/pve_export_manifest.json
-    growpy-pve-catalog <manifest> --catalog <TREES_ROOT>/DT_TreeCatalog --no-pcg
+    growpy-pve-catalog <manifest> --catalog <TREES_ROOT>/DT_TreeLibrary --no-pcg
 """
 
 from __future__ import annotations
@@ -51,7 +51,7 @@ logger = logging.getLogger("growpy.pve_catalog")
 # Names inside the schema folder; the folder itself is [unreal] db_path.
 TEMPLATE_STRUCT_NAME = "ST_TreeCatalogEntry"
 TEMPLATE_TABLE_NAME = "DT_TreeCatalogTemplate"
-CATALOG_NAME = "DT_TreeCatalog"
+CATALOG_NAME = "DT_TreeLibrary"
 DEFAULT_CATALOG = f"{TREES_ROOT}/{CATALOG_NAME}"
 DEFAULT_PCG_GRAPH = PCG_TREES_GRAPH
 PCG_PARAMETER = "TreeCatalogDataTable"
@@ -311,7 +311,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument(
         "--catalog",
-        help="catalog DataTable (default: <[unreal] pve_content_root>/DT_TreeCatalog)",
+        help="catalog DataTable (default: <[unreal] pve_content_root>/DT_TreeLibrary)",
     )
     parser.add_argument(
         "--pcg-graph", help="spawn graph to repoint (default: [unreal] pcg_trees_graph)"

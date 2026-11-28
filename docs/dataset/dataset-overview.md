@@ -43,7 +43,7 @@ p99 of the height distribution): beech/spruce/fir 40 m, Douglas fir 45 m, oak
 by evidence rather than by cost.
 
 Density variants are off because crown density is calibrated in the PVE
-distributor since 2026-09-10 and `DT_TreeCatalog` has no density column.
+distributor since 2026-09-10 and `DT_TreeLibrary` has no density column.
 
 Raising a cap means raising `[forest] max_height` **and**
 `[growth_models] max_height` together; both are 45 today.

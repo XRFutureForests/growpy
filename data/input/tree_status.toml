@@ -1,0 +1,27 @@
+# Library status and origin per tree (XRFF-704, decision 2026-11-28).
+# species = { status = ..., origin = ... }; a quoted "<species>.<tree_id>" key wins.
+#   status: candidate | accepted | retired. A tree is accepted after the owner's look
+#           check and the release gate; a tree with a release hold
+#           (release_holds.toml) is a candidate whatever this file says.
+#   origin: the experiment register row (E###), "pack:<path>", or legacy-r46.
+# growpy-tree-catalog build copies these onto the library manifest; after an edit run
+# growpy-tree-catalog status. A tree not listed is a candidate without origin, which
+# check reports as missing.
+#
+# Backfill 2026-11-28: every tree shipped in XRFFTwin r46 (147 trees, 11 species) is
+# accepted with origin legacy-r46.
+
+common_ash = { status = "accepted", origin = "legacy-r46" }
+douglas_fir = { status = "accepted", origin = "legacy-r46" }
+european_beech = { status = "accepted", origin = "legacy-r46" }
+european_oak = { status = "accepted", origin = "legacy-r46" }
+norway_spruce = { status = "accepted", origin = "legacy-r46" }
+scots_pine = { status = "accepted", origin = "legacy-r46" }
+silver_birch = { status = "accepted", origin = "legacy-r46" }
+silver_fir = { status = "accepted", origin = "legacy-r46" }
+small_leaved_linden = { status = "accepted", origin = "legacy-r46" }
+sycamore_maple = { status = "accepted", origin = "legacy-r46" }
+wild_cherry = { status = "accepted", origin = "legacy-r46" }
+
+# in the manifest but not ported in r46
+"sycamore_maple.r07_h30m" = { status = "candidate", origin = "legacy" }

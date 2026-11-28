@@ -122,7 +122,7 @@ def load_bones(path: Path) -> dict[str, int]:
 
 
 def build_catalog(meshes) -> dict[str, dict[tuple[int, int], str]]:
-    """Display species -> {(radius class, stage): mesh}, as ``DT_TreeCatalog``."""
+    """Display species -> {(radius class, stage): mesh}, as ``DT_TreeLibrary``."""
     from growpy.tools.pve_catalog import species_display_name
 
     catalog: dict[str, dict[tuple[int, int], str]] = {}

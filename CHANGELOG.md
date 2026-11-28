@@ -5,6 +5,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### 2026-11-28 — Library status and origin, DT_TreeLibrary
+
+#### Added
+
+- **Library manifest status and origin** (XRFF-704): every tree in
+  `data/input/tree_catalog.toml` carries `status` (candidate / accepted / retired) and
+  `origin` (E###, `pack:<path>`, `legacy-r46`) from the new tracked
+  `data/input/tree_status.toml`; a held tree is a candidate. `growpy-tree-catalog status`
+  re-applies the file without a rebuild; `check` reports a tree without origin as missing.
+  `catalog_index.toml` rows get both fields: a part is accepted while an accepted tree
+  uses it. `accepted_meshes()` is the port filter. Backfill: the 147 r46 trees are
+  accepted with origin `legacy-r46`, except the held Scots pine r07 h30.
+
+#### Changed
+
+- `growpy-pve-catalog` and the USD route build `DT_TreeLibrary` (was `DT_TreeCatalog`,
+  decision 2026-11-27); the legacy table keeps its name until XRFF-707 retires it. The
+  schema assets `ST_TreeCatalogEntry` and `DT_TreeCatalogTemplate` keep theirs.
+
 ### 2026-11-28 — Tree library boundary check
 
 #### Added
