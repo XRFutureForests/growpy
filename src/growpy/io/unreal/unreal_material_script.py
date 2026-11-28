@@ -211,11 +211,13 @@ def _set_static_switch(mic, name, value):
 # (magenta leaves, green bark). Cloning their shipped instance and overriding
 # only textures and species tint renders correctly on our meshes -- verified in
 # the editor 2026-09-08 with our own packed beech atlas.
+# XRFF-705 (decision 2026-11-28): our converted copies of the MegaPlants spruce instances (same
+# plugin parent, every override), so a clone never reaches into the pack.
 _REFERENCE_MIC = {{
-    "leaves": "/Game/Megaplant_Library/Tree_Norway_Spruce/Materials/"
-              "MI_Norway_Spruce_Foliage_01",
-    "trunk": "/Game/Megaplant_Library/Tree_Norway_Spruce/Materials/"
-             "MI_Norway_Spruce_Bark_01",
+    "leaves": "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/_shared/"
+              "MI_NorwaySpruce_Foliage01",
+    "trunk": "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/_shared/"
+             "MI_NorwaySpruce_Bark01",
 }}
 
 

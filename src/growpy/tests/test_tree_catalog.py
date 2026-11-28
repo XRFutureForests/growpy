@@ -231,6 +231,7 @@ def test_build_writes_a_catalog_index_row_of_each_kind(tmp_path, monkeypatch):
     assert by_kind["structure"]["species"] == "norway_spruce"
     assert by_kind["compound"]["path"] == "pack:P/c"
     assert by_kind["compound"]["status"] == "candidate"
+    assert by_kind["compound"]["origin"] == "pack:P/c"
     assert by_kind["material"]["path"] == "/Game/M/MI_fab_x"
     assert by_kind["tree"]["id"] == "norway_spruce.r07_h20m"
 
@@ -299,6 +300,11 @@ def test_status_restamps_the_manifest_and_the_index_follows(tmp_path):
             f'id = "{tid}"\nspecies = "norway_spruce"\npart_kind = "twig"\n'
             f'source = "megaplants"\nsource_ref = "pack:P/{tid}"\nstatus = "{own}"\n'
         )
+    (twigs / "copy").mkdir()  # an intake copy (XRFF-705): our path, the pack path kept
+    (twigs / "copy" / "twig.toml").write_text(
+        'id = "copy"\nspecies = "norway_spruce"\npart_kind = "twig"\nsource = "megaplants"\n'
+        'source_ref = "/Game/L/SM_X"\nvendor_source = "pack:P/x"\n'
+    )
     out = tmp_path / "tree_catalog.toml"
     forest = tmp_path / "forest"
     status = _status(tmp_path, "")
@@ -328,4 +334,5 @@ def test_status_restamps_the_manifest_and_the_index_follows(tmp_path):
     assert got["used"] == ("accepted", "pack:P/used")
     assert got["spare"] == ("candidate", "pack:P/spare")
     assert got["old"] == ("retired", "pack:P/old")
+    assert got["copy"] == ("candidate", "pack:P/x")
     assert got["Norway_Spruce_r07_h20m_d27cm"] == ("accepted", "legacy")

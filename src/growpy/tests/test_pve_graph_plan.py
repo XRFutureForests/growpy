@@ -589,7 +589,7 @@ class TestPlanEndToEnd:
     ):
         # 2026-11-19 (decision (a)): the plan wrote PVE's MA_Foliage_Trees as the
         # bark master of every species; each species now carries the calibration's.
-        trunk_dbh = "/Game/00_XRFF/30_Forest/Materials/MA_Foliage_Trees_TrunkDBH"
+        trunk_dbh = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/MA_Foliage_Trees_TrunkDBH"
         plan = plan_pve_graphs(tmp_path, forest_root, content_root="/Game/PVE_Test")
         script = plan.asset_script.read_text(encoding="utf-8")
         species = script.split("'species': [", 1)[1]

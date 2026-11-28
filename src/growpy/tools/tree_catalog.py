@@ -433,7 +433,9 @@ def index_rows(
             "textures": e.get("textures"),
             "disk_mb": _disk_mb(assets / ref) if on_disk and ref else None,
             "status": status(tid, e.get("status")),
-            "origin": ref if ref.startswith("pack:") else LEGACY_ORIGIN,
+            # an intake copy (XRFF-705) keeps its pack path in vendor_source
+            "origin": e.get("vendor_source")
+            or (ref if ref.startswith("pack:") else LEGACY_ORIGIN),
         })  # fmt: skip
     if materials_catalog.is_file():
         materials = tomllib.loads(materials_catalog.read_text(encoding="utf-8"))

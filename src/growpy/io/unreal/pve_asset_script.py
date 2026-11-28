@@ -135,8 +135,8 @@ _FORBIDDEN_MASTER_PREFIX = SCHEMA_ROOT
 # The two-bark trunk master the bark zone instances sit on (owner 2026-11-19):
 # the plugin's MA_Foliage_Trees_TwoBarkBlend plus our trunk-DBH offset, built in
 # the editor. The generated script refuses to run a zone without it.
-DEFAULT_BARK_ZONE_MASTER = (
-    "/Game/00_XRFF/30_Forest/Materials/MA_Foliage_Trees_TwoBarkBlend_TrunkDBH"
+DEFAULT_BARK_ZONE_MASTER = (  # under TreeLibrary since XRFF-705 (decision 2026-11-28)
+    f"{TREES_ROOT}/{MATERIALS_DIR}/MA_Foliage_Trees_TwoBarkBlend_TrunkDBH"
 )
 # The tested two-bark blend values (barkzone round 2, owner verdict 2026-11-19).
 BARK_ZONE_BLEND = {

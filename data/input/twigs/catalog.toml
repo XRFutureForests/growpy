@@ -1123,6 +1123,134 @@ faces = 191676
 span_m = 0.74
 twigs = 8
 
+[twigs.scots_pine__mp_branch_baltic_pine_01]
+species = "scots_pine"
+part_kind = "compound"
+size_bin = "-"
+cut_diameter_mm = []
+source = "megaplants"
+source_ref = "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/scots_pine/SM_ScotsPine_Branch01"
+vendor_source = "pack:Megaplant_Library/Tree_Baltic_Pine/Instances/Branch_Baltic_Pine_01"
+licence = "MegaPlants (Fab), Fab Standard License: use in the lab's UE projects; no standalone redistribution"
+leaf_area_m2 = 0.0623
+faces = 1653
+nanite_triangles = 306194
+palette_name = "scots_pine_mp_p03"
+status = "shipped 1.2"
+catalog_use = "interim third-party (MegaPlants) part, to be replaced by the route-3 builder; pine 1.2 shipped dressing (owner 2026-11-19); the UE assets live in UE content only, never in git; XRFFTwin only on the owner's port decision"
+
+[twigs.scots_pine__mp_branch_baltic_pine_02]
+species = "scots_pine"
+part_kind = "compound"
+size_bin = "-"
+cut_diameter_mm = []
+source = "megaplants"
+source_ref = "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/scots_pine/SM_ScotsPine_Branch02"
+vendor_source = "pack:Megaplant_Library/Tree_Baltic_Pine/Instances/Branch_Baltic_Pine_02"
+licence = "MegaPlants (Fab), Fab Standard License: use in the lab's UE projects; no standalone redistribution"
+leaf_area_m2 = 0.1093
+faces = 1768
+nanite_triangles = 443226
+palette_name = "scots_pine_mp_p04"
+status = "shipped 1.2"
+catalog_use = "interim third-party (MegaPlants) part, to be replaced by the route-3 builder; pine 1.2 shipped dressing (owner 2026-11-19); the UE assets live in UE content only, never in git; XRFFTwin only on the owner's port decision"
+
+[twigs.scots_pine__mp_branch_baltic_pine_03]
+species = "scots_pine"
+part_kind = "compound"
+size_bin = "-"
+cut_diameter_mm = []
+source = "megaplants"
+source_ref = "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/scots_pine/SM_ScotsPine_Branch03"
+vendor_source = "pack:Megaplant_Library/Tree_Baltic_Pine/Instances/Branch_Baltic_Pine_03"
+licence = "MegaPlants (Fab), Fab Standard License: use in the lab's UE projects; no standalone redistribution"
+leaf_area_m2 = 0.1723
+faces = 1218
+nanite_triangles = 581699
+palette_name = "scots_pine_mp_p05"
+status = "shipped 1.2"
+catalog_use = "interim third-party (MegaPlants) part, to be replaced by the route-3 builder; pine 1.2 shipped dressing (owner 2026-11-19); the UE assets live in UE content only, never in git; XRFFTwin only on the owner's port decision"
+
+[twigs.scots_pine__mp_branch_baltic_pine_04]
+species = "scots_pine"
+part_kind = "compound"
+size_bin = "-"
+cut_diameter_mm = []
+source = "megaplants"
+source_ref = "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/scots_pine/SM_ScotsPine_Branch04"
+vendor_source = "pack:Megaplant_Library/Tree_Baltic_Pine/Instances/Branch_Baltic_Pine_04"
+licence = "MegaPlants (Fab), Fab Standard License: use in the lab's UE projects; no standalone redistribution"
+leaf_area_m2 = 0.604
+faces = 3243
+nanite_triangles = 1071177
+palette_name = "scots_pine_mp_p07"
+status = "shipped 1.2"
+catalog_use = "interim third-party (MegaPlants) part, to be replaced by the route-3 builder; pine 1.2 shipped dressing (owner 2026-11-19); the UE assets live in UE content only, never in git; XRFFTwin only on the owner's port decision"
+
+[twigs.scots_pine__mp_branch_baltic_pine_05]
+species = "scots_pine"
+part_kind = "compound"
+size_bin = "-"
+cut_diameter_mm = []
+source = "megaplants"
+source_ref = "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/scots_pine/SM_ScotsPine_Branch05"
+vendor_source = "pack:Megaplant_Library/Tree_Baltic_Pine/Instances/Branch_Baltic_Pine_05"
+licence = "MegaPlants (Fab), Fab Standard License: use in the lab's UE projects; no standalone redistribution"
+leaf_area_m2 = 0.456
+faces = 2576
+nanite_triangles = 1071779
+palette_name = "scots_pine_mp_p06"
+status = "shipped 1.2"
+catalog_use = "interim third-party (MegaPlants) part, to be replaced by the route-3 builder; pine 1.2 shipped dressing (owner 2026-11-19); the UE assets live in UE content only, never in git; XRFFTwin only on the owner's port decision"
+
+[twigs.scots_pine__mp_twig_baltic_pine_01]
+species = "scots_pine"
+part_kind = "twig"
+size_bin = "-"
+cut_diameter_mm = []
+source = "megaplants"
+source_ref = "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/scots_pine/SM_ScotsPine_Twig01"
+vendor_source = "pack:Megaplant_Library/Tree_Baltic_Pine/Instances/Twig_Baltic_Pine_01"
+licence = "MegaPlants (Fab), Fab Standard License: use in the lab's UE projects; no standalone redistribution"
+leaf_area_m2 = 0.0273
+faces = 624
+nanite_triangles = 10316
+palette_name = "scots_pine_mp_p01"
+status = "shipped 1.2"
+catalog_use = "interim third-party (MegaPlants) part, to be replaced by the route-3 builder; pine 1.2 shipped dressing (owner 2026-11-19); the UE assets live in UE content only, never in git; XRFFTwin only on the owner's port decision"
+
+[twigs.scots_pine__mp_twig_baltic_pine_02]
+species = "scots_pine"
+part_kind = "twig"
+size_bin = "-"
+cut_diameter_mm = []
+source = "megaplants"
+source_ref = "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/scots_pine/SM_ScotsPine_Twig02"
+vendor_source = "pack:Megaplant_Library/Tree_Baltic_Pine/Instances/Twig_Baltic_Pine_02"
+licence = "MegaPlants (Fab), Fab Standard License: use in the lab's UE projects; no standalone redistribution"
+leaf_area_m2 = 0.0427
+faces = 1450
+nanite_triangles = 17419
+palette_name = "scots_pine_mp_p02"
+status = "shipped 1.2"
+catalog_use = "interim third-party (MegaPlants) part, to be replaced by the route-3 builder; pine 1.2 shipped dressing (owner 2026-11-19); the UE assets live in UE content only, never in git; XRFFTwin only on the owner's port decision"
+
+[twigs.scots_pine__mp_twig_baltic_pine_03]
+species = "scots_pine"
+part_kind = "twig"
+size_bin = "-"
+cut_diameter_mm = []
+source = "megaplants"
+source_ref = "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/scots_pine/SM_ScotsPine_Twig03"
+vendor_source = "pack:Megaplant_Library/Tree_Baltic_Pine/Instances/Twig_Baltic_Pine_03"
+licence = "MegaPlants (Fab), Fab Standard License: use in the lab's UE projects; no standalone redistribution"
+leaf_area_m2 = 0.0158
+faces = 881
+nanite_triangles = 13310
+palette_name = "scots_pine_mp_p00"
+status = "shipped 1.2"
+catalog_use = "interim third-party (MegaPlants) part, to be replaced by the route-3 builder; pine 1.2 shipped dressing (owner 2026-11-19); the UE assets live in UE content only, never in git; XRFFTwin only on the owner's port decision"
+
 [twigs.scots_pine__scots_pine_compound_p00]
 species = "scots_pine"
 part_kind = "compound"
@@ -1578,3 +1706,80 @@ licence = "own: harvested from the lab's Grove growth (growpy harvest_compound_p
 leaf_area_m2 = 1.129827064010556
 faces = 1107236
 span_m = 1.4969625056121303
+
+[twigs.sycamore_maple__gv_branch_a]
+species = "sycamore_maple"
+part_kind = "compound"
+size_bin = "-"
+cut_diameter_mm = []
+source = "greenleaf"
+source_ref = "pack:GVBroadleafPresets/Meshes/Trees/Maple/Instances/SM_GV_Maple_Branch_A"
+licence = "Greenleaf Vision (Fab), Fab Standard; AI usage: No (owner informed 2026-11-22)"
+span_m = 0.45
+status = "candidate"
+
+[twigs.sycamore_maple__gv_branch_b]
+species = "sycamore_maple"
+part_kind = "compound"
+size_bin = "-"
+cut_diameter_mm = []
+source = "greenleaf"
+source_ref = "pack:GVBroadleafPresets/Meshes/Trees/Maple/Instances/SM_GV_Maple_Branch_B"
+licence = "Greenleaf Vision (Fab), Fab Standard; AI usage: No (owner informed 2026-11-22)"
+span_m = 0.49
+status = "candidate"
+
+[twigs.sycamore_maple__gv_branch_c]
+species = "sycamore_maple"
+part_kind = "compound"
+size_bin = "-"
+cut_diameter_mm = []
+source = "greenleaf"
+source_ref = "pack:GVBroadleafPresets/Meshes/Trees/Maple/Instances/SM_GV_Maple_Branch_C"
+licence = "Greenleaf Vision (Fab), Fab Standard; AI usage: No (owner informed 2026-11-22)"
+span_m = 0.53
+status = "candidate"
+
+[twigs.sycamore_maple__gv_branch_d]
+species = "sycamore_maple"
+part_kind = "compound"
+size_bin = "-"
+cut_diameter_mm = []
+source = "greenleaf"
+source_ref = "pack:GVBroadleafPresets/Meshes/Trees/Maple/Instances/SM_GV_Maple_Branch_D"
+licence = "Greenleaf Vision (Fab), Fab Standard; AI usage: No (owner informed 2026-11-22)"
+span_m = 0.58
+status = "candidate"
+
+[twigs.sycamore_maple__gv_branch_e]
+species = "sycamore_maple"
+part_kind = "compound"
+size_bin = "-"
+cut_diameter_mm = []
+source = "greenleaf"
+source_ref = "pack:GVBroadleafPresets/Meshes/Trees/Maple/Instances/SM_GV_Maple_Branch_E"
+licence = "Greenleaf Vision (Fab), Fab Standard; AI usage: No (owner informed 2026-11-22)"
+span_m = 0.75
+status = "candidate"
+
+[twigs.sycamore_maple__gv_branch_f]
+species = "sycamore_maple"
+part_kind = "compound"
+size_bin = "-"
+cut_diameter_mm = []
+source = "greenleaf"
+source_ref = "pack:GVBroadleafPresets/Meshes/Trees/Maple/Instances/SM_GV_Maple_Branch_F"
+licence = "Greenleaf Vision (Fab), Fab Standard; AI usage: No (owner informed 2026-11-22)"
+span_m = 0.73
+status = "candidate"
+
+[twigs.sycamore_maple__gv_branch_g]
+species = "sycamore_maple"
+part_kind = "compound"
+size_bin = "-"
+cut_diameter_mm = []
+source = "greenleaf"
+source_ref = "pack:GVBroadleafPresets/Meshes/Trees/Maple/Instances/SM_GV_Maple_Branch_G"
+licence = "Greenleaf Vision (Fab), Fab Standard; AI usage: No (owner informed 2026-11-22)"
+span_m = 0.99
+status = "candidate"

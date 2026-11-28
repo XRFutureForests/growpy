@@ -123,20 +123,20 @@ bark_source_per_species.sycamore_maple = { trunk = "grove_maple_a60", branch = "
 bark_source_per_species.norway_spruce = { trunk = "fab_nordic_spruce_detail_bark", branch = "fab_nordic_spruce_bark", young = "fab_spruce_bark_young" }
 # Douglas fir: its own Megascans scan through the material intake (XRFF-679,
 # data/input/materials/fab_douglas_fir_bark), a seamless 1 x 2 m tile.
-bark_source_per_species.douglas_fir = { material = "/Game/00_XRFF/30_Forest/Materials/Bark/fab_douglas_fir_bark/MI_fab_douglas_fir_bark", tiled = true }
-bark_source_per_species.silver_fir = { material = "/Game/00_XRFF/30_Forest/Materials/Bark/fab_beech_bark_silver_fir/MI_fab_beech_bark_silver_fir", tiled = true }
+bark_source_per_species.douglas_fir = { material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/fab_douglas_fir_bark/MI_fab_douglas_fir_bark", tiled = true }
+bark_source_per_species.silver_fir = { material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/fab_beech_bark_silver_fir/MI_fab_beech_bark_silver_fir", tiled = true }
 # 2026-11-16 (owner: "wire ash and birch first", before the XRFFTwin port): ash and birch wear
 # their own Megascans scans from the intake in place of the Grove bark, as single tiled
 # sources like the firs (live on the species MI, no re-export); tile pairs come with release 2.
-bark_source_per_species.common_ash = { material = "/Game/00_XRFF/30_Forest/Materials/Bark/fab_ash_bark/MI_fab_ash_bark", tiled = true }
-bark_source_per_species.silver_birch = { material = "/Game/00_XRFF/30_Forest/Materials/Bark/fab_silver_birch_bark/MI_fab_silver_birch_bark", tiled = true }
+bark_source_per_species.common_ash = { material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/fab_ash_bark/MI_fab_ash_bark", tiled = true }
+bark_source_per_species.silver_birch = { material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/fab_silver_birch_bark/MI_fab_silver_birch_bark", tiled = true }
 # Release 1.1: Scots pine's two barks as a tile pair, brown plates on the stem and the thin
 # orange flaking bark on the branches (Megascans pine scans, owner downloads 2026-11-12/14).
 # Owner 2026-11-19 (fox bark, "BZ150 with our orange"): the trunk blends plated (low) into orange
 # (high) on the two-bark master, one MI per height class (Blend Height is absolute: 2.0 at 20 m, 1.5 at 30 m).
 bark_source_per_species.scots_pine = { trunk = "fab_pine_bark_plated", branch = "fab_pine_bark_orange_branch", upper = "fab_pine_bark_orange_branch", blend_height_by_height = [[20.0, 2.0], [30.0, 1.5]] }
 # Parent of every MI_<species>_bark (+ _branch, _young); a species block may name its own (2026-11-19, decision (a)).
-bark_master_material = "/Game/00_XRFF/30_Forest/Materials/MA_Foliage_Trees_TrunkDBH"
+bark_master_material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/MA_Foliage_Trees_TrunkDBH"
 
 # HALF A CONTRACT EACH. `profile_mean` is the mean radial multiplier of the PVE
 # trunk profile; growpy divides emitted radii by it so a tape-measured DBH
