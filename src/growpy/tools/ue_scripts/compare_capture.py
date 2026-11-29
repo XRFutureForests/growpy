@@ -68,9 +68,9 @@ cc.set_editor_property(
     "primitive_render_mode",
     unreal.SceneCapturePrimitiveRenderMode.PRM_USE_SHOW_ONLY_LIST,
 )
-cc.set_editor_property(
-    "capture_every_frame", True
-)  # render every tick, so Nanite streams what it sees
+# off: tick() calls capture_scene() each tick (one frame per tick, so Nanite streams what it sees); with it on as
+# well every tick rendered twice and logged "major inefficiency" (20k warnings per board, 2026-11-29)
+cc.set_editor_property("capture_every_frame", False)
 for a in (
     els.get_all_level_actors()
 ):  # an older build of the level may still hold the foliage actor
