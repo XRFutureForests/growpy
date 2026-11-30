@@ -16,8 +16,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   `grower` seed and cycles, height from the static twin), `twig_parts`, the saved slot
   `materials` and `bones`. Where the graph holds another tree than the plan did, the
   planned twig count, leaf area, twig set and target result are dropped. A graph that
-  exports several trees keeps the plan's structure fields (its importer names only the
-  last tree exported). `check` no longer asks a PVE-grown tree for a growth JSON.
+  exports several trees keeps the plan's structure fields (one importer chain per tree;
+  the dump keeps one importer file per graph). `check` no longer asks a PVE-grown tree for a growth JSON.
 - **`ue_scripts/vendor_section_check.py`**: per LOD section of every vendor intake mesh,
   our material and triangle count against the pack's (pack materials mapped to our
   copies); prints `VENDOR_SECTIONS PASS|FAIL`. Catches the FBX re-import binding a
