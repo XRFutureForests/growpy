@@ -5,6 +5,33 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### 2026-11-30 — Library manifest from the graphs, vendor section check
+
+#### Added
+
+- **`growpy-tree-catalog graphs <dump.json>`**: rewrites each library tree from the
+  graph that exports it, read by the new editor script `ue_scripts/dump_library_graphs.py`
+  (registry only, no mesh load). Per tree: `graph`, `generator` grove (the growth JSON
+  its importer reads; height and DBH from that skeleton) or pve (PVE's own grower:
+  `grower` seed and cycles, height from the static twin), `twig_parts`, the saved slot
+  `materials` and `bones`. Where the graph holds another tree than the plan did, the
+  planned twig count, leaf area, twig set and target result are dropped. A graph that
+  exports several trees keeps the plan's structure fields (its importer names only the
+  last tree exported). `check` no longer asks a PVE-grown tree for a growth JSON.
+- **`ue_scripts/vendor_section_check.py`**: per LOD section of every vendor intake mesh,
+  our material and triangle count against the pack's (pack materials mapped to our
+  copies); prints `VENDOR_SECTIONS PASS|FAIL`. Catches the FBX re-import binding a
+  section to the wrong slot, which the geometry, UV and vertex colour checks miss
+  (2026-11-29: three spruce parts rendered their needles with bark). Run after every intake.
+
+#### Changed
+
+- `data/input/tree_catalog.toml` rebuilt from the TreeLibrary graphs: the 32 spruce and
+  fir trees are PVE-grown (MegaPlants presets), 14 birch and cherry trees name the
+  growth JSON of their release 2 swaps; their 11-19 leaf area and target results are gone.
+- `data/input/vendor_intake.toml`: 11 MegaPlants Norway maple rows (foliage textures and
+  MIs, 7 branch parts), candidates for the sycamore maple's own leaf parts.
+
 ### 2026-11-28 — Vendor intake and tree masters under TreeLibrary
 
 #### Changed

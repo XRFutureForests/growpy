@@ -274,3 +274,12 @@ rows = [
     { label = "wild_cherry r46", pattern = "/Game/Generated/Trees/Catalog/wild_cherry/SK_WildCherry_{cell}", cells = ["r07_h05m", "r10_h15m", "r10_h25m"], tag = "r46" },
     { label = "wild_cherry library", pattern = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/wild_cherry/SK_WildCherry_{cell}", cells = ["r07_h05m", "r10_h15m", "r10_h25m"], tag = "lib" },
 ]
+
+[compare.sets.maple_own]
+description = "Sycamore maple own leaf parts pilot (2026-11-30): r46 maple (Greenleaf parts) beside the E143 structure wearing our MegaPlants Norway maple copies, scaled to the GV part size or native at reduced density; MegaPlants' own Norway maple for reference"
+rows = [
+    { label = "sycamore_maple r46 (GV parts)", pattern = "/Game/Generated/Trees/Catalog/sycamore_maple/SK_SycamoreMaple_{cell}", cells = ["r07_h20m"], tag = "r46" },
+    { label = "own parts, scaled 0.28", pattern = "/Game/Experiments/MapleOwn/SK_MapleOwn_scaled_{cell}", cells = ["r07_h20m"], tag = "scaled" },
+    { label = "own parts, native, density 23", pattern = "/Game/Experiments/MapleOwn/SK_MapleOwn_native_{cell}", cells = ["r07_h20m"], tag = "native" },
+    { label = "MegaPlants Norway maple", pattern = "/Game/Megaplant_Library/Tree_Norway_Maple/Tree_Norway_Maple_Forest_01/Tree_Norway_Maple_Forest_01_{cell}", cells = ["A"], tag = "mp" },
+]

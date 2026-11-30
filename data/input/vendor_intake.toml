@@ -899,3 +899,118 @@ target = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/T_WildCherry
 route = "export-reimport"
 status = "imported"
 file = "data/assets/vendor_intake/Megaplant_Library/Tree_Yoshino_Cherry/Textures/T_Yoshino_Cherry_01_Foliage_NT.png"
+
+# Sycamore maple own leaf parts (2026-11-30): MegaPlants Norway maple branch parts replace the
+# Greenleaf ones (AI usage: No); candidates until the owner look.
+
+[[vendor]]
+id = "T_NorwayMaple_Foliage01_CA"
+kind = "texture"
+source = "pack:Megaplant_Library/Tree_Norway_Maple/Textures/T_Norway_Maple_Foliage_01_CA"
+licence = "MegaPlants (Fab), Fab Standard License: use in the lab's UE projects; no standalone redistribution"
+used_by = "sycamore_maple"
+target = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/T_NorwayMaple_Foliage01_CA"
+route = "export-reimport"
+status = "imported"
+file = "data/assets/vendor_intake/Megaplant_Library/Tree_Norway_Maple/Textures/T_Norway_Maple_Foliage_01_CA.png"
+
+[[vendor]]
+id = "T_NorwayMaple_Foliage01_NT"
+kind = "texture"
+source = "pack:Megaplant_Library/Tree_Norway_Maple/Textures/T_Norway_Maple_Foliage_01_NT"
+licence = "MegaPlants (Fab), Fab Standard License: use in the lab's UE projects; no standalone redistribution"
+used_by = "sycamore_maple"
+target = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/T_NorwayMaple_Foliage01_NT"
+route = "export-reimport"
+status = "imported"
+file = "data/assets/vendor_intake/Megaplant_Library/Tree_Norway_Maple/Textures/T_Norway_Maple_Foliage_01_NT.png"
+
+[[vendor]]
+id = "MI_NorwayMaple_Foliage01"
+kind = "material_instance"
+source = "pack:Megaplant_Library/Tree_Norway_Maple/Materials/MI_Norway_Maple_Foliage_01"
+licence = "MegaPlants (Fab), Fab Standard License: use in the lab's UE projects; no standalone redistribution"
+used_by = "sycamore_maple"
+target = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Foliage01"
+route = "convert"
+status = "imported"
+
+[[vendor]]
+id = "MI_NorwayMaple_Bark01"
+kind = "material_instance"
+source = "pack:Megaplant_Library/Tree_Norway_Maple/Materials/MI_Norway_Maple_Bark_01"
+licence = "MegaPlants (Fab), Fab Standard License: use in the lab's UE projects; no standalone redistribution"
+used_by = "sycamore_maple"
+target = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Bark01"
+route = "convert"
+status = "imported"
+
+[[vendor]]
+id = "SM_NorwayMaple_BranchLive01"
+kind = "static_mesh"
+source = "pack:Megaplant_Library/Tree_Norway_Maple/Instances/Branch_Norway_Maple_Live_01"
+licence = "MegaPlants (Fab), Fab Standard License: use in the lab's UE projects; no standalone redistribution"
+used_by = "sycamore_maple"
+target = "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/sycamore_maple/SM_NorwayMaple_BranchLive01"
+route = "export-reimport"
+status = "imported"
+
+[[vendor]]
+id = "SM_NorwayMaple_BranchLive02"
+kind = "static_mesh"
+source = "pack:Megaplant_Library/Tree_Norway_Maple/Instances/Branch_Norway_Maple_Live_02"
+licence = "MegaPlants (Fab), Fab Standard License: use in the lab's UE projects; no standalone redistribution"
+used_by = "sycamore_maple"
+target = "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/sycamore_maple/SM_NorwayMaple_BranchLive02"
+route = "export-reimport"
+status = "imported"
+
+[[vendor]]
+id = "SM_NorwayMaple_BranchLive03"
+kind = "static_mesh"
+source = "pack:Megaplant_Library/Tree_Norway_Maple/Instances/Branch_Norway_Maple_Live_03"
+licence = "MegaPlants (Fab), Fab Standard License: use in the lab's UE projects; no standalone redistribution"
+used_by = "sycamore_maple"
+target = "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/sycamore_maple/SM_NorwayMaple_BranchLive03"
+route = "export-reimport"
+status = "imported"
+
+[[vendor]]
+id = "SM_NorwayMaple_BranchFlat01"
+kind = "static_mesh"
+source = "pack:Megaplant_Library/Tree_Norway_Maple/Instances/Branch_Norway_Maple_Flat_01"
+licence = "MegaPlants (Fab), Fab Standard License: use in the lab's UE projects; no standalone redistribution"
+used_by = "sycamore_maple"
+target = "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/sycamore_maple/SM_NorwayMaple_BranchFlat01"
+route = "export-reimport"
+status = "imported"
+
+[[vendor]]
+id = "SM_NorwayMaple_BranchFlat02"
+kind = "static_mesh"
+source = "pack:Megaplant_Library/Tree_Norway_Maple/Instances/Branch_Norway_Maple_Flat_02"
+licence = "MegaPlants (Fab), Fab Standard License: use in the lab's UE projects; no standalone redistribution"
+used_by = "sycamore_maple"
+target = "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/sycamore_maple/SM_NorwayMaple_BranchFlat02"
+route = "export-reimport"
+status = "imported"
+
+[[vendor]]
+id = "SM_NorwayMaple_BranchTwig01"
+kind = "static_mesh"
+source = "pack:Megaplant_Library/Tree_Norway_Maple/Instances/Branch_Norway_Maple_Twig_01"
+licence = "MegaPlants (Fab), Fab Standard License: use in the lab's UE projects; no standalone redistribution"
+used_by = "sycamore_maple"
+target = "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/sycamore_maple/SM_NorwayMaple_BranchTwig01"
+route = "export-reimport"
+status = "imported"
+
+[[vendor]]
+id = "SM_NorwayMaple_BranchDead01"
+kind = "static_mesh"
+source = "pack:Megaplant_Library/Tree_Norway_Maple/Instances/Branch_Norway_Maple_Dead_01"
+licence = "MegaPlants (Fab), Fab Standard License: use in the lab's UE projects; no standalone redistribution"
+used_by = "sycamore_maple"
+target = "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/sycamore_maple/SM_NorwayMaple_BranchDead01"
+route = "export-reimport"
+status = "imported"
