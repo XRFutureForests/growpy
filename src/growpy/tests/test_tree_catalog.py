@@ -343,6 +343,7 @@ def test_graphs_rewrites_each_tree_from_the_graph_that_exports_it(tmp_path):
     out = tmp_path / "tree_catalog.toml"
     old = (tmp_path / "Old_r07_h20m_full_growth_data.json").as_posix()
     new = (tmp_path / "New_r10_h25m_full_growth_data.json").as_posix()
+    flared = (tmp_path / "flare" / "New_r10_h25m_full_growth_data.json").as_posix()
     tail = ['plan = "p"', 'material = "m"', 'origin = "legacy-r46"', ""]
     out.write_text("\n".join([
         "[trees.norway_spruce.r07_h20m]",  # replaced by a PVE-grown tree
@@ -351,9 +352,9 @@ def test_graphs_rewrites_each_tree_from_the_graph_that_exports_it(tmp_path):
         "height_m = 20.3", "twigs = 2691", "leaf_area_m2 = 199.2", 'twig_set = "t"',
         "target.dbh_m = { value = 0.2, p25 = 0.1, p75 = 0.3, inside = true, n = 5 }",
         *tail,
-        "[trees.common_ash.r10_h25m]",  # same structure, only the parts are read
+        "[trees.common_ash.r10_h25m]",  # a flared copy: same tree, plan fields stand
         'species = "common_ash"', f'mesh = "{lib}/Trees/SK_A"',
-        f'growth_json = "{new}"', "twigs = 900", *tail,
+        f'growth_json = "{new}"', "twigs = 900", 'grown = "g0"', *tail,
         "[trees.douglas_fir.r07_h20m]",  # a plan graph of two trees: the plan stands
         'species = "douglas_fir"', f'mesh = "{lib}/Trees/SK_P1"',
         'growth_json = "p1.json"', "twigs = 5", *tail,
@@ -374,7 +375,7 @@ def test_graphs_rewrites_each_tree_from_the_graph_that_exports_it(tmp_path):
                             export("TreesStatic", "SM_S", "StaticMesh")],
                 "deps": [f"{lib}/Twigs/_shared/SM_Branch01", f"{lib}/Materials/MI_x"]},
             f"{lib}/Structures/PVG_A": {
-                "growth_json": new, "grower": None,
+                "growth_json": flared, "grower": None,
                 "exports": [export("Trees", "SK_A", "SkeletalMesh")],
                 "deps": [f"{lib}/Twigs/ash/SM_leaf"]},
             f"{lib}/Structures/PVG_P": {
@@ -408,6 +409,7 @@ def test_graphs_rewrites_each_tree_from_the_graph_that_exports_it(tmp_path):
     assert s["material"] == f"{lib}/Materials/MI_Spruce_Bark"
     a = got["common_ash"]["r10_h25m"]
     assert (a["generator"], a["twigs"], a["twig_parts"]) == ("grove", 900, ["SM_leaf"])
+    assert (a["growth_json"], a["grown"]) == (flared, "g0")
     p = got["douglas_fir"]["r07_h20m"]
     assert (p["growth_json"], p["twigs"]) == ("p1.json", 5)
     m = got["sycamore_maple"]["r07_h20m"]

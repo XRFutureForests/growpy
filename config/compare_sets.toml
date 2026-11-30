@@ -303,3 +303,25 @@ rows = [
     { label = "sycamore_maple r46", pattern = "/Game/Generated/Trees/Catalog/sycamore_maple/SK_SycamoreMaple_{cell}", cells = ["r07_h05m", "r07_h10m", "r10_h30m"], tag = "r46" },
     { label = "sycamore_maple library", pattern = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/sycamore_maple/SK_SycamoreMaple_{cell}", cells = ["r07_h05m", "r07_h10m", "r10_h30m"], tag = "lib" },
 ]
+[compare.sets.flare_library]
+description = "Library flare check (owner 2026-11-30: 2x TapeS for all): r46 (no flare) beside the re-exported library tree at each species' strongest flare cell (the h05 trees below TapeS's 7 cm floor) and a typical one; run with --base"
+rows = [
+    { label = "scots_pine r46 (no flare)", pattern = "/Game/Generated/Trees/Catalog/scots_pine/SK_ScotsPine_{cell}", cells = ["r10_h05m", "r10_h20m"], tag = "r46" },
+    { label = "scots_pine library 2x TapeS", pattern = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/scots_pine/SK_ScotsPine_{cell}", cells = ["r10_h05m", "r10_h20m"], tag = "lib" },
+    { label = "common_ash r46 (no flare)", pattern = "/Game/Generated/Trees/Catalog/common_ash/SK_CommonAsh_{cell}", cells = ["r07_h05m", "r07_h20m"], tag = "r46" },
+    { label = "common_ash library 2x TapeS", pattern = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/common_ash/SK_CommonAsh_{cell}", cells = ["r07_h05m", "r07_h20m"], tag = "lib" },
+    { label = "douglas_fir r46 (no flare)", pattern = "/Game/Generated/Trees/Catalog/douglas_fir/SK_DouglasFir_{cell}", cells = ["r10_h05m", "r10_h30m"], tag = "r46" },
+    { label = "douglas_fir library 2x TapeS", pattern = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/douglas_fir/SK_DouglasFir_{cell}", cells = ["r10_h05m", "r10_h30m"], tag = "lib" },
+    { label = "european_oak r46 (no flare)", pattern = "/Game/Generated/Trees/Catalog/european_oak/SK_EuropeanOak_{cell}", cells = ["r10_h05m", "r10_h20m"], tag = "r46" },
+    { label = "european_oak library 2x TapeS", pattern = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/european_oak/SK_EuropeanOak_{cell}", cells = ["r10_h05m", "r10_h20m"], tag = "lib" },
+    { label = "european_beech r46 (no flare)", pattern = "/Game/Generated/Trees/Catalog/european_beech/SK_EuropeanBeech_{cell}", cells = ["r07_h30m"], tag = "r46" },
+    { label = "european_beech library 2x TapeS", pattern = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/european_beech/SK_EuropeanBeech_{cell}", cells = ["r07_h30m"], tag = "lib" },
+    { label = "silver_birch r46 (no flare)", pattern = "/Game/Generated/Trees/Catalog/silver_birch/SK_SilverBirch_{cell}", cells = ["r10_h15m"], tag = "r46" },
+    { label = "silver_birch library 2x TapeS", pattern = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/silver_birch/SK_SilverBirch_{cell}", cells = ["r10_h15m"], tag = "lib" },
+    { label = "small_leaved_linden r46 (no flare)", pattern = "/Game/Generated/Trees/Catalog/small_leaved_linden/SK_SmallLeavedLinden_{cell}", cells = ["r10_h15m"], tag = "r46" },
+    { label = "small_leaved_linden library 2x TapeS", pattern = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/small_leaved_linden/SK_SmallLeavedLinden_{cell}", cells = ["r10_h15m"], tag = "lib" },
+    { label = "wild_cherry r46 (no flare)", pattern = "/Game/Generated/Trees/Catalog/wild_cherry/SK_WildCherry_{cell}", cells = ["r10_h15m"], tag = "r46" },
+    { label = "wild_cherry library 2x TapeS", pattern = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/wild_cherry/SK_WildCherry_{cell}", cells = ["r10_h15m"], tag = "lib" },
+    { label = "sycamore_maple r46 (no flare)", pattern = "/Game/Generated/Trees/Catalog/sycamore_maple/SK_SycamoreMaple_{cell}", cells = ["r07_h25m"], tag = "r46" },
+    { label = "sycamore_maple library 2x TapeS", pattern = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/sycamore_maple/SK_SycamoreMaple_{cell}", cells = ["r07_h25m"], tag = "lib" },
+]

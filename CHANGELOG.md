@@ -15,7 +15,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   its importer reads; height and DBH from that skeleton) or pve (PVE's own grower:
   `grower` seed and cycles, height from the static twin), `twig_parts`, the saved slot
   `materials` and `bones`. Where the graph holds another tree than the plan did, the
-  planned twig count, leaf area, twig set and target result are dropped. A graph that
+  planned twig count, leaf area, twig set and target result are dropped; a growth file
+  of the same name elsewhere (a flared copy) is the same tree, so those fields and its
+  `grown` date stand. A graph that
   exports several trees keeps the plan's structure fields (one importer chain per tree;
   the dump keeps one importer file per graph). `check` no longer asks a PVE-grown tree for a growth JSON.
 - **`ue_scripts/vendor_section_check.py`**: per LOD section of every vendor intake mesh,

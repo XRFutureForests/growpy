@@ -455,7 +455,10 @@ def from_graphs(
         growth = g.get("growth_json")
         if growth is False:  # several trees per graph: keep the plan's structure
             growth = t.get("growth_json")
-        replaced = growth != t.get("growth_json")
+        old = t.get("growth_json")
+        # a flared or moved copy keeps its file name: same tree, plan fields stand
+        same_file = bool(growth and old) and Path(growth).name == Path(old).name
+        replaced = growth != old and not same_file
         new = dict(t)
         new.pop("plan", None)
         new["graph"] = gp
@@ -466,7 +469,7 @@ def from_graphs(
             new["generator"] = "grove"
             new["growth_json"] = growth
             new.pop("grower", None)
-            if Path(growth).is_file():
+            if Path(growth).is_file() and (replaced or "grown" not in new):
                 new["grown"] = grown_at(Path(growth))
                 if profile_mean and replaced:
                     from growpy.io.unreal.pve_offline_solve import tree_stats
