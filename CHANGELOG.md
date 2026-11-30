@@ -26,6 +26,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 #### Changed
 
+- **Stem-base flare follows the TapeS curve** (E147): `_apply_base_flare` first inserts trunk
+  points at the table's knot heights below 1.3 m (0.1 to 1.0 m), interpolating every per-point
+  attribute and shifting the branch indices. The trunk kept only 0 m and ~1 m there, so the
+  flare meshed as a straight cone (board 2026-11-30). About 5 more bones per flared tree; DBH
+  unchanged. Still off by default (`base_flare_species = []`).
 - `data/input/tree_catalog.toml` rebuilt from the TreeLibrary graphs: the 32 spruce and
   fir trees are PVE-grown (MegaPlants presets), 14 birch and cherry trees name the
   growth JSON of their release 2 swaps; their 11-19 leaf area and target results are gone.
