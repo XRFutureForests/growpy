@@ -420,8 +420,8 @@ def from_graphs(
     on), ``materials`` (the mesh's saved slot materials; ``material`` = the bark among
     them) and ``bones``. When the structure differs from the entry's, the planned fields
     (twig count, leaf area, target result, twig set) belonged to the replaced tree and
-    are dropped. A graph that exports several trees (a plan graph: its importer names
-    only the last tree exported) keeps the plan's structure fields. Trees no graph
+    are dropped. A graph that exports several trees (a plan graph: one importer chain
+    per tree, the dump keeps one file) keeps the plan's structure fields. Trees no graph
     exports keep their entry. Returns (trees, changed keys).
     """
     data = json.loads(Path(dump).read_text(encoding="utf-8"))
@@ -437,8 +437,8 @@ def from_graphs(
         static = next((p for p in paths if p and "/SM_" in p), None)
         sks = [p for p in paths if p and "/SK_" in p]
         if len(sks) > 1:
-            # a plan graph exporting several trees: the export loop set the importer's
-            # file per tree, so it names only the last one; the plan's fields stand
+            # a plan graph of several trees has one importer chain per tree, and the
+            # dump keeps one importer file per graph; the plan's fields stand
             g = {**g, "growth_json": False}
         for p in sks:
             by_mesh[p] = (gp, g, static)
