@@ -399,7 +399,30 @@ class TestBaseFlare:
         data = build_growth_data_json(
             self._trunk([0.0, 1.3], radius=0.2), profile_mean=0.8, base_flare=self.ROWS
         )
-        assert self._radii(data) == pytest.approx([0.25 * 1.20, 0.25])
+        # (the 1.0 m knot is inserted: 1.03 halfway between the 1.04 / 1.02 curves)
+        assert self._radii(data) == pytest.approx([0.25 * 1.20, 0.25 * 1.03, 0.25])
+
+    def test_knot_heights_get_trunk_points_and_branch_indices_shift(self):
+        # E147 board: with points only at 0 and 1.0 m the flare meshed as a cone.
+        # Knots at 0.3 / 0.5 m are inserted on the trunk, interpolated, then flared.
+        knots = ((0.0, 1.3), (0.3, 1.2), (0.5, 1.1), (1.0, 1.04), (1.3, 1.0))
+        rows = [(20.0, h, r) for h, r in knots]
+        pts = [(0.0, 0.0, h) for h in (0.0, 1.0, 1.3, 2.0)] + [(1.0, 0.0, 2.0)]
+        skel = _make_skeleton(points=pts, poly_lines=[[0, 1, 2, 3], [3, 4]])
+        skel.point_attribute_radius = [0.1] * 4 + [0.05]
+        data = build_growth_data_json(skel, base_flare=rows)
+        trunk, branch = data["primitives"]["points"]
+        pos = data["points"]["positions"]
+        heights = [round(pos[i][1] - pos[trunk[0]][1], 3) for i in trunk]
+        assert heights == [0.0, 0.3, 0.5, 1.0, 1.3, 2.0]
+        # the branch indices shift by the 2 inserts
+        assert trunk == [0, 1, 2, 3, 4, 5] and branch == [5, 6]
+        r = self._radii(data)
+        # the DBH 20 cm curve on every trunk point below 1.3 m
+        assert r[:5] == pytest.approx([0.13, 0.12, 0.11, 0.104, 0.1])
+        assert r[6] == pytest.approx(0.05)  # the branch tip, untouched
+        n = len(pos)
+        assert all(len(a["values"]) == n for a in data["points"]["attributes"].values())
 
     def test_off_by_default(self):
         data = build_growth_data_json(self._trunk([0.0, 1.0, 1.3], radius=0.1))

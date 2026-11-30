@@ -576,6 +576,64 @@ def _resample_growth_data(data: dict, min_point_spacing: float) -> dict:
     return {"points": out_points, "primitives": out_prims}
 
 
+def _densify_trunk_base(data: dict, heights: list[float], tol: float = 0.03) -> dict:
+    """Insert trunk points at ``heights`` (m above the trunk base) it lacks (in place).
+
+    Each new point sits on the trunk segment that spans its height, every
+    per-point attribute interpolated from the segment's ends (floats linearly,
+    ints from the lower end). It is placed right after the lower end, and every
+    primitive's point indices are shifted, so each branch's points stay
+    contiguous and in order. Only ``primitives.points`` holds point indices.
+    """
+    prims = data["primitives"]["points"]
+    pos = data["points"]["positions"]
+    trunk = prims[0]
+    base = pos[trunk[0]][1]
+    th = [pos[i][1] - base for i in trunk]
+    inserts: dict[int, list[tuple[float, int]]] = {}  # lower end -> [(t, upper end)]
+    for h in heights:
+        if any(abs(x - h) < tol for x in th):
+            continue
+        for k in range(len(trunk) - 1):
+            if th[k] < h < th[k + 1]:
+                t = (h - th[k]) / (th[k + 1] - th[k])
+                inserts.setdefault(trunk[k], []).append((t, trunk[k + 1]))
+                break
+    if not inserts:
+        return data
+    attrs = data["points"]["attributes"]
+
+    def lerp(a, b, t, is_int):
+        if isinstance(a, list):
+            return [lerp(x, y, t, is_int) for x, y in zip(a, b, strict=True)]
+        # by the attribute's declared type: JSON writes a whole float (0.0) as an int
+        return a if is_int else a + (b - a) * t
+
+    new_index, positions = {}, []
+    values = {name: [] for name in attrs}
+    for i in range(len(pos)):
+        new_index[i] = len(positions)
+        positions.append(pos[i])
+        for name, a in attrs.items():
+            values[name].append(a["values"][i])
+        for t, j in sorted(inserts.get(i, [])):
+            positions.append(lerp(pos[i], pos[j], t, False))
+            for name, a in attrs.items():
+                v = a["values"]
+                values[name].append(lerp(v[i], v[j], t, a.get("type") == "int"))
+    data["points"]["positions"] = positions
+    for name, a in attrs.items():
+        a["values"] = values[name]
+    for p, line in enumerate(prims):
+        out = []
+        for i in line:
+            out.append(new_index[i])
+            if p == 0:  # new points join the trunk right after their lower end
+                out += [new_index[i] + 1 + n for n in range(len(inserts.get(i, [])))]
+        prims[p] = out
+    return data
+
+
 def _apply_base_flare(
     data: dict, rows: list[tuple[float, float, float]], profile_mean: float
 ) -> dict:
@@ -591,16 +649,18 @@ def _apply_base_flare(
     Runs on the finished JSON, after decimation and resampling: the decimation
     cut is a fraction of the trunk base radius, so flaring first would drop
     branches. The last trunk point at or below 1.3 m keeps its radius, so the
-    mesh segment that crosses 1.3 m, and with it the DBH, is unchanged.
-    shortcut: the flare is only as fine as the kept trunk points (often 0 m and
-    ~1 m, a cone between); force-keep points below 1.3 m in the resampler if
-    the icon sheet shows a kink.
+    mesh segment that crosses 1.3 m, and with it the DBH, is unchanged. The
+    trunk usually keeps only 0 m and ~1 m below 1.3 m, so a flare on those two
+    points meshes as a straight cone (E147 board 2026-11-30); trunk points are
+    first inserted at the table's knot heights (:func:`_densify_trunk_base`).
     """
     import numpy as np
 
     trunk = data["primitives"]["points"][0] if data["primitives"]["points"] else []
     if len(trunk) < 2 or not rows:
         return data
+    _densify_trunk_base(data, sorted({hh for _, hh, _ in rows if 0.0 < hh < 1.3}))
+    trunk = data["primitives"]["points"][0]
     pos = data["points"]["positions"]
     meristem = data["points"]["attributes"]["budLateralMeristem"]["values"]
     by_h = sorted(trunk, key=lambda i: pos[i][1])
