@@ -1,7 +1,8 @@
 """Dump what every tree library graph is built from, for ``growpy-tree-catalog graphs``.
 
 Per PVE graph under ``TreeLibrary/Structures``: the growth data file of its Grove
-importer node (``growth_files``: every importer's, one per chain) (none when PVE's own grower grows the tree), the grower seed and cycles,
+importer node (none when PVE's own grower grows the tree; ``growth_files``: every
+importer's, one per chain), the grower seed and cycles,
 the ``/Game`` packages it depends on (twig palettes, materials) and its export nodes
 (folder and settings). Per tree mesh in the export folders: its registry tags
 (ApproxSize, Triangles, Bones) and the material packages it depends on. Read-only;
@@ -51,14 +52,16 @@ for data in ar.get_assets(flt):
     g = unreal.find_object(a, "ProceduralVegetationGraph") if a else None
     if g is None:
         continue
-    rec = {"growth_json": None, "growth_files": [], "grower": None, "exports": [], "deps": []}
+    rec = {"growth_json": None, "growth_files": [], "grower": None}
+    rec.update(exports=[], deps=[])
     for node in g.get_editor_property("nodes"):
         s = node.get_settings()
         kind = type(s).__name__
         for t in texts(s):
             if kind == "PVGrowthDataJsonImporterSettings":
                 rec["growth_json"] = (FILE_RE.findall(t) or [rec["growth_json"]])[0]
-                rec["growth_files"] += FILE_RE.findall(t)[:1]  # one per importer chain
+                # one importer chain per tree in a multi-tree graph
+                rec["growth_files"] += FILE_RE.findall(t)[:1]
             m = GROWER_RE.search(t)
             if m and rec["grower"] is None:
                 rec["grower"] = {"cycles": int(m.group(1)), "seed": int(m.group(2))}
