@@ -336,3 +336,79 @@ def test_status_restamps_the_manifest_and_the_index_follows(tmp_path):
     assert got["old"] == ("retired", "pack:P/old")
     assert got["copy"] == ("candidate", "pack:P/x")
     assert got["Norway_Spruce_r07_h20m_d27cm"] == ("accepted", "legacy")
+
+
+def test_graphs_rewrites_each_tree_from_the_graph_that_exports_it(tmp_path):
+    lib = "/Game/L"
+    out = tmp_path / "tree_catalog.toml"
+    old = (tmp_path / "Old_r07_h20m_full_growth_data.json").as_posix()
+    new = (tmp_path / "New_r10_h25m_full_growth_data.json").as_posix()
+    tail = ['plan = "p"', 'material = "m"', 'origin = "legacy-r46"', ""]
+    out.write_text("\n".join([
+        "[trees.norway_spruce.r07_h20m]",  # replaced by a PVE-grown tree
+        'species = "norway_spruce"', f'mesh = "{lib}/Trees/SK_S"',
+        f'growth_json = "{old}"', 'generator = "grove"', "dbh_cm = 24.4",
+        "height_m = 20.3", "twigs = 2691", "leaf_area_m2 = 199.2", 'twig_set = "t"',
+        "target.dbh_m = { value = 0.2, p25 = 0.1, p75 = 0.3, inside = true, n = 5 }",
+        *tail,
+        "[trees.common_ash.r10_h25m]",  # same structure, only the parts are read
+        'species = "common_ash"', f'mesh = "{lib}/Trees/SK_A"',
+        f'growth_json = "{new}"', "twigs = 900", *tail,
+        "[trees.douglas_fir.r07_h20m]",  # a plan graph of two trees: the plan stands
+        'species = "douglas_fir"', f'mesh = "{lib}/Trees/SK_P1"',
+        'growth_json = "p1.json"', "twigs = 5", *tail,
+        "[trees.sycamore_maple.r07_h20m]",  # no library graph: untouched
+        'species = "sycamore_maple"', 'mesh = "/Game/G/SK_M"', "twigs = 7", *tail,
+    ]), encoding="utf-8")  # fmt: skip
+
+    def export(folder, name, kind):
+        return {"folder": f"{lib}/{folder}",
+                "settings": f'(MeshName="{name}",ExportMeshType={kind})'}  # fmt: skip
+
+    dump = tmp_path / "dump.json"
+    dump.write_text(json.dumps({
+        "graphs": {
+            f"{lib}/Structures/PVG_S": {
+                "growth_json": None, "grower": {"cycles": 12, "seed": 31},
+                "exports": [export("Trees", "SK_S", "SkeletalMesh"),
+                            export("TreesStatic", "SM_S", "StaticMesh")],
+                "deps": [f"{lib}/Twigs/_shared/SM_Branch01", f"{lib}/Materials/MI_x"]},
+            f"{lib}/Structures/PVG_A": {
+                "growth_json": new, "grower": None,
+                "exports": [export("Trees", "SK_A", "SkeletalMesh")],
+                "deps": [f"{lib}/Twigs/ash/SM_leaf"]},
+            f"{lib}/Structures/PVG_P": {
+                "growth_json": "last.json", "grower": None,
+                "exports": [export("Trees", "SK_P1", "SkeletalMesh"),
+                            export("Trees", "SK_P2", "SkeletalMesh")], "deps": []},
+        },
+        "meshes": {
+            f"{lib}/Trees/SK_S": {"Bones": "327", "materials": [
+                f"{lib}/Materials/MI_Spruce_Bark", f"{lib}/Materials/MI_F"]},
+            f"{lib}/TreesStatic/SM_S": {"ApproxSize": "704x624x1489"},
+        },
+    }), encoding="utf-8")  # fmt: skip
+    status = _status(tmp_path, "")
+
+    trees, changed = tree_catalog.from_graphs(
+        dump, out, status, tmp_path / "twigs", tmp_path / "forest", tmp_path / "x.toml"
+    )
+
+    assert sorted(changed) == [
+        "common_ash.r10_h25m", "douglas_fir.r07_h20m", "norway_spruce.r07_h20m"
+    ]  # fmt: skip
+    got = tomllib.loads(out.read_text(encoding="utf-8"))["trees"]
+    s = got["norway_spruce"]["r07_h20m"]
+    assert (s["generator"], s["grower"]) == ("pve", {"cycles": 12, "seed": 31})
+    assert s["height_m"] == 14.89  # the static twin's bounds
+    for gone in ("growth_json", "dbh_cm", "twigs", "leaf_area_m2", "target"):
+        assert gone not in s, gone
+    assert (s["graph"], "plan" in s) == (f"{lib}/Structures/PVG_S", False)
+    assert (s["twig_parts"], s["bones"]) == (["SM_Branch01"], 327)
+    assert s["material"] == f"{lib}/Materials/MI_Spruce_Bark"
+    a = got["common_ash"]["r10_h25m"]
+    assert (a["generator"], a["twigs"], a["twig_parts"]) == ("grove", 900, ["SM_leaf"])
+    p = got["douglas_fir"]["r07_h20m"]
+    assert (p["growth_json"], p["twigs"]) == ("p1.json", 5)
+    m = got["sycamore_maple"]["r07_h20m"]
+    assert (m["mesh"], m["twigs"], m["plan"]) == ("/Game/G/SK_M", 7, "p")

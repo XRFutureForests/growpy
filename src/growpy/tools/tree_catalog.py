@@ -5,6 +5,7 @@
                               [--scores target_score.csv ...]
     growpy-tree-catalog status    # re-apply tree_status.toml, no rebuild
     growpy-tree-catalog check
+    growpy-tree-catalog graphs <dump.json>   # rewrite each tree from its library graph
 
 (Called the tree catalog manifest until 2026-11-27; the tree library is the set of
 finished trees, the catalogs are the part inventories it is built from.)
@@ -46,6 +47,7 @@ import argparse
 import csv
 import json
 import logging
+import re
 import subprocess
 import sys
 import tomllib
@@ -384,6 +386,126 @@ def write_manifest(trees: dict[str, dict], out: Path, twigs: Path, forest: Path)
     write_index(rows, out.with_name("catalog_index.toml"))
 
 
+UNREAL_TOML = Path("config/unreal.toml")
+# fields a plan wrote about the tree it planned; wrong once the graph holds another tree
+PLANNED = (
+    "twigs", "leaf_area_m2", "leaf_area_target_m2", "target", "twig_set", "twig_entries"
+)  # fmt: skip
+# fields only a Grove plan writes (bark ids come from its pve_calibration species)
+GROVE_ONLY = ("growth_json", "grown", "dbh_cm", "structure_settings", "settings_since",
+              "bark_trunk", "bark_branch")  # fmt: skip
+
+
+def _mesh(export: dict) -> str | None:
+    """``folder/MeshName`` of one dumped export node."""
+    name = re.search(r'MeshName="([^"]+)"', export.get("settings", ""))
+    return f"{export['folder']}/{name.group(1)}" if name else None
+
+
+def from_graphs(
+    dump: Path,
+    out: Path = MANIFEST,
+    status: Path = STATUS,
+    twigs: Path = TWIG_ROOT,
+    forest: Path = FOREST,
+    unreal_toml: Path = UNREAL_TOML,
+) -> tuple[dict, list[str]]:
+    """Rewrite the graph-derived fields of every tree a library graph exports.
+
+    ``dump`` is ``ue_scripts/dump_library_graphs.py``'s JSON. Since XRFF-707 the
+    library trees come from their source graphs, not from plans, so per tree the graph
+    says what it is: ``generator`` grove (the growth JSON its importer reads; height and
+    DBH from that skeleton) or pve (PVE's own grower: ``grower`` seed and cycles, height
+    from the static twin's bounds, no DBH), ``twig_parts`` (the part meshes it depends
+    on), ``materials`` (the mesh's saved slot materials; ``material`` = the bark among
+    them) and ``bones``. When the structure differs from the entry's, the planned fields
+    (twig count, leaf area, target result, twig set) belonged to the replaced tree and
+    are dropped. A graph that exports several trees (a plan graph: its importer names
+    only the last tree exported) keeps the plan's structure fields. Trees no graph
+    exports keep their entry. Returns (trees, changed keys).
+    """
+    data = json.loads(Path(dump).read_text(encoding="utf-8"))
+    meshes = data.get("meshes", {})
+    profile_mean = None
+    if unreal_toml.is_file():
+        u = tomllib.loads(unreal_toml.read_text(encoding="utf-8"))
+        gdj = u.get("unreal", {}).get("growth_data_json", {})
+        profile_mean = gdj.get("profile_mean")
+    by_mesh = {}
+    for gp, g in data["graphs"].items():
+        paths = [_mesh(e) for e in g["exports"]]
+        static = next((p for p in paths if p and "/SM_" in p), None)
+        sks = [p for p in paths if p and "/SK_" in p]
+        if len(sks) > 1:
+            # a plan graph exporting several trees: the export loop set the importer's
+            # file per tree, so it names only the last one; the plan's fields stand
+            g = {**g, "growth_json": False}
+        for p in sks:
+            by_mesh[p] = (gp, g, static)
+    with out.open("rb") as fh:
+        species = tomllib.load(fh).get("trees", {})
+    trees = {f"{sp}.{tid}": t for sp, ts in species.items() for tid, t in ts.items()}
+    materials = material_ids()
+    changed = []
+    for key, t in trees.items():
+        hit = by_mesh.get(t.get("mesh"))
+        if hit is None:
+            continue
+        gp, g, static = hit
+        growth = g.get("growth_json")
+        if growth is False:  # several trees per graph: keep the plan's structure
+            growth = t.get("growth_json")
+        replaced = growth != t.get("growth_json")
+        new = dict(t)
+        new.pop("plan", None)
+        new["graph"] = gp
+        if replaced:
+            for k in PLANNED:
+                new.pop(k, None)
+        if growth:
+            new["generator"] = "grove"
+            new["growth_json"] = growth
+            new.pop("grower", None)
+            if Path(growth).is_file():
+                new["grown"] = grown_at(Path(growth))
+                if profile_mean and replaced:
+                    from growpy.io.unreal.pve_offline_solve import tree_stats
+
+                    stats = tree_stats(growth, float(profile_mean))
+                    new["height_m"] = round(stats.height_m, 2)
+                    new["dbh_cm"] = round(stats.dbh_cm, 1)
+        else:
+            new["generator"] = "pve"
+            new["grower"] = g.get("grower")
+            for k in GROVE_ONLY:
+                new.pop(k, None)
+            size = meshes.get(static or "", {}).get("ApproxSize")
+            if size:
+                new["height_m"] = round(float(size.split("x")[2]) / 100.0, 2)
+            else:
+                new.pop("height_m", None)
+        new["twig_parts"] = sorted(
+            d.rsplit("/", 1)[1] for d in g.get("deps", []) if "/Twigs/" in d
+        )
+        mesh = meshes.get(t["mesh"], {})
+        slots = mesh.get("materials") or []
+        if slots:
+            new["materials"] = slots
+            barks = [m for m in slots if "bark" in m.rsplit("/", 1)[1].lower()]
+            bark = barks[0] if barks else None
+            if bark:
+                new["material"] = materials.get(bark, bark)
+        if mesh.get("Bones"):
+            new["bones"] = int(mesh["Bones"])
+        new = {k: v for k, v in new.items() if v is not None}
+        if new != t:
+            trees[key] = new
+            changed.append(key)
+    apply_status(trees, read_status(status))
+    write_manifest(trees, out, twigs, forest)
+    return trees, changed
+
+
 def _disk_mb(path: Path) -> float | None:
     return round(path.stat().st_size / 1e6, 3) if path.is_file() else None
 
@@ -495,7 +617,15 @@ def check(manifest: Path = MANIFEST) -> tuple[list[str], list[str]]:
     for sp, trees in sorted(species.items()):
         for tree_id, tree in sorted(trees.items()):
             key = f"{sp}.{tree_id}"
-            gaps = [k for k in REQUIRED if not tree.get(k)]
+            # a graph-built entry (``graphs``): a PVE-grown tree has no growth JSON,
+            # and its parts are the graph's twig_parts, not a plan's twig set
+            required = [
+                k
+                for k in REQUIRED
+                if not (k == "growth_json" and tree.get("generator") == "pve")
+                and not (k == "twig_set" and tree.get("twig_parts"))
+            ]
+            gaps = [k for k in required if not tree.get(k)]
             if tree.get("growth_json") and not Path(tree["growth_json"]).is_file():
                 gaps.append("growth_json file")
             if "bones" not in tree:
@@ -545,8 +675,18 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--manifest", type=Path, default=MANIFEST)
     c = sub.add_parser("check", help="list missing entries and out-of-target traits")
     c.add_argument("--manifest", type=Path, default=MANIFEST)
+    gr = sub.add_parser("graphs", help="rewrite each tree from the graph exporting it")
+    gr.add_argument("dump", type=Path, help="ue_scripts/dump_library_graphs.py JSON")
+    gr.add_argument("--manifest", type=Path, default=MANIFEST)
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(message)s")
+    if args.command == "graphs":
+        trees, changed = from_graphs(args.dump, args.manifest)
+        gens = [t.get("generator") for t in trees.values()]
+        kinds = {g: gens.count(g) for g in ("grove", "pve")}
+        logger.info("%d of %d trees rewritten from their graphs %s -> %s",
+                    len(changed), len(trees), kinds, args.manifest)  # fmt: skip
+        return 0
     if args.command in ("build", "status"):
         if args.command == "build":
             out, trees = args.out, build(args.plan, args.bones, args.scores, args.out)
