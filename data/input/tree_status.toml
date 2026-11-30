@@ -20,7 +20,7 @@ scots_pine = { status = "accepted", origin = "legacy-r46" }
 silver_birch = { status = "accepted", origin = "legacy-r46" }
 silver_fir = { status = "accepted", origin = "legacy-r46" }
 small_leaved_linden = { status = "accepted", origin = "legacy-r46" }
-sycamore_maple = { status = "accepted", origin = "legacy-r46" }
+sycamore_maple = { status = "accepted", origin = "E190" }  # owner 2026-11-30: library maple (own MegaPlants parts, scale by stage) approved over r46
 wild_cherry = { status = "accepted", origin = "legacy-r46" }
 
 # in the manifest but not ported in r46

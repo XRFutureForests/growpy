@@ -1,18 +1,36 @@
 # Regenerate config/base_flare_targets.csv: the butt swell below 1.3 m per species and size,
 # from the TapeS taper models (vonderach2023tapes, CRAN TapeS 0.14.1) at the height/DBH pairs of
-# config/dbh_targets.csv. ratio = d(h) / d(1.3 m), forced to exactly 1 at 1.3 m so the flare never
+# config/dbh_targets.csv (5 species) and, for the other library species, at the height/DBH
+# of their trees in data/input/tree_catalog.toml (owner 2026-11-30: flare for all). ratio = d(h) / d(1.3 m), forced to exactly 1 at 1.3 m so the flare never
 # moves DBH. Run from the repo root:  conda run -n growpy Rscript config/base_flare_targets.R
 suppressPackageStartupMessages(library(TapeS))
 setTapeSoptions(Rfn = list(fn = "sig2"))
 
 tapes_code <- c(norway_spruce = 1, silver_fir = 3, scots_pine = 5, douglas_fir = 8,
-                european_beech = 15)
+                european_beech = 15, european_oak = 17, common_ash = 21, sycamore_maple = 23,
+                silver_birch = 26, small_leaved_linden = 27, wild_cherry = 29)
 hx <- c(0, 0.1, 0.2, 0.3, 0.5, 0.7, 1.0, 1.3)
 
 targets <- read.csv("config/dbh_targets.csv", comment.char = "#")
 # Below 7 cm DBH TapeS leaves its range (h05 rows: beech not monotone, pine 2.4 x at the ground);
 # the exporter clamps a smaller tree to the smallest row.
-targets <- targets[targets$species %in% names(tapes_code) & targets$dbh_m >= 0.07, ]
+targets <- targets[targets$species %in% names(tapes_code), c("species", "height_m", "dbh_m")]
+# species without dbh_targets rows: their library trees' height / DBH (manifest entry lines)
+man <- readLines("data/input/tree_catalog.toml", encoding = "UTF-8")
+val <- function(key) {
+  hit <- grepl(paste0("^", key, " = "), man)
+  sapply(seq_along(man), function(i) if (hit[i]) sub(paste0("^", key, " = \"?([^\"]*)\"?$"), "\\1", man[i]) else NA)
+}
+sp <- val("species"); hh <- val("height_m"); dd <- val("dbh_cm")
+blk <- cumsum(grepl("^\\[trees\\.", man))
+lib <- do.call(rbind, lapply(split(seq_along(man), blk), function(ix) {
+  s <- na.omit(sp[ix]); h <- na.omit(hh[ix]); d <- na.omit(dd[ix])
+  if (length(s) && length(h) && length(d)) data.frame(species = s[1], height_m = as.numeric(h[1]),
+                                                      dbh_m = as.numeric(d[1]) / 100)
+}))
+lib <- lib[!(lib$species %in% targets$species) & lib$species %in% names(tapes_code), ]
+targets <- rbind(targets, unique(lib))
+targets <- targets[targets$dbh_m >= 0.07, ]
 rows <- list()
 for (k in seq_len(nrow(targets))) {
   t <- targets[k, ]

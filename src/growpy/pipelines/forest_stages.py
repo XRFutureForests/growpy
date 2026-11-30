@@ -727,7 +727,9 @@ def _base_flare_for(
         ]
     if not rows:
         raise ValueError(f"base_flare_species lists {key} but {table} has no rows")
-    return rows
+    # base_flare_strength k: ratio = 1 + k (TapeS ratio - 1) (owner 2026-11-30: 2x)
+    k = float(settings.get("base_flare_strength", 1.0))
+    return [(d, h, 1.0 + k * (r - 1.0)) for d, h, r in rows]
 
 
 def _min_point_spacing_for(settings: dict, species: str) -> float:
