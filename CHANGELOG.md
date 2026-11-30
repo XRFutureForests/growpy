@@ -26,6 +26,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 #### Changed
 
+- **Stem-base flare on for all species at twice the TapeS swell** (owner 2026-11-30):
+  `base_flare_species` lists every library species, new `base_flare_strength = 2.0`
+  (ratio = 1 + k (TapeS - 1)). `base_flare_targets.R` covers all 11 species: TapeS codes for oak,
+  ash, sycamore (Bergahorn 23; replaces the hand-added Wytham rows, within 0.02), birch, linden,
+  cherry, at their library trees' height/DBH. PVE-grown trees are not reached.
+- Sycamore maple accepted with origin E190 (own MegaPlants parts; owner 2026-11-30).
 - **Stem-base flare follows the TapeS curve** (E147): `_apply_base_flare` first inserts trunk
   points at the table's knot heights below 1.3 m (0.1 to 1.0 m), interpolating every per-point
   attribute and shifting the branch indices. The trunk kept only 0 m and ~1 m there, so the

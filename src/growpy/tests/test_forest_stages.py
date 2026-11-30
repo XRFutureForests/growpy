@@ -856,10 +856,20 @@ class TestMinPointSpacingPerSpecies:
         assert rows and all(r == 1.0 for d, h, r in rows if h == 1.3)
         assert all(1.0 < r < 1.3 for d, h, r in rows if h == 0.0)
 
+    def test_base_flare_strength_scales_the_swell_not_dbh(self):
+        on = {**self._BASE, "base_flare_species": ["european_beech"]}
+        base = _base_flare_for(on, "European beech")
+        twice = _base_flare_for({**on, "base_flare_strength": 2.0}, "European beech")
+        assert [r2 - 1 for _, _, r2 in twice] == pytest.approx(
+            [2 * (r - 1) for _, _, r in base]
+        )
+        assert all(r == 1.0 for _, h, r in twice if h == 1.3)
+
     def test_base_flare_listed_without_rows_raises(self):
-        settings = {**self._BASE, "base_flare_species": ["european_oak"]}
+        # every library species has rows since 2026-11-30; larch has no TapeS row here
+        settings = {**self._BASE, "base_flare_species": ["european_larch"]}
         with pytest.raises(ValueError, match="no rows"):
-            _base_flare_for(settings, "European oak")
+            _base_flare_for(settings, "European larch")
 
     def test_the_stage_passes_the_resolved_spacing_to_the_exporter(self):
         ctx = _make_ctx(use_skeletal=True, species_name="European beech")
