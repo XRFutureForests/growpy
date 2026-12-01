@@ -156,18 +156,26 @@ def _foliage_maps(twig_dir: Path) -> dict[str, Path]:
 
 
 def _mean_colour(path: Path) -> list[float] | None:
-    """Average linear-ish RGB of a map's opaque pixels, 0-1.
+    """Average linear RGB of a map's opaque pixels, 0-1.
 
     Used for the parameters the master exposes but has no texture slot for --
-    the leaf underside and the autumn variant. Transparent pixels are excluded
-    or the surrounding empty atlas would wash the average out.
+    the leaf underside, the autumn variant and the evergreen season pair. The
+    colour maps import as sRGB textures, so the material samples them as
+    linear values and these vector parameters must be linear too: each pixel
+    goes through the exact sRGB EOTF before averaging (until 2026-12 the raw
+    sRGB values were averaged, which fed every derived colour too light).
+    Transparent pixels are excluded or the surrounding empty atlas would wash
+    the average out.
     """
     try:
         import numpy as np
         from PIL import Image
 
+        from growpy.utils.color import srgb_to_linear
+
+        lut = np.array([srgb_to_linear(i / 255.0) for i in range(256)])
         im = Image.open(path)
-        rgb = np.asarray(im.convert("RGB"), dtype=float) / 255.0
+        rgb = lut[np.asarray(im.convert("RGB"))]
         if im.mode in ("RGBA", "LA") or "transparency" in im.info:
             a = np.asarray(im.convert("RGBA").getchannel("A"), dtype=float) / 255.0
             mask = a > 0.5

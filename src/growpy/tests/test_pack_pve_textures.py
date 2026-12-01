@@ -145,6 +145,23 @@ class TestRelief:
         assert abs(normal[8, 30, 1] - 128) <= 1
 
 
+class TestMeanColour:
+    def test_srgb_pixels_are_averaged_in_linear_space(self, tmp_path):
+        from growpy.tools.pack_pve_textures import _mean_colour
+
+        # a flat sRGB 0.5 grey is 0.214 linear, the value an sRGB texture
+        # sample returns in the material
+        grey = tmp_path / "grey.png"
+        Image.new("RGB", (16, 16), (128, 128, 128)).save(grey)
+        assert _mean_colour(grey) == pytest.approx([0.2158] * 3, abs=2e-3)
+        # transparent atlas pixels stay out of the average
+        rgba = np.zeros((16, 16, 4), dtype=np.uint8)
+        rgba[:8, :, :3], rgba[:8, :, 3] = 255, 255
+        cut = tmp_path / "cut.png"
+        Image.fromarray(rgba).save(cut)
+        assert _mean_colour(cut) == pytest.approx([1.0] * 3)
+
+
 class TestBarkNAH:
     """Grove bark normals packed into MegaPlants' _NAH layout (2026-11-11)."""
 

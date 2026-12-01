@@ -174,7 +174,9 @@ class TestSpecResolution:
             foliage_normal=needles,
         )
         params = _foliage_payload(spec)["params"]
-        mean = [51 / 255, 102 / 255, 25 / 255]
+        from growpy.utils.color import srgb_to_linear
+
+        mean = [srgb_to_linear(v / 255) for v in (51, 102, 25)]
         for got, c in zip(params["Season Color 2"], mean, strict=True):
             assert got == pytest.approx(c * EVERGREEN_WINTER_DARKEN, abs=1e-3)
         for got, c in zip(params["Season Color 1"], mean, strict=True):
