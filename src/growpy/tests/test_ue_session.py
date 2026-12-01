@@ -86,6 +86,23 @@ class TestArguments:
             parse_args(argv, env=env)
         assert match in capsys.readouterr().err
 
+    def test_a_start_map_goes_on_the_editor_command_line(self, paths, monkeypatch):
+        args = parse_args(["--map", "/Game/Maps/L_Lit"], env=_env(paths))
+        assert args.map == "/Game/Maps/L_Lit"
+        seen = []
+
+        class FakePopen:
+            pid = 7
+
+            def __init__(self, cmd, **_kw):
+                seen.append(cmd)
+
+        monkeypatch.setattr(ue_session.subprocess, "Popen", FakePopen)
+        ue_session.launch_editor(args.engine, args.project, args.map)
+        ue_session.launch_editor(args.engine, args.project)
+        assert seen[0][2:] == ["/Game/Maps/L_Lit", "-XRFFBatch"]
+        assert seen[1][2:] == ["-XRFFBatch"]
+
     def test_a_path_that_does_not_exist_is_refused(self, paths, capsys):
         with pytest.raises(SystemExit):
             parse_args(["--engine", "nope.exe"], env=_env(paths))

@@ -124,6 +124,12 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--purpose", default="", help="one-line purpose in the lock")
     parser.add_argument(
+        "--map",
+        default="",
+        help="start map (/Game/... path), opened by the editor at launch: a level load "
+        "from a remote script once crashed the editor (Cesium splat subsystem tick)",
+    )
+    parser.add_argument(
         "--commit-limit",
         type=float,
         default=85.0,
@@ -181,6 +187,7 @@ class SessionArgs:
     zen_timeout: float
     ready_timeout: float
     steps: tuple[Step, ...] = field(default=())
+    map: str = ""
 
     @property
     def editor_log(self) -> Path:
@@ -222,6 +229,7 @@ def parse_args(argv: list[str] | None = None, env=None) -> SessionArgs:
         zen_timeout=ns.zen_timeout,
         ready_timeout=ns.ready_timeout,
         steps=tuple(ns.steps),
+        map=ns.map,
     )
 
 
@@ -355,13 +363,14 @@ def read_log_tail(path: Path, size: int = 4096) -> str:
         return ""
 
 
-def launch_editor(engine: Path, project: Path) -> int:
-    """Start the editor detached from this process; return its PID."""
+def launch_editor(engine: Path, project: Path, start_map: str = "") -> int:
+    """Start the editor detached from this process, on ``start_map`` when given;
+    return its PID."""
     flags = 0
     if sys.platform == "win32":
         flags = subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP
     proc = subprocess.Popen(
-        [str(engine), str(project), *LAUNCH_FLAGS],
+        [str(engine), str(project), *([start_map] if start_map else []), *LAUNCH_FLAGS],
         cwd=str(project.parent),
         stdin=subprocess.DEVNULL,
         stdout=subprocess.DEVNULL,
@@ -578,7 +587,7 @@ def run_steps(steps: tuple[Step, ...], editor_log: Path, runner: Runner) -> bool
 
 
 def _start_editor(args: SessionArgs) -> tuple[int, CommitGuard]:
-    pid = launch_editor(args.engine, args.project)
+    pid = launch_editor(args.engine, args.project, args.map)
     log(f"editor pid {pid}")
     guard = CommitGuard(pid, args.commit_limit)
     guard.start()
