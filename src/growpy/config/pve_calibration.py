@@ -407,7 +407,9 @@ class LadderSpec:
 
     ``compound_tiers`` (E207, twig rule v2) joins the named compound parts
     (suffixes of the species' compound palette, e.g. ``"L_p00"``) to the twig
-    sprays. The ladder ranks tiers by leaf area, so the compounds take the
+    sprays, authored at ``compound_scale`` (E207 round 2: 1 / base_scale keeps
+    them at natural size when the base scale is tuned for single sprays). The
+    ladder ranks tiers by (scaled) leaf area, so the compounds take the
     thick-wood Scale targets: older laterals with side shoots on the inner limb
     and low orders, single sprays toward the tips and on high orders. The apex
     keeps the largest twig spray. Empty keeps the twig palette alone.
@@ -430,9 +432,14 @@ class LadderSpec:
     leader_spacing_m: float = 0.0
     leader_tier: tuple[str, ...] = ()
     compound_tiers: tuple[str, ...] = ()
+    compound_scale: float = 1.0
     bare_radius_quantile: float | None = None
 
     def __post_init__(self) -> None:
+        if not 0.0 < self.compound_scale <= 1.0:
+            raise ValueError(
+                f"compound_scale must be in (0, 1], got {self.compound_scale}"
+            )
         if self.bare_radius_quantile is not None and not (
             0.0 < self.bare_radius_quantile < 1.0
         ):
@@ -1175,6 +1182,7 @@ def _ladder(data: dict[str, Any] | None) -> LadderSpec | None:
         leader_spacing_m=float(data.get("leader_spacing_m", 0.0)),
         leader_tier=_suffixes(data.get("leader_tier")),
         compound_tiers=_suffixes(data.get("compound_tiers")),
+        compound_scale=float(data.get("compound_scale", 1.0)),
         bare_radius_quantile=_opt_float(data.get("bare_radius_quantile")),
     )
 

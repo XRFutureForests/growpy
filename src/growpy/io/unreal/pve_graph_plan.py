@@ -623,13 +623,17 @@ def prototype_leaf_areas(assets: SpeciesAssetSpec) -> tuple[float, ...]:
                 f"{assets.species}: no leaf-area sidecar for prototype "
                 f"{proto.name!r} at {sidecar}"
             )
-        areas.append(float(json.loads(sidecar.read_text())["leaf_area_m2"]))
+        area = float(json.loads(sidecar.read_text())["leaf_area_m2"])
+        areas.append(area * proto.part_scale**2)  # a scaled part (E207)
     return tuple(areas)
 
 
-def join_compound_tiers(assets, compound_assets, tiers: Sequence[str]):
+def join_compound_tiers(
+    assets, compound_assets, tiers: Sequence[str], scale: float = 1.0
+):
     """``assets`` with the compound parts named by ``tiers`` (name suffixes)
-    appended to its twig prototypes (E207, ``LadderSpec.compound_tiers``).
+    appended to its twig prototypes (E207, ``LadderSpec.compound_tiers``),
+    each authored at ``scale`` (``LadderSpec.compound_scale``).
 
     Raises when a suffix matches no compound part or more than one, so a typo
     cannot silently leave the ladder without its inner parts.
@@ -642,7 +646,7 @@ def join_compound_tiers(assets, compound_assets, tiers: Sequence[str]):
                 f"{assets.species}: compound tier {tier!r} matches {len(hits)} of "
                 f"{[p.name for p in compound_assets.prototypes]}"
             )
-        chosen.append(hits[0])
+        chosen.append(dataclasses.replace(hits[0], part_scale=scale))
     return dataclasses.replace(assets, prototypes=assets.prototypes + tuple(chosen))
 
 
@@ -650,11 +654,14 @@ def graded_palette(
     meshes: Sequence[str],
     areas: Sequence[float],
     scale_targets: Sequence[float],
+    on_top: Sequence[bool] | None = None,
 ) -> tuple[PaletteEntry, ...]:
     """Each prototype with its Scale target, targets assigned by area rank.
 
     ``scale_targets`` are in ascending prototype-leaf-area order (the way the
     solver writes them); the k-th smallest prototype gets the k-th target.
+    ``on_top`` marks prototypes ranked above every other whatever their area
+    (E207: compound parts take the thick wood even when scaled below a spray).
     """
     if len(meshes) != len(areas):
         raise ValueError("meshes and areas must pair up")
@@ -663,7 +670,8 @@ def graded_palette(
             f"scale_targets has {len(scale_targets)} entries for a palette of "
             f"{len(meshes)} prototypes"
         )
-    by_area = sorted(range(len(meshes)), key=lambda i: areas[i])
+    top = on_top or [False] * len(meshes)
+    by_area = sorted(range(len(meshes)), key=lambda i: (top[i], areas[i]))
     target_of = {i: scale_targets[rank] for rank, i in enumerate(by_area)}
     return tuple(
         PaletteEntry(mesh=m, attributes=PaletteAttributes(scale=target_of[i]))
@@ -954,6 +962,7 @@ def _offline_chain(
     """A chain for a tree with no measured row, from the offline model."""
     from growpy.io.unreal.pve_offline_solve import (
         bare_mask_entry,
+        compound_flags,
         compound_layout,
         forrester_target,
         leader_span,
@@ -1096,7 +1105,9 @@ def _offline_chain(
                 (ladder.main_generation_start, None) if ladder.apex else None
             ),
         )
-        palette = graded_palette(meshes, palette_areas, solved.scale_targets)
+        palette = graded_palette(
+            meshes, palette_areas, solved.scale_targets, compound_flags(names, ladder)
+        )
         if solved.bare_mask_target is not None:
             # E207 bare zone: thick wood picks the mask and spawns nothing
             palette += (bare_mask_entry(solved.bare_mask_target),)
@@ -1404,6 +1415,7 @@ def plan_pve_graphs(
                         species, content_root=content_root, palette="compound"
                     ),
                     species_cal.ladder.compound_tiers,
+                    species_cal.ladder.compound_scale,
                 )
             palette_areas = prototype_leaf_areas(assets)
         except (FileNotFoundError, KeyError, ValueError) as err:
