@@ -137,8 +137,10 @@ def _foliage_maps(twig_dir: Path) -> dict[str, Path]:
             role, rank = "normal", 0
         elif "fall" in variant and ("top" in stem or "_diffuse" in stem):
             # Autumn variant: no texture slot for it, but its average colour
-            # drives the master's Season Color parameters.
-            role, rank = "fall", 0
+            # drives the master's Season Color parameters. The top side wins:
+            # the maple summer twig's copied fall set sorted its underside
+            # first and got a grey-green autumn (2026-12-02).
+            role, rank = "fall", 0 if "top" in stem else 1
         elif "_foliage_diffuse_top" in stem:
             role, rank = "diffuse", 0
         elif "_foliage_diffuse_bottom" in stem:
@@ -155,8 +157,33 @@ def _foliage_maps(twig_dir: Path) -> dict[str, Path]:
     return {role: path for role, (_, path) in ranked.items()}
 
 
-def _mean_colour(path: Path) -> list[float] | None:
-    """Average linear RGB of a map's opaque pixels, 0-1.
+def foliage_mask(rgb, habit: str):
+    """True for the leaf or needle texels of an sRGB uint8 (H, W, 3) atlas.
+
+    Twig atlases carry woody shoots, petioles and bark swatches next to the
+    leaves, and their brown/grey pulled every derived colour towards khaki
+    (E195: the Douglas fir crown went grey-beige). Conifer needles: green
+    exceeds red (the rule E195 checked on a mask preview). Broadleaves: drop
+    the warm (R > G >= B) texels that are greyish (saturation < 0.5) or dark
+    (value < 0.35), i.e. wood, and keep green and saturated yellow, orange and
+    red texels, so autumn maps keep their leaves.
+    """
+    import numpy as np
+
+    r, g, b = (rgb[..., i].astype(np.int16) for i in range(3))
+    if habit == "conifer":
+        return g > r
+    mx = rgb.max(axis=-1).astype(np.int16)
+    mn = rgb.min(axis=-1).astype(np.int16)
+    grey = (mx - mn) < 0.5 * mx
+    dark = mx < 0.35 * 255
+    return ~((r > g) & (g >= b) & (grey | dark))
+
+
+def _mean_colour(
+    path: Path, habit: str = "broadleaf", alpha=None
+) -> list[float] | None:
+    """Average linear RGB of a map's leaf or needle texels, 0-1.
 
     Used for the parameters the master exposes but has no texture slot for --
     the leaf underside, the autumn variant and the evergreen season pair. The
@@ -164,8 +191,10 @@ def _mean_colour(path: Path) -> list[float] | None:
     linear values and these vector parameters must be linear too: each pixel
     goes through the exact sRGB EOTF before averaging (until 2026-12 the raw
     sRGB values were averaged, which fed every derived colour too light).
-    Transparent pixels are excluded or the surrounding empty atlas would wash
-    the average out.
+    Only opaque texels count -- the map's own alpha, else `alpha` (an L image,
+    the twig's cutout: the underside and autumn maps are RGB on black) -- and
+    of those only foliage (:func:`foliage_mask`), so neither the empty atlas
+    nor the woody shoots wash the average out.
     """
     try:
         import numpy as np
@@ -175,16 +204,19 @@ def _mean_colour(path: Path) -> list[float] | None:
 
         lut = np.array([srgb_to_linear(i / 255.0) for i in range(256)])
         im = Image.open(path)
-        rgb = lut[np.asarray(im.convert("RGB"))]
+        srgb = np.asarray(im.convert("RGB"))
         if im.mode in ("RGBA", "LA") or "transparency" in im.info:
-            a = np.asarray(im.convert("RGBA").getchannel("A"), dtype=float) / 255.0
-            mask = a > 0.5
-            if mask.sum() < 64:
-                return None
-            rgb = rgb[mask]
+            alpha = im.convert("RGBA").getchannel("A")
+        if alpha is not None:
+            if alpha.size != im.size:
+                alpha = alpha.resize(im.size)
+            opaque = np.asarray(alpha.convert("L")) > 127
         else:
-            rgb = rgb.reshape(-1, 3)
-        return [round(float(v), 4) for v in rgb.mean(axis=0)]
+            opaque = np.ones(srgb.shape[:2], dtype=bool)
+        mask = opaque & foliage_mask(srgb, habit)
+        if mask.sum() < 64:
+            return None
+        return [round(float(v), 4) for v in lut[srgb[mask]].mean(axis=0)]
     except Exception as exc:  # noqa: BLE001
         logger.warning("mean colour failed for %s: %s", path.name, exc)
         return None
@@ -366,11 +398,11 @@ def pack_asset(twig_dir: Path, dry_run: bool = False) -> dict[str, object]:
     # sidecar so the material pass can wire them without re-opening the images.
     params: dict[str, object] = {}
     if foliage.get("bottom") is not None:
-        c = _mean_colour(foliage["bottom"])
+        c = _mean_colour(foliage["bottom"], habit, alpha)
         if c:
             params["BaseColor Tint Leaf Backside"] = c
     if foliage.get("fall") is not None:
-        c = _mean_colour(foliage["fall"])
+        c = _mean_colour(foliage["fall"], habit, alpha)
         if c:
             params["Season Color 1"] = c
             params["Season Color 2"] = c

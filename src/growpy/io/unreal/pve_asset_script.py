@@ -649,7 +649,7 @@ def evergreen_season_colors(color_map: Path) -> dict[str, list[float]]:
     """
     from growpy.tools.pack_pve_textures import _mean_colour
 
-    mean = _mean_colour(Path(color_map))
+    mean = _mean_colour(Path(color_map), habit="conifer")
     if mean is None:
         return {}
     return {

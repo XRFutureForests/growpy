@@ -53,11 +53,14 @@ ROWS = [
 
 
 def open_level():
-    if unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages():
+    world = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
+    if world is not None and world.get_path_name().split(".")[0] == LEVEL:
+        pass  # already open (ue_session --map): a remote level load once crashed the editor
+    elif unreal.EditorLoadingAndSavingUtils.get_dirty_map_packages():
         raise RuntimeError(
             "unsaved map changes: switching levels would block on a save dialog"
         )
-    if eal.does_asset_exist(LEVEL):
+    elif eal.does_asset_exist(LEVEL):
         lvl.load_level(LEVEL)
     elif not lvl.new_level(LEVEL, False):
         raise RuntimeError("could not create " + LEVEL)
