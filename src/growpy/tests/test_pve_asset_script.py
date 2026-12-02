@@ -268,6 +268,8 @@ class TestRefusals:
     def test_a_relative_content_folder_is_refused(self):
         with pytest.raises(ValueError, match="UE package path"):
             _spec(content_folder="PVE/Beech")
+        with pytest.raises(ValueError, match="UE package path"):
+            _spec(content_folder="/Game/Experiments/E207_twigv2/q0.9/Twigs/beech")
 
     def test_the_schema_folder_master_is_refused(self):
         # Parenting to the schema-folder copy of MA_Foliage_Trees has
