@@ -245,3 +245,54 @@ class TestCommandLine:
         plan = self._plan(tmp_path, APEX)
         args = [str(plan), "--thresholds", str(self._thresholds(tmp_path)), "--no-fail"]
         assert ta.main(args) == 0
+
+
+# --- leaf-area profile and leaf angle against the literature (report-only) ---------
+
+
+def _at(height: float, scale: float = 1.0) -> ta.Placement:
+    return ta.Placement(scale=scale, branch=1, along_branch=0.0, height=height)
+
+
+def test_leaf_area_profile_peaks_where_the_area_is():
+    # crown base at 0.5 of the height; most area (scale 2 -> 4x) at 0.79 = depth 0.42
+    placements = [_at(0.5), _at(0.79, 2.0), _at(0.79, 2.0), _at(1.0)]
+    profile = ta.leaf_area_profile(placements)
+    assert profile["crown_base_rel_height"] == 0.5
+    assert profile["peak_depth"] == pytest.approx(0.425)  # band 0.40-0.45
+    assert profile["peak_height"] == pytest.approx(0.775)
+    assert sum(profile["depth_shares"]) == pytest.approx(1.0, abs=1e-3)
+    assert profile["mean_depth"] == pytest.approx((1.0 + 8 * 0.42) / 10, abs=1e-3)
+    assert ta.leaf_area_profile([]) is None
+
+
+def test_leaf_inclination_follows_hagemeier_convention():
+    flat, upright, hanging = (0.0, 0.0, 1.0), (1.0, 0.0, 0.0), (0.0, 0.0, -1.0)
+    assert ta.leaf_inclination([flat, hanging], [1.0, 1.0])["mean_deg"] == 0.0
+    result = ta.leaf_inclination([flat, upright], [3.0, 1.0])
+    assert result["mean_deg"] == pytest.approx(22.5)
+    assert result["shares_10deg"][0] == pytest.approx(0.75)
+    assert result["shares_10deg"][8] == pytest.approx(0.25)
+
+
+def test_literature_summary_never_borrows_a_reference():
+    config = Path(__file__).parents[3] / "config" / "twig_audit.toml"
+    literature = ta.load_thresholds(config).literature
+    spruce_audit = ta.TreeAudit(
+        "SK_X_r07_h10m", "norway_spruce", "r07_h10m", "conifer", 10.0, 4, [4],
+        0.0, 0.0, None, 0, None, None, [0] * 10, [0.0] * 10,
+        leaf_profile={"peak_depth": 0.6, "mean_depth": 0.5, "peak_height": 0.7},
+    )
+
+    def as_species(species: str) -> ta.TreeAudit:
+        return ta.TreeAudit(**{**spruce_audit.__dict__, "species": species})
+
+    audits = [spruce_audit, as_species("douglas_fir"), as_species("european_beech")]
+    rows = {r["species"]: r for r in ta.literature_summary(audits, literature)}
+    spruce = rows["norway_spruce"]
+    assert spruce["peak_depth"].startswith("0.60")
+    assert any("sterba2019vertical p.8" in ref for ref in spruce["leaf_area_peak_L"])
+    assert any("STAND-IN: needle mass" in ref for ref in spruce["leaf_area_peak_L"])
+    assert spruce["leaf_angle_L"] == "no reference"
+    assert rows["douglas_fir"]["leaf_area_peak_L"] == ["no reference"]
+    assert "crown mean 22" in rows["european_beech"]["leaf_angle_L"]

@@ -38,3 +38,66 @@ top_band_ratio_min = 0.8
 
 [twig_audit.broadleaf]
 top_band_ratio_min = 0.8
+
+# --- Literature reference values (source L): report-only, they never fail a cell ---
+#
+# Read on the page 2026-12-02 (literature collection, papers/<key>/fulltext.md page
+# markers). A species without a value is reported as "no reference"; no value is
+# borrowed from another species. A value that measures something else (needle mass
+# for leaf area) names that in stand_in.
+#
+# leaf_area_peak: where the leaf area of one tree peaks. "depth" is relative crown
+# depth, 0 = tree top, 1 = crown base (sterba2019vertical p.5); "height" is relative
+# tree height, 0 = ground, 1 = top (hagemeier2019functional p.8).
+# No reference: douglas_fir, silver_fir, common_ash, sycamore_maple, wild_cherry.
+
+[[twig_audit.literature.leaf_area_peak.norway_spruce]]
+depth = 0.70
+sd = 0.18
+source = "sterba2019vertical p.8 (Table 4, Fig. 3; 74 trees, Austria)"
+
+[[twig_audit.literature.leaf_area_peak.norway_spruce]]
+depth = 0.48
+source = "tahvanainen2008individual p.8 (Finland)"
+stand_in = "needle mass, not area: peak at 0.52 relative height in the living crown"
+
+[[twig_audit.literature.leaf_area_peak.scots_pine]]
+depth = 0.53
+source = "tahvanainen2008individual p.8 (Finland)"
+stand_in = "needle mass, not area: peak at 0.47 relative height in the living crown"
+
+[[twig_audit.literature.leaf_area_peak.european_beech]]
+height = 0.70
+source = "hagemeier2019functional p.8 (closed stand, upper canopy trees)"
+
+[[twig_audit.literature.leaf_area_peak.european_beech]]
+depth = 0.25
+source = "fleck2001integrated p.47 (2 mature trees)"
+stand_in = "the UPPER of 2-3 maxima, at 72 % and 78 % of the crown's height extension, counted from the crown base: depth 0.28 / 0.22, mean 0.25"
+
+[[twig_audit.literature.leaf_area_peak.european_oak]]
+height = 0.78
+source = "hagemeier2019functional p.8 (Quercus petraea)"
+
+[[twig_audit.literature.leaf_area_peak.european_oak]]
+depth = 0.25
+source = "fleck2001integrated p.47 (1 mature Q. petraea)"
+stand_in = "the UPPER of 2 maxima, at 75 % of the crown's height extension, counted from the crown base"
+
+[[twig_audit.literature.leaf_area_peak.silver_birch]]
+height = 0.80
+source = "hagemeier2019functional p.8"
+
+[[twig_audit.literature.leaf_area_peak.small_leaved_linden]]
+height = 0.88
+source = "hagemeier2019functional p.8 (Tilia cordata)"
+
+# leaf_angle: blade inclination to the horizontal, degrees, shade crown / leaf-area
+# weighted crown mean / sun crown. Same trees as above (Hagemeier and Leuschner 2019,
+# Table 6). No reference: the four conifers, common_ash, sycamore_maple, wild_cherry
+# (Table 6's Acer saccharum is another species and is not used for sycamore).
+[twig_audit.literature.leaf_angle]
+european_beech = { shade = 20, mean = 22, sun = 37, source = "hagemeier2019functional p.13 Table 6" }
+european_oak = { shade = 21, mean = 25, sun = 41, source = "hagemeier2019functional p.13 Table 6 (Q. petraea)" }
+silver_birch = { shade = 30, mean = 49, sun = 53, source = "hagemeier2019functional p.13 Table 6" }
+small_leaved_linden = { shade = 18, mean = 24, sun = 34, source = "hagemeier2019functional p.13 Table 6 (Tilia cordata)" }

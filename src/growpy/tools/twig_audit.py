@@ -12,7 +12,16 @@ was fine (XRFF-392). This reads what the plan will build and reports, per tree:
 * the leader above the top first-order branch: its length and how many sprays
   sit on it (``leader_sprays_per_m``);
 * the share of side branches that left their parent sideways and ended up
-  pointing up (``upturned``, the 'candle' metric of the conifer turn-up lane).
+  pointing up (``upturned``, the 'candle' metric of the conifer turn-up lane);
+* the leaf-area profile: leaf area by relative crown depth, where it peaks, and
+  the peak by relative tree height (``leaf_profile``, XRFF-525/650).
+
+The leaf-area profile and the leaf angle are compared per species with the
+literature values (source L) in ``[twig_audit.literature]``; that comparison is
+report-only and never fails a cell. A species without a value reads "no
+reference". Leaf angle has no offline measurement (see below), so its L values
+are reported beside "not measured"; ``leaf_inclination`` is the measure to apply
+to an exported tree's foliage triangles.
 
 Each cell is judged against ``config/twig_audit.toml``, per growth habit. The
 input is the plan's ``growpy_pve_graphs.py`` -- the chain specs themselves, so
@@ -52,6 +61,7 @@ from growpy.io.unreal.pve_offline_solve import LeaderSpan, leader_span
 logger = logging.getLogger(__name__)
 
 BANDS = 10
+PROFILE_BANDS = 20  # 0.05 steps: the literature peaks differ by 0.02-0.1
 UPTURN_MIN_SPAN_M = 0.5  # shorter side branches are twigs, not shoots
 UPTURN_TAIL_M = 0.3  # direction of the last 30 cm of a shoot
 UPTURN_MAX_FROM_UP = 30.0  # a tip within 30 deg of vertical points up
@@ -248,6 +258,78 @@ def top_band_ratio(counts: list[int], wood: tuple[float, ...]) -> float | None:
     return top / mid
 
 
+def leaf_area_profile(placements: list[Placement]) -> dict | None:
+    """Leaf area by relative crown depth, and where it peaks.
+
+    Depth runs from the tree top (0) to the crown base (1), the frame of
+    sterba2019vertical p.5; ``peak_height`` is the peak in relative tree height
+    (0 ground, 1 top), the frame of hagemeier2019functional p.8. Leaf area per
+    instance goes as scale squared (``LeafAreaMeasurement.area_m2``). The crown
+    base is the lowest instance, i.e. the lowest leaf-bearing branch.
+    """
+    # shortcut: every palette part counts as the same prototype leaf area, so a ladder
+    # of parts with different areas skews the profile; upgrade when the plan records
+    # each part's leaf area.
+    if not placements:
+        return None
+    base = min(p.height for p in placements)
+    span = 1.0 - base
+    if span <= 1e-6:
+        return None
+
+    def band(x: float) -> int:
+        return min(max(int(x * PROFILE_BANDS), 0), PROFILE_BANDS - 1)
+
+    by_depth = [0.0] * PROFILE_BANDS
+    by_height = [0.0] * PROFILE_BANDS
+    total = weighted_depth = 0.0
+    for p in placements:
+        area = p.scale * p.scale
+        depth = (1.0 - p.height) / span
+        by_depth[band(depth)] += area
+        by_height[band(p.height)] += area
+        total += area
+        weighted_depth += area * depth
+    if total <= 0.0:
+        return None
+
+    def peak(shares: list[float]) -> float:
+        return round((shares.index(max(shares)) + 0.5) / PROFILE_BANDS, 3)
+
+    return {
+        "crown_base_rel_height": round(base, 3),
+        "depth_shares": [round(a / total, 4) for a in by_depth],
+        "peak_depth": peak(by_depth),
+        "mean_depth": round(weighted_depth / total, 3),
+        "peak_height": peak(by_height),
+    }
+
+
+def leaf_inclination(normals, areas) -> dict | None:
+    """Area-weighted leaf inclination to the horizontal, in degrees (z up).
+
+    The blade's angle to the horizontal equals its normal's angle to the
+    vertical; a hanging blade counts positive, as in hagemeier2019functional p.5.
+    ``shares_10deg`` holds the area share per 10 degree class, 0-10 to 80-90.
+    """
+    shares = [0.0] * 9
+    total = weighted = 0.0
+    for (x, y, z), area in zip(normals, areas, strict=True):
+        length = math.sqrt(x * x + y * y + z * z)
+        if length <= 0.0 or area <= 0.0:
+            continue
+        angle = math.degrees(math.acos(min(1.0, abs(z) / length)))
+        shares[min(int(angle // 10), 8)] += area
+        total += area
+        weighted += area * angle
+    if total <= 0.0:
+        return None
+    return {
+        "mean_deg": round(weighted / total, 1),
+        "shares_10deg": [round(s / total, 4) for s in shares],
+    }
+
+
 # --- thresholds ------------------------------------------------------------------
 
 
@@ -256,6 +338,7 @@ class Thresholds:
     conifers: frozenset[str]
     conifer: dict
     broadleaf: dict
+    literature: dict = field(default_factory=dict)  # source L, report-only
 
     def habit(self, species: str) -> str:
         return "conifer" if species in self.conifers else "broadleaf"
@@ -284,6 +367,7 @@ def load_thresholds(path: Path | None = None) -> Thresholds:
                 conifers=frozenset(raw.get("habits", {}).get("conifer", ())),
                 conifer=dict(raw.get("conifer", {})),
                 broadleaf=dict(raw.get("broadleaf", {})),
+                literature=dict(raw.get("literature", {})),
             )
     raise FileNotFoundError("config/twig_audit.toml not found; pass --thresholds")
 
@@ -309,6 +393,7 @@ class TreeAudit:
     band_instances: list[int]
     band_branch_m: list[float]
     failures: list[str] = field(default_factory=list)
+    leaf_profile: dict | None = None
 
 
 def judge(audit: TreeAudit, limits: dict) -> list[str]:
@@ -374,9 +459,57 @@ def audit_chain(chain: dict, thresholds: Thresholds, growth_json: Path | None = 
         ),
         band_instances=counts,
         band_branch_m=[round(m, 2) for m in skeleton.band_branch_m],
+        leaf_profile=leaf_area_profile(all_placements),
     )
     audit.failures = judge(audit, thresholds.for_habit(habit))
     return audit
+
+
+def literature_summary(audits: list[TreeAudit], literature: dict) -> list[dict]:
+    """Per species: our leaf-area peak against the L values, and the L leaf angle.
+
+    Report-only. A species with no L value gets "no reference" -- never another
+    species' value; a value that stands in for something else says so.
+    """
+    peaks = literature.get("leaf_area_peak", {})
+    angles = literature.get("leaf_angle", {})
+
+    def mean_range(profiles: list[dict], key: str) -> str:
+        if not profiles:
+            return "-"
+        vals = [p[key] for p in profiles]
+        return f"{sum(vals) / len(vals):.2f} ({min(vals):.2f}-{max(vals):.2f})"
+
+    rows = []
+    for species in sorted({a.species for a in audits}):
+        profiles = [
+            a.leaf_profile for a in audits if a.species == species and a.leaf_profile
+        ]
+        refs = []
+        for ref in peaks.get(species, []):
+            frame = "depth" if "depth" in ref else "height"
+            sd = f" +- {ref['sd']:g}" if "sd" in ref else ""
+            stand_in = f"; STAND-IN: {ref['stand_in']}" if "stand_in" in ref else ""
+            refs.append(f"{frame} {ref[frame]:g}{sd} ({ref['source']}{stand_in})")
+        angle = angles.get(species)
+        rows.append(
+            {
+                "species": species,
+                "cells": len(profiles),
+                "peak_depth": mean_range(profiles, "peak_depth"),
+                "mean_depth": mean_range(profiles, "mean_depth"),
+                "peak_height": mean_range(profiles, "peak_height"),
+                "leaf_area_peak_L": refs or ["no reference"],
+                "leaf_angle": "not measured (offline model has no orientation)",
+                "leaf_angle_L": (
+                    f"shade {angle['shade']:g} / crown mean {angle['mean']:g} / sun "
+                    f"{angle['sun']:g} deg ({angle['source']})"
+                    if angle
+                    else "no reference"
+                ),
+            }
+        )
+    return rows
 
 
 # --- command line -------------------------------------------------------------------
@@ -437,6 +570,18 @@ def main(argv: list[str] | None = None) -> int:
     failing = [a for a in audits if a.failures]
     print("-" * 110)
     print(f"{len(audits)} cell(s) audited, {len(failing)} failing")
+    summary = literature_summary(audits, thresholds.literature)
+    print("\nLeaf area and leaf angle against the literature (L, report-only)")
+    print("depth: 0 = tree top, 1 = crown base; height: 0 = ground, 1 = top")
+    for row in summary:
+        print(
+            f"{row['species']}: {row['cells']} cell(s), mean (range): "
+            f"peak depth {row['peak_depth']}, mean depth {row['mean_depth']}, "
+            f"peak height {row['peak_height']}"
+        )
+        for ref in row["leaf_area_peak_L"]:
+            print(f"    L leaf-area peak: {ref}")
+        print(f"    leaf angle: {row['leaf_angle']}; L: {row['leaf_angle_L']}")
     for line in skipped:
         logger.warning("skipped: %s", line)
 
@@ -448,6 +593,7 @@ def main(argv: list[str] | None = None) -> int:
                 "cells": [asdict(a) for a in audits],
                 "failing": [a.mesh_name for a in failing],
                 "skipped": skipped,
+                "literature": summary,
             },
             indent=1,
         ),
