@@ -269,8 +269,11 @@ driver reports `NODIALOG`, the toolbar button is not at the default window offse
 the offline distributor model, and checks each cell against `config/twig_audit.toml` per growth
 habit: conifer shoots that left their branch sideways and ended up pointing up (`upturned`), sprays
 per metre on the leader (`leader_sprays_per_m`), and the top tenth's foliage density against the
-mid-crown. It exits 1 when a cell fails and writes `twig_audit.json` beside the plan. It cannot
-see spray *orientation*; that still needs a look in the editor. The leader layer it checks is
+mid-crown. It exits 1 when a cell fails and writes `twig_audit.json` beside the plan. It also
+reports, per species and never as a failure, where the leaf area peaks by relative crown depth
+and tree height against the literature values (source L, paper key and page) in
+`[twig_audit.literature]`, and the L leaf angles; a species without a value reads "no reference".
+It cannot see spray *orientation* (so no leaf angle of ours); that still needs a look in the editor. The leader layer it checks is
 `[ladder] leader_spacing_m` / `leader_tier` in `config/pve_calibration.toml` (conifers only):
 the plan puts one part at the tip (apex) and starts the main layer above the trunk, so without
 the leader layer the leader above the top whorl is a bare pole with one spray.
