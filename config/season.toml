@@ -1,0 +1,117 @@
+# Season function per species (XRFF-724, XRFF-689; experiment E200).
+#
+# Dates are day of year. Source: DWD Climate Data Center, phenology, annual reporters,
+# Baden-Wuerttemberg stations, 1991-2020, quality bytes 1-3 (mean over station-years).
+# Phases: 3/4 sprouting/unfolding, 31 autumn colouring, 32 leaf fall, 8 May shoot (conifers).
+# A value DWD does not observe for the species carries `*_stand_in`, naming what it is.
+#
+# Keys follow the mapping rule of the 2026-12-01 season design (start values, judged on a board):
+#   broadleaf: flush start/peak/end = flush - 4 / + 3 / + 23; colour start/full = colouring - 8 / + 6;
+#              brown full = leaf_fall - 3; leaf-off swap = leaf_fall (per tree: + tree offset)
+#   conifer:   flush start/peak/end = shoot - 3 / + 12 / + 42; winter keys below (no DWD phase)
+#
+# Colours: sRGB 0-255 targets. No measured leaf colour (CIELAB) exists for these species
+# (phenology_colours.md section 2), so every target is a stand-in: the hue follows the cited
+# wording, the value is set by eye. Photos replace them (release 3 plan line 6).
+
+[season]
+tree_spread_days = 10.0    # per tree, uniform +-: colour phase and leaf-off move together
+cluster_spread_days = 5.0  # per crown cluster, uniform +-: clusters inside one crown turn apart
+cluster_size_cm = 150.0
+# conifer winter keys: no DWD phase; design values (darker, slightly desaturated Nov-Mar)
+winter_keys = [305, 335, 60, 95]
+
+[season.species.european_beech]
+habit = "broadleaf"
+flush = 112.4                 # DWD Rotbuche, phase 4 unfolding
+colouring = 283.8             # DWD Rotbuche, phase 31
+leaf_fall = 302.6             # DWD Rotbuche, phase 32
+spring = [160, 195, 80]       # light yellow-green flush (stand-in, by eye)
+autumn1 = [205, 150, 45]      # yellow-orange (stand-in; "autumn colours", Woodland Trust gives no hue)
+autumn2 = [150, 85, 35]       # copper-brown (stand-in; bronze/copper is unverified)
+
+[season.species.european_oak]
+habit = "broadleaf"
+flush = 117.3                 # DWD Stiel-Eiche, phase 4
+colouring = 289.8             # DWD Stiel-Eiche, phase 31
+leaf_fall = 309.2             # DWD Stiel-Eiche, phase 32
+spring = [170, 185, 85]       # yellowish young leaves (stand-in, by eye)
+autumn1 = [190, 155, 50]      # yellow ("yellow and red", Woodland Trust English oak)
+autumn2 = [125, 85, 45]       # brown (stand-in; no source opened for the late brown stage)
+
+[season.species.silver_birch]
+habit = "broadleaf"
+flush = 103.4                 # DWD Haenge-Birke, phase 4 unfolding (sprouting 94.2)
+colouring = 282.7             # DWD Haenge-Birke, phase 31
+leaf_fall = 301.1             # DWD Haenge-Birke, phase 32
+spring = [170, 205, 85]
+autumn1 = [215, 180, 50]      # yellow ("fade to yellow", Woodland Trust)
+autumn2 = [155, 115, 45]      # yellow-brown (stand-in)
+
+[season.species.small_leaved_linden]
+habit = "broadleaf"
+flush = 118.1                 # DWD Sommer-Linde (large-leaved lime) phase 4, 1961-1990: related species
+flush_stand_in = "Sommer-Linde (Tilia platyphyllos), unfolding series ends 1990"
+colouring = 283.8
+leaf_fall = 302.6
+colouring_stand_in = "Rotbuche (no linden autumn phase in DWD)"
+leaf_fall_stand_in = "Rotbuche (no linden autumn phase in DWD)"
+spring = [165, 200, 85]
+autumn1 = [205, 180, 60]      # yellow (common knowledge only; no source opened)
+autumn2 = [145, 110, 50]
+
+[season.species.common_ash]
+habit = "broadleaf"
+flush = 122.0                 # DWD Esche, phase 4
+colouring = 283.8
+leaf_fall = 302.6
+colouring_stand_in = "Rotbuche (no ash autumn phase in DWD); ash falls green, so autumn tints stay near green"
+leaf_fall_stand_in = "Rotbuche (no ash autumn phase in DWD)"
+spring = [155, 185, 80]
+autumn1 = [150, 165, 65]      # still green-yellow ("they fall when they are still green", Woodland Trust)
+autumn2 = [130, 130, 60]
+
+[season.species.sycamore_maple]
+habit = "broadleaf"
+flush = 112.4
+colouring = 283.8
+leaf_fall = 302.6
+flush_stand_in = "Rotbuche (DWD has no Acer leaf phase; Spitz-Ahorn is flowering only)"
+colouring_stand_in = "Rotbuche (no Acer autumn phase in DWD)"
+leaf_fall_stand_in = "Rotbuche (no Acer autumn phase in DWD)"
+spring = [165, 195, 85]
+autumn1 = [205, 150, 45]      # yellow-orange ("orange and red", Woodland Trust; European default yellow, Renner 2019)
+autumn2 = [135, 85, 40]
+
+[season.species.wild_cherry]
+habit = "broadleaf"
+flush = 105.4
+flush_stand_in = "Suesskirsche phase 5 flowering begin (orchard sweet cherry; no leaf phase in DWD)"
+colouring = 281.0             # DWD Suesskirsche (orchard Prunus avium), phase 31
+leaf_fall = 300.0
+leaf_fall_stand_in = "Suesskirsche colouring + 19 d (beech/oak/birch colouring-to-fall gap; no phase in DWD)"
+spring = [160, 175, 85]
+autumn1 = [215, 120, 40]      # orange ("orange and deep crimson", Woodland Trust wild cherry)
+autumn2 = [150, 45, 30]       # crimson
+
+[season.species.norway_spruce]
+habit = "conifer"
+flush = 122.6                 # DWD Fichte, phase 8 May shoot
+spring = [150, 195, 90]       # light green new shoots (stand-in; seen in Commons photos only)
+
+[season.species.scots_pine]
+habit = "conifer"
+flush = 125.0                 # DWD Kiefer, phase 8 May shoot
+spring = [155, 190, 95]
+
+[season.species.douglas_fir]
+habit = "conifer"
+flush = 122.6
+flush_stand_in = "Fichte May shoot (no Douglas fir phase in DWD)"
+spring = [150, 200, 95]
+
+[season.species.silver_fir]
+habit = "conifer"
+flush = 122.6
+flush_stand_in = "Fichte May shoot (no silver fir phase in DWD)"
+spring = [150, 195, 95]
