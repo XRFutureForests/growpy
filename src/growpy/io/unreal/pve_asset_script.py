@@ -267,7 +267,9 @@ class SpeciesAssetSpec:
             raise ValueError(
                 f"species {self.species!r} has duplicate prototypes {sorted(dupes)}"
             )
-        if not self.content_folder.startswith("/"):
+        # a "." in a package path makes every import and duplicate fail in the
+        # editor (E207, a content root /Game/.../q0.9 cost an editor slot)
+        if not self.content_folder.startswith("/") or "." in self.content_folder:
             raise ValueError(
                 f"content_folder must be a UE package path, got "
                 f"{self.content_folder!r}"
