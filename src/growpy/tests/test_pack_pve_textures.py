@@ -161,6 +161,28 @@ class TestMeanColour:
         Image.fromarray(rgba).save(cut)
         assert _mean_colour(cut) == pytest.approx([1.0] * 3)
 
+    def test_only_foliage_texels_count(self, tmp_path):
+        from growpy.tools.pack_pve_textures import _mean_colour
+        from growpy.utils.color import srgb_to_linear
+
+        # an RGB autumn map on black (cutout from the twig alpha): yellow leaf,
+        # brown shoot, grey bark swatch; only the leaf may count (E195)
+        rgb = np.zeros((16, 16, 3), dtype=np.uint8)
+        rgb[:4], rgb[4:8], rgb[8:12] = (220, 180, 60), (110, 85, 60), (120, 115, 110)
+        alpha = np.zeros((16, 16), dtype=np.uint8)
+        alpha[:12] = 255
+        fall = tmp_path / "fall.png"
+        Image.fromarray(rgb).save(fall)
+        yellow = [srgb_to_linear(v / 255) for v in (220, 180, 60)]
+        got = _mean_colour(fall, "broadleaf", Image.fromarray(alpha))
+        assert got == pytest.approx(yellow, abs=1e-3)
+        # conifers: green over red, the brown shoot and grey bark drop out
+        rgb[:4] = (40, 70, 20)
+        Image.fromarray(rgb).save(fall)
+        green = [srgb_to_linear(v / 255) for v in (40, 70, 20)]
+        got = _mean_colour(fall, "conifer", Image.fromarray(alpha))
+        assert got == pytest.approx(green, abs=1e-3)
+
 
 class TestBarkNAH:
     """Grove bark normals packed into MegaPlants' _NAH layout (2026-11-11)."""
