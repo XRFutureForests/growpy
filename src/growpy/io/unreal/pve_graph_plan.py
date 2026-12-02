@@ -711,6 +711,7 @@ def _pose_distributor(
         single_bud_tip=True,
         scale_ramp_basis=calibration.pose.scale_ramp_basis,
         scale_ramp=calibration.pose.scale_ramp,
+        branch_scale_impact=calibration.pose.branch_scale_impact,
         randomize_scale=calibration.pose.randomize_scale,
         randomize_axil_angle=calibration.pose.randomize_axil_angle,
         spacing_ramp=calibration.pose.spacing_ramp,

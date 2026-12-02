@@ -267,9 +267,19 @@ class TwigPose:
     # position along the branch (0 base, 1 tip); Greenleaf grades 1.89 -> 0.56,
     # big at the base and small at the tip. Leaf area goes as scale squared, so
     # the offline solve divides the ramp's mean square back out
-    # (pve_distributor_model.expected_area_factor). Only BRANCH may be non-flat.
+    # (pve_distributor_model.expected_area_factor); the main layer solve reads the
+    # simulated scales (E197).
     scale_ramp_basis: str = "PLANT"
     scale_ramp: tuple[float, float] = (1.0, 1.0)
+    # Conifer twig rule (XRFF-725, E197): the engine multiplies the BRANCH ramp by
+    # lerp(1, branch length / longest branch, impact), so at 1 a short (thin) shoot
+    # wears proportionally smaller parts; with a falling ramp the part size follows
+    # the branch diameter at the attach point. Under BRANCH the engine clamps the ramp
+    # to [0, 1] before that product (ComputeAttachmentScale), so size comes from
+    # base_scale. 0 = off. E197 measured the length ratio as a poor diameter proxy
+    # (it is normalised by the trunk); a graded ramp on the PLANT basis (the inverted
+    # plant gradient: 0 at the seed, 1 at every tip) tracks the attach diameter best.
+    branch_scale_impact: float = 0.0
     # A fixed size multiplier on every instance (Greenleaf: 3.0). The offline
     # solve divides its square back out of the area, so a larger twig gets
     # proportionally fewer instances -- "fewer, larger". Measured densities were
@@ -320,12 +330,12 @@ class TwigPose:
             )
         if any(v <= 0.0 for v in self.scale_ramp):
             raise ValueError(f"scale_ramp must be positive, got {self.scale_ramp!r}")
-        graded = self.scale_ramp[0] != self.scale_ramp[1]
-        if graded and self.scale_ramp_basis != "BRANCH":
+        if not 0.0 <= self.branch_scale_impact <= 1.0:
             raise ValueError(
-                "a graded scale_ramp needs scale_ramp_basis = BRANCH: the offline "
-                "solve can only predict the area of a ramp along the branch"
+                f"branch_scale_impact must be in [0, 1], got {self.branch_scale_impact}"
             )
+        if self.branch_scale_impact and self.scale_ramp_basis != "BRANCH":
+            raise ValueError("branch_scale_impact needs scale_ramp_basis = BRANCH")
 
 
 @dataclass(frozen=True)
@@ -1109,6 +1119,7 @@ def _pose(data: dict[str, Any] | None) -> TwigPose:
         orient=str(data.get("orient", "AIM_FACE")).upper(),
         scale_ramp_basis=str(data.get("scale_ramp_basis", "PLANT")).upper(),
         scale_ramp=_pair(data.get("scale_ramp"), (1.0, 1.0)),
+        branch_scale_impact=float(data.get("branch_scale_impact", 0.0)),
         base_scale=float(data.get("base_scale", 1.0)),
         min_density=int(data.get("min_density", 0)),
         min_base_scale=float(data.get("min_base_scale", 1.0)),

@@ -218,6 +218,25 @@ def ramp_eval(keys, x: float) -> float:
     return keys[-1][1]
 
 
+def _attachment_scale(
+    ramp, gradient, basis, length_ratio, impact, relative_start, relative_end
+) -> float:
+    """``ComputeAttachmentScale`` without the random factor and BaseScale.
+
+    The gradient (plant gradient, or the position along the branch) is remapped
+    from the placement span [start, end] to [0, 1] before the ramp lookup; under
+    BRANCH the ramp value is clamped to [0, 1] and multiplied by
+    ``lerp(1, length_ratio, impact)`` (PVParametricDistributionHelper.cpp:95-131,
+    UE 5.8). A BRANCH ramp above 1.0 therefore acts as 1.0.
+    """
+    span = relative_end - relative_start
+    lookup = 0.0 if span <= 1e-9 else (gradient - relative_start) / span
+    value = ramp_eval(ramp, min(max(lookup, 0.0), 1.0))
+    if basis == "BRANCH":
+        value = min(max(value, 0.0), 1.0) * (1.0 + (length_ratio - 1.0) * impact)
+    return value
+
+
 def _normalise_ramp(ramp) -> tuple[tuple[float, float], ...]:
     """Accept a two-value ``scale_ramp`` or an explicit key list."""
     keys = tuple(ramp)
@@ -261,22 +280,28 @@ def expected_ramp_squared_factor(distributor, samples: int = 1001) -> float:
     ramp = _normalise_ramp(getattr(distributor, "scale_ramp", (1.0, 1.0)))
     values = [v for _, v in ramp]
     if max(values) == min(values):
-        return values[0] * values[0]
+        v = values[0]
+        if str(getattr(distributor, "scale_ramp_basis", "PLANT")).upper() == "BRANCH":
+            v = min(max(v, 0.0), 1.0)
+        return v * v
     basis = str(getattr(distributor, "scale_ramp_basis", "PLANT")).upper()
-    if basis != "BRANCH":
-        raise ValueError(
-            f"a graded scale_ramp on the {basis} basis cannot be predicted by the "
-            "offline solve; grade along the branch (scale_ramp_basis = BRANCH)"
-        )
+    # shortcut: a graded PLANT ramp is integrated as if the inverted plant gradient
+    # ran evenly 0 -> 1 over the span, which holds on the trunk (the apex and leader
+    # layers this factor still serves); the main layer's solve reads the simulated
+    # scales instead (E197).
     spacing = getattr(distributor, "spacing_ramp", None)
     spacing = _normalise_ramp(spacing) if spacing is not None else None
-    start = float(getattr(distributor, "relative_start", 0.0))
-    end = float(getattr(distributor, "relative_end", 1.0))
     total = 0.0
     for i in range(samples):
         u = i / (samples - 1)
         along = u if spacing is None else ramp_eval(spacing, u)
-        value = ramp_eval(ramp, start + (end - start) * along)
+        # the engine reads the ramp on the span-normalised position and clamps it
+        # to [0, 1] under BRANCH; branch_scale_impact is left out (exact for the
+        # generation-1 apex and leader layers, whose length ratio is 1; the main
+        # layer's solve uses the simulated scales instead)
+        value = ramp_eval(ramp, along)
+        if basis == "BRANCH":
+            value = min(max(value, 0.0), 1.0)
         total += value * value
     return total / samples
 
@@ -525,6 +550,7 @@ def simulate_placements(
     if node_bud_range == (1, 1):
         node_bud_range = None
     ramp_basis = distributor.scale_ramp_basis.upper()
+    impact = float(getattr(distributor, "branch_scale_impact", 0.0))
     density = distributor.branch_density
     relative_start = distributor.relative_start
     relative_end = distributor.relative_end
@@ -654,10 +680,18 @@ def simulate_placements(
             plant_gradient = (1.0 - pg[point_a]) + (
                 (1.0 - pg[point_b]) - (1.0 - pg[point_a])
             ) * alpha
-            lookup = plant_gradient if ramp_basis == "PLANT" else along
             placements.append(
                 Placement(
-                    scale=ramp_eval(scale_ramp, lookup) * base_scale,
+                    scale=_attachment_scale(
+                        scale_ramp,
+                        plant_gradient if ramp_basis == "PLANT" else along,
+                        ramp_basis,
+                        length_ratio,
+                        impact,
+                        relative_start,
+                        relative_end,
+                    )
+                    * base_scale,
                     branch=branch,
                     along_branch=along,
                     generation=generations[branch],
@@ -829,8 +863,13 @@ def expected_palette_mix(
     placements: Sequence[Placement],
     entries: Sequence[PaletteEntry],
     conditions: ConditionSpec | None,
+    scale_weighted: bool = False,
 ) -> list[float]:
     """Expected picks per palette entry over ``placements``.
+
+    ``scale_weighted`` weights each pick by the placement's scale squared, so
+    ``sum(mix * area)`` is the leaf area at the simulated sizes (ramp, base scale
+    and branch length ratio) without the random factor.
 
     Each placement contributes ``1 / len(candidates)`` to every candidate the
     picker would draw from, so the sum is the placement count; a mask entry's
@@ -845,7 +884,7 @@ def expected_palette_mix(
             "tip": 1.0 if p.tip else 0.0,
         }
         candidates = pick_candidates(sample, entries, conditions)
-        share = 1.0 / len(candidates)
+        share = (p.scale * p.scale if scale_weighted else 1.0) / len(candidates)
         for i in candidates:
             mix[i] += share
     return mix

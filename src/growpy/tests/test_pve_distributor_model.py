@@ -14,6 +14,7 @@ and the truth did not.
 
 from __future__ import annotations
 
+import dataclasses
 import json
 from pathlib import Path
 
@@ -565,19 +566,45 @@ class TestGradedScaleRamp:
         assert expected_area_factor(_spec()) == pytest.approx(1.0)
 
     def test_a_linear_branch_ramp_is_its_analytic_mean_square(self):
-        spec = _spec(scale_ramp_basis="BRANCH", scale_ramp=(1.89, 0.56))
-        # int_0^1 (1.89 - 1.33 t)^2 dt = 1.89^2 - 1.89 * 1.33 + 1.33^2 / 3
-        analytic = 1.89**2 - 1.89 * 1.33 + 1.33**2 / 3
+        spec = _spec(scale_ramp_basis="BRANCH", scale_ramp=(1.0, 0.3))
+        # int_0^1 (1 - 0.7 t)^2 dt = 1 - 0.7 + 0.7^2 / 3
+        analytic = 1.0 - 0.7 + 0.7**2 / 3
         assert expected_ramp_squared_factor(spec) == pytest.approx(analytic, rel=1e-3)
         assert expected_area_factor(spec) == pytest.approx(analytic, rel=1e-3)
 
-    def test_the_relative_start_moves_the_lookup(self):
-        full = _spec(scale_ramp_basis="BRANCH", scale_ramp=(1.89, 0.56))
+    def test_a_branch_ramp_above_one_acts_as_one(self):
+        # ComputeAttachmentScale clamps the BRANCH ramp value to [0, 1] (UE 5.8, E197)
+        assert expected_ramp_squared_factor(
+            _spec(scale_ramp_basis="BRANCH", scale_ramp=(2.0, 2.0))
+        ) == pytest.approx(1.0)
+        clamped = _spec(scale_ramp_basis="BRANCH", scale_ramp=(1.89, 0.56))
+        # 1.0 up to t = 0.89 / 1.33, then the linear fall to 0.56
+        t0 = 0.89 / 1.33
+        tail = ((1.0**3) - 0.56**3) / (3 * 1.33)
+        expected = pytest.approx(t0 + tail, rel=1e-3)
+        assert expected_ramp_squared_factor(clamped) == expected
+
+    def test_the_ramp_spans_the_placement_span(self):
+        # the engine remaps the lookup from [start, end] to [0, 1], so a later
+        # start moves the instances but not the sizes they take from the ramp
+        full = _spec(scale_ramp_basis="BRANCH", scale_ramp=(1.0, 0.3))
         outer = _spec(
-            scale_ramp_basis="BRANCH", scale_ramp=(1.89, 0.56), relative_start=0.5
+            scale_ramp_basis="BRANCH", scale_ramp=(1.0, 0.3), relative_start=0.5
         )
-        # the inboard (large) half is skipped, so the outer instances are smaller
-        assert expected_ramp_squared_factor(outer) < expected_ramp_squared_factor(full)
+        assert expected_ramp_squared_factor(outer) == pytest.approx(
+            expected_ramp_squared_factor(full)
+        )
+
+    def test_branch_scale_impact_scales_by_the_length_ratio(self, tmp_path):
+        path = _tree(tmp_path)
+        base = _spec(branch_density=60, scale_ramp_basis="BRANCH")
+        flat = simulate_placements(path, base)
+        cut = simulate_placements(
+            path, dataclasses.replace(base, branch_scale_impact=1.0)
+        )
+        assert len(cut) == len(flat)
+        assert all(c.scale <= f.scale + 1e-9 for c, f in zip(cut, flat, strict=True))
+        assert min(c.scale for c in cut) < 1.0
 
     def test_it_agrees_with_the_simulated_placements(self, tmp_path):
         spec = _spec(
@@ -587,9 +614,12 @@ class TestGradedScaleRamp:
         simulated = sum(p.scale * p.scale for p in placements) / len(placements)
         assert simulated == pytest.approx(expected_ramp_squared_factor(spec), rel=0.1)
 
-    def test_a_graded_plant_ramp_is_refused(self):
-        with pytest.raises(ValueError, match="BRANCH"):
-            expected_ramp_squared_factor(_spec(scale_ramp=(1.0, 0.1)))
+    def test_a_graded_plant_ramp_is_integrated_unclamped(self):
+        # E197: allowed; the main layer solve reads simulated scales, this factor
+        # only serves the generation-1 layers (inverted plant gradient 0 -> 1)
+        analytic = 1.0 - 0.9 + 0.9**2 / 3
+        factor = expected_ramp_squared_factor(_spec(scale_ramp=(1.0, 0.1)))
+        assert factor == pytest.approx(analytic, rel=1e-3)
 
 
 class TestSpacingRamp:

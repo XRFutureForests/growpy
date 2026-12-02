@@ -398,6 +398,7 @@ def solve_graded(
     from growpy.io.unreal.pve_distributor_model import (
         expected_area_factor,
         expected_palette_mix,
+        expected_scale_squared_factor,
         simulate_placements,
     )
     from growpy.io.unreal.pve_graph_plan import graded_palette
@@ -410,6 +411,7 @@ def solve_graded(
     # Randomised instance scale: leaf area goes as E[scale^2], 1.0 at the
     # identity range (XRFF-467).
     scale_sq = expected_area_factor(base)
+    random_sq = expected_scale_squared_factor(base)
     largest = max(range(len(areas)), key=lambda i: areas[i])
     apex_area = areas[largest] * scale_sq if ladder.apex else 0.0
     cap_instances = 0
@@ -460,11 +462,15 @@ def solve_graded(
                 [p.branch_scale for p in placements], len(meshes)
             )
             entries = graded_palette(meshes, areas, targets)
-            mix = expected_palette_mix(placements, entries, conditions)
+            # each pick at its simulated size (ramp, base scale, branch length
+            # ratio, E197); only the random factor is left to the expectation
+            mix = expected_palette_mix(
+                placements, entries, conditions, scale_weighted=True
+            )
             cache[density] = (
                 len(placements),
                 targets,
-                sum(m * a for m, a in zip(mix, areas, strict=True)) * scale_sq,
+                sum(m * a for m, a in zip(mix, areas, strict=True)) * random_sq,
             )
         return cache[density]
 
