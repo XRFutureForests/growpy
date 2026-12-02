@@ -104,6 +104,9 @@ class SolvedDensity:
     # Instances the leader layer adds (LadderSpec.leader_spacing_m): sprays
     # along the trunk between its topmost first-order branch and the tip.
     leader_instances: int = 0
+    # Scale target of the bare-zone mask entry (LadderSpec.bare_radius_quantile),
+    # None without one; the main layer's palette carries it after the tiers.
+    bare_mask_target: float | None = None
 
     @property
     def error(self) -> float:
@@ -412,7 +415,7 @@ def solve_graded(
     # identity range (XRFF-467).
     scale_sq = expected_area_factor(base)
     random_sq = expected_scale_squared_factor(base)
-    largest = max(range(len(areas)), key=lambda i: areas[i])
+    largest = apex_index(names, areas, ladder)
     apex_area = areas[largest] * scale_sq if ladder.apex else 0.0
     cap_instances = 0
     cap_area = 0.0
@@ -448,9 +451,9 @@ def solve_graded(
         leader_area = leader_instances * areas[leader_idx] * scale_sq
     fixed_instances = cap_instances + leader_instances + (1 if ladder.apex else 0)
     fixed_area = apex_area + cap_area + leader_area
-    cache: dict[int, tuple[int, tuple[float, ...], float]] = {}
+    cache: dict[int, tuple[int, tuple[float, ...], float, float | None]] = {}
 
-    def evaluate(density: int) -> tuple[int, tuple[float, ...], float]:
+    def evaluate(density: int) -> tuple[int, tuple[float, ...], float, float | None]:
         if density not in cache:
             main = dataclasses.replace(
                 base,
@@ -458,19 +461,32 @@ def solve_graded(
                 generation_band=(ladder.main_generation_start, None),
             )
             placements = simulate_placements(growth_json, main)
-            targets = quantile_targets(
-                [p.branch_scale for p in placements], len(meshes)
-            )
+            radii = [p.branch_scale for p in placements]
+            mask_target = None
+            if ladder.bare_radius_quantile is not None and radii:
+                ordered = sorted(radii)
+                cut = ordered[int(ladder.bare_radius_quantile * (len(ordered) - 1))]
+                targets = quantile_targets([r for r in radii if r <= cut], len(meshes))
+                mask_target = bare_mask_target(cut, targets[-1])
+            else:
+                targets = quantile_targets(radii, len(meshes))
             entries = graded_palette(meshes, areas, targets)
+            if mask_target is not None:
+                entries += (bare_mask_entry(mask_target),)
             # each pick at its simulated size (ramp, base scale, branch length
             # ratio, E197); only the random factor is left to the expectation
             mix = expected_palette_mix(
                 placements, entries, conditions, scale_weighted=True
             )
+            spawned = len(placements)
+            if mask_target is not None:
+                masked = expected_palette_mix(placements, entries, conditions)[-1]
+                spawned -= round(masked)
             cache[density] = (
-                len(placements),
+                spawned,
                 targets,
-                sum(m * a for m, a in zip(mix, areas, strict=True)) * random_sq,
+                sum(m * a for m, a in zip(mix, areas, strict=False)) * random_sq,
+                mask_target,
             )
         return cache[density]
 
@@ -484,7 +500,7 @@ def solve_graded(
             lambda d: evaluate(d)[0] + fixed_instances, max_instances
         )
         capped = True
-    main_instances, targets, main_area = evaluate(density)
+    main_instances, targets, main_area, mask_target = evaluate(density)
     instances = main_instances + fixed_instances
     area = main_area + fixed_area
     return SolvedDensity(
@@ -497,7 +513,38 @@ def solve_graded(
         capped=capped,
         tip_cap_instances=cap_instances,
         leader_instances=leader_instances,
+        bare_mask_target=mask_target,
     )
+
+
+def bare_mask_target(cut: float, top_target: float) -> float:
+    """Scale target of the bare-zone mask so the picker splits at ``cut``.
+
+    The picker takes the entry nearest the sample's normalised radius, so the
+    split between the top tier and the mask falls at the midpoint of their
+    targets: ``mask = 2 * cut - top``. It always lies above ``cut``.
+    """
+    return 2.0 * cut - min(top_target, cut)
+
+
+def bare_mask_entry(target: float) -> PaletteEntry:
+    """The bare-zone mask: spawns nothing on wood thicker than its split."""
+    return PaletteEntry(
+        mesh=None, use_as_mask=True, attributes=PaletteAttributes(scale=target)
+    )
+
+
+def apex_index(
+    names: Sequence[str] | None, areas: Sequence[float], ladder: LadderSpec
+) -> int:
+    """The apex part: the largest by leaf area, a twig spray when the ladder
+    joins compounds (a compound on the leader tip reads as a clump)."""
+    pool = [
+        i
+        for i in range(len(areas))
+        if not names or not any(names[i].endswith(t) for t in ladder.compound_tiers)
+    ] or list(range(len(areas)))
+    return max(pool, key=lambda i: areas[i])
 
 
 def _tier_index(names: Sequence[str], tier: str) -> int:

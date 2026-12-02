@@ -404,6 +404,21 @@ class LadderSpec:
     one the species' palette has is used (the fir family has ``_h``, the pine
     ``lateral_c``). 0.0 keeps the ladder as it was; a leader shorter than one
     spacing gets none.
+
+    ``compound_tiers`` (E207, twig rule v2) joins the named compound parts
+    (suffixes of the species' compound palette, e.g. ``"L_p00"``) to the twig
+    sprays. The ladder ranks tiers by leaf area, so the compounds take the
+    thick-wood Scale targets: older laterals with side shoots on the inner limb
+    and low orders, single sprays toward the tips and on high orders. The apex
+    keeps the largest twig spray. Empty keeps the twig palette alone.
+
+    ``bare_radius_quantile`` (E207) leaves the thick wood bare: placements whose
+    attach radius is above this quantile of the main layer's radii pick a mask
+    entry and spawn nothing, and the tier targets are set on the foliated rest.
+    Needles live on young shoots only (retention years), and the wood thickens
+    with age, so the bare zone follows the wood rather than a fixed share of
+    each branch: it does not restart on sub-branches and grows on the longer,
+    thicker limbs of the lower crown. None keeps the ladder as it was.
     """
 
     scale_weight: float = 1.0
@@ -414,8 +429,17 @@ class LadderSpec:
     tip_tier: str | None = None
     leader_spacing_m: float = 0.0
     leader_tier: tuple[str, ...] = ()
+    compound_tiers: tuple[str, ...] = ()
+    bare_radius_quantile: float | None = None
 
     def __post_init__(self) -> None:
+        if self.bare_radius_quantile is not None and not (
+            0.0 < self.bare_radius_quantile < 1.0
+        ):
+            raise ValueError(
+                "bare_radius_quantile must be in (0, 1), got "
+                f"{self.bare_radius_quantile}"
+            )
         if self.leader_spacing_m < 0.0:
             raise ValueError(
                 f"leader_spacing_m must be >= 0, got {self.leader_spacing_m}"
@@ -1150,6 +1174,8 @@ def _ladder(data: dict[str, Any] | None) -> LadderSpec | None:
         ),
         leader_spacing_m=float(data.get("leader_spacing_m", 0.0)),
         leader_tier=_suffixes(data.get("leader_tier")),
+        compound_tiers=_suffixes(data.get("compound_tiers")),
+        bare_radius_quantile=_opt_float(data.get("bare_radius_quantile")),
     )
 
 

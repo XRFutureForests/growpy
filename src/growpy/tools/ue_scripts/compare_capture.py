@@ -143,6 +143,7 @@ def look(bias, brightness):
 # crown view framing: mesh name -> crown base in m (growpy-ue-compare --crown-base; absent -> the old fixed aim)
 CROWN_BASE = job.get("crown_base") or {}
 LIMB = job.get("limb") or {}
+BRANCH = job.get("branch") or {}
 shots = []  # (actor, location, rotation, fov, file name[, bias, brightness])
 for a in trees:
     origin, extent = a.get_actor_bounds(False)
@@ -190,6 +191,9 @@ for a in trees:
                 name + "_limb",
             )
         )
+    for i, z in enumerate(BRANCH.get(mesh_name, [])):
+        # stem-to-limb side close-up (E207): 6 m off the stem, stem at the left edge, the +Y limbs across the frame
+        shots.append((a, unreal.Vector(p.x - 600.0, p.y + 200.0, z * 100.0), zero, 45.0, name + "_branch%d" % i))
     if job.get("base"):
         # stem-base close-up (E147): eye height 1.6 m, 3.5 m from the stem, aimed at 0.9 m
         shots.append((a, unreal.Vector(p.x - 350.0, p.y, 160.0), unreal.Rotator(roll=0.0, pitch=-11.0, yaw=0.0), 45.0, name + "_base"))

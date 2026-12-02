@@ -306,6 +306,18 @@ class TestSessionSteps:
         assert "set pine12: 3 row(s), 16 tree(s), contexts light" in out
         assert "--run-until-done" in out
 
+    def test_branch_heights_reach_the_job(self, tmp_path, monkeypatch):
+        # E207: stem-to-limb close-ups, one per height
+        monkeypatch.setattr(
+            ue_session, "main", lambda argv: pytest.fail("no session in a dry run")
+        )
+        heights = tmp_path / "branch.json"
+        heights.write_text('{"SK_DouglasFir_r07_h30m": [14.0, 20.0]}', encoding="utf-8")
+        argv = ["pine12", "--out", str(tmp_path / "o"), "--branch", str(heights)]
+        assert ue_compare.main([*argv, "--dry-run"]) == 0
+        job = CompareJob.read(tmp_path / "o" / "compare_job.json")
+        assert job.branch == {"SK_DouglasFir_r07_h30m": [14.0, 20.0]}
+
     def test_a_session_run_prints_the_shot_folder_per_context(
         self, tmp_path, capsys, monkeypatch
     ):
