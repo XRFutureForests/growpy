@@ -627,6 +627,25 @@ def prototype_leaf_areas(assets: SpeciesAssetSpec) -> tuple[float, ...]:
     return tuple(areas)
 
 
+def join_compound_tiers(assets, compound_assets, tiers: Sequence[str]):
+    """``assets`` with the compound parts named by ``tiers`` (name suffixes)
+    appended to its twig prototypes (E207, ``LadderSpec.compound_tiers``).
+
+    Raises when a suffix matches no compound part or more than one, so a typo
+    cannot silently leave the ladder without its inner parts.
+    """
+    chosen = []
+    for tier in tiers:
+        hits = [p for p in compound_assets.prototypes if p.name.endswith(tier)]
+        if len(hits) != 1:
+            raise ValueError(
+                f"{assets.species}: compound tier {tier!r} matches {len(hits)} of "
+                f"{[p.name for p in compound_assets.prototypes]}"
+            )
+        chosen.append(hits[0])
+    return dataclasses.replace(assets, prototypes=assets.prototypes + tuple(chosen))
+
+
 def graded_palette(
     meshes: Sequence[str],
     areas: Sequence[float],
@@ -805,7 +824,11 @@ def _chain_for(
         base_scale=1.0,  # measured densities were taken at base scale 1.0
     )
     if ladder is not None and ladder.apex and tree.scale_targets is not None:
-        layers = (_apex_layer(distributor, palette_meshes, palette_areas),)
+        layers = (
+            _apex_layer(
+                distributor, palette_meshes, palette_areas, palette_names, ladder
+            ),
+        )
     if ladder is not None and ladder.tip_tier and tree.scale_targets is not None:
         # Tier names are the prototype names, never the mesh paths (those
         # end in _ZUP).
@@ -827,13 +850,22 @@ def _apex_layer(
     distributor: DistributorSpec,
     palette_meshes: Sequence[str],
     palette_areas: Sequence[float],
+    names: Sequence[str] | None = None,
+    ladder: LadderSpec | None = None,
 ) -> FoliageLayer:
-    """One largest-tier part at the leader tip.
+    """One largest-tier part at the leader tip (the largest twig spray when
+    the ladder joins compounds, :func:`pve_offline_solve.apex_index`).
 
     Density 1 places a single sample at the end of the only generation-1
     branch.
     """
-    largest = max(range(len(palette_meshes)), key=lambda i: palette_areas[i])
+    from growpy.io.unreal.pve_offline_solve import apex_index
+
+    largest = (
+        apex_index(names, palette_areas, ladder)
+        if ladder is not None
+        else max(range(len(palette_meshes)), key=lambda i: palette_areas[i])
+    )
     return FoliageLayer(
         distributor=dataclasses.replace(
             distributor,
@@ -921,6 +953,7 @@ def _offline_chain(
 ) -> PlannedTree:
     """A chain for a tree with no measured row, from the offline model."""
     from growpy.io.unreal.pve_offline_solve import (
+        bare_mask_entry,
         compound_layout,
         forrester_target,
         leader_span,
@@ -1064,9 +1097,14 @@ def _offline_chain(
             ),
         )
         palette = graded_palette(meshes, palette_areas, solved.scale_targets)
+        if solved.bare_mask_target is not None:
+            # E207 bare zone: thick wood picks the mask and spawns nothing
+            palette += (bare_mask_entry(solved.bare_mask_target),)
+            detail["bare_radius_quantile"] = ladder.bare_radius_quantile
+            detail["bare_mask_target"] = round(solved.bare_mask_target, 6)
         layers = ()
         if ladder.apex:
-            layers = (_apex_layer(distributor, meshes, palette_areas),)
+            layers = (_apex_layer(distributor, meshes, palette_areas, names, ladder),)
         if ladder.tip_tier:
             layers += (_tip_cap_layer(distributor, ladder, names, meshes),)
             detail["tip_cap_instances"] = solved.tip_cap_instances
@@ -1359,6 +1397,14 @@ def plan_pve_graphs(
                 bark_zone_upper_tiling=upper_tiling,
                 bark_master_material=species_cal.bark_master_material or "",
             )
+            if species_cal.ladder is not None and species_cal.ladder.compound_tiers:
+                assets = join_compound_tiers(
+                    assets,
+                    build_species_asset_spec(
+                        species, content_root=content_root, palette="compound"
+                    ),
+                    species_cal.ladder.compound_tiers,
+                )
             palette_areas = prototype_leaf_areas(assets)
         except (FileNotFoundError, KeyError, ValueError) as err:
             skipped.append(f"{species}: {err}")
@@ -1380,8 +1426,11 @@ def plan_pve_graphs(
                 except FileNotFoundError as err:
                     logger.info("%s: no %s palette to stage (%s)", species, other, err)
                     continue
+                staged = {p.name for p in import_spec.prototypes}  # joined tiers (E207)
                 import_spec = dataclasses.replace(
-                    import_spec, prototypes=import_spec.prototypes + extra.prototypes
+                    import_spec,
+                    prototypes=import_spec.prototypes
+                    + tuple(p for p in extra.prototypes if p.name not in staged),
                 )
         asset_specs.append(import_spec)
         # From the species, not from the folder: folders are lowercase, exported

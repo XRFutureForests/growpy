@@ -456,6 +456,18 @@ class TestShippedCalibration:
         assert _ladder({"leader_tier": ""}).leader_tier == ()
         assert _ladder({}).leader_tier == ()
 
+    def test_twig_rule_v2_keys_parse_and_are_bounded(self):
+        # E207: compound parts joined to the ladder, bare zone by attach radius
+        ladder = _ladder(
+            {"compound_tiers": ["S_p00", "L_p00"], "bare_radius_quantile": 0.9}
+        )
+        assert ladder.compound_tiers == ("S_p00", "L_p00")
+        assert ladder.bare_radius_quantile == 0.9
+        assert _ladder({}).compound_tiers == ()
+        assert _ladder({}).bare_radius_quantile is None
+        with pytest.raises(ValueError, match="bare_radius_quantile"):
+            _ladder({"bare_radius_quantile": 1.0})
+
     def test_a_negative_leader_spacing_is_refused(self):
         with pytest.raises(ValueError, match="leader_spacing_m"):
             LadderSpec(leader_spacing_m=-0.1)

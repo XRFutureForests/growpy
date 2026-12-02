@@ -53,9 +53,16 @@ from pathlib import Path
 
 from growpy.io.unreal.pve_distributor_model import (
     Placement,
+    pick_candidates,
     simulate_placements,
 )
-from growpy.io.unreal.pve_graph_builder import DistributorSpec
+from growpy.io.unreal.pve_graph_builder import (
+    ConditionInfluence,
+    ConditionSpec,
+    DistributorSpec,
+    PaletteAttributes,
+    PaletteEntry,
+)
 from growpy.io.unreal.pve_offline_solve import LeaderSpan, leader_span
 
 logger = logging.getLogger(__name__)
@@ -114,6 +121,50 @@ def distributor_from_literal(spec: dict) -> DistributorSpec:
         face=None,
         generation_band=tuple(band) if band is not None else None,
     )
+
+
+def spawned(placements: list[Placement], spec: dict) -> list[Placement]:
+    """The placements that spawn a part: a pick of a ``use_as_mask`` entry
+    (the E207 bare zone, crown floor and thinning masks) places nothing.
+
+    shortcut: a placement counts when at most half of its picker candidates are
+    masks (the engine draws one at random); exact in expectation only for
+    candidate sets that are all-mask or mask-free, which is most placements.
+    """
+    palette = spec.get("palette") or []
+    if not any(e.get("use_as_mask") for e in palette):
+        return placements
+    raw = spec.get("conditions") or {}
+    conditions = ConditionSpec(
+        cutoff_threshold=raw.get("cutoff_threshold", 0.1),
+        minimum_candidates=raw.get("minimum_candidates", 1),
+        **{
+            axis: ConditionInfluence(weight=v["weight"], offset=v.get("offset", 0.0))
+            for axis, v in raw.get("active", {}).items()
+        },
+    )
+    entries = [
+        PaletteEntry(
+            mesh=e.get("mesh"),
+            use_as_mask=bool(e.get("use_as_mask")),
+            attributes=PaletteAttributes(
+                **{
+                    k: v
+                    for k, v in e.get("attributes", {}).items()
+                    if k in ("scale", "height", "tip")
+                }
+            ),
+        )
+        for e in palette
+    ]
+    out = []
+    for p in placements:
+        tip = 1.0 if p.tip else 0.0
+        sample = {"scale": p.branch_scale, "height": p.height, "tip": tip}
+        picked = pick_candidates(sample, entries, conditions)
+        if sum(entries[i].use_as_mask for i in picked) * 2 <= len(picked):
+            out.append(p)
+    return out
 
 
 def tree_id_of(mesh_name: str) -> str:
@@ -432,6 +483,7 @@ def audit_chain(chain: dict, thresholds: Thresholds, growth_json: Path | None = 
     per_layer: list[int] = []
     for spec in layers:
         placed = simulate_placements(path, distributor_from_literal(spec))
+        placed = spawned(placed, spec)
         per_layer.append(len(placed))
         all_placements.extend(placed)
 

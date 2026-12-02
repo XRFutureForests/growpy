@@ -19,7 +19,11 @@ from growpy.io.unreal.pve_distributor_model import (
     scale_range_cm,
     simulate_placements,
 )
-from growpy.io.unreal.pve_graph_builder import DistributorSpec, PaletteEntry
+from growpy.io.unreal.pve_graph_builder import (
+    DistributorSpec,
+    PaletteAttributes,
+    PaletteEntry,
+)
 from growpy.io.unreal.pve_graph_plan import _leader_layer
 from growpy.io.unreal.pve_offline_solve import (
     compound_layout,
@@ -543,3 +547,111 @@ class TestSolveCompoundSpacing:
     def test_an_unreachable_target_returns_the_sparsest_fill(self, tmp_path):
         solved = solve_compound_spacing(*self._args(tmp_path), 1e-6)
         assert solved.distributor.branch_density == 2
+
+
+def _tapered_tree(tmp_path: Path) -> Path:
+    """``_tree`` with side branches tapering 0.04 m -> 0.005 m, so thick inner
+    wood and thin tips exist for the E207 bare zone."""
+    path = _tree(tmp_path)
+    data = json.loads(path.read_text())
+    radii = data["points"]["attributes"]["budLateralMeristem"]["values"]
+    for points in data["primitives"]["points"][1:]:
+        for k, p in enumerate(points[1:], start=1):
+            radii[p] = [0.04 - 0.035 * k / (len(points) - 1), 0.0]
+    path.write_text(json.dumps(data))
+    return path
+
+
+class TestTwigRuleV2:
+    """E207: compound parts on the inner wood, a bare zone on the thick wood."""
+
+    def test_the_mask_target_puts_the_picker_split_at_the_cut(self):
+        from growpy.io.unreal.pve_graph_builder import ConditionInfluence, ConditionSpec
+        from growpy.io.unreal.pve_offline_solve import bare_mask_entry, bare_mask_target
+
+        target = bare_mask_target(0.5, 0.3)
+        assert target == pytest.approx(0.7)
+        entries = (
+            PaletteEntry(mesh="/G/a", attributes=PaletteAttributes(scale=0.3)),
+            bare_mask_entry(target),
+        )
+        crisp = ConditionSpec(
+            scale=ConditionInfluence(weight=1.0), cutoff_threshold=0.0
+        )
+        assert pick_candidates({"scale": 0.45}, entries, crisp) == [0]
+        assert pick_candidates({"scale": 0.55}, entries, crisp) == [1]
+
+    def test_the_bare_zone_masks_thick_wood_and_lands_the_target(self, tmp_path):
+        from growpy.io.unreal.pve_offline_solve import bare_mask_entry
+
+        path = _tapered_tree(tmp_path)
+        meshes = ("/G/SM_small", "/G/SM_mid", "/G/SM_big")
+        areas = (0.005, 0.01, 0.03)
+        plain = solve_graded(path, _base(), meshes, areas, LadderSpec(), 1.0)
+        bare = solve_graded(
+            path, _base(), meshes, areas, LadderSpec(bare_radius_quantile=0.7), 1.0
+        )
+        assert plain.bare_mask_target is None
+        assert bare.bare_mask_target > bare.scale_targets[-1]
+        assert abs(bare.area_m2 - 1.0) < 0.5
+        # the masked placements are the thick ones
+        from growpy.io.unreal.pve_graph_builder import ConditionInfluence, ConditionSpec
+        from growpy.io.unreal.pve_graph_plan import graded_palette
+
+        placed = simulate_placements(
+            path, _base(branch_density=bare.density, generation_band=(2, None))
+        )
+        entries = graded_palette(meshes, areas, bare.scale_targets) + (
+            bare_mask_entry(bare.bare_mask_target),
+        )
+        conditions = ConditionSpec(
+            scale=ConditionInfluence(weight=1.0), cutoff_threshold=0.1
+        )
+        # near the cut the picker draws between the mask and the top tier (soft
+        # split, cutoff 0.1); every placement that may draw the mask is thick
+        picks = [
+            (r, pick_candidates({"scale": r}, entries, conditions))
+            for r in (p.branch_scale for p in placed)
+        ]
+        masked = [r for r, c in picks if 3 in c]
+        kept = [r for r, c in picks if 3 not in c]
+        assert masked and kept
+        assert min(masked) > sorted(kept)[len(kept) // 2]
+
+    def test_the_apex_stays_a_twig_spray_when_compounds_join(self):
+        from growpy.io.unreal.pve_offline_solve import apex_index
+
+        names = ("fir_a", "fir_foliage", "douglas_fir_compound_L_p00")
+        areas = (0.01, 0.09, 0.2)
+        assert apex_index(names, areas, LadderSpec(compound_tiers=("L_p00",))) == 1
+        assert apex_index(names, areas, LadderSpec()) == 2
+        assert apex_index((), areas, LadderSpec(compound_tiers=("L_p00",))) == 2
+
+    def test_compound_tiers_join_the_twig_palette_by_suffix(self):
+        from dataclasses import dataclass
+
+        from growpy.io.unreal.pve_graph_plan import join_compound_tiers
+
+        @dataclass(frozen=True)
+        class Proto:
+            name: str
+
+        @dataclass(frozen=True)
+        class Assets:
+            species: str
+            prototypes: tuple
+
+        twigs = Assets("douglas_fir", (Proto("fir_a"), Proto("fir_foliage")))
+        compound = Assets(
+            "douglas_fir",
+            tuple(Proto(f"douglas_fir_compound_{b}_p00") for b in ("S", "M", "L")),
+        )
+        joined = join_compound_tiers(twigs, compound, ("S_p00", "L_p00"))
+        assert [p.name for p in joined.prototypes] == [
+            "fir_a",
+            "fir_foliage",
+            "douglas_fir_compound_S_p00",
+            "douglas_fir_compound_L_p00",
+        ]
+        with pytest.raises(ValueError, match="X_p00"):
+            join_compound_tiers(twigs, compound, ("X_p00",))

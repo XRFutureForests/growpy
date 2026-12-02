@@ -296,3 +296,23 @@ def test_literature_summary_never_borrows_a_reference():
     assert spruce["leaf_angle_L"] == "no reference"
     assert rows["douglas_fir"]["leaf_area_peak_L"] == ["no reference"]
     assert "crown mean 22" in rows["european_beech"]["leaf_angle_L"]
+
+
+def test_masked_picks_spawn_nothing():
+    # E207 bare zone: a placement nearest the mask entry places no part
+    palette = [
+        {"mesh": "/G/SM_a", "use_as_mask": False, "attributes": {"scale": 0.2}},
+        {"mesh": None, "use_as_mask": True, "attributes": {"scale": 0.8}},
+    ]
+    spec = {
+        "palette": palette,
+        "conditions": {
+            "cutoff_threshold": 0.1,
+            "minimum_candidates": 1,
+            "active": {"scale": {"weight": 1.0}},
+        },
+    }
+    thin = ta.Placement(scale=1.0, branch=1, along_branch=0.9, branch_scale=0.1)
+    thick = ta.Placement(scale=1.0, branch=1, along_branch=0.2, branch_scale=0.9)
+    assert ta.spawned([thin, thick], spec) == [thin]
+    assert ta.spawned([thin, thick], {"palette": palette[:1]}) == [thin, thick]
