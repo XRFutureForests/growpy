@@ -899,10 +899,18 @@ class TestPerInstanceVariance:
                 jitter=(TwigJitter(mode="PITCH", degrees=10.0),),
             )
 
-    def test_a_graded_ramp_needs_the_branch_basis(self):
+    def test_a_graded_ramp_takes_either_basis(self):
+        # E197: the main layer solve reads simulated scales, so PLANT may grade too
+        TwigPose(scale_ramp=(1.0, 0.35))
+        TwigPose(scale_ramp_basis="BRANCH", scale_ramp=(1.89, 0.56))
+
+    def test_branch_scale_impact_needs_the_branch_basis(self):
         with pytest.raises(ValueError, match="BRANCH"):
-            TwigPose(scale_ramp=(1.89, 0.56))
-        TwigPose(scale_ramp_basis="BRANCH", scale_ramp=(1.89, 0.56))  # accepted
+            TwigPose(branch_scale_impact=0.5)
+        with pytest.raises(ValueError, match=r"\[0, 1\]"):
+            TwigPose(scale_ramp_basis="BRANCH", branch_scale_impact=1.5)
+        pose = _pose({"scale_ramp_basis": "branch", "branch_scale_impact": 0.5})
+        assert pose.branch_scale_impact == 0.5
 
     def test_random_roll_reaches_the_distributor_without_aim_or_face(self, shipped):
         from dataclasses import replace
