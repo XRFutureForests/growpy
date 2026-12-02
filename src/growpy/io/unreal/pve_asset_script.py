@@ -177,10 +177,19 @@ class PalettePrototype:
     name: str
     source: Path
     existing: str = ""
+    # E207: the re-framed part is a uniformly scaled copy (compound parts at
+    # natural size under a ladder base scale tuned for single sprays); its leaf
+    # area scales as part_scale squared.
+    part_scale: float = 1.0
 
     def __post_init__(self) -> None:
         if not self.name:
             raise ValueError("prototype name must not be empty")
+        if not self.part_scale > 0.0 or (self.existing and self.part_scale != 1.0):
+            raise ValueError(
+                "part_scale must be > 0, and 1.0 for an existing mesh, got "
+                f"{self.part_scale}"
+            )
         if self.existing and not self.existing.startswith("/Game/"):
             raise ValueError(
                 f"existing mesh must be a /Game/ path, got {self.existing!r}"
@@ -204,6 +213,9 @@ class PalettePrototype:
         """
         if self.existing:
             return self.existing
+        if self.part_scale != 1.0:  # per mille: no dot in a package name
+            scale = round(self.part_scale * 1000)
+            return f"{self.mesh_path(foliage_folder)}_ZUP_s{scale}"
         return f"{self.mesh_path(foliage_folder)}_ZUP"
 
 
@@ -604,6 +616,7 @@ def _plan_payload(plan: PVEAssetPlan) -> dict:
                         "mesh": p.mesh_path(s.foliage_folder),
                         "part": p.part_path(s.foliage_folder),
                         "existing": bool(p.existing),
+                        "scale": p.part_scale,
                     }
                     for p in s.prototypes
                 ],
@@ -738,8 +751,9 @@ def _bounds(mesh):
 _REFRAME = unreal.Quat(-0.5, -0.5, -0.5, 0.5)
 
 
-def reframe_prototype(mesh_path, part_path):
-    """Author the PVE part from the imported mesh. Returns a problem or None."""
+def reframe_prototype(mesh_path, part_path, scale=1.0):
+    """Author the PVE part from the imported mesh, uniformly scaled by ``scale``.
+    Returns a problem or None."""
     src = eal.load_asset(mesh_path)
     if src is None:
         return "cannot re-frame, import missing: %s" % mesh_path
@@ -767,7 +781,8 @@ def reframe_prototype(mesh_path, part_path):
     unreal.GeometryScript_MeshTransforms.transform_mesh(
         dyn,
         unreal.Transform(
-            unreal.Vector(0, 0, 0), _REFRAME.rotator(), unreal.Vector(1, 1, 1)),
+            unreal.Vector(0, 0, 0), _REFRAME.rotator(),
+            unreal.Vector(scale, scale, scale)),
         True,
     )
     opts = unreal.GeometryScriptCreateNewStaticMeshAssetOptions()
@@ -786,7 +801,7 @@ def reframe_prototype(mesh_path, part_path):
     # Read back: the shoot must now run along +Z from the origin (a rosette
     # only has to keep its length).
     px0, py0, pz0, px1, py1, pz1 = _bounds(eal.load_asset(part_path))
-    length_kept = abs((pz1 - pz0) - length) < 0.01 * length + 0.01
+    length_kept = abs((pz1 - pz0) - scale * length) < 0.01 * scale * length + 0.01
     anchored = pz0 > -0.35 * (pz1 - pz0) or not end_anchored
     if not (anchored and length_kept):
         return ("re-framed part has the wrong extents: %s Z %.2f..%.2f"
@@ -815,7 +830,8 @@ def import_palette(spec):
             continue
         print("   re-framing %s -> %s"
               % (proto["name"], proto["part"].rsplit("/", 1)[-1]))
-        problem = reframe_prototype(proto["mesh"], proto["part"])
+        problem = reframe_prototype(
+            proto["mesh"], proto["part"], proto.get("scale", 1.0))
         if problem:
             problems.append(problem)
         elif not eal.does_asset_exist(proto["part"]):

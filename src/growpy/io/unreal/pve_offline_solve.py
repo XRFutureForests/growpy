@@ -470,7 +470,8 @@ def solve_graded(
                 mask_target = bare_mask_target(cut, targets[-1])
             else:
                 targets = quantile_targets(radii, len(meshes))
-            entries = graded_palette(meshes, areas, targets)
+            on_top = compound_flags(names, ladder)
+            entries = graded_palette(meshes, areas, targets, on_top)
             if mask_target is not None:
                 entries += (bare_mask_entry(mask_target),)
             # each pick at its simulated size (ramp, base scale, branch length
@@ -532,6 +533,16 @@ def bare_mask_entry(target: float) -> PaletteEntry:
     return PaletteEntry(
         mesh=None, use_as_mask=True, attributes=PaletteAttributes(scale=target)
     )
+
+
+def compound_flags(
+    names: Sequence[str] | None, ladder: LadderSpec
+) -> list[bool] | None:
+    """Which prototypes are joined compound tiers (``LadderSpec.compound_tiers``):
+    they rank above the twig sprays on the ladder. None without any."""
+    if not names or not ladder.compound_tiers:
+        return None
+    return [any(n.endswith(t) for t in ladder.compound_tiers) for n in names]
 
 
 def apex_index(

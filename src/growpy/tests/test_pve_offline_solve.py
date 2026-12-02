@@ -627,6 +627,21 @@ class TestTwigRuleV2:
         assert apex_index(names, areas, LadderSpec()) == 2
         assert apex_index((), areas, LadderSpec(compound_tiers=("L_p00",))) == 2
 
+    def test_joined_compounds_rank_above_the_sprays_whatever_their_area(self):
+        # E207 round 2: compounds scaled to 0.4 carry less area than the big spray
+        from growpy.io.unreal.pve_graph_plan import graded_palette
+        from growpy.io.unreal.pve_offline_solve import compound_flags
+
+        names = ("fir_a", "fir_foliage", "dfir_compound_S_p00")
+        flags = compound_flags(names, LadderSpec(compound_tiers=("S_p00",)))
+        assert flags == [False, False, True]
+        assert compound_flags(names, LadderSpec()) is None
+        args = (("/a", "/b", "/c"), (0.01, 0.09, 0.02), (0.1, 0.2, 0.3))
+        palette = graded_palette(*args, flags)
+        assert [e.attributes.scale for e in palette] == [0.1, 0.2, 0.3]
+        plain = graded_palette(*args)
+        assert [e.attributes.scale for e in plain] == [0.1, 0.3, 0.2]
+
     def test_compound_tiers_join_the_twig_palette_by_suffix(self):
         from dataclasses import dataclass
 
@@ -635,6 +650,7 @@ class TestTwigRuleV2:
         @dataclass(frozen=True)
         class Proto:
             name: str
+            part_scale: float = 1.0
 
         @dataclass(frozen=True)
         class Assets:
@@ -655,3 +671,7 @@ class TestTwigRuleV2:
         ]
         with pytest.raises(ValueError, match="X_p00"):
             join_compound_tiers(twigs, compound, ("X_p00",))
+        scaled = join_compound_tiers(
+            twigs, compound, ("S_p00",), 0.4
+        )  # E207 round 2: natural size under base scale 2.5
+        assert scaled.prototypes[-1].part_scale == 0.4

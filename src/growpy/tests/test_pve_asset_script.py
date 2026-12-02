@@ -265,6 +265,17 @@ class TestRefusals:
         with pytest.raises(ValueError, match="duplicate prototypes"):
             _spec(prototypes=(proto, proto))
 
+    def test_a_scaled_part_gets_its_own_dot_free_path(self):
+        # E207: compounds authored at 1 / base scale, a scaled copy of the import
+        proto = PalettePrototype("dfir_compound_S_p00", Path("x.usda"), part_scale=0.4)
+        part = proto.part_path("/Game/E/Twigs/douglas_fir")
+        assert part.endswith("SM_dfir_compound_S_p00_ZUP_s400")
+        assert "." not in part
+        plain = PalettePrototype("a", Path("a_static.usda"))
+        assert plain.part_path("/G").endswith("_ZUP")
+        with pytest.raises(ValueError, match="part_scale"):
+            PalettePrototype("a", Path("a_static.usda"), part_scale=0.0)
+
     def test_a_relative_content_folder_is_refused(self):
         with pytest.raises(ValueError, match="UE package path"):
             _spec(content_folder="PVE/Beech")
