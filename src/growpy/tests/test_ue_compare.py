@@ -317,6 +317,11 @@ class TestSessionSteps:
         assert ue_compare.main([*argv, "--dry-run"]) == 0
         job = CompareJob.read(tmp_path / "o" / "compare_job.json")
         assert job.branch == {"SK_DouglasFir_r07_h30m": [14.0, 20.0]}
+        argv += ["--top", "--incrown", str(heights.with_name("incrown.json"))]
+        heights.with_name("incrown.json").write_text('{"SK_X": 20.0}', encoding="utf-8")
+        assert ue_compare.main([*argv, "--dry-run"]) == 0
+        job = CompareJob.read(tmp_path / "o" / "compare_job.json")
+        assert job.top and job.incrown == {"SK_X": 20.0}
 
     def test_a_session_run_prints_the_shot_folder_per_context(
         self, tmp_path, capsys, monkeypatch
