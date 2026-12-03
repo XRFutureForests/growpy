@@ -49,6 +49,10 @@ stms = unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem)
 READ = unreal.GeometryScriptMeshReadLOD(
     lod_type=unreal.GeometryScriptLODType.SOURCE_MODEL, lod_index=0
 )
+# Consolidating onto a library Material or MaterialFunction re-saves the original
+# (E210: MA_Foliage_Trees_TrunkDBH and two functions); their staged copies are left
+# to the staging delete instead.
+RESAVES_TARGET = ("Material", "MaterialFunction")
 NANITE = (
     "enabled",
     "shape_preservation",
@@ -235,6 +239,8 @@ def run_batch(items):
         copy = unreal.load_asset(p)
         if is_redirector(copy):
             continue
+        if copy.get_class().get_name() in RESAVES_TARGET:
+            continue  # unreferenced after the MI consolidation; goes with the stage
         target = unreal.load_asset(original(p))
         if target is None or type(target) is not type(copy):
             raise RuntimeError(f"leafoff: no library original for {p} ({original(p)})")

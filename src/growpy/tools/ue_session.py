@@ -282,7 +282,7 @@ def editor_lock(
 
 
 def restore_guard(project: Path) -> str:
-    """Set ``PackageRestoreData.json`` aside (as ``.aside_<HHMMSS>``) when it would
+    """Set ``PackageRestoreData.json`` aside (``.aside_<date>_<time>``) when it would
     show the Restore Packages dialog, which blocks a headless editor start."""
     path = project.parent / "Saved" / "Autosaves" / "PackageRestoreData.json"
     if not path.is_file():
@@ -292,7 +292,8 @@ def restore_guard(project: Path) -> str:
     data = json.loads(raw.decode("utf-16") if utf16 else raw.decode("utf-8-sig"))
     if not (data.get("RestoreEnabled") or data.get("Packages")):
         return "restore data clean"
-    path.rename(path.with_name(path.name + time.strftime(".aside_%H%M%S")))
+    # the date too: an aside of another day at the same HHMMSS stopped a run (E210)
+    path.rename(path.with_name(path.name + time.strftime(".aside_%Y%m%d_%H%M%S")))
     return f"restore data set aside: {len(data.get('Packages', []))} package(s)"
 
 
