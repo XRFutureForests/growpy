@@ -147,3 +147,13 @@ def test_only_ash_drops_its_rachis_strip(tmp_path):
     assert oak["drop_uv"] == []
     ((u0, v0, u1, v1),) = ash["drop_uv"]
     assert 0 <= u0 < u1 <= 1 and 0 <= v0 < v1 <= 1
+
+
+def test_one_batch_or_verify_only(tmp_path):
+    job_path, job = leafoff.write_job(
+        "european_oak", tmp_path / "o", _manifest(tmp_path / "o.toml", n=5)
+    )
+    one = leafoff.session_steps(job_path, job, only=1, verify=False)
+    assert one.count("--run") == 1 and one[1].endswith("b1.py")
+    verify = leafoff.session_steps(job_path, job, build=False)
+    assert len(verify) == 3 and verify[1].endswith("verify.py")

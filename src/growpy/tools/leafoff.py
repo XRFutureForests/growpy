@@ -86,14 +86,20 @@ def write_job(species: str, out: Path, manifest: Path = MANIFEST) -> tuple[Path,
     return path, job
 
 
-def session_steps(job_path: Path, job: dict) -> list[str]:
+def session_steps(
+    job_path: Path, job: dict, only: int | None = None, build=True, verify=True
+) -> list[str]:
+    """Every batch (or just batch ``only``; none without ``build``), then verify."""
     stubs = job_path.parent / "steps"
     argv: list[str] = []
-    for i in range(len(job["batches"])):
+    indices = range(len(job["batches"])) if only is None else [only]
+    for i in indices if build else []:
         stub = write_stub(stubs / f"b{i}.py", "leafoff_build.py", job_path, str(i))
         argv += ["--run", str(stub), str(BATCH_TIMEOUT)]
-    verify = write_stub(stubs / "verify.py", "leafoff_build.py", job_path, "verify")
-    return argv + ["--run", str(verify), str(VERIFY_TIMEOUT)]
+    if verify:
+        stub = write_stub(stubs / "verify.py", "leafoff_build.py", job_path, "verify")
+        argv += ["--run", str(stub), str(VERIFY_TIMEOUT)]
+    return argv
 
 
 def verified(results: dict) -> dict:
@@ -150,6 +156,12 @@ def main(argv: list[str] | None = None) -> int:
         "--dry-run", action="store_true", help="write jobs and steps, start no editor"
     )
     parser.add_argument(
+        "--only", type=int, help="build only this batch index (no verify step)"
+    )
+    parser.add_argument(
+        "--verify", action="store_true", help="run only the verify step (no batch)"
+    )
+    parser.add_argument(
         "--variants-only",
         action="store_true",
         help="no editor: rewrite the variants file from existing results.json",
@@ -167,7 +179,13 @@ def main(argv: list[str] | None = None) -> int:
         out = args.out / species
         if not args.variants_only:
             job_path, job = write_job(species, out, args.manifest)
-            steps = session_steps(job_path, job)
+            steps = session_steps(
+                job_path,
+                job,
+                args.only,
+                build=not args.verify,
+                verify=args.verify or args.only is None,
+            )
             n = sum(len(b) for b in job["batches"])
             print(
                 f"{species}: {n} trees in {len(job['batches'])} batches, job {job_path}"
@@ -178,7 +196,12 @@ def main(argv: list[str] | None = None) -> int:
             session = [
                 a
                 for opt in (
-                    "project", "engine", "lock_dir", "lock", "purpose", "map",
+                    "project",
+                    "engine",
+                    "lock_dir",
+                    "lock",
+                    "purpose",
+                    "map",
                     "commit_limit",
                 )  # fmt: skip
                 if getattr(args, opt)
