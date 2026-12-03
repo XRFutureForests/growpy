@@ -89,48 +89,63 @@ def leaf_slot(slots):
     return idx[0]
 
 
+def drop_regions(dm):
+    """Delete the triangles whose UV centroid lies in one of job["drop_uv"]'s boxes.
+
+    Image-space boxes (u0, v0, u1, v1) on the part's atlas: wood-slot geometry that
+    falls with the leaves (the ash rachis on its atlas strip, E210). Returns the count.
+    """
+    boxes = job.get("drop_uv") or []
+    if not boxes:
+        return 0
+    q, lst = unreal.GeometryScript_MeshQueries, unreal.GeometryScript_List
+    ids = lst.convert_index_list_to_array(q.get_all_triangle_i_ds(dm)[1])
+    drop = []
+    for t in ids:
+        a, b, c, ok = q.get_triangle_u_vs(dm, 0, t)
+        u, v = (a.x + b.x + c.x) / 3.0, (a.y + b.y + c.y) / 3.0
+        if ok and any(u0 <= u <= u1 and v0 <= v <= v1 for u0, v0, u1, v1 in boxes):
+            drop.append(t)
+    if drop:
+        unreal.GeometryScript_MeshEdits.delete_triangles_from_mesh(
+            dm, lst.convert_array_to_index_list(drop)
+        )
+    return len(drop)
+
+
 def strip(asset):
-    """Delete the leaf slot's triangles; (before, after)."""
-    if isinstance(asset, unreal.SkeletalMesh):
-        dm, _ = gs.copy_mesh_from_skeletal_mesh(
-            asset,
-            unreal.DynamicMesh(),
-            unreal.GeometryScriptCopyMeshFromAssetOptions(),
-            READ,
-        )
-        before = dm.get_triangle_count()
-        dm, _ = unreal.GeometryScript_Materials.delete_triangles_by_material_id(
-            dm, leaf_slot(asset.materials)
-        )
-        gs.copy_mesh_to_skeletal_mesh(
-            dm,
-            asset,
-            unreal.GeometryScriptCopyMeshToAssetOptions(),
-            unreal.GeometryScriptMeshWriteLOD(),
-        )
-    else:
-        dm, _ = gs.copy_mesh_from_static_mesh(
-            asset,
-            unreal.DynamicMesh(),
-            unreal.GeometryScriptCopyMeshFromAssetOptions(),
-            READ,
-        )
-        before = dm.get_triangle_count()
-        dm, _ = unreal.GeometryScript_Materials.delete_triangles_by_material_id(
-            dm, leaf_slot(asset.get_editor_property("static_materials"))
-        )
-        gs.copy_mesh_to_static_mesh(
-            dm,
-            asset,
-            unreal.GeometryScriptCopyMeshToAssetOptions(),
-            unreal.GeometryScriptMeshWriteLOD(),
-        )
+    """Delete the leaf slot and the drop_uv regions; (before, after, dropped)."""
+    skeletal = isinstance(asset, unreal.SkeletalMesh)
+    copy_from = (
+        gs.copy_mesh_from_skeletal_mesh if skeletal else gs.copy_mesh_from_static_mesh
+    )
+    copy_to = gs.copy_mesh_to_skeletal_mesh if skeletal else gs.copy_mesh_to_static_mesh
+    slots = (
+        asset.materials if skeletal else asset.get_editor_property("static_materials")
+    )
+    dm, _ = copy_from(
+        asset,
+        unreal.DynamicMesh(),
+        unreal.GeometryScriptCopyMeshFromAssetOptions(),
+        READ,
+    )
+    before = dm.get_triangle_count()
+    dm, _ = unreal.GeometryScript_Materials.delete_triangles_by_material_id(
+        dm, leaf_slot(slots)
+    )
+    dropped = drop_regions(dm)
+    copy_to(
+        dm,
+        asset,
+        unreal.GeometryScriptCopyMeshToAssetOptions(),
+        unreal.GeometryScriptMeshWriteLOD(),
+    )
     after = dm.get_triangle_count()
     if not 0 < after < before:
         raise RuntimeError(
             f"leafoff: strip of {asset.get_path_name()} left {after} of {before} tris"
         )
-    return before, after
+    return before, after, dropped
 
 
 def rebuild(path):

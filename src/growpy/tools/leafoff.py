@@ -36,6 +36,11 @@ STAGE_ROOT = "/Game/Experiments/leafoff_staging"
 # oak builds 5-14 min per tree; 14 in one editor tick crashed the editor (E201)
 BATCH = {"european_oak": 2}
 DEFAULT_BATCH = 3
+# Wood-slot regions that fall with the leaves, as image-space UV boxes on the part
+# atlas: the ash rachis is drawn from the green strip of the Grove one_leaved_ash twig
+# atlas (1088 faces per part; E210 audit). shortcut: one hand-measured box for this
+# atlas; derive boxes from the atlas when another species needs one.
+DROP_UV = {"common_ash": [(0.754, 0.670, 0.984, 0.696)]}
 BATCH_TIMEOUT = 9000
 VERIFY_TIMEOUT = 3600
 
@@ -72,6 +77,7 @@ def write_job(species: str, out: Path, manifest: Path = MANIFEST) -> tuple[Path,
         "suffix": SUFFIX,
         "bare": BARE,
         "batches": batches(trees, BATCH.get(species, DEFAULT_BATCH)),
+        "drop_uv": DROP_UV.get(species, []),
         "results": str(out / "results.json"),
     }
     out.mkdir(parents=True, exist_ok=True)

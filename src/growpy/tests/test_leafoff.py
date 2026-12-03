@@ -136,3 +136,14 @@ def test_winter_entries_copy_summer_and_take_the_variant_status(tmp_path):
         trees["european_oak.r07_h05m"]["origin"],
     ) == ("accepted", "legacy-r46")
     assert (w["status"], w["origin"]) == ("candidate", "E201")
+
+
+def test_only_ash_drops_its_rachis_strip(tmp_path):
+    _, oak = leafoff.write_job(
+        "european_oak", tmp_path / "o", _manifest(tmp_path / "o.toml")
+    )
+    m = _manifest(tmp_path / "a.toml", species="common_ash", n=2)
+    _, ash = leafoff.write_job("common_ash", tmp_path / "a", m)
+    assert oak["drop_uv"] == []
+    ((u0, v0, u1, v1),) = ash["drop_uv"]
+    assert 0 <= u0 < u1 <= 1 and 0 <= v0 < v1 <= 1
