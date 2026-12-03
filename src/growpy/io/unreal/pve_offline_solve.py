@@ -237,7 +237,9 @@ def top_distributor(spec: DistributorSpec, ladder: LadderSpec) -> DistributorSpe
     itself without a top scale."""
     if ladder.top_scale is None:
         return spec
-    return dataclasses.replace(spec, scale_ramp=(1.0, 1.0), base_scale=ladder.top_scale)
+    return dataclasses.replace(
+        spec, scale_ramp=(1.0, 1.0), base_scale=ladder.top_scale, aim=None
+    )
 
 
 def leader_layer_distributor(
@@ -253,6 +255,25 @@ def leader_layer_distributor(
     spacing gets none. Generation 1 only, ungraded, and its own random seed so it
     does not draw the apex part's randoms at the same loop index.
     """
+    if ladder.top_whorl_buds is not None:
+        # one whorl halfway up the leader: at density 2 the first sample sits on
+        # the trunk root, which the engine discards, so one node remains at
+        # relative_end (round 4, owner 2026-12-03)
+        if span is None:
+            return None
+        return dataclasses.replace(
+            top_distributor(base, ladder),
+            branch_density=2,
+            relative_start=0.0,
+            relative_end=(span.trunk_m - span.length_m / 2.0) / span.trunk_m,
+            generation_band=(1, 1),
+            conditions=None,
+            phyllotaxy_type="WHORLED",
+            node_buds=tuple(ladder.top_whorl_buds),
+            axil_angle=0.0,
+            randomize_axil_angle=(0.0, 0.0),
+            random_seed=base.random_seed + 1,
+        )
     spacing = ladder.leader_spacing_m
     if spacing <= 0.0 or span is None or span.length_m < spacing:
         return None
@@ -565,6 +586,10 @@ def apex_index(
 ) -> int:
     """The apex part: the largest by leaf area, a twig spray when the ladder
     joins compounds (a compound on the leader tip reads as a clump)."""
+    for suffix in ladder.top_apex_tier if names else ():
+        hits = [i for i, n in enumerate(names) if n.endswith(suffix)]
+        if len(hits) == 1:
+            return hits[0]
     pool = [
         i
         for i in range(len(areas))
