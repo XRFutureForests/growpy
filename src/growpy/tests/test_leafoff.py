@@ -1,0 +1,138 @@
+"""growpy-leafoff (XRFF-682): plan, steps, variants file, and the winter entries of the
+manifest."""
+
+import json
+import tomllib
+
+from growpy.tools import leafoff, tree_catalog
+
+
+def _manifest(path, species="european_oak", n=5, static=True):
+    lines = []
+    for i in range(n):
+        tid = f"r07_h{5 * (i + 1):02d}m"
+        lines += [
+            f"[trees.{species}.{tid}]",
+            f'species = "{species}"',
+            'variant = "summer"',
+            f'mesh = "/Game/Lib/Trees/{species}/SK_X_{tid}"',
+        ]
+        if static:
+            lines.append(f'static_mesh = "/Game/Lib/TreesStatic/{species}/SM_X_{tid}"')
+        lines.append("")
+    path.write_text("\n".join(lines), encoding="utf-8")
+    return path
+
+
+def test_name_rule_keeps_the_folder():
+    assert (
+        leafoff.leafoff_path("/Game/L/Trees/b/SK_B_r07_h20m")
+        == "/Game/L/Trees/b/SK_B_r07_h20m_LeafOff"
+    )
+
+
+def test_oak_runs_in_pairs_and_every_batch_gets_a_step_plus_verify(tmp_path):
+    m = _manifest(tmp_path / "m.toml", n=5)
+    job_path, job = leafoff.write_job("european_oak", tmp_path / "oak", m)
+    assert [len(b) for b in job["batches"]] == [2, 2, 1]
+    assert job["batches"][0][0] == {
+        "tree_id": "r07_h05m",
+        "sk": "/Game/Lib/Trees/european_oak/SK_X_r07_h05m",
+        "sm": "/Game/Lib/TreesStatic/european_oak/SM_X_r07_h05m",
+    }
+    steps = leafoff.session_steps(job_path, job)
+    assert steps.count("--run") == 4
+    stub = (tmp_path / "oak" / "steps" / "b1.py").read_text(encoding="utf-8")
+    assert "leafoff_build.py" in stub and "'MODE': '1'" in stub
+    assert json.loads(job_path.read_text())["stage"].startswith("/Game/Experiments/")
+
+
+def test_other_species_run_in_threes_and_a_tree_without_twin_has_no_sm(tmp_path):
+    m = _manifest(tmp_path / "m.toml", species="wild_cherry", n=4, static=False)
+    _, job = leafoff.write_job("wild_cherry", tmp_path / "c", m)
+    assert [len(b) for b in job["batches"]] == [3, 1]
+    assert job["batches"][0][0]["sm"] is None
+
+
+def test_only_verified_trees_reach_the_variants_file_and_other_species_stay(tmp_path):
+    path = tmp_path / "v.toml"
+    path.write_text(
+        '[european_beech.r07_h05m]\nmesh = "/Game/B_LeafOff"\nbones = 369\n',
+        encoding="utf-8",
+    )
+    results = {
+        "r07_h05m": {
+            "mesh": "/Game/O1_LeafOff",
+            "static_mesh": "/Game/S1_LeafOff",
+            "sk": {"ok": True, "bones": 6575},
+            "sm": {"ok": True},
+        },
+        "r07_h10m": {
+            "mesh": "/Game/O2_LeafOff",
+            "sk": {"ok": True, "bones": 11945},
+            "sm": {"ok": False},
+        },
+        "r07_h15m": {
+            "mesh": "/Game/O3_LeafOff",
+            "sk": {"ok": False, "problems": ["missing"]},
+        },
+    }
+    leafoff.write_variants({"european_oak": results}, path)
+    table = tomllib.loads(path.read_text(encoding="utf-8"))
+    assert table["european_beech"]["r07_h05m"]["bones"] == 369
+    assert table["european_oak"] == {
+        "r07_h05m": {
+            "mesh": "/Game/O1_LeafOff",
+            "static_mesh": "/Game/S1_LeafOff",
+            "bones": 6575,
+        }
+    }
+
+
+def test_winter_entries_copy_summer_and_take_the_variant_status(tmp_path):
+    variants = tmp_path / "v.toml"
+    variants.write_text(
+        '[european_oak.r07_h05m]\nmesh = "/Game/O_LeafOff"\nbones = 6575\n'
+        '[european_oak.r09_h99m]\nmesh = "/Game/Gone_LeafOff"\n',
+        encoding="utf-8",
+    )
+    trees = {
+        "european_oak.r07_h05m": {
+            "species": "european_oak",
+            "tree_id": "r07_h05m",
+            "variant": "summer",
+            "mesh": "/Game/O",
+            "static_mesh": "/Game/SO",
+            "leaf_area_m2": 12.0,
+            "leaf_area_target_m2": 11.0,
+            "bones": 6575,
+            "status": "accepted",
+        },
+        "european_oak.r07_h01m_leafoff": {
+            "species": "european_oak",
+            "variant": "winter",
+            "mesh": "/Game/stale",
+        },
+    }
+    tree_catalog.add_winter(trees, variants)
+    assert sorted(trees) == ["european_oak.r07_h05m", "european_oak.r07_h05m_leafoff"]
+    w = trees["european_oak.r07_h05m_leafoff"]
+    assert (w["variant"], w["mesh"], w["summer"], w["leaf_area_m2"]) == (
+        "winter",
+        "/Game/O_LeafOff",
+        "/Game/O",
+        0.0,
+    )
+    assert (
+        "static_mesh" not in w and "leaf_area_target_m2" not in w and "status" not in w
+    )
+    table = {
+        "european_oak": {"status": "accepted", "origin": "legacy-r46"},
+        "european_oak.winter": {"status": "candidate", "origin": "E201"},
+    }
+    tree_catalog.apply_status(trees, table)
+    assert (
+        trees["european_oak.r07_h05m"]["status"],
+        trees["european_oak.r07_h05m"]["origin"],
+    ) == ("accepted", "legacy-r46")
+    assert (w["status"], w["origin"]) == ("candidate", "E201")
