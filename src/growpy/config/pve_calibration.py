@@ -427,7 +427,15 @@ class LadderSpec:
     main layer's size ramp (which shrinks parts toward the apex, 0.18 x base on
     the Douglas fir) and take a flat ramp at this base scale instead. Bigger
     and denser parts come from ``leader_tier`` and ``leader_spacing_m``. None
-    keeps the top on the main layer's ramp.
+    keeps the top on the main layer's ramp. The top layers drop the main
+    layer's aim (droop), so the apex part continues the leader upward.
+
+    ``top_apex_tier`` (round 4) names the apex part by suffix (first match),
+    instead of the largest spray. ``top_whorl_buds`` (round 4, owner: one
+    twig at the tip, one small whorl halfway down the leader, nothing else)
+    replaces the evenly spaced leader sprays with ONE whorl of that many
+    ``leader_tier`` twigs (min, max), sideways, halfway between the topmost
+    branch and the tip.
     """
 
     scale_weight: float = 1.0
@@ -442,8 +450,13 @@ class LadderSpec:
     compound_scale: float = 1.0
     bare_radius_quantile: float | None = None
     top_scale: float | None = None
+    top_apex_tier: tuple[str, ...] = ()
+    top_whorl_buds: tuple[int, int] | None = None
 
     def __post_init__(self) -> None:
+        buds = self.top_whorl_buds
+        if buds is not None and not (len(buds) == 2 and 1 <= buds[0] <= buds[1]):
+            raise ValueError(f"top_whorl_buds must be (min, max), got {buds}")
         if self.top_scale is not None and not self.top_scale > 0.0:
             raise ValueError(f"top_scale must be > 0, got {self.top_scale}")
         if not 0.0 < self.compound_scale <= 1.0:
@@ -1194,6 +1207,12 @@ def _ladder(data: dict[str, Any] | None) -> LadderSpec | None:
         compound_tiers=_suffixes(data.get("compound_tiers")),
         compound_scale=float(data.get("compound_scale", 1.0)),
         top_scale=_opt_float(data.get("top_scale")),
+        top_apex_tier=_suffixes(data.get("top_apex_tier")),
+        top_whorl_buds=(
+            None
+            if data.get("top_whorl_buds") is None
+            else tuple(int(v) for v in data["top_whorl_buds"])
+        ),
         bare_radius_quantile=_opt_float(data.get("bare_radius_quantile")),
     )
 

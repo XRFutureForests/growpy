@@ -1122,7 +1122,7 @@ def _offline_chain(
             layers += (_tip_cap_layer(distributor, ladder, names, meshes),)
             detail["tip_cap_instances"] = solved.tip_cap_instances
             detail["tip_tier"] = ladder.tip_tier
-        if ladder.apex and ladder.leader_spacing_m > 0.0:
+        if ladder.apex and (ladder.leader_spacing_m > 0.0 or ladder.top_whorl_buds):
             leader = _leader_layer(
                 distributor, ladder, names, meshes, leader_span(solve_path)
             )
