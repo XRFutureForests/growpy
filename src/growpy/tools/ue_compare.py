@@ -378,7 +378,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--top", action="store_true", help="a top-down view of each crown (E207)"
     )
     parser.add_argument(
-        "--apex", action="store_true", help="a side close-up of each tree's top 5 m (E207)"
+        "--apex", action="store_true", help="a side close-up of the top 5 m (E207)"
     )
     parser.add_argument(
         "--incrown",
