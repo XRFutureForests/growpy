@@ -200,6 +200,11 @@ for a in trees:
         w = 2.0 * max(extent.x, extent.y)
         shots.append((a, unreal.Vector(p.x, p.y, 2.0 * extent.z + 0.6 * w / math.tan(math.radians(17.5))),
                       unreal.Rotator(roll=0.0, pitch=-90.0, yaw=0.0), 35.0, name + "_top"))
+    if job.get("apex"):
+        # top close-up (E207): the top 5 m from the side, camera level with 2.5 m below the tip
+        tip = 2.0 * extent.z
+        shots.append((a, unreal.Vector(p.x - 250.0 / math.tan(math.radians(15.0)), p.y, tip - 250.0),
+                      zero, 30.0, name + "_apex"))
     if mesh_name in INCROWN:
         # in-crown view (E207): 1.2 m beside the stem at the given height, looking out through the limbs
         shots.append((a, unreal.Vector(p.x - 120.0, p.y, INCROWN[mesh_name] * 100.0),

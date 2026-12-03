@@ -234,6 +234,7 @@ class CompareJob:
     limb: dict[str, float] = field(default_factory=dict)
     branch: dict[str, list[float]] = field(default_factory=dict)
     top: bool = False
+    apex: bool = False
     incrown: dict[str, float] = field(default_factory=dict)
     base: bool = False
     sweep: list[list] = field(default_factory=list)
@@ -377,6 +378,9 @@ def build_parser() -> argparse.ArgumentParser:
         "--top", action="store_true", help="a top-down view of each crown (E207)"
     )
     parser.add_argument(
+        "--apex", action="store_true", help="a side close-up of the top 5 m (E207)"
+    )
+    parser.add_argument(
         "--incrown",
         type=Path,
         help="JSON mesh name -> height (m): a view from beside the stem, inside the "
@@ -427,6 +431,7 @@ def main(argv: list[str] | None = None) -> int:
             json.loads(args.branch.read_text(encoding="utf-8")) if args.branch else {}
         ),
         top=args.top,
+        apex=args.apex,
         incrown=(
             json.loads(args.incrown.read_text(encoding="utf-8")) if args.incrown else {}
         ),
