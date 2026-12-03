@@ -402,6 +402,13 @@ class TestBaseFlare:
         # (the 1.0 m knot is inserted: 1.03 halfway between the 1.04 / 1.02 curves)
         assert self._radii(data) == pytest.approx([0.25 * 1.20, 0.25 * 1.03, 0.25])
 
+    def test_foot_rows_one_curve_for_every_dbh(self):
+        # E213 foot: rows carry dbh 0 only; any DBH takes that curve, 1.3 m untouched
+        rows = [(0.0, h, 1.0 + 0.8 * (1 - h / 0.4) ** 2) for h in (0.0, 0.2, 0.4)]
+        rows.append((0.0, 1.3, 1.0))
+        data = build_growth_data_json(self._trunk([0.0, 1.3, 2.0], radius=0.3), base_flare=rows)
+        assert self._radii(data) == pytest.approx([0.3 * 1.8, 0.3 * 1.2, 0.3, 0.3, 0.3])
+
     def test_knot_heights_get_trunk_points_and_branch_indices_shift(self):
         # E147 board: with points only at 0 and 1.0 m the flare meshed as a cone.
         # Knots at 0.3 / 0.5 m are inserted on the trunk, interpolated, then flared.

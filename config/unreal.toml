@@ -229,6 +229,12 @@ base_flare_species = ["common_ash", "douglas_fir", "european_beech", "european_o
                       "scots_pine", "silver_birch", "silver_fir", "small_leaved_linden",
                       "sycamore_maple", "wild_cherry"]
 base_flare_strength = 2.0
+# E213 (2026-12-03, owner look pending): "foot" = a short root foot instead of the TapeS swell,
+# ratio 1 + (F - 1)(1 - h/Hf)^2 below Hf, F = base_flare_foot_ratio at the ground, Hf =
+# base_flare_foot_height (m); base_flare_strength is unused then. Board arms: F 1.6 / Hf 0.35, F 2.0 / Hf 0.5.
+base_flare_profile = "tapes"
+base_flare_foot_ratio = 1.6
+base_flare_foot_height = 0.35
 
 # ---------------------------------------------------------------------------
 # SUB-TABLES LAST. A TOML sub-table captures every key that follows it, so
