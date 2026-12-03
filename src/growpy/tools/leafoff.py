@@ -154,7 +154,10 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="no editor: rewrite the variants file from existing results.json",
     )
-    for opt in ("--project", "--engine", "--lock-dir", "--lock", "--purpose", "--map"):
+    for opt in (
+        "--project", "--engine", "--lock-dir", "--lock", "--purpose", "--map",
+        "--commit-limit",
+    ):  # fmt: skip
         parser.add_argument(opt, help="passed to growpy-ue-session")
     args = parser.parse_args(argv)
     from growpy.tools import ue_session
@@ -174,7 +177,10 @@ def main(argv: list[str] | None = None) -> int:
                 continue
             session = [
                 a
-                for opt in ("project", "engine", "lock_dir", "lock", "purpose", "map")
+                for opt in (
+                    "project", "engine", "lock_dir", "lock", "purpose", "map",
+                    "commit_limit",
+                )  # fmt: skip
                 if getattr(args, opt)
                 for a in ("--" + opt.replace("_", "-"), getattr(args, opt))
             ]
