@@ -867,8 +867,10 @@ def _apex_layer(
     Density 1 places a single sample at the end of the only generation-1
     branch.
     """
-    from growpy.io.unreal.pve_offline_solve import apex_index
+    from growpy.io.unreal.pve_offline_solve import apex_index, top_distributor
 
+    if ladder is not None:
+        distributor = top_distributor(distributor, ladder)
     largest = (
         apex_index(names, palette_areas, ladder)
         if ladder is not None
@@ -1196,12 +1198,13 @@ def _offline_chain(
                 scaled_area / solved.instances if solved.instances else None
             ),
         )
+        factor = base_scale / distributor.base_scale
         distributor = dataclasses.replace(distributor, base_scale=base_scale)
         layers = tuple(
             dataclasses.replace(
                 layer,
                 distributor=dataclasses.replace(
-                    layer.distributor, base_scale=base_scale
+                    layer.distributor, base_scale=layer.distributor.base_scale * factor
                 ),
             )
             for layer in layers

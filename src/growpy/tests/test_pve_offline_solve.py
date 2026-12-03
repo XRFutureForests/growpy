@@ -675,3 +675,34 @@ class TestTwigRuleV2:
             twigs, compound, ("S_p00",), 0.4
         )  # E207 round 2: natural size under base scale 2.5
         assert scaled.prototypes[-1].part_scale == 0.4
+
+
+class TestConiferTop:
+    """E207 round 3 (owner 2026-12-03): the top above the last whorl is its own zone."""
+
+    def test_the_top_takes_a_flat_ramp_at_its_own_scale(self, tmp_path):
+        from growpy.io.unreal.pve_offline_solve import top_distributor
+
+        base = _base(scale_ramp=(1.0, 0.18), scale_ramp_basis="PLANT", base_scale=2.5)
+        assert top_distributor(base, LadderSpec()) is base
+        top = top_distributor(base, LadderSpec(top_scale=1.5))
+        assert top.scale_ramp == (1.0, 1.0) and top.base_scale == 1.5
+        ladder = LadderSpec(leader_spacing_m=0.3, leader_tier=("_h",), top_scale=1.5)
+        leader = leader_layer_distributor(base, ladder, leader_span(_tree(tmp_path)))
+        assert leader.scale_ramp == (1.0, 1.0) and leader.base_scale == 1.5
+        placed = simulate_placements(_tree(tmp_path), leader)
+        assert all(p.scale == pytest.approx(1.5) for p in placed)
+
+    def test_the_solve_counts_the_top_at_its_scale(self, tmp_path):
+        path = _tree(tmp_path)
+        names = ("fir_foliage_f", "fir_foliage_h", "fir_foliage")
+        meshes = tuple(f"/G/SM_{n}" for n in names)
+        areas = (0.005, 0.0225, 0.09)
+        base = _base(scale_ramp=(1.0, 0.18), scale_ramp_basis="PLANT")
+        plain = LadderSpec(leader_spacing_m=0.3, leader_tier=("_h",))
+        top = LadderSpec(leader_spacing_m=0.3, leader_tier=("_h",), top_scale=2.0)
+        a = solve_graded(path, base, meshes, areas, plain, 5.0, names=names)
+        b = solve_graded(path, base, meshes, areas, top, 5.0, names=names)
+        # a bigger top carries more of the target, so the main layer needs no more
+        assert b.leader_instances == a.leader_instances == 3
+        assert b.density <= a.density
