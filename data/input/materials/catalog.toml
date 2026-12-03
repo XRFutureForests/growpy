@@ -82,6 +82,19 @@ redistributable = false
 part = "trunk"
 instance = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/fab_douglas_fir_bark/MI_fab_douglas_fir_bark"
 
+[materials.fab_fir_bark]
+species = "silver_fir"
+bark_stage = "old"
+dbh_cm = [0, 200]
+tile_size_m = [1.0, 2.0]
+normal_convention = "opengl"
+source = "fab"
+source_ref = "megascans:xjbiechlw"
+licence = "Fab Standard License"
+redistributable = false
+part = "trunk"
+instance = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/fab_fir_bark/MI_fab_fir_bark"
+
 [materials.fab_nordic_spruce_bark]
 species = "norway_spruce"
 bark_stage = "mature"
