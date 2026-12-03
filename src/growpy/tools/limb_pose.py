@@ -17,6 +17,7 @@ heights of first-order limbs >= 0.5 m, relative depth = (height - attach) / crow
 head = the point 0.3 m along the limb. Files are Y-up (json[1] = height).
 
     python -m growpy.tools.limb_pose <growth JSON>... --out-dir DIR [--thickness]
+        [--turn-share 0.8] [--jitter] [--length-scale 0.88]
 """
 
 from __future__ import annotations
@@ -26,6 +27,7 @@ import copy
 import json
 import re
 import sys
+import zlib
 from pathlib import Path
 
 import numpy as np
@@ -54,6 +56,26 @@ def maguire_eq6c_cm(rel_depth, dbh_cm: float, height_m: float, crown_len_m: floa
     return 0.3676 * cw**1.1501 * (1.0 - np.sqrt(z)) ** (0.5569 * z**2.7096)
 
 
+# E209 jitter spread (SD of insertion angle and azimuth in deg, CV of length) at height 0 and at
+# JITTER_FULL_M and above; set for the look (no per-branch spread in the literature set), linear in between
+JITTER_LOW = (2.0, 4.0, 0.03)
+JITTER_HIGH = (8.0, 16.0, 0.12)
+JITTER_FULL_M = 45.0
+
+
+def jitter_spread(height_m: float) -> tuple[float, float, float]:
+    s = min(max(height_m / JITTER_FULL_M, 0.0), 1.0)
+    return tuple(lo + s * (hi - lo) for lo, hi in zip(JITTER_LOW, JITTER_HIGH, strict=True))
+
+
+def _limb_noise(attach_y: float, head: np.ndarray, seed: int) -> np.ndarray:
+    """Three standard normals for one limb, keyed on its attach height (0.2 m) and azimuth (15 deg)
+    so the same limb draws the same noise at every ladder stage."""
+    az = np.degrees(np.arctan2(head[2], head[0])) % 360.0
+    key = f"{round(attach_y * 5)}:{round(az / 15.0) % 24}:{seed}".encode()
+    return np.random.default_rng(zlib.crc32(key)).standard_normal(3)
+
+
 def _rotation(axis: np.ndarray, angle: float) -> np.ndarray:
     k = axis / np.linalg.norm(axis)
     kx = np.array([[0, -k[2], k[1]], [k[2], 0, -k[0]], [-k[1], k[0], 0]])
@@ -76,8 +98,18 @@ def limb_pose(
     target_deg=HEIN2008_DEG,
     thickness: bool = False,
     dbh_cm: float | None = None,
+    turn_share: float = 1.0,
+    jitter: bool = False,
+    length_scale: float = 1.0,
+    seed: int = 0,
 ) -> tuple[dict, list[dict]]:
-    """Return a posed copy of ``data`` and one stats row per first-order limb on the trunk."""
+    """Return a posed copy of ``data`` and one stats row per first-order limb on the trunk.
+
+    ``turn_share`` turns each limb that share of the way to its target (E209: 0.6 / 0.8).
+    ``jitter`` adds per-limb noise to insertion angle, azimuth and length, keyed on the limb's
+    attach height and azimuth so it stays with the limb across the ladder stages; its spread
+    grows with tree height (``jitter_spread``). ``length_scale`` scales each limb sub-tree about
+    its base (radii untouched)."""
     out = copy.deepcopy(data)
     pos = np.asarray(out["points"]["positions"], dtype=float)
     prims = out["primitives"]["points"]
@@ -122,12 +154,22 @@ def limb_pose(
         rel = (height - pivot[1]) / crown_len if crown_len > 0 else 1.0
         before = _angle_deg(head, stem)
         target = float(np.interp(rel, DEPTH_KNOTS, target_deg))
-        axis = np.cross(head, stem)
+        z_ang = z_az = z_len = 0.0
+        if jitter:
+            z_ang, z_az, z_len = _limb_noise(pivot[1], head, seed)
+        sd_ang, sd_az, cv_len = jitter_spread(height)
+        stem_u = stem / np.linalg.norm(stem)
+        rot = _rotation(stem_u, np.radians(z_az * sd_az))  # azimuth: about the stem
+        head_r = rot @ head
+        axis = np.cross(head_r, stem)
         turned = 0.0
-        if np.linalg.norm(axis) > 1e-9 and moving:
-            turned = before - target  # positive turns the head toward the stem
-            rot = _rotation(axis, np.radians(turned))
-            pos[moving] = (pos[moving] - pivot) @ rot.T + pivot
+        if np.linalg.norm(axis) > 1e-9:
+            # positive turns the head toward the stem
+            turned = turn_share * (before - target) + z_ang * sd_ang
+            rot = _rotation(axis, np.radians(turned)) @ rot
+        scale_len = length_scale * float(np.clip(1.0 + z_len * cv_len, 0.7, 1.3))
+        if moving:
+            pos[moving] = scale_len * (pos[moving] - pivot) @ rot.T + pivot
             for p in moving:
                 v = np.asarray(bud_dir[p], dtype=float).reshape(-1, 3) @ rot.T
                 bud_dir[p] = v.ravel().tolist()
@@ -153,6 +195,9 @@ def limb_pose(
                 ),
                 "own_diam_mm": round(2000.0 * r_own * PROFILE_MEAN, 1),
                 "diam_scale": round(scale, 3),
+                "azimuth_jitter_deg": round(z_az * sd_az, 2),
+                "angle_jitter_deg": round(z_ang * sd_ang, 2),
+                "length_scale": round(scale_len, 3),
             }
         )
     out["points"]["positions"] = pos.tolist()
@@ -166,6 +211,15 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument(
         "--thickness", action="store_true", help="also cap limb diameters at eq 6c"
     )
+    ap.add_argument(
+        "--turn-share", type=float, default=1.0, help="share of the turn (E209)"
+    )
+    ap.add_argument(
+        "--jitter", action="store_true", help="per-limb noise growing with height"
+    )
+    ap.add_argument(
+        "--length-scale", type=float, default=1.0, help="limb sub-tree length factor"
+    )
     args = ap.parse_args(argv)
     args.out_dir.mkdir(parents=True, exist_ok=True)
     import csv
@@ -178,6 +232,9 @@ def main(argv: list[str] | None = None) -> int:
                 json.loads(f.read_text(encoding="utf-8")),
                 thickness=args.thickness,
                 dbh_cm=float(m[1]) if m else None,
+                turn_share=args.turn_share,
+                jitter=args.jitter,
+                length_scale=args.length_scale,
             )
             (args.out_dir / f.name).write_text(json.dumps(posed), encoding="utf-8")
             for r in rows:
