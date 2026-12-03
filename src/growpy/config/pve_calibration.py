@@ -421,6 +421,13 @@ class LadderSpec:
     with age, so the bare zone follows the wood rather than a fixed share of
     each branch: it does not restart on sub-branches and grows on the longer,
     thicker limbs of the lower crown. None keeps the ladder as it was.
+
+    ``top_scale`` (E207, owner 2026-12-03, all conifers) dresses the top above
+    the last whorl as its own zone: the apex part and the leader layer drop the
+    main layer's size ramp (which shrinks parts toward the apex, 0.18 x base on
+    the Douglas fir) and take a flat ramp at this base scale instead. Bigger
+    and denser parts come from ``leader_tier`` and ``leader_spacing_m``. None
+    keeps the top on the main layer's ramp.
     """
 
     scale_weight: float = 1.0
@@ -434,8 +441,11 @@ class LadderSpec:
     compound_tiers: tuple[str, ...] = ()
     compound_scale: float = 1.0
     bare_radius_quantile: float | None = None
+    top_scale: float | None = None
 
     def __post_init__(self) -> None:
+        if self.top_scale is not None and not self.top_scale > 0.0:
+            raise ValueError(f"top_scale must be > 0, got {self.top_scale}")
         if not 0.0 < self.compound_scale <= 1.0:
             raise ValueError(
                 f"compound_scale must be in (0, 1], got {self.compound_scale}"
@@ -1183,6 +1193,7 @@ def _ladder(data: dict[str, Any] | None) -> LadderSpec | None:
         leader_tier=_suffixes(data.get("leader_tier")),
         compound_tiers=_suffixes(data.get("compound_tiers")),
         compound_scale=float(data.get("compound_scale", 1.0)),
+        top_scale=_opt_float(data.get("top_scale")),
         bare_radius_quantile=_opt_float(data.get("bare_radius_quantile")),
     )
 

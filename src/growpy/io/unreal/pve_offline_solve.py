@@ -231,6 +231,15 @@ def leader_tier_index(names: Sequence[str], ladder: LadderSpec) -> int | None:
     return None
 
 
+def top_distributor(spec: DistributorSpec, ladder: LadderSpec) -> DistributorSpec:
+    """``spec`` for the top above the last whorl (apex and leader layers): a flat
+    size ramp at ``ladder.top_scale`` instead of the main layer's ramp; ``spec``
+    itself without a top scale."""
+    if ladder.top_scale is None:
+        return spec
+    return dataclasses.replace(spec, scale_ramp=(1.0, 1.0), base_scale=ladder.top_scale)
+
+
 def leader_layer_distributor(
     base: DistributorSpec, ladder: LadderSpec, span: LeaderSpan | None
 ) -> DistributorSpec | None:
@@ -250,7 +259,7 @@ def leader_layer_distributor(
     n = max(2, round(span.length_m / spacing))
     half = span.length_m / (2.0 * n)
     return dataclasses.replace(
-        base,
+        top_distributor(base, ladder),
         branch_density=n,
         relative_start=(span.trunk_m - span.length_m + half) / span.trunk_m,
         relative_end=(span.trunk_m - half) / span.trunk_m,
@@ -416,7 +425,11 @@ def solve_graded(
     scale_sq = expected_area_factor(base)
     random_sq = expected_scale_squared_factor(base)
     largest = apex_index(names, areas, ladder)
-    apex_area = areas[largest] * scale_sq if ladder.apex else 0.0
+    apex_area = (
+        areas[largest] * expected_area_factor(top_distributor(base, ladder))
+        if ladder.apex
+        else 0.0
+    )
     cap_instances = 0
     cap_area = 0.0
     if ladder.tip_tier:
@@ -448,7 +461,9 @@ def solve_graded(
                 f"the palette has, got {ladder.leader_tier!r}"
             )
         leader_instances = len(simulate_placements(growth_json, leader))
-        leader_area = leader_instances * areas[leader_idx] * scale_sq
+        leader_area = (
+            leader_instances * areas[leader_idx] * expected_area_factor(leader)
+        )
     fixed_instances = cap_instances + leader_instances + (1 if ladder.apex else 0)
     fixed_area = apex_area + cap_area + leader_area
     cache: dict[int, tuple[int, tuple[float, ...], float, float | None]] = {}

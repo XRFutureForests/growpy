@@ -466,6 +466,10 @@ class TestShippedCalibration:
         assert _ladder({}).compound_tiers == ()
         assert _ladder({}).bare_radius_quantile is None
         assert _ladder({"compound_scale": 0.4}).compound_scale == 0.4
+        assert _ladder({"top_scale": 1.5}).top_scale == 1.5
+        assert _ladder({}).top_scale is None
+        with pytest.raises(ValueError, match="top_scale"):
+            _ladder({"top_scale": 0.0})
         assert _ladder({}).compound_scale == 1.0
         with pytest.raises(ValueError, match="compound_scale"):
             _ladder({"compound_scale": 1.5})
