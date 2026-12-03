@@ -322,6 +322,8 @@ class TestSessionSteps:
         assert ue_compare.main([*argv, "--dry-run"]) == 0
         job = CompareJob.read(tmp_path / "o" / "compare_job.json")
         assert job.top and job.incrown == {"SK_X": 20.0}
+        assert ue_compare.main([*argv, "--apex", "--dry-run"]) == 0
+        assert CompareJob.read(tmp_path / "o" / "compare_job.json").apex
 
     def test_a_session_run_prints_the_shot_folder_per_context(
         self, tmp_path, capsys, monkeypatch
