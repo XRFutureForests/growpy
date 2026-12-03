@@ -3,7 +3,14 @@
 
 import numpy as np
 
-from growpy.tools.limb_pose import DEPTH_KNOTS, HEIN2008_DEG, limb_pose, maguire_eq6c_cm
+from growpy.tools.limb_pose import (
+    DEPTH_KNOTS,
+    HEIN2008_DEG,
+    _limb_noise,
+    jitter_spread,
+    limb_pose,
+    maguire_eq6c_cm,
+)
 
 
 def _skeleton():
@@ -103,3 +110,33 @@ def test_eq6c_reproduces_tree_structure_curve():
     assert abs(float(maguire_eq6c_cm(0.1, 45.0, 35.0, cl)) - 1.15) < 0.01
     assert abs(float(maguire_eq6c_cm(1.0, 45.0, 35.0, cl)) - 4.00) < 0.01
     assert DEPTH_KNOTS[0] < DEPTH_KNOTS[1] < DEPTH_KNOTS[2]
+
+
+def test_turn_share_and_length_scale():
+    data = _skeleton()
+    posed, rows = limb_pose(data, turn_share=0.6, length_scale=0.88)
+    for r in rows:
+        want = r["before_deg"] - 0.6 * (r["before_deg"] - r["target_deg"])
+        assert abs(r["after_deg"] - want) < 0.5
+        assert abs(r["length_m"] - 0.88 * 2.0) < 1e-6  # the 2 m limbs, radii untouched
+    rad = posed["points"]["attributes"]["budLateralMeristem"]["values"]
+    assert rad == data["points"]["attributes"]["budLateralMeristem"]["values"]
+
+
+def test_jitter_is_per_limb_stable_and_grows_with_height():
+    a = jitter_spread(5.0)
+    b = jitter_spread(40.0)
+    assert all(x < y for x, y in zip(a, b, strict=True)) and jitter_spread(90.0) == jitter_spread(
+        45.0
+    )
+    head = np.array([1.0, 0.0, 0.2])
+    # the same limb (attach height, azimuth) draws the same noise at every stage
+    assert np.allclose(_limb_noise(12.03, head, 0), _limb_noise(12.01, 2 * head, 0))
+    assert not np.allclose(_limb_noise(12.0, head, 0), _limb_noise(14.0, head, 0))
+    data = _skeleton()
+    _, r1 = limb_pose(data, jitter=True)
+    _, r2 = limb_pose(data, jitter=True)
+    assert r1 == r2  # deterministic
+    assert np.std([r["angle_jitter_deg"] for r in r1]) > 0.5
+    assert np.std([r["azimuth_jitter_deg"] for r in r1]) > 0.5
+    assert len({r["length_scale"] for r in r1}) > 1
