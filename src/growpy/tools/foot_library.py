@@ -13,7 +13,7 @@ species, so a foot needs three things this module plans and drives:
    ``DT_TreeLibrary`` DBH column, the shader's A) and ``TrunkNormalOffset`` 0 or 1.
 
 Run: ``python -m growpy.tools.foot_library <species...> --out DIR [--import-dir DIR_AS_THE_EDITOR_SEES_IT]
-[--mode 0|1] [--dry-run | --mi-only]``. Chunks already marked ``chunk_<i>.done`` are skipped (resume).
+[--mode 0|1] [--dry-run] [--only N|mi]``. Chunks already marked ``chunk_<i>.done`` are skipped (resume).
 Leaf-off twins are not touched: rebuild them with ``growpy-leafoff`` afterwards.
 """
 
@@ -172,7 +172,7 @@ def main(argv: list[str] | None = None) -> int:
         help="write copies, job and steps; start no editor",
     )
     parser.add_argument(
-        "--mi-only", action="store_true", help="only the bark material step (no export)"
+        "--only", help="run only this step: a chunk index or 'mi' (one editor slot)"
     )
     for opt in (
         "--project",
@@ -237,14 +237,12 @@ def main(argv: list[str] | None = None) -> int:
         if getattr(args, opt)
         for a in ("--" + opt.replace("_", "-"), getattr(args, opt))
     ]
-    plan = (
-        [(None, True)]
-        if args.mi_only
-        else [(i, False) for i in range(len(job["chunks"]))] + [(None, True)]
-    )
+    plan = [(i, False) for i in range(len(job["chunks"]))] + [(None, True)]
+    if args.only:
+        plan = [p for p in plan if ("mi" if p[1] else str(p[0])) == args.only]
     rc = 0
     for i, mi in plan:
-        marker = args.out / f"chunk_{'mi' if mi else i}.done"
+        marker = args.out / f"chunk_{f'mi{args.mode}' if mi else i}.done"
         steps = session_steps(job_path, job, i, mi)
         if args.dry_run:
             print("growpy-ue-session " + " ".join(steps))
