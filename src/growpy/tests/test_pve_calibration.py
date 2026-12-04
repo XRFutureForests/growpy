@@ -418,6 +418,8 @@ class TestShippedCalibration:
         # XRFF-681 / owner C1-C4 (2026-11-12): no tip cap and no leader layer
         # (three-times-larger twigs would carry most of the area there)
         for name in PROFILE_CONIFERS:
+            if name == "douglas_fir":
+                continue  # own E207 rule, see test_the_shipped_douglas_twig_rule
             assert shipped.for_species(name).ladder == LadderSpec(
                 scale_weight=1.0,
                 minimum_candidates=1,
@@ -440,6 +442,8 @@ class TestShippedCalibration:
         assert derived.ladder.leader_tier == ("_h", "lateral_c")
         # XRFF-681 / C1-C4: the profile's three-times-larger twigs leave no leader layer
         for name in PROFILE_CONIFERS:
+            if name == "douglas_fir":
+                continue  # E207 top layer, see test_the_shipped_douglas_twig_rule
             ladder = shipped.for_species(name, habit="conifer").ladder
             assert ladder.leader_spacing_m == 0.0, name
         assert oak.ladder.leader_spacing_m == 0.0
@@ -528,6 +532,9 @@ class TestHeightKeyedOverrides:
         assert spruce.relative_start_for(20.0) == spruce.relative_start_for(40.0) == 0.0
         for name in PROFILE_CONIFERS:  # C1-C4: the same ramp on all four
             ramp = shipped.for_species(name).relative_start_by_height
+            if name == "douglas_fir":  # E197 bare inner zone: h20+ start at 0.10
+                assert ramp == ((5.0, 0.5), (15.0, 0.25), (20.0, 0.1)), name
+                continue
             assert ramp == spruce.relative_start_by_height, name
 
     def test_no_ramp_means_the_flat_start(self):
@@ -1158,10 +1165,19 @@ class TestFullnessByHeight:
     def test_the_shipped_douglas_ramp(self):
         douglas = load_pve_calibration().for_species("douglas_fir", "conifer")
         assert douglas.fullness == 1.2
-        assert douglas.fullness_by_height == self.RAMP
+        assert douglas.fullness_by_height == ((20.0, 2.34), (25.0, 0.78))
         young = [douglas.fullness_for(h) for h in (5, 10, 15, 20)]
         old = [douglas.fullness_for(h) for h in (25, 30, 35, 40)]
-        assert (young, old) == ([3.6] * 4, [1.2] * 4)
+        assert (young, old) == ([2.34] * 4, [0.78] * 4)
+
+    def test_the_shipped_douglas_twig_rule(self):
+        # owner 2026-12-04 (E207 round 4, arm F65): fullness x0.65, outward shift, own top layer
+        ladder = load_pve_calibration().for_species("douglas_fir", "conifer").ladder
+        assert ladder.top_scale == 2.0
+        assert ladder.top_apex_tier == ("_a",)
+        assert ladder.top_whorl_buds == (3, 4)
+        assert ladder.compound_tiers == ("S_p00", "M_p00")
+        assert ladder.bare_radius_quantile == 0.9
 
 
 class TestCrownBaseByHeight:
