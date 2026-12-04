@@ -712,7 +712,8 @@ def _base_flare_for(
     foot: ratio ``1 + (F - 1) (1 - h / Hf)^2`` up to ``Hf``, then 1, with ``F`` =
     ``base_flare_foot_ratio`` at the ground and ``Hf`` = ``base_flare_foot_height``
     (m). Zero slope at ``Hf``, so it meets the stem without a kink; the same
-    curve at every DBH, ``base_flare_strength`` unused.
+    curve at every DBH, ``base_flare_strength`` unused. Species in
+    ``base_flare_foot_species`` use the foot whatever ``base_flare_profile`` says.
     """
     listed = settings.get("base_flare_species") or []
     if not listed:
@@ -724,6 +725,8 @@ def _base_flare_for(
     if key not in listed:
         return None
     profile = settings.get("base_flare_profile", "tapes")
+    if key in (settings.get("base_flare_foot_species") or []):
+        profile = "foot"  # E213: owner 2026-12-04, the species the foot was tested on
     if profile == "foot":
         f = float(settings.get("base_flare_foot_ratio", 1.6))
         hf = float(settings.get("base_flare_foot_height", 0.35))

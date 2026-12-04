@@ -229,7 +229,10 @@ base_flare_species = ["common_ash", "douglas_fir", "european_beech", "european_o
                       "scots_pine", "silver_birch", "silver_fir", "small_leaved_linden",
                       "sycamore_maple", "wild_cherry"]
 base_flare_strength = 2.0
-# E213 (2026-12-03, owner look pending): "foot" = a short root foot instead of the TapeS swell,
+# E213 (owner 2026-12-04): the species the foot arm A (F 1.6, Hf 0.35 m) was tested on take the foot,
+# the others keep the TapeS swell until they are tested.
+base_flare_foot_species = ["douglas_fir", "european_beech", "norway_spruce", "scots_pine"]
+# E213 (2026-12-03): "foot" = a short root foot instead of the TapeS swell,
 # ratio 1 + (F - 1)(1 - h/Hf)^2 below Hf, F = base_flare_foot_ratio at the ground, Hf =
 # base_flare_foot_height (m); base_flare_strength is unused then. Board arms: F 1.6 / Hf 0.35, F 2.0 / Hf 0.5.
 base_flare_profile = "tapes"
