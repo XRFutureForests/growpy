@@ -3324,7 +3324,8 @@ structure_settings = { drop_shaded = 0.15, drop_obsolete = 0.15 }
 settings_since = "2026-09-20T10:00:43+02:00"
 grown = "2026-09-22T12:09:25+02:00"
 variant = "summer"
-mesh = "/Game/Assets/Trees/Catalog/sycamore_maple/SK_SycamoreMaple_r07_h05m"
+mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/sycamore_maple/SK_SycamoreMaple_r07_h05m"
+static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/sycamore_maple/SM_SycamoreMaple_r07_h05m"
 twigs = 1356
 leaf_area_m2 = 62.2
 leaf_area_target_m2 = 36.8
@@ -3349,7 +3350,8 @@ structure_settings = { drop_shaded = 0.15, drop_obsolete = 0.15 }
 settings_since = "2026-09-20T10:00:43+02:00"
 grown = "2026-09-22T12:09:49+02:00"
 variant = "summer"
-mesh = "/Game/Assets/Trees/Catalog/sycamore_maple/SK_SycamoreMaple_r07_h10m"
+mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/sycamore_maple/SK_SycamoreMaple_r07_h10m"
+static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/sycamore_maple/SM_SycamoreMaple_r07_h10m"
 twigs = 2123
 leaf_area_m2 = 97.3
 leaf_area_target_m2 = 97.1
@@ -3374,7 +3376,8 @@ structure_settings = { drop_shaded = 0.15, drop_obsolete = 0.15 }
 settings_since = "2026-09-20T10:00:43+02:00"
 grown = "2026-09-22T12:11:07+02:00"
 variant = "summer"
-mesh = "/Game/Assets/Trees/Catalog/sycamore_maple/SK_SycamoreMaple_r07_h15m"
+mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/sycamore_maple/SK_SycamoreMaple_r07_h15m"
+static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/sycamore_maple/SM_SycamoreMaple_r07_h15m"
 twigs = 4096
 leaf_area_m2 = 187.8
 leaf_area_target_m2 = 188.5
@@ -3399,7 +3402,8 @@ structure_settings = { drop_shaded = 0.15, drop_obsolete = 0.15 }
 settings_since = "2026-09-20T10:00:43+02:00"
 grown = "2026-09-22T12:14:00+02:00"
 variant = "summer"
-mesh = "/Game/Assets/Trees/Catalog/sycamore_maple/SK_SycamoreMaple_r07_h20m"
+mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/sycamore_maple/SK_SycamoreMaple_r07_h20m"
+static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/sycamore_maple/SM_SycamoreMaple_r07_h20m"
 twigs = 7879
 leaf_area_m2 = 345.2
 leaf_area_target_m2 = 345.9
@@ -3424,7 +3428,8 @@ structure_settings = { drop_shaded = 0.15, drop_obsolete = 0.15 }
 settings_since = "2026-09-20T10:00:43+02:00"
 grown = "2026-09-22T12:19:39+02:00"
 variant = "summer"
-mesh = "/Game/Assets/Trees/Catalog/sycamore_maple/SK_SycamoreMaple_r07_h25m"
+mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/sycamore_maple/SK_SycamoreMaple_r07_h25m"
+static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/sycamore_maple/SM_SycamoreMaple_r07_h25m"
 twigs = 8571
 leaf_area_m2 = 568.9
 leaf_area_target_m2 = 568.9
@@ -3474,7 +3479,8 @@ structure_settings = { drop_shaded = 0.15, drop_obsolete = 0.15 }
 settings_since = "2026-09-20T10:00:43+02:00"
 grown = "2026-09-22T12:09:29+02:00"
 variant = "summer"
-mesh = "/Game/Assets/Trees/Catalog/sycamore_maple/SK_SycamoreMaple_r10_h05m"
+mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/sycamore_maple/SK_SycamoreMaple_r10_h05m"
+static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/sycamore_maple/SM_SycamoreMaple_r10_h05m"
 twigs = 1560
 leaf_area_m2 = 71.5
 leaf_area_target_m2 = 38.4
@@ -3499,7 +3505,8 @@ structure_settings = { drop_shaded = 0.15, drop_obsolete = 0.15 }
 settings_since = "2026-09-20T10:00:43+02:00"
 grown = "2026-09-22T12:10:26+02:00"
 variant = "summer"
-mesh = "/Game/Assets/Trees/Catalog/sycamore_maple/SK_SycamoreMaple_r10_h10m"
+mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/sycamore_maple/SK_SycamoreMaple_r10_h10m"
+static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/sycamore_maple/SM_SycamoreMaple_r10_h10m"
 twigs = 2664
 leaf_area_m2 = 122.2
 leaf_area_target_m2 = 122.9
@@ -3524,7 +3531,8 @@ structure_settings = { drop_shaded = 0.15, drop_obsolete = 0.15 }
 settings_since = "2026-09-20T10:00:43+02:00"
 grown = "2026-09-22T12:11:30+02:00"
 variant = "summer"
-mesh = "/Game/Assets/Trees/Catalog/sycamore_maple/SK_SycamoreMaple_r10_h15m"
+mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/sycamore_maple/SK_SycamoreMaple_r10_h15m"
+static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/sycamore_maple/SM_SycamoreMaple_r10_h15m"
 twigs = 5299
 leaf_area_m2 = 243.0
 leaf_area_target_m2 = 244.0
@@ -3549,7 +3557,8 @@ structure_settings = { drop_shaded = 0.15, drop_obsolete = 0.15 }
 settings_since = "2026-09-20T10:00:43+02:00"
 grown = "2026-09-22T12:14:15+02:00"
 variant = "summer"
-mesh = "/Game/Assets/Trees/Catalog/sycamore_maple/SK_SycamoreMaple_r10_h20m"
+mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/sycamore_maple/SK_SycamoreMaple_r10_h20m"
+static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/sycamore_maple/SM_SycamoreMaple_r10_h20m"
 twigs = 8377
 leaf_area_m2 = 368.4
 leaf_area_target_m2 = 367.4
@@ -3574,7 +3583,8 @@ structure_settings = { drop_shaded = 0.15, drop_obsolete = 0.15 }
 settings_since = "2026-09-20T10:00:43+02:00"
 grown = "2026-09-22T12:20:03+02:00"
 variant = "summer"
-mesh = "/Game/Assets/Trees/Catalog/sycamore_maple/SK_SycamoreMaple_r10_h25m"
+mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/sycamore_maple/SK_SycamoreMaple_r10_h25m"
+static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/sycamore_maple/SM_SycamoreMaple_r10_h25m"
 twigs = 8555
 leaf_area_m2 = 558.8
 leaf_area_target_m2 = 558.8
@@ -3599,7 +3609,8 @@ structure_settings = { drop_shaded = 0.15, drop_obsolete = 0.15 }
 settings_since = "2026-09-20T10:00:43+02:00"
 grown = "2026-09-22T12:35:51+02:00"
 variant = "summer"
-mesh = "/Game/Assets/Trees/Catalog/sycamore_maple/SK_SycamoreMaple_r10_h30m"
+mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/sycamore_maple/SK_SycamoreMaple_r10_h30m"
+static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/sycamore_maple/SM_SycamoreMaple_r10_h30m"
 twigs = 8565
 leaf_area_m2 = 843.1
 leaf_area_target_m2 = 843.1

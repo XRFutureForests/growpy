@@ -51,13 +51,18 @@ def leafoff_path(mesh: str) -> str:
 
 
 def library_trees(species: str, manifest: Path = MANIFEST) -> list[dict]:
-    """The species' summer trees: tree id, ``SK_`` and (if any) ``SM_`` twin."""
+    """The species' summer trees: tree id, ``SK_`` and (if any) ``SM_`` twin.
+
+    Only trees whose mesh sits in the library: a row still pointing at an old catalog
+    folder (maple r07_h30m, not ported) has nothing to copy.
+    """
     with manifest.open("rb") as fh:
         trees = tomllib.load(fh).get("trees", {}).get(species, {})
     return [
         {"tree_id": tid, "sk": t["mesh"], "sm": t.get("static_mesh")}
         for tid, t in sorted(trees.items())
-        if t.get("variant", "summer") == "summer" and t.get("mesh")
+        if t.get("variant", "summer") == "summer"
+        and t.get("mesh", "").startswith(TREES_ROOT + "/")
     ]
 
 
@@ -221,6 +226,13 @@ def main(argv: list[str] | None = None) -> int:
                     )
     if results:
         print(f"variants -> {write_variants(results)}")
+    # a session that exits 0 after building nothing is a failure too (maple, E210)
+    unverified = [
+        sp for sp, r in results.items() if len(verified(r)) != len(r) or not r
+    ]
+    if unverified:
+        print(f"FAILED: trees not verified in {unverified}", file=sys.stderr)
+        rc = rc or 1
     return rc
 
 
