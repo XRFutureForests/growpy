@@ -394,7 +394,7 @@ carve_trim = 0.15
 # the conifer defaults, so it repeats them as the spruce block does (fullness 4, distichous).
 fraction = 0.06
 relative_start = 0.0
-relative_start_by_height = [[5.0, 0.5], [15.0, 0.25], [20.0, 0.0]]
+relative_start_by_height = [[5.0, 0.5], [15.0, 0.25], [20.0, 0.10]]  # E197 bare inner zone (Weiskittel & Maguire 2006: 0.19)
 phyllotaxy_formation = "DISTICHOUS"
 palette = "twigs"
 # Release 1.1: half-size twigs at a lower leaf amount (round 3 photos, side gap {2.0: 0.242, 2.5: 0.221})
@@ -402,7 +402,7 @@ palette = "twigs"
 fullness = 1.2
 # Owner 2026-11-19, E119 (a): young Douglas h05-h20 dressed at 3.6 (dfy36 board), h25-h40 keep 1.2;
 # keyed on the tree's height stage, held flat outside the keys.
-fullness_by_height = [[20.0, 3.6], [25.0, 1.2]]
+fullness_by_height = [[20.0, 2.340], [25.0, 0.780]]  # E207 round 4: x0.65 (owner: overall too dense)
 
 [pve_calibration.species.douglas_fir.pose]
 # XRFF-686: h10's ~1300 branches sit on the one-per-branch floor at scale 1.0 (1.29-1.66x target); 0.7 lands it at 1.00
@@ -414,11 +414,13 @@ axil_angle = 45.0
 # 1.2 conifer dressing B2 (owner 2026-11-17, XRFF-686: "yes B2, drop A"): fewer sprays, wider spread
 randomize_scale = [0.5, 1.5]
 randomize_axil_angle = [-25.0, 25.0]
-scale_ramp_basis = "BRANCH"
-scale_ramp = [1.89, 0.56]
-# Release 1.1 (round 2 look board, owner "a bit better"): twigs at half their former size,
-# hanging toward the ground (variant s15d5), so the crown reads less like a hedge.
-base_scale = 1.5
+# E197 twig rule (XRFF-725): size from the inverted plant gradient (0 at the seed, 1 at every
+# tip; Spearman vs attach radius 0.82-0.91 on r10 h20/h30), big near the stem, 0.18 at the tips
+scale_ramp_basis = "PLANT"
+scale_ramp = [1.0, 0.6]  # E207 round 3: flatter, tips no longer tiny  # tip/base 0.18 = Weiskittel & Maguire 2006 branch taper d(0.1 from tip)/d(0.9) (pipe model, coordinator 2026-12-02)
+base_scale = 2.5
+# E207 round 3: samples packed toward the branch tip (owner: fuller toward the tips, lighter at the centre)
+spacing_ramp = [[0.0, 0.0], [0.25, 0.44], [0.5, 0.75], [0.75, 0.94], [1.0, 1.0]]
 droop = 0.5
 min_density = 10
 
@@ -428,8 +430,21 @@ minimum_candidates = 1
 cutoff_threshold = 0.1
 apex = true
 main_generation_start = 2
-leader_spacing_m = 0.0
+# E207 round 3 (owner 2026-12-03): the top above the last whorl is its own zone: the largest spray, denser,
+# on a flat ramp at top_scale instead of the main ramp (0.18 x base at the apex)
+# E207 round 4 (owner 2026-12-03): one bigger twig at the tip pointing up, one small whorl of 3-4 sideways twigs
+# halfway between the tip and the topmost branch, nothing else on the leader
+leader_spacing_m = 0.15
 leader_tier = ["_h", "lateral_c"]
+top_scale = 2.0
+top_apex_tier = ["_a"]
+top_whorl_buds = [3, 4]
+# E207 twig rule v2 (XRFF-725): compound parts on the thick inner wood, single sprays toward the tips
+compound_tiers = ["S_p00", "M_p00"]
+compound_scale = 0.4  # E207 round 2: compounds at natural size under base scale 2.5 (coordinator 2026-12-02 evening)
+# E207 bare zone by attach radius (needle retention follows wood age, pipe model); quantile set offline so
+# mid-crown limbs carry the Weiskittel & Maguire 2006 bare share (Table 4 p.660: foliated 1.58 of 1.95 m)
+bare_radius_quantile = 0.9
 
 
 [pve_calibration.species.scots_pine]
