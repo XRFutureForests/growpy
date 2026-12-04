@@ -63,7 +63,7 @@ graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/common_ash/PVG_CommonAsh
 twig_parts = ["SM_one_leaved_ash_foliage_apical_ZUP", "SM_one_leaved_ash_foliage_lateral_ZUP", "SM_one_leaved_ash_foliage_upward_ZUP"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/common_ash/MI_common_ash_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_apical/Materials/MI_one_leaved_ash_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_apical/Materials/MI_one_leaved_ash_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_lateral/Materials/MI_one_leaved_ash_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_lateral/Materials/MI_one_leaved_ash_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_upward/Materials/MI_one_leaved_ash_bark_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_upward/Materials/MI_one_leaved_ash_leaf_2_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/common_ash/SK_CommonAsh_r07_h05m"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.common_ash.r07_h10m]
@@ -117,7 +117,7 @@ graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/common_ash/PVG_CommonAsh
 twig_parts = ["SM_one_leaved_ash_foliage_apical_ZUP", "SM_one_leaved_ash_foliage_lateral_ZUP", "SM_one_leaved_ash_foliage_upward_ZUP"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/common_ash/MI_common_ash_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_apical/Materials/MI_one_leaved_ash_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_apical/Materials/MI_one_leaved_ash_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_lateral/Materials/MI_one_leaved_ash_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_lateral/Materials/MI_one_leaved_ash_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_upward/Materials/MI_one_leaved_ash_bark_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_upward/Materials/MI_one_leaved_ash_leaf_2_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/common_ash/SK_CommonAsh_r07_h10m"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.common_ash.r07_h15m]
@@ -171,7 +171,7 @@ graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/common_ash/PVG_CommonAsh
 twig_parts = ["SM_one_leaved_ash_foliage_apical_ZUP", "SM_one_leaved_ash_foliage_lateral_ZUP", "SM_one_leaved_ash_foliage_upward_ZUP"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/common_ash/MI_common_ash_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_apical/Materials/MI_one_leaved_ash_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_apical/Materials/MI_one_leaved_ash_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_lateral/Materials/MI_one_leaved_ash_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_lateral/Materials/MI_one_leaved_ash_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_upward/Materials/MI_one_leaved_ash_bark_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_upward/Materials/MI_one_leaved_ash_leaf_2_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/common_ash/SK_CommonAsh_r07_h15m"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.common_ash.r07_h20m]
@@ -225,7 +225,7 @@ graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/common_ash/PVG_CommonAsh
 twig_parts = ["SM_one_leaved_ash_foliage_apical_ZUP", "SM_one_leaved_ash_foliage_lateral_ZUP", "SM_one_leaved_ash_foliage_upward_ZUP"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/common_ash/MI_common_ash_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_apical/Materials/MI_one_leaved_ash_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_apical/Materials/MI_one_leaved_ash_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_lateral/Materials/MI_one_leaved_ash_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_lateral/Materials/MI_one_leaved_ash_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_upward/Materials/MI_one_leaved_ash_bark_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_upward/Materials/MI_one_leaved_ash_leaf_2_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/common_ash/SK_CommonAsh_r07_h20m"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.common_ash.r07_h25m]
@@ -279,7 +279,7 @@ graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/common_ash/PVG_CommonAsh
 twig_parts = ["SM_one_leaved_ash_foliage_apical_ZUP", "SM_one_leaved_ash_foliage_lateral_ZUP", "SM_one_leaved_ash_foliage_upward_ZUP"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/common_ash/MI_common_ash_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_apical/Materials/MI_one_leaved_ash_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_apical/Materials/MI_one_leaved_ash_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_lateral/Materials/MI_one_leaved_ash_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_lateral/Materials/MI_one_leaved_ash_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_upward/Materials/MI_one_leaved_ash_bark_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_upward/Materials/MI_one_leaved_ash_leaf_2_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/common_ash/SK_CommonAsh_r07_h25m"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.common_ash.r07_h30m]
@@ -333,7 +333,7 @@ graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/common_ash/PVG_CommonAsh
 twig_parts = ["SM_one_leaved_ash_foliage_apical_ZUP", "SM_one_leaved_ash_foliage_lateral_ZUP", "SM_one_leaved_ash_foliage_upward_ZUP"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/common_ash/MI_common_ash_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_apical/Materials/MI_one_leaved_ash_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_apical/Materials/MI_one_leaved_ash_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_lateral/Materials/MI_one_leaved_ash_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_lateral/Materials/MI_one_leaved_ash_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_upward/Materials/MI_one_leaved_ash_bark_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_upward/Materials/MI_one_leaved_ash_leaf_2_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/common_ash/SK_CommonAsh_r07_h30m"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.common_ash.r10_h05m]
@@ -387,7 +387,7 @@ graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/common_ash/PVG_CommonAsh
 twig_parts = ["SM_one_leaved_ash_foliage_apical_ZUP", "SM_one_leaved_ash_foliage_lateral_ZUP", "SM_one_leaved_ash_foliage_upward_ZUP"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/common_ash/MI_common_ash_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_apical/Materials/MI_one_leaved_ash_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_apical/Materials/MI_one_leaved_ash_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_lateral/Materials/MI_one_leaved_ash_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_lateral/Materials/MI_one_leaved_ash_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_upward/Materials/MI_one_leaved_ash_bark_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_upward/Materials/MI_one_leaved_ash_leaf_2_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/common_ash/SK_CommonAsh_r10_h05m"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.common_ash.r10_h10m]
@@ -441,7 +441,7 @@ graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/common_ash/PVG_CommonAsh
 twig_parts = ["SM_one_leaved_ash_foliage_apical_ZUP", "SM_one_leaved_ash_foliage_lateral_ZUP", "SM_one_leaved_ash_foliage_upward_ZUP"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/common_ash/MI_common_ash_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_apical/Materials/MI_one_leaved_ash_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_apical/Materials/MI_one_leaved_ash_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_lateral/Materials/MI_one_leaved_ash_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_lateral/Materials/MI_one_leaved_ash_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_upward/Materials/MI_one_leaved_ash_bark_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_upward/Materials/MI_one_leaved_ash_leaf_2_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/common_ash/SK_CommonAsh_r10_h10m"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.common_ash.r10_h15m]
@@ -495,7 +495,7 @@ graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/common_ash/PVG_CommonAsh
 twig_parts = ["SM_one_leaved_ash_foliage_apical_ZUP", "SM_one_leaved_ash_foliage_lateral_ZUP", "SM_one_leaved_ash_foliage_upward_ZUP"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/common_ash/MI_common_ash_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_apical/Materials/MI_one_leaved_ash_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_apical/Materials/MI_one_leaved_ash_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_lateral/Materials/MI_one_leaved_ash_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_lateral/Materials/MI_one_leaved_ash_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_upward/Materials/MI_one_leaved_ash_bark_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_upward/Materials/MI_one_leaved_ash_leaf_2_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/common_ash/SK_CommonAsh_r10_h15m"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.common_ash.r10_h20m]
@@ -549,7 +549,7 @@ graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/common_ash/PVG_CommonAsh
 twig_parts = ["SM_one_leaved_ash_foliage_apical_ZUP", "SM_one_leaved_ash_foliage_lateral_ZUP", "SM_one_leaved_ash_foliage_upward_ZUP"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/common_ash/MI_common_ash_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_apical/Materials/MI_one_leaved_ash_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_apical/Materials/MI_one_leaved_ash_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_lateral/Materials/MI_one_leaved_ash_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_lateral/Materials/MI_one_leaved_ash_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_upward/Materials/MI_one_leaved_ash_bark_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_upward/Materials/MI_one_leaved_ash_leaf_2_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/common_ash/SK_CommonAsh_r10_h20m"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.common_ash.r10_h25m]
@@ -603,7 +603,7 @@ graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/common_ash/PVG_CommonAsh
 twig_parts = ["SM_one_leaved_ash_foliage_apical_ZUP", "SM_one_leaved_ash_foliage_lateral_ZUP", "SM_one_leaved_ash_foliage_upward_ZUP"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/common_ash/MI_common_ash_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_apical/Materials/MI_one_leaved_ash_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_apical/Materials/MI_one_leaved_ash_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_lateral/Materials/MI_one_leaved_ash_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_lateral/Materials/MI_one_leaved_ash_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_upward/Materials/MI_one_leaved_ash_bark_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_upward/Materials/MI_one_leaved_ash_leaf_2_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/common_ash/SK_CommonAsh_r10_h25m"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.common_ash.r10_h30m]
@@ -657,7 +657,7 @@ graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/common_ash/PVG_CommonAsh
 twig_parts = ["SM_one_leaved_ash_foliage_apical_ZUP", "SM_one_leaved_ash_foliage_lateral_ZUP", "SM_one_leaved_ash_foliage_upward_ZUP"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/common_ash/MI_common_ash_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_apical/Materials/MI_one_leaved_ash_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_apical/Materials/MI_one_leaved_ash_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_lateral/Materials/MI_one_leaved_ash_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_lateral/Materials/MI_one_leaved_ash_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_upward/Materials/MI_one_leaved_ash_bark_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/common_ash/one_leaved_ash_foliage_upward/Materials/MI_one_leaved_ash_leaf_2_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/common_ash/SK_CommonAsh_r10_h30m"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.douglas_fir.r07_h05m]
@@ -1294,7 +1294,7 @@ twig_parts = ["SM_european_beech_compound_L_p00_ZUP", "SM_european_beech_compoun
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_beech/MI_european_beech_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_beech/MI_european_beech_bark_branch", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p00/Materials/MI_european_beech_bark_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p00/Materials/MI_european_beech_leaf_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p02/Materials/MI_european_beech_bark_5_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p02/Materials/MI_european_beech_leaf_5_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p00/Materials/MI_european_beech_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p00/Materials/MI_european_beech_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p01/Materials/MI_european_beech_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p01/Materials/MI_european_beech_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p02/Materials/MI_european_beech_bark_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p02/Materials/MI_european_beech_leaf_2_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/european_beech/SK_EuropeanBeech_r07_h05m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/european_beech/SM_EuropeanBeech_r07_h05m_LeafOff"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 target.dbh_m = { value = 0.038, p25 = 0.029, p75 = 0.038, inside = true, n = 1 }
 target.crown_base_m = { value = 1.5, p25 = 0.141, p75 = 0.239, inside = false, n = 1 }
@@ -1358,7 +1358,7 @@ twig_parts = ["SM_european_beech_compound_L_p00_ZUP", "SM_european_beech_compoun
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_beech/MI_european_beech_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_beech/MI_european_beech_bark_branch", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p00/Materials/MI_european_beech_bark_8_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p00/Materials/MI_european_beech_leaf_8_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p01/Materials/MI_european_beech_bark_9_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p01/Materials/MI_european_beech_leaf_9_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p02/Materials/MI_european_beech_bark_10_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p02/Materials/MI_european_beech_leaf_10_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p03/Materials/MI_european_beech_bark_11_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p03/Materials/MI_european_beech_leaf_11_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p04/Materials/MI_european_beech_bark_12_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p04/Materials/MI_european_beech_leaf_12_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p00/Materials/MI_european_beech_bark_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p00/Materials/MI_european_beech_leaf_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p01/Materials/MI_european_beech_bark_4_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p01/Materials/MI_european_beech_leaf_4_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p02/Materials/MI_european_beech_bark_5_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p02/Materials/MI_european_beech_leaf_5_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p03/Materials/MI_european_beech_bark_6_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p03/Materials/MI_european_beech_leaf_6_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p04/Materials/MI_european_beech_bark_7_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p04/Materials/MI_european_beech_leaf_7_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p00/Materials/MI_european_beech_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p00/Materials/MI_european_beech_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p01/Materials/MI_european_beech_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p01/Materials/MI_european_beech_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p02/Materials/MI_european_beech_bark_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p02/Materials/MI_european_beech_leaf_2_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/european_beech/SK_EuropeanBeech_r07_h10m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/european_beech/SM_EuropeanBeech_r07_h10m_LeafOff"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 target.dbh_m = { value = 0.102, p25 = 0.088, p75 = 0.107, inside = true, n = 19 }
 target.crown_base_m = { value = 2.0, p25 = 0.5, p75 = 1.5, inside = false, n = 19 }
@@ -1422,7 +1422,7 @@ twig_parts = ["SM_european_beech_compound_L_p00_ZUP", "SM_european_beech_compoun
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_beech/MI_european_beech_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_beech/MI_european_beech_bark_branch", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p00/Materials/MI_european_beech_bark_8_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p00/Materials/MI_european_beech_leaf_8_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p01/Materials/MI_european_beech_bark_9_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p01/Materials/MI_european_beech_leaf_9_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p02/Materials/MI_european_beech_bark_10_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p02/Materials/MI_european_beech_leaf_10_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p03/Materials/MI_european_beech_bark_11_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p03/Materials/MI_european_beech_leaf_11_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p04/Materials/MI_european_beech_bark_12_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p04/Materials/MI_european_beech_leaf_12_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p00/Materials/MI_european_beech_bark_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p00/Materials/MI_european_beech_leaf_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p01/Materials/MI_european_beech_bark_4_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p01/Materials/MI_european_beech_leaf_4_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p02/Materials/MI_european_beech_bark_5_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p02/Materials/MI_european_beech_leaf_5_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p03/Materials/MI_european_beech_bark_6_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p03/Materials/MI_european_beech_leaf_6_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p04/Materials/MI_european_beech_bark_7_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p04/Materials/MI_european_beech_leaf_7_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p00/Materials/MI_european_beech_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p00/Materials/MI_european_beech_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p01/Materials/MI_european_beech_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p01/Materials/MI_european_beech_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p02/Materials/MI_european_beech_bark_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p02/Materials/MI_european_beech_leaf_2_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/european_beech/SK_EuropeanBeech_r07_h15m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/european_beech/SM_EuropeanBeech_r07_h15m_LeafOff"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 target.dbh_m = { value = 0.129, p25 = 0.112, p75 = 0.144, inside = true, n = 28 }
 target.crown_base_m = { value = 2.5, p25 = 0.875, p75 = 2.0, inside = false, n = 28 }
@@ -1483,7 +1483,7 @@ twig_parts = ["SM_european_beech_compound_L_p00_ZUP", "SM_european_beech_compoun
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_beech/MI_european_beech_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_beech/MI_european_beech_bark_branch", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p00/Materials/MI_european_beech_bark_8_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p00/Materials/MI_european_beech_leaf_8_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p01/Materials/MI_european_beech_bark_9_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p01/Materials/MI_european_beech_leaf_9_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p02/Materials/MI_european_beech_bark_10_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p02/Materials/MI_european_beech_leaf_10_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p03/Materials/MI_european_beech_bark_11_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p03/Materials/MI_european_beech_leaf_11_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p04/Materials/MI_european_beech_bark_12_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p04/Materials/MI_european_beech_leaf_12_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p00/Materials/MI_european_beech_bark_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p00/Materials/MI_european_beech_leaf_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p01/Materials/MI_european_beech_bark_4_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p01/Materials/MI_european_beech_leaf_4_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p02/Materials/MI_european_beech_bark_5_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p02/Materials/MI_european_beech_leaf_5_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p03/Materials/MI_european_beech_bark_6_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p03/Materials/MI_european_beech_leaf_6_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p04/Materials/MI_european_beech_bark_7_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p04/Materials/MI_european_beech_leaf_7_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p00/Materials/MI_european_beech_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p00/Materials/MI_european_beech_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p01/Materials/MI_european_beech_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p01/Materials/MI_european_beech_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p02/Materials/MI_european_beech_bark_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p02/Materials/MI_european_beech_leaf_2_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/european_beech/SK_EuropeanBeech_r07_h20m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/european_beech/SM_EuropeanBeech_r07_h20m_LeafOff"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.european_beech.r07_h25m]
@@ -1541,7 +1541,7 @@ twig_parts = ["SM_european_beech_compound_L_p00_ZUP", "SM_european_beech_compoun
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_beech/MI_european_beech_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_beech/MI_european_beech_bark_branch", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p00/Materials/MI_european_beech_bark_8_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p00/Materials/MI_european_beech_leaf_8_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p01/Materials/MI_european_beech_bark_9_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p01/Materials/MI_european_beech_leaf_9_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p02/Materials/MI_european_beech_bark_10_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p02/Materials/MI_european_beech_leaf_10_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p03/Materials/MI_european_beech_bark_11_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p03/Materials/MI_european_beech_leaf_11_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p04/Materials/MI_european_beech_bark_12_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p04/Materials/MI_european_beech_leaf_12_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p00/Materials/MI_european_beech_bark_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p00/Materials/MI_european_beech_leaf_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p01/Materials/MI_european_beech_bark_4_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p01/Materials/MI_european_beech_leaf_4_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p02/Materials/MI_european_beech_bark_5_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p02/Materials/MI_european_beech_leaf_5_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p03/Materials/MI_european_beech_bark_6_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p03/Materials/MI_european_beech_leaf_6_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p04/Materials/MI_european_beech_bark_7_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p04/Materials/MI_european_beech_leaf_7_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p00/Materials/MI_european_beech_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p00/Materials/MI_european_beech_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p01/Materials/MI_european_beech_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p01/Materials/MI_european_beech_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p02/Materials/MI_european_beech_bark_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p02/Materials/MI_european_beech_leaf_2_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/european_beech/SK_EuropeanBeech_r07_h25m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/european_beech/SM_EuropeanBeech_r07_h25m_LeafOff"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.european_beech.r07_h30m]
@@ -1602,7 +1602,7 @@ twig_parts = ["SM_european_beech_compound_L_p00_ZUP", "SM_european_beech_compoun
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_beech/MI_european_beech_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_beech/MI_european_beech_bark_branch", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p00/Materials/MI_european_beech_bark_8_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p00/Materials/MI_european_beech_leaf_8_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p01/Materials/MI_european_beech_bark_9_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p01/Materials/MI_european_beech_leaf_9_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p02/Materials/MI_european_beech_bark_10_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p02/Materials/MI_european_beech_leaf_10_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p03/Materials/MI_european_beech_bark_11_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p03/Materials/MI_european_beech_leaf_11_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p04/Materials/MI_european_beech_bark_12_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p04/Materials/MI_european_beech_leaf_12_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p00/Materials/MI_european_beech_bark_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p00/Materials/MI_european_beech_leaf_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p01/Materials/MI_european_beech_bark_4_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p01/Materials/MI_european_beech_leaf_4_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p02/Materials/MI_european_beech_bark_5_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p02/Materials/MI_european_beech_leaf_5_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p03/Materials/MI_european_beech_bark_6_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p03/Materials/MI_european_beech_leaf_6_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p04/Materials/MI_european_beech_bark_7_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p04/Materials/MI_european_beech_leaf_7_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p00/Materials/MI_european_beech_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p00/Materials/MI_european_beech_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p01/Materials/MI_european_beech_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p01/Materials/MI_european_beech_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p02/Materials/MI_european_beech_bark_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p02/Materials/MI_european_beech_leaf_2_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/european_beech/SK_EuropeanBeech_r07_h30m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/european_beech/SM_EuropeanBeech_r07_h30m_LeafOff"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 target.dbh_m = { value = 0.393, p25 = 0.351, p75 = 0.44, inside = true, n = 222 }
 target.crown_base_m = { value = 17.0, p25 = 9.0, p75 = 14.0, inside = false, n = 222 }
@@ -1666,7 +1666,7 @@ twig_parts = ["SM_european_beech_compound_L_p00_ZUP", "SM_european_beech_compoun
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_beech/MI_european_beech_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_beech/MI_european_beech_bark_branch", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p00/Materials/MI_european_beech_bark_8_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p00/Materials/MI_european_beech_leaf_8_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p01/Materials/MI_european_beech_bark_9_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p01/Materials/MI_european_beech_leaf_9_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p02/Materials/MI_european_beech_bark_10_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p02/Materials/MI_european_beech_leaf_10_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p03/Materials/MI_european_beech_bark_11_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p03/Materials/MI_european_beech_leaf_11_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p04/Materials/MI_european_beech_bark_12_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p04/Materials/MI_european_beech_leaf_12_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p00/Materials/MI_european_beech_bark_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p00/Materials/MI_european_beech_leaf_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p01/Materials/MI_european_beech_bark_4_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p01/Materials/MI_european_beech_leaf_4_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p02/Materials/MI_european_beech_bark_5_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p02/Materials/MI_european_beech_leaf_5_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p03/Materials/MI_european_beech_bark_6_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p03/Materials/MI_european_beech_leaf_6_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p04/Materials/MI_european_beech_bark_7_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p04/Materials/MI_european_beech_leaf_7_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p00/Materials/MI_european_beech_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p00/Materials/MI_european_beech_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p01/Materials/MI_european_beech_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p01/Materials/MI_european_beech_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p02/Materials/MI_european_beech_bark_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p02/Materials/MI_european_beech_leaf_2_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/european_beech/SK_EuropeanBeech_r07_h35m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/european_beech/SM_EuropeanBeech_r07_h35m_LeafOff"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 target.dbh_m = { value = 0.511, p25 = 0.406, p75 = 0.54, inside = true, n = 4 }
 target.crown_base_m = { value = 23.0, p25 = 12.21, p75 = 20.73, inside = false, n = 4 }
@@ -1730,7 +1730,7 @@ twig_parts = ["SM_european_beech_compound_L_p00_ZUP", "SM_european_beech_compoun
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_beech/MI_european_beech_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_beech/MI_european_beech_bark_branch", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p00/Materials/MI_european_beech_bark_8_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p00/Materials/MI_european_beech_leaf_8_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p01/Materials/MI_european_beech_bark_9_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p01/Materials/MI_european_beech_leaf_9_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p02/Materials/MI_european_beech_bark_10_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p02/Materials/MI_european_beech_leaf_10_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p03/Materials/MI_european_beech_bark_11_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p03/Materials/MI_european_beech_leaf_11_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p04/Materials/MI_european_beech_bark_12_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p04/Materials/MI_european_beech_leaf_12_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p00/Materials/MI_european_beech_bark_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p00/Materials/MI_european_beech_leaf_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p01/Materials/MI_european_beech_bark_4_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p01/Materials/MI_european_beech_leaf_4_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p02/Materials/MI_european_beech_bark_5_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p02/Materials/MI_european_beech_leaf_5_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p03/Materials/MI_european_beech_bark_6_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p03/Materials/MI_european_beech_leaf_6_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p04/Materials/MI_european_beech_bark_7_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p04/Materials/MI_european_beech_leaf_7_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p00/Materials/MI_european_beech_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p00/Materials/MI_european_beech_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p01/Materials/MI_european_beech_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p01/Materials/MI_european_beech_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p02/Materials/MI_european_beech_bark_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p02/Materials/MI_european_beech_leaf_2_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/european_beech/SK_EuropeanBeech_r07_h40m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/european_beech/SM_EuropeanBeech_r07_h40m_LeafOff"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 target.dbh_m = { value = 0.605, p25 = 0.487, p75 = 0.647, inside = true, n = 0 }
 target.crown_base_m = { value = 26.5, p25 = 16.58, p75 = 28.16, inside = true, n = 0 }
@@ -1794,7 +1794,7 @@ twig_parts = ["SM_european_beech_compound_L_p00_ZUP", "SM_european_beech_compoun
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_beech/MI_european_beech_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_beech/MI_european_beech_bark_branch", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p02/Materials/MI_european_beech_bark_5_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p02/Materials/MI_european_beech_leaf_5_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p00/Materials/MI_european_beech_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p00/Materials/MI_european_beech_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p01/Materials/MI_european_beech_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p01/Materials/MI_european_beech_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p02/Materials/MI_european_beech_bark_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p02/Materials/MI_european_beech_leaf_2_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/european_beech/SK_EuropeanBeech_r10_h05m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/european_beech/SM_EuropeanBeech_r10_h05m_LeafOff"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 target.dbh_m = { value = 0.04, p25 = 0.029, p75 = 0.038, inside = false, n = 1 }
 target.crown_base_m = { value = 2.0, p25 = 0.141, p75 = 0.239, inside = false, n = 1 }
@@ -1858,7 +1858,7 @@ twig_parts = ["SM_european_beech_compound_L_p00_ZUP", "SM_european_beech_compoun
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_beech/MI_european_beech_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_beech/MI_european_beech_bark_branch", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p00/Materials/MI_european_beech_bark_8_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p00/Materials/MI_european_beech_leaf_8_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p02/Materials/MI_european_beech_bark_10_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p02/Materials/MI_european_beech_leaf_10_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p03/Materials/MI_european_beech_bark_11_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p03/Materials/MI_european_beech_leaf_11_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p04/Materials/MI_european_beech_bark_12_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p04/Materials/MI_european_beech_leaf_12_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p00/Materials/MI_european_beech_bark_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p00/Materials/MI_european_beech_leaf_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p01/Materials/MI_european_beech_bark_4_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p01/Materials/MI_european_beech_leaf_4_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p02/Materials/MI_european_beech_bark_5_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p02/Materials/MI_european_beech_leaf_5_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p03/Materials/MI_european_beech_bark_6_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p03/Materials/MI_european_beech_leaf_6_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p04/Materials/MI_european_beech_bark_7_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p04/Materials/MI_european_beech_leaf_7_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p00/Materials/MI_european_beech_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p00/Materials/MI_european_beech_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p01/Materials/MI_european_beech_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p01/Materials/MI_european_beech_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p02/Materials/MI_european_beech_bark_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p02/Materials/MI_european_beech_leaf_2_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/european_beech/SK_EuropeanBeech_r10_h10m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/european_beech/SM_EuropeanBeech_r10_h10m_LeafOff"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 target.dbh_m = { value = 0.101, p25 = 0.088, p75 = 0.107, inside = true, n = 19 }
 target.crown_base_m = { value = 2.0, p25 = 0.5, p75 = 1.5, inside = false, n = 19 }
@@ -1922,7 +1922,7 @@ twig_parts = ["SM_european_beech_compound_L_p00_ZUP", "SM_european_beech_compoun
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_beech/MI_european_beech_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_beech/MI_european_beech_bark_branch", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p00/Materials/MI_european_beech_bark_8_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p00/Materials/MI_european_beech_leaf_8_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p01/Materials/MI_european_beech_bark_9_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p01/Materials/MI_european_beech_leaf_9_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p02/Materials/MI_european_beech_bark_10_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p02/Materials/MI_european_beech_leaf_10_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p03/Materials/MI_european_beech_bark_11_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p03/Materials/MI_european_beech_leaf_11_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p04/Materials/MI_european_beech_bark_12_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p04/Materials/MI_european_beech_leaf_12_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p00/Materials/MI_european_beech_bark_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p00/Materials/MI_european_beech_leaf_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p01/Materials/MI_european_beech_bark_4_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p01/Materials/MI_european_beech_leaf_4_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p02/Materials/MI_european_beech_bark_5_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p02/Materials/MI_european_beech_leaf_5_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p03/Materials/MI_european_beech_bark_6_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p03/Materials/MI_european_beech_leaf_6_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p04/Materials/MI_european_beech_bark_7_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p04/Materials/MI_european_beech_leaf_7_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p00/Materials/MI_european_beech_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p00/Materials/MI_european_beech_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p01/Materials/MI_european_beech_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p01/Materials/MI_european_beech_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p02/Materials/MI_european_beech_bark_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p02/Materials/MI_european_beech_leaf_2_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/european_beech/SK_EuropeanBeech_r10_h15m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/european_beech/SM_EuropeanBeech_r10_h15m_LeafOff"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 target.dbh_m = { value = 0.133, p25 = 0.112, p75 = 0.144, inside = true, n = 28 }
 target.crown_base_m = { value = 3.0, p25 = 0.875, p75 = 2.0, inside = false, n = 28 }
@@ -1983,7 +1983,7 @@ twig_parts = ["SM_european_beech_compound_L_p00_ZUP", "SM_european_beech_compoun
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_beech/MI_european_beech_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_beech/MI_european_beech_bark_branch", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p00/Materials/MI_european_beech_bark_8_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p00/Materials/MI_european_beech_leaf_8_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p01/Materials/MI_european_beech_bark_9_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p01/Materials/MI_european_beech_leaf_9_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p02/Materials/MI_european_beech_bark_10_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p02/Materials/MI_european_beech_leaf_10_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p03/Materials/MI_european_beech_bark_11_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p03/Materials/MI_european_beech_leaf_11_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p04/Materials/MI_european_beech_bark_12_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p04/Materials/MI_european_beech_leaf_12_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p00/Materials/MI_european_beech_bark_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p00/Materials/MI_european_beech_leaf_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p01/Materials/MI_european_beech_bark_4_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p01/Materials/MI_european_beech_leaf_4_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p02/Materials/MI_european_beech_bark_5_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p02/Materials/MI_european_beech_leaf_5_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p03/Materials/MI_european_beech_bark_6_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p03/Materials/MI_european_beech_leaf_6_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p04/Materials/MI_european_beech_bark_7_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p04/Materials/MI_european_beech_leaf_7_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p00/Materials/MI_european_beech_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p00/Materials/MI_european_beech_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p01/Materials/MI_european_beech_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p01/Materials/MI_european_beech_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p02/Materials/MI_european_beech_bark_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p02/Materials/MI_european_beech_leaf_2_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/european_beech/SK_EuropeanBeech_r10_h20m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/european_beech/SM_EuropeanBeech_r10_h20m_LeafOff"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.european_beech.r10_h25m]
@@ -2041,7 +2041,7 @@ twig_parts = ["SM_european_beech_compound_L_p00_ZUP", "SM_european_beech_compoun
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_beech/MI_european_beech_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_beech/MI_european_beech_bark_branch", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p00/Materials/MI_european_beech_bark_8_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p00/Materials/MI_european_beech_leaf_8_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p01/Materials/MI_european_beech_bark_9_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p01/Materials/MI_european_beech_leaf_9_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p02/Materials/MI_european_beech_bark_10_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p02/Materials/MI_european_beech_leaf_10_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p03/Materials/MI_european_beech_bark_11_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p03/Materials/MI_european_beech_leaf_11_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p04/Materials/MI_european_beech_bark_12_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p04/Materials/MI_european_beech_leaf_12_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p00/Materials/MI_european_beech_bark_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p00/Materials/MI_european_beech_leaf_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p01/Materials/MI_european_beech_bark_4_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p01/Materials/MI_european_beech_leaf_4_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p02/Materials/MI_european_beech_bark_5_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p02/Materials/MI_european_beech_leaf_5_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p03/Materials/MI_european_beech_bark_6_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p03/Materials/MI_european_beech_leaf_6_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p04/Materials/MI_european_beech_bark_7_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p04/Materials/MI_european_beech_leaf_7_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p00/Materials/MI_european_beech_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p00/Materials/MI_european_beech_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p01/Materials/MI_european_beech_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p01/Materials/MI_european_beech_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p02/Materials/MI_european_beech_bark_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p02/Materials/MI_european_beech_leaf_2_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/european_beech/SK_EuropeanBeech_r10_h25m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/european_beech/SM_EuropeanBeech_r10_h25m_LeafOff"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.european_beech.r10_h30m]
@@ -2099,7 +2099,7 @@ twig_parts = ["SM_european_beech_compound_L_p00_ZUP", "SM_european_beech_compoun
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_beech/MI_european_beech_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_beech/MI_european_beech_bark_branch", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p00/Materials/MI_european_beech_bark_8_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p00/Materials/MI_european_beech_leaf_8_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p01/Materials/MI_european_beech_bark_9_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p01/Materials/MI_european_beech_leaf_9_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p02/Materials/MI_european_beech_bark_10_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p02/Materials/MI_european_beech_leaf_10_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p03/Materials/MI_european_beech_bark_11_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p03/Materials/MI_european_beech_leaf_11_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p04/Materials/MI_european_beech_bark_12_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p04/Materials/MI_european_beech_leaf_12_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p00/Materials/MI_european_beech_bark_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p00/Materials/MI_european_beech_leaf_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p01/Materials/MI_european_beech_bark_4_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p01/Materials/MI_european_beech_leaf_4_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p02/Materials/MI_european_beech_bark_5_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p02/Materials/MI_european_beech_leaf_5_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p03/Materials/MI_european_beech_bark_6_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p03/Materials/MI_european_beech_leaf_6_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p04/Materials/MI_european_beech_bark_7_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p04/Materials/MI_european_beech_leaf_7_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p00/Materials/MI_european_beech_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p00/Materials/MI_european_beech_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p01/Materials/MI_european_beech_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p01/Materials/MI_european_beech_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p02/Materials/MI_european_beech_bark_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p02/Materials/MI_european_beech_leaf_2_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/european_beech/SK_EuropeanBeech_r10_h30m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/european_beech/SM_EuropeanBeech_r10_h30m_LeafOff"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.european_beech.r10_h35m]
@@ -2157,7 +2157,7 @@ twig_parts = ["SM_european_beech_compound_L_p00_ZUP", "SM_european_beech_compoun
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_beech/MI_european_beech_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_beech/MI_european_beech_bark_branch", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p00/Materials/MI_european_beech_bark_8_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p00/Materials/MI_european_beech_leaf_8_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p01/Materials/MI_european_beech_bark_9_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p01/Materials/MI_european_beech_leaf_9_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p02/Materials/MI_european_beech_bark_10_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p02/Materials/MI_european_beech_leaf_10_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p03/Materials/MI_european_beech_bark_11_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p03/Materials/MI_european_beech_leaf_11_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p04/Materials/MI_european_beech_bark_12_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p04/Materials/MI_european_beech_leaf_12_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p00/Materials/MI_european_beech_bark_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p00/Materials/MI_european_beech_leaf_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p01/Materials/MI_european_beech_bark_4_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p01/Materials/MI_european_beech_leaf_4_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p02/Materials/MI_european_beech_bark_5_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p02/Materials/MI_european_beech_leaf_5_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p03/Materials/MI_european_beech_bark_6_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p03/Materials/MI_european_beech_leaf_6_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p04/Materials/MI_european_beech_bark_7_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p04/Materials/MI_european_beech_leaf_7_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p00/Materials/MI_european_beech_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p00/Materials/MI_european_beech_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p01/Materials/MI_european_beech_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p01/Materials/MI_european_beech_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p02/Materials/MI_european_beech_bark_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p02/Materials/MI_european_beech_leaf_2_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/european_beech/SK_EuropeanBeech_r10_h35m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/european_beech/SM_EuropeanBeech_r10_h35m_LeafOff"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.european_beech.r10_h40m]
@@ -2215,7 +2215,7 @@ twig_parts = ["SM_european_beech_compound_L_p00_ZUP", "SM_european_beech_compoun
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_beech/MI_european_beech_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_beech/MI_european_beech_bark_branch", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p00/Materials/MI_european_beech_bark_8_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p00/Materials/MI_european_beech_leaf_8_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p01/Materials/MI_european_beech_bark_9_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p01/Materials/MI_european_beech_leaf_9_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p02/Materials/MI_european_beech_bark_10_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p02/Materials/MI_european_beech_leaf_10_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p03/Materials/MI_european_beech_bark_11_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p03/Materials/MI_european_beech_leaf_11_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p04/Materials/MI_european_beech_bark_12_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_L_p04/Materials/MI_european_beech_leaf_12_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p00/Materials/MI_european_beech_bark_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p00/Materials/MI_european_beech_leaf_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p01/Materials/MI_european_beech_bark_4_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p01/Materials/MI_european_beech_leaf_4_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p02/Materials/MI_european_beech_bark_5_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p02/Materials/MI_european_beech_leaf_5_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p03/Materials/MI_european_beech_bark_6_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p03/Materials/MI_european_beech_leaf_6_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p04/Materials/MI_european_beech_bark_7_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_M_p04/Materials/MI_european_beech_leaf_7_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p00/Materials/MI_european_beech_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p00/Materials/MI_european_beech_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p01/Materials/MI_european_beech_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p01/Materials/MI_european_beech_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p02/Materials/MI_european_beech_bark_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_beech/european_beech_compound_S_p02/Materials/MI_european_beech_leaf_2_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/european_beech/SK_EuropeanBeech_r10_h40m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/european_beech/SM_EuropeanBeech_r10_h40m_LeafOff"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.european_oak.r07_h05m]
@@ -2269,7 +2269,7 @@ graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/european_oak/PVG_Europea
 twig_parts = ["SM_european_oak_foliage_apical_ZUP", "SM_european_oak_foliage_lateral_ZUP"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_oak/MI_european_oak_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_leaf_1_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/european_oak/SK_EuropeanOak_r07_h05m"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.european_oak.r07_h10m]
@@ -2323,7 +2323,7 @@ graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/european_oak/PVG_Europea
 twig_parts = ["SM_european_oak_foliage_apical_ZUP", "SM_european_oak_foliage_lateral_ZUP"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_oak/MI_european_oak_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_leaf_1_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/european_oak/SK_EuropeanOak_r07_h10m"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.european_oak.r07_h15m]
@@ -2377,7 +2377,7 @@ graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/european_oak/PVG_Europea
 twig_parts = ["SM_european_oak_foliage_apical_ZUP", "SM_european_oak_foliage_lateral_ZUP"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_oak/MI_european_oak_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_leaf_1_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/european_oak/SK_EuropeanOak_r07_h15m"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.european_oak.r07_h20m]
@@ -2431,7 +2431,7 @@ graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/european_oak/PVG_Europea
 twig_parts = ["SM_european_oak_foliage_apical_ZUP", "SM_european_oak_foliage_lateral_ZUP"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_oak/MI_european_oak_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_leaf_1_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/european_oak/SK_EuropeanOak_r07_h20m"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.european_oak.r07_h25m]
@@ -2485,7 +2485,7 @@ graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/european_oak/PVG_Europea
 twig_parts = ["SM_european_oak_foliage_apical_ZUP", "SM_european_oak_foliage_lateral_ZUP"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_oak/MI_european_oak_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_leaf_1_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/european_oak/SK_EuropeanOak_r07_h25m"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.european_oak.r07_h30m]
@@ -2539,7 +2539,7 @@ graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/european_oak/PVG_Europea
 twig_parts = ["SM_european_oak_foliage_apical_ZUP", "SM_european_oak_foliage_lateral_ZUP"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_oak/MI_european_oak_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_leaf_1_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/european_oak/SK_EuropeanOak_r07_h30m"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.european_oak.r07_h35m]
@@ -2593,7 +2593,7 @@ graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/european_oak/PVG_Europea
 twig_parts = ["SM_european_oak_foliage_apical_ZUP", "SM_european_oak_foliage_lateral_ZUP"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_oak/MI_european_oak_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_leaf_1_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/european_oak/SK_EuropeanOak_r07_h35m"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.european_oak.r10_h05m]
@@ -2647,7 +2647,7 @@ graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/european_oak/PVG_Europea
 twig_parts = ["SM_european_oak_foliage_apical_ZUP", "SM_european_oak_foliage_lateral_ZUP"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_oak/MI_european_oak_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_leaf_1_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/european_oak/SK_EuropeanOak_r10_h05m"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.european_oak.r10_h10m]
@@ -2701,7 +2701,7 @@ graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/european_oak/PVG_Europea
 twig_parts = ["SM_european_oak_foliage_apical_ZUP", "SM_european_oak_foliage_lateral_ZUP"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_oak/MI_european_oak_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_leaf_1_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/european_oak/SK_EuropeanOak_r10_h10m"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.european_oak.r10_h15m]
@@ -2755,7 +2755,7 @@ graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/european_oak/PVG_Europea
 twig_parts = ["SM_european_oak_foliage_apical_ZUP", "SM_european_oak_foliage_lateral_ZUP"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_oak/MI_european_oak_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_leaf_1_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/european_oak/SK_EuropeanOak_r10_h15m"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.european_oak.r10_h20m]
@@ -2809,7 +2809,7 @@ graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/european_oak/PVG_Europea
 twig_parts = ["SM_european_oak_foliage_apical_ZUP", "SM_european_oak_foliage_lateral_ZUP"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_oak/MI_european_oak_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_leaf_1_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/european_oak/SK_EuropeanOak_r10_h20m"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.european_oak.r10_h25m]
@@ -2863,7 +2863,7 @@ graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/european_oak/PVG_Europea
 twig_parts = ["SM_european_oak_foliage_apical_ZUP", "SM_european_oak_foliage_lateral_ZUP"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_oak/MI_european_oak_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_leaf_1_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/european_oak/SK_EuropeanOak_r10_h25m"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.european_oak.r10_h30m]
@@ -2917,7 +2917,7 @@ graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/european_oak/PVG_Europea
 twig_parts = ["SM_european_oak_foliage_apical_ZUP", "SM_european_oak_foliage_lateral_ZUP"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_oak/MI_european_oak_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_leaf_1_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/european_oak/SK_EuropeanOak_r10_h30m"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.european_oak.r10_h35m]
@@ -2971,7 +2971,7 @@ graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/european_oak/PVG_Europea
 twig_parts = ["SM_european_oak_foliage_apical_ZUP", "SM_european_oak_foliage_lateral_ZUP"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_oak/MI_european_oak_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_leaf_1_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/european_oak/SK_EuropeanOak_r10_h35m"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.norway_spruce.r07_h05m]
@@ -3688,7 +3688,7 @@ materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_Silv
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/silver_birch/SK_SilverBirch_r07_h05m"
 leaf_area_m2 = 0.0
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/silver_birch/SM_SilverBirch_r07_h05m_LeafOff"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.silver_birch.r07_h10m]
@@ -3744,7 +3744,7 @@ twig_parts = ["SM_Branch_Silver_Birch_01_s20", "SM_Branch_Silver_Birch_02_s20", 
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_SilverBirch_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_silver_birch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/e156/MI_so_MI_Silver_Birch_01_Foliage_opaque_ad9fe4"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/silver_birch/SK_SilverBirch_r07_h10m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/silver_birch/SM_SilverBirch_r07_h10m_LeafOff"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.silver_birch.r07_h15m]
@@ -3794,7 +3794,7 @@ materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_Silv
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/silver_birch/SK_SilverBirch_r07_h15m"
 leaf_area_m2 = 0.0
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/silver_birch/SM_SilverBirch_r07_h15m_LeafOff"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.silver_birch.r07_h20m]
@@ -3844,7 +3844,7 @@ materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_Silv
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/silver_birch/SK_SilverBirch_r07_h20m"
 leaf_area_m2 = 0.0
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/silver_birch/SM_SilverBirch_r07_h20m_LeafOff"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.silver_birch.r07_h25m]
@@ -3894,7 +3894,7 @@ materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_Silv
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/silver_birch/SK_SilverBirch_r07_h25m"
 leaf_area_m2 = 0.0
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/silver_birch/SM_SilverBirch_r07_h25m_LeafOff"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.silver_birch.r10_h05m]
@@ -3950,7 +3950,7 @@ twig_parts = ["SM_Branch_Silver_Birch_01_s20", "SM_Branch_Silver_Birch_02_s20", 
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_SilverBirch_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_silver_birch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/e156/MI_so_MI_Silver_Birch_01_Foliage_opaque_ad9fe4"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/silver_birch/SK_SilverBirch_r10_h05m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/silver_birch/SM_SilverBirch_r10_h05m_LeafOff"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.silver_birch.r10_h10m]
@@ -4000,7 +4000,7 @@ materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_Silv
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/silver_birch/SK_SilverBirch_r10_h10m"
 leaf_area_m2 = 0.0
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/silver_birch/SM_SilverBirch_r10_h10m_LeafOff"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.silver_birch.r10_h15m]
@@ -4050,7 +4050,7 @@ materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_Silv
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/silver_birch/SK_SilverBirch_r10_h15m"
 leaf_area_m2 = 0.0
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/silver_birch/SM_SilverBirch_r10_h15m_LeafOff"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.silver_birch.r10_h20m]
@@ -4100,7 +4100,7 @@ materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_Silv
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/silver_birch/SK_SilverBirch_r10_h20m"
 leaf_area_m2 = 0.0
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/silver_birch/SM_SilverBirch_r10_h20m_LeafOff"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.silver_birch.r10_h25m]
@@ -4150,7 +4150,7 @@ materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_Silv
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/silver_birch/SK_SilverBirch_r10_h25m"
 leaf_area_m2 = 0.0
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/silver_birch/SM_SilverBirch_r10_h25m_LeafOff"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.silver_fir.r07_h05m]
@@ -4492,7 +4492,7 @@ graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/small_leaved_linden/PVG_
 twig_parts = ["SM_small_leaved_linden_foliage_apical_ZUP", "SM_small_leaved_linden_foliage_lateral_ZUP", "SM_small_leaved_linden_foliage_lateral_a_ZUP", "SM_small_leaved_linden_foliage_lateral_b_ZUP", "SM_small_leaved_linden_foliage_upward_ZUP"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/small_leaved_linden/MI_small_leaved_linden_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_apical/Materials/MI_small_leaved_linden_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_apical/Materials/MI_small_leaved_linden_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral/Materials/MI_small_leaved_linden_bark_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral/Materials/MI_small_leaved_linden_leaf_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral_a/Materials/MI_small_leaved_linden_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral_a/Materials/MI_small_leaved_linden_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral_b/Materials/MI_small_leaved_linden_bark_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral_b/Materials/MI_small_leaved_linden_leaf_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_upward/Materials/MI_small_leaved_linden_bark_4_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_upward/Materials/MI_small_leaved_linden_leaf_4_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/small_leaved_linden/SK_SmallLeavedLinden_r07_h05m"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.small_leaved_linden.r07_h10m]
@@ -4546,7 +4546,7 @@ graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/small_leaved_linden/PVG_
 twig_parts = ["SM_small_leaved_linden_foliage_apical_ZUP", "SM_small_leaved_linden_foliage_lateral_ZUP", "SM_small_leaved_linden_foliage_lateral_a_ZUP", "SM_small_leaved_linden_foliage_lateral_b_ZUP", "SM_small_leaved_linden_foliage_upward_ZUP"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/small_leaved_linden/MI_small_leaved_linden_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_apical/Materials/MI_small_leaved_linden_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_apical/Materials/MI_small_leaved_linden_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral/Materials/MI_small_leaved_linden_bark_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral/Materials/MI_small_leaved_linden_leaf_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral_a/Materials/MI_small_leaved_linden_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral_a/Materials/MI_small_leaved_linden_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral_b/Materials/MI_small_leaved_linden_bark_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral_b/Materials/MI_small_leaved_linden_leaf_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_upward/Materials/MI_small_leaved_linden_bark_4_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_upward/Materials/MI_small_leaved_linden_leaf_4_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/small_leaved_linden/SK_SmallLeavedLinden_r07_h10m"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.small_leaved_linden.r07_h15m]
@@ -4600,7 +4600,7 @@ graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/small_leaved_linden/PVG_
 twig_parts = ["SM_small_leaved_linden_foliage_apical_ZUP", "SM_small_leaved_linden_foliage_lateral_ZUP", "SM_small_leaved_linden_foliage_lateral_a_ZUP", "SM_small_leaved_linden_foliage_lateral_b_ZUP", "SM_small_leaved_linden_foliage_upward_ZUP"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/small_leaved_linden/MI_small_leaved_linden_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_apical/Materials/MI_small_leaved_linden_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_apical/Materials/MI_small_leaved_linden_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral/Materials/MI_small_leaved_linden_bark_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral/Materials/MI_small_leaved_linden_leaf_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral_a/Materials/MI_small_leaved_linden_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral_a/Materials/MI_small_leaved_linden_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral_b/Materials/MI_small_leaved_linden_bark_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral_b/Materials/MI_small_leaved_linden_leaf_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_upward/Materials/MI_small_leaved_linden_bark_4_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_upward/Materials/MI_small_leaved_linden_leaf_4_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/small_leaved_linden/SK_SmallLeavedLinden_r07_h15m"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.small_leaved_linden.r07_h20m]
@@ -4654,7 +4654,7 @@ graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/small_leaved_linden/PVG_
 twig_parts = ["SM_small_leaved_linden_foliage_apical_ZUP", "SM_small_leaved_linden_foliage_lateral_ZUP", "SM_small_leaved_linden_foliage_lateral_a_ZUP", "SM_small_leaved_linden_foliage_lateral_b_ZUP", "SM_small_leaved_linden_foliage_upward_ZUP"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/small_leaved_linden/MI_small_leaved_linden_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_apical/Materials/MI_small_leaved_linden_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_apical/Materials/MI_small_leaved_linden_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral/Materials/MI_small_leaved_linden_bark_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral/Materials/MI_small_leaved_linden_leaf_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral_a/Materials/MI_small_leaved_linden_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral_a/Materials/MI_small_leaved_linden_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral_b/Materials/MI_small_leaved_linden_bark_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral_b/Materials/MI_small_leaved_linden_leaf_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_upward/Materials/MI_small_leaved_linden_bark_4_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_upward/Materials/MI_small_leaved_linden_leaf_4_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/small_leaved_linden/SK_SmallLeavedLinden_r07_h20m"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.small_leaved_linden.r07_h25m]
@@ -4708,7 +4708,7 @@ graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/small_leaved_linden/PVG_
 twig_parts = ["SM_small_leaved_linden_foliage_apical_ZUP", "SM_small_leaved_linden_foliage_lateral_ZUP", "SM_small_leaved_linden_foliage_lateral_a_ZUP", "SM_small_leaved_linden_foliage_lateral_b_ZUP", "SM_small_leaved_linden_foliage_upward_ZUP"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/small_leaved_linden/MI_small_leaved_linden_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_apical/Materials/MI_small_leaved_linden_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_apical/Materials/MI_small_leaved_linden_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral/Materials/MI_small_leaved_linden_bark_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral/Materials/MI_small_leaved_linden_leaf_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral_a/Materials/MI_small_leaved_linden_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral_a/Materials/MI_small_leaved_linden_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral_b/Materials/MI_small_leaved_linden_bark_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral_b/Materials/MI_small_leaved_linden_leaf_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_upward/Materials/MI_small_leaved_linden_bark_4_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_upward/Materials/MI_small_leaved_linden_leaf_4_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/small_leaved_linden/SK_SmallLeavedLinden_r07_h25m"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.small_leaved_linden.r07_h30m]
@@ -4762,7 +4762,7 @@ graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/small_leaved_linden/PVG_
 twig_parts = ["SM_small_leaved_linden_foliage_apical_ZUP", "SM_small_leaved_linden_foliage_lateral_ZUP", "SM_small_leaved_linden_foliage_lateral_a_ZUP", "SM_small_leaved_linden_foliage_lateral_b_ZUP", "SM_small_leaved_linden_foliage_upward_ZUP"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/small_leaved_linden/MI_small_leaved_linden_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_apical/Materials/MI_small_leaved_linden_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_apical/Materials/MI_small_leaved_linden_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral/Materials/MI_small_leaved_linden_bark_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral/Materials/MI_small_leaved_linden_leaf_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral_a/Materials/MI_small_leaved_linden_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral_a/Materials/MI_small_leaved_linden_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral_b/Materials/MI_small_leaved_linden_bark_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral_b/Materials/MI_small_leaved_linden_leaf_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_upward/Materials/MI_small_leaved_linden_bark_4_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_upward/Materials/MI_small_leaved_linden_leaf_4_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/small_leaved_linden/SK_SmallLeavedLinden_r07_h30m"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.small_leaved_linden.r10_h05m]
@@ -4816,7 +4816,7 @@ graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/small_leaved_linden/PVG_
 twig_parts = ["SM_small_leaved_linden_foliage_apical_ZUP", "SM_small_leaved_linden_foliage_lateral_ZUP", "SM_small_leaved_linden_foliage_lateral_a_ZUP", "SM_small_leaved_linden_foliage_lateral_b_ZUP", "SM_small_leaved_linden_foliage_upward_ZUP"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/small_leaved_linden/MI_small_leaved_linden_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_apical/Materials/MI_small_leaved_linden_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_apical/Materials/MI_small_leaved_linden_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral/Materials/MI_small_leaved_linden_bark_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral/Materials/MI_small_leaved_linden_leaf_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral_a/Materials/MI_small_leaved_linden_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral_a/Materials/MI_small_leaved_linden_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral_b/Materials/MI_small_leaved_linden_bark_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral_b/Materials/MI_small_leaved_linden_leaf_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_upward/Materials/MI_small_leaved_linden_bark_4_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_upward/Materials/MI_small_leaved_linden_leaf_4_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/small_leaved_linden/SK_SmallLeavedLinden_r10_h05m"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.small_leaved_linden.r10_h10m]
@@ -4870,7 +4870,7 @@ graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/small_leaved_linden/PVG_
 twig_parts = ["SM_small_leaved_linden_foliage_apical_ZUP", "SM_small_leaved_linden_foliage_lateral_ZUP", "SM_small_leaved_linden_foliage_lateral_a_ZUP", "SM_small_leaved_linden_foliage_lateral_b_ZUP", "SM_small_leaved_linden_foliage_upward_ZUP"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/small_leaved_linden/MI_small_leaved_linden_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_apical/Materials/MI_small_leaved_linden_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_apical/Materials/MI_small_leaved_linden_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral/Materials/MI_small_leaved_linden_bark_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral/Materials/MI_small_leaved_linden_leaf_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral_a/Materials/MI_small_leaved_linden_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral_a/Materials/MI_small_leaved_linden_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral_b/Materials/MI_small_leaved_linden_bark_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral_b/Materials/MI_small_leaved_linden_leaf_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_upward/Materials/MI_small_leaved_linden_bark_4_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_upward/Materials/MI_small_leaved_linden_leaf_4_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/small_leaved_linden/SK_SmallLeavedLinden_r10_h10m"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.small_leaved_linden.r10_h15m]
@@ -4924,7 +4924,7 @@ graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/small_leaved_linden/PVG_
 twig_parts = ["SM_small_leaved_linden_foliage_apical_ZUP", "SM_small_leaved_linden_foliage_lateral_ZUP", "SM_small_leaved_linden_foliage_lateral_a_ZUP", "SM_small_leaved_linden_foliage_lateral_b_ZUP", "SM_small_leaved_linden_foliage_upward_ZUP"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/small_leaved_linden/MI_small_leaved_linden_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_apical/Materials/MI_small_leaved_linden_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_apical/Materials/MI_small_leaved_linden_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral/Materials/MI_small_leaved_linden_bark_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral/Materials/MI_small_leaved_linden_leaf_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral_a/Materials/MI_small_leaved_linden_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral_a/Materials/MI_small_leaved_linden_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral_b/Materials/MI_small_leaved_linden_bark_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral_b/Materials/MI_small_leaved_linden_leaf_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_upward/Materials/MI_small_leaved_linden_bark_4_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_upward/Materials/MI_small_leaved_linden_leaf_4_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/small_leaved_linden/SK_SmallLeavedLinden_r10_h15m"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.small_leaved_linden.r10_h20m]
@@ -4978,7 +4978,7 @@ graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/small_leaved_linden/PVG_
 twig_parts = ["SM_small_leaved_linden_foliage_apical_ZUP", "SM_small_leaved_linden_foliage_lateral_ZUP", "SM_small_leaved_linden_foliage_lateral_a_ZUP", "SM_small_leaved_linden_foliage_lateral_b_ZUP", "SM_small_leaved_linden_foliage_upward_ZUP"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/small_leaved_linden/MI_small_leaved_linden_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_apical/Materials/MI_small_leaved_linden_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_apical/Materials/MI_small_leaved_linden_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral/Materials/MI_small_leaved_linden_bark_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral/Materials/MI_small_leaved_linden_leaf_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral_a/Materials/MI_small_leaved_linden_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral_a/Materials/MI_small_leaved_linden_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral_b/Materials/MI_small_leaved_linden_bark_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral_b/Materials/MI_small_leaved_linden_leaf_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_upward/Materials/MI_small_leaved_linden_bark_4_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_upward/Materials/MI_small_leaved_linden_leaf_4_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/small_leaved_linden/SK_SmallLeavedLinden_r10_h20m"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.small_leaved_linden.r10_h25m]
@@ -5032,7 +5032,7 @@ graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/small_leaved_linden/PVG_
 twig_parts = ["SM_small_leaved_linden_foliage_apical_ZUP", "SM_small_leaved_linden_foliage_lateral_ZUP", "SM_small_leaved_linden_foliage_lateral_a_ZUP", "SM_small_leaved_linden_foliage_lateral_b_ZUP", "SM_small_leaved_linden_foliage_upward_ZUP"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/small_leaved_linden/MI_small_leaved_linden_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_apical/Materials/MI_small_leaved_linden_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_apical/Materials/MI_small_leaved_linden_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral/Materials/MI_small_leaved_linden_bark_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral/Materials/MI_small_leaved_linden_leaf_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral_a/Materials/MI_small_leaved_linden_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral_a/Materials/MI_small_leaved_linden_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral_b/Materials/MI_small_leaved_linden_bark_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral_b/Materials/MI_small_leaved_linden_leaf_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_upward/Materials/MI_small_leaved_linden_bark_4_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_upward/Materials/MI_small_leaved_linden_leaf_4_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/small_leaved_linden/SK_SmallLeavedLinden_r10_h25m"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.small_leaved_linden.r10_h30m]
@@ -5086,7 +5086,7 @@ graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/small_leaved_linden/PVG_
 twig_parts = ["SM_small_leaved_linden_foliage_apical_ZUP", "SM_small_leaved_linden_foliage_lateral_ZUP", "SM_small_leaved_linden_foliage_lateral_a_ZUP", "SM_small_leaved_linden_foliage_lateral_b_ZUP", "SM_small_leaved_linden_foliage_upward_ZUP"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/small_leaved_linden/MI_small_leaved_linden_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_apical/Materials/MI_small_leaved_linden_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_apical/Materials/MI_small_leaved_linden_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral/Materials/MI_small_leaved_linden_bark_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral/Materials/MI_small_leaved_linden_leaf_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral_a/Materials/MI_small_leaved_linden_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral_a/Materials/MI_small_leaved_linden_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral_b/Materials/MI_small_leaved_linden_bark_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_lateral_b/Materials/MI_small_leaved_linden_leaf_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_upward/Materials/MI_small_leaved_linden_bark_4_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/small_leaved_linden/small_leaved_linden_foliage_upward/Materials/MI_small_leaved_linden_leaf_4_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/small_leaved_linden/SK_SmallLeavedLinden_r10_h30m"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.sycamore_maple.r07_h05m]
@@ -5138,7 +5138,7 @@ plan = "unreal_scripts"
 bones = 366
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/sycamore_maple/SK_SycamoreMaple_r07_h05m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/sycamore_maple/SM_SycamoreMaple_r07_h05m_LeafOff"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.sycamore_maple.r07_h10m]
@@ -5190,7 +5190,7 @@ plan = "unreal_scripts"
 bones = 596
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/sycamore_maple/SK_SycamoreMaple_r07_h10m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/sycamore_maple/SM_SycamoreMaple_r07_h10m_LeafOff"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.sycamore_maple.r07_h15m]
@@ -5242,7 +5242,7 @@ plan = "unreal_scripts"
 bones = 828
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/sycamore_maple/SK_SycamoreMaple_r07_h15m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/sycamore_maple/SM_SycamoreMaple_r07_h15m_LeafOff"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.sycamore_maple.r07_h20m]
@@ -5294,7 +5294,7 @@ plan = "unreal_scripts"
 bones = 935
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/sycamore_maple/SK_SycamoreMaple_r07_h20m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/sycamore_maple/SM_SycamoreMaple_r07_h20m_LeafOff"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.sycamore_maple.r07_h25m]
@@ -5346,7 +5346,7 @@ plan = "unreal_scripts"
 bones = 1176
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/sycamore_maple/SK_SycamoreMaple_r07_h25m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/sycamore_maple/SM_SycamoreMaple_r07_h25m_LeafOff"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.sycamore_maple.r07_h30m]
@@ -5423,7 +5423,7 @@ plan = "unreal_scripts"
 bones = 404
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/sycamore_maple/SK_SycamoreMaple_r10_h05m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/sycamore_maple/SM_SycamoreMaple_r10_h05m_LeafOff"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.sycamore_maple.r10_h10m]
@@ -5475,7 +5475,7 @@ plan = "unreal_scripts"
 bones = 749
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/sycamore_maple/SK_SycamoreMaple_r10_h10m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/sycamore_maple/SM_SycamoreMaple_r10_h10m_LeafOff"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.sycamore_maple.r10_h15m]
@@ -5527,7 +5527,7 @@ plan = "unreal_scripts"
 bones = 1430
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/sycamore_maple/SK_SycamoreMaple_r10_h15m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/sycamore_maple/SM_SycamoreMaple_r10_h15m_LeafOff"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.sycamore_maple.r10_h20m]
@@ -5579,7 +5579,7 @@ plan = "unreal_scripts"
 bones = 2077
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/sycamore_maple/SK_SycamoreMaple_r10_h20m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/sycamore_maple/SM_SycamoreMaple_r10_h20m_LeafOff"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.sycamore_maple.r10_h25m]
@@ -5631,7 +5631,7 @@ plan = "unreal_scripts"
 bones = 2630
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/sycamore_maple/SK_SycamoreMaple_r10_h25m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/sycamore_maple/SM_SycamoreMaple_r10_h25m_LeafOff"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.sycamore_maple.r10_h30m]
@@ -5683,7 +5683,7 @@ plan = "unreal_scripts"
 bones = 3157
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/sycamore_maple/SK_SycamoreMaple_r10_h30m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/sycamore_maple/SM_SycamoreMaple_r10_h30m_LeafOff"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.wild_cherry.r07_h05m]
@@ -5739,7 +5739,7 @@ twig_parts = ["SM_Branch_Yoshino_Cherry_01_s20", "SM_Branch_Yoshino_Cherry_02_s2
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_WildCherry_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_wild_cherry_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/e162/MI_Yoshino_Cherry_01_Foliage_green"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/wild_cherry/SK_WildCherry_r07_h05m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/wild_cherry/SM_WildCherry_r07_h05m_LeafOff"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.wild_cherry.r07_h10m]
@@ -5795,7 +5795,7 @@ twig_parts = ["SM_Branch_Yoshino_Cherry_01_s20", "SM_Branch_Yoshino_Cherry_02_s2
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_WildCherry_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_wild_cherry_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/e162/MI_Yoshino_Cherry_01_Foliage_green"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/wild_cherry/SK_WildCherry_r07_h10m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/wild_cherry/SM_WildCherry_r07_h10m_LeafOff"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.wild_cherry.r07_h15m]
@@ -5845,7 +5845,7 @@ materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_WildC
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/wild_cherry/SK_WildCherry_r07_h15m"
 leaf_area_m2 = 0.0
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/wild_cherry/SM_WildCherry_r07_h15m_LeafOff"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.wild_cherry.r07_h20m]
@@ -5895,7 +5895,7 @@ materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_WildC
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/wild_cherry/SK_WildCherry_r07_h20m"
 leaf_area_m2 = 0.0
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/wild_cherry/SM_WildCherry_r07_h20m_LeafOff"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.wild_cherry.r07_h25m]
@@ -5945,7 +5945,7 @@ materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_WildC
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/wild_cherry/SK_WildCherry_r07_h25m"
 leaf_area_m2 = 0.0
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/wild_cherry/SM_WildCherry_r07_h25m_LeafOff"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.wild_cherry.r10_h05m]
@@ -6001,7 +6001,7 @@ twig_parts = ["SM_Branch_Yoshino_Cherry_01_s20", "SM_Branch_Yoshino_Cherry_02_s2
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_WildCherry_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_wild_cherry_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/e162/MI_Yoshino_Cherry_01_Foliage_green"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/wild_cherry/SK_WildCherry_r10_h05m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/wild_cherry/SM_WildCherry_r10_h05m_LeafOff"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.wild_cherry.r10_h10m]
@@ -6057,7 +6057,7 @@ twig_parts = ["SM_Branch_Yoshino_Cherry_01_s20", "SM_Branch_Yoshino_Cherry_02_s2
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_WildCherry_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_wild_cherry_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/e162/MI_Yoshino_Cherry_01_Foliage_green"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/wild_cherry/SK_WildCherry_r10_h10m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/wild_cherry/SM_WildCherry_r10_h10m_LeafOff"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.wild_cherry.r10_h15m]
@@ -6107,7 +6107,7 @@ materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_WildC
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/wild_cherry/SK_WildCherry_r10_h15m"
 leaf_area_m2 = 0.0
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/wild_cherry/SM_WildCherry_r10_h15m_LeafOff"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.wild_cherry.r10_h20m]
@@ -6157,7 +6157,7 @@ materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_WildC
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/wild_cherry/SK_WildCherry_r10_h20m"
 leaf_area_m2 = 0.0
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/wild_cherry/SM_WildCherry_r10_h20m_LeafOff"
-status = "candidate"
+status = "accepted"
 origin = "E210"
 
 [trees.wild_cherry.r10_h25m]
@@ -6207,5 +6207,5 @@ materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_WildC
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/wild_cherry/SK_WildCherry_r10_h25m"
 leaf_area_m2 = 0.0
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/wild_cherry/SM_WildCherry_r10_h25m_LeafOff"
-status = "candidate"
+status = "accepted"
 origin = "E210"
