@@ -15,10 +15,10 @@ def _manifest(path, species="european_oak", n=5, static=True):
             f"[trees.{species}.{tid}]",
             f'species = "{species}"',
             'variant = "summer"',
-            f'mesh = "/Game/Lib/Trees/{species}/SK_X_{tid}"',
+            f'mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/{species}/SK_X_{tid}"',
         ]
         if static:
-            lines.append(f'static_mesh = "/Game/Lib/TreesStatic/{species}/SM_X_{tid}"')
+            lines.append(f'static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/{species}/SM_X_{tid}"')
         lines.append("")
     path.write_text("\n".join(lines), encoding="utf-8")
     return path
@@ -37,8 +37,8 @@ def test_oak_runs_in_pairs_and_every_batch_gets_a_step_plus_verify(tmp_path):
     assert [len(b) for b in job["batches"]] == [2, 2, 1]
     assert job["batches"][0][0] == {
         "tree_id": "r07_h05m",
-        "sk": "/Game/Lib/Trees/european_oak/SK_X_r07_h05m",
-        "sm": "/Game/Lib/TreesStatic/european_oak/SM_X_r07_h05m",
+        "sk": "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/european_oak/SK_X_r07_h05m",
+        "sm": "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/european_oak/SM_X_r07_h05m",
     }
     steps = leafoff.session_steps(job_path, job)
     assert steps.count("--run") == 4
@@ -157,3 +157,15 @@ def test_one_batch_or_verify_only(tmp_path):
     assert one.count("--run") == 1 and one[1].endswith("b1.py")
     verify = leafoff.session_steps(job_path, job, build=False)
     assert len(verify) == 3 and verify[1].endswith("verify.py")
+
+
+def test_a_row_outside_the_library_is_not_planned(tmp_path):
+    m = _manifest(tmp_path / "m.toml", species="sycamore_maple", n=2)
+    text = m.read_text(encoding="utf-8").replace(
+        "TreeLibrary/Trees/sycamore_maple/SK_X_r07_h10m",
+        "Assets/Trees/Catalog/sycamore_maple/SK_X_r07_h10m",
+    )
+    m.write_text(text, encoding="utf-8")
+    assert [t["tree_id"] for t in leafoff.library_trees("sycamore_maple", m)] == [
+        "r07_h05m"
+    ]
