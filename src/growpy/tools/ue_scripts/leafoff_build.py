@@ -177,6 +177,9 @@ def run_batch(items):
             stage
         )  # left by a crashed run: nothing in the library points into it
     src = [t["sk"] for t in todo] + [t["sm"] for t in todo if t.get("sm")]
+    gone = [p for p in src if not eal.does_asset_exist(p)]
+    if gone:  # Advanced Copy of a missing asset "succeeds" with nothing (maple, E210)
+        raise RuntimeError(f"leafoff: summer mesh missing: {gone}")
     home = {}  # staged top-level name -> its library folder
     for p in src:
         folder, name = p.rsplit("/", 1)
@@ -202,6 +205,8 @@ def run_batch(items):
             a = unreal.load_asset(p)
             if isinstance(a, (unreal.SkeletalMesh, unreal.StaticMesh)):
                 parts[p] = strip(a)
+    if not parts:
+        raise RuntimeError(f"leafoff: no foliage part found in the copy of {src}")
     moves, onto = [], []
     for p in staged:
         name = p.rsplit("/", 1)[1]

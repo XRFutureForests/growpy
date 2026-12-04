@@ -25,3 +25,13 @@ wild_cherry = { status = "accepted", origin = "legacy-r46" }
 
 # in the manifest but not ported in r46
 "sycamore_maple.r07_h30m" = { status = "candidate", origin = "legacy" }
+
+# Leaf-off (winter) variants, E210 (XRFF-682): method accepted 2026-12-03, boards passed 2026-12-04
+# (ash verdict pass 12-04). Accepted by the owner 2026-12-04 (ash verdict pass; the other six 12-03).
+"common_ash.winter" = { status = "accepted", origin = "E210" }
+"european_beech.winter" = { status = "accepted", origin = "E210" }
+"european_oak.winter" = { status = "accepted", origin = "E210" }
+"silver_birch.winter" = { status = "accepted", origin = "E210" }
+"small_leaved_linden.winter" = { status = "accepted", origin = "E210" }
+"sycamore_maple.winter" = { status = "accepted", origin = "E210" }
+"wild_cherry.winter" = { status = "accepted", origin = "E210" }

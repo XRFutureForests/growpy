@@ -883,6 +883,14 @@ class TestMinPointSpacingPerSpecies:
         with pytest.raises(ValueError, match="base_flare_profile"):
             _base_flare_for({**on, "base_flare_profile": "x"}, "European beech")
 
+    def test_base_flare_foot_species_overrides_profile(self):
+        on = {**self._BASE, "base_flare_species": ["european_beech", "european_oak"],
+              "base_flare_foot_species": ["european_beech"]}
+        foot = _base_flare_for(on, "European beech")
+        assert {round(h, 4): r for _, h, r in foot}[0.0] == pytest.approx(1.6)
+        tapes = _base_flare_for(on, "European oak")
+        assert {round(h, 4): r for _, h, r in tapes}.get(0.0) != pytest.approx(1.6)
+
     def test_base_flare_listed_without_rows_raises(self):
         # every library species has rows since 2026-11-30; larch has no TapeS row here
         settings = {**self._BASE, "base_flare_species": ["european_larch"]}
