@@ -467,6 +467,10 @@ class TestShippedCalibration:
         assert _ladder({}).bare_radius_quantile is None
         assert _ladder({"compound_scale": 0.4}).compound_scale == 0.4
         assert _ladder({"top_scale": 1.5}).top_scale == 1.5
+        whorl = _ladder({"top_whorl_buds": [3, 4], "top_apex_tier": "_a"})
+        assert whorl.top_whorl_buds == (3, 4) and whorl.top_apex_tier == ("_a",)
+        with pytest.raises(ValueError, match="top_whorl_buds"):
+            _ladder({"top_whorl_buds": [4, 3]})
         assert _ladder({}).top_scale is None
         with pytest.raises(ValueError, match="top_scale"):
             _ladder({"top_scale": 0.0})

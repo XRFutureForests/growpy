@@ -865,6 +865,24 @@ class TestMinPointSpacingPerSpecies:
         )
         assert all(r == 1.0 for _, h, r in twice if h == 1.3)
 
+    def test_base_flare_foot_profile(self):
+        on = {
+            **self._BASE,
+            "base_flare_species": ["european_beech"],
+            "base_flare_profile": "foot",
+            "base_flare_foot_ratio": 2.0,
+            "base_flare_foot_height": 0.4,
+        }
+        rows = _base_flare_for(on, "European beech")
+        by_h = {round(h, 4): r for _, h, r in rows}
+        assert by_h[0.0] == pytest.approx(2.0)
+        assert by_h[0.4] == pytest.approx(1.0) and by_h[1.3] == 1.0
+        assert by_h[0.24] == pytest.approx(1.16)  # t = 0.6: 1 + 1 x 0.4^2
+        ratios = [r for _, _, r in sorted(rows, key=lambda x: x[1])]
+        assert ratios == sorted(ratios, reverse=True)  # monotone, no bulge
+        with pytest.raises(ValueError, match="base_flare_profile"):
+            _base_flare_for({**on, "base_flare_profile": "x"}, "European beech")
+
     def test_base_flare_listed_without_rows_raises(self):
         # every library species has rows since 2026-11-30; larch has no TapeS row here
         settings = {**self._BASE, "base_flare_species": ["european_larch"]}

@@ -70,6 +70,8 @@ HOLDS = Path("data/input/release_holds.toml")
 # species (or "species.tree_id") = { status = ..., origin = ... }
 STATUS = Path("data/input/tree_status.toml")
 STATUSES = ("candidate", "accepted", "retired")
+# leaf-off (winter) variants, written by growpy-leafoff (XRFF-682)
+LEAFOFF_VARIANTS = Path("data/input/leafoff_variants.toml")
 # a part from before 2026-11-28 whose experiment row was not recorded
 LEGACY_ORIGIN = "legacy"
 PASS_FAIL = (
@@ -260,13 +262,49 @@ def read_status(path: Path) -> dict[str, dict]:
     return table
 
 
+def add_winter(trees: dict[str, dict], path: Path = LEAFOFF_VARIANTS) -> None:
+    """Rebuild the ``variant = "winter"`` entries: one per summer tree in ``path``.
+
+    A winter entry copies its summer entry (same structure, skeleton and gate result)
+    with the leaf-off meshes and no leaf area; its key is ``<tree_id>_leafoff``.
+    """
+    for key in [k for k, t in trees.items() if t.get("variant", "summer") != "summer"]:
+        del trees[key]
+    table = tomllib.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+    for species, rows in table.items():
+        for tid, row in rows.items():
+            summer = trees.get(f"{species}.{tid}")
+            if summer is None:
+                continue
+            drop = ("static_mesh", "status", "origin")
+            winter = {k: v for k, v in summer.items() if k not in drop}
+            winter.update(
+                variant="winter",
+                tree_id=f"{tid}_leafoff",
+                summer=summer.get("mesh"),
+                mesh=row["mesh"],
+                leaf_area_m2=0.0,
+            )
+            winter.pop("leaf_area_target_m2", None)
+            if row.get("static_mesh"):
+                winter["static_mesh"] = row["static_mesh"]
+            if row.get("bones") is not None:
+                winter["bones"] = int(row["bones"])
+            trees[f"{species}.{tid}_leafoff"] = winter
+
+
 def apply_status(trees: dict[str, dict], table: dict[str, dict]) -> None:
     """Stamp status and origin on ``{"species.tree_id": entry}`` in place.
 
-    A tree key wins over its species key; a held tree is a candidate.
+    A tree key wins over its species key; a variant entry (``winter``) takes the
+    ``<species>.<variant>`` key before the species key; a held tree is a candidate.
     """
     for key, tree in trees.items():
-        st = table.get(key, table.get(tree["species"], {}))
+        variant = tree.get("variant", "summer")
+        st = table.get(key) or (
+            table.get(f"{tree['species']}.{variant}") if variant != "summer" else None
+        )
+        st = st or table.get(tree["species"], {})
         tree["status"] = st.get("status", "candidate")
         if tree.get("release_hold") and tree["status"] == "accepted":
             tree["status"] = "candidate"
@@ -334,6 +372,7 @@ def build(
             del trees[key]
         if dropped:
             print(f"{len(dropped)} planned trees not in the UE catalog: {dropped}")
+    add_winter(trees)
     apply_status(trees, read_status(status))
     write_manifest(trees, out, twigs, forest)
     return trees
@@ -350,6 +389,7 @@ def restamp(
     with out.open("rb") as fh:
         species = tomllib.load(fh).get("trees", {})
     trees = {f"{sp}.{tid}": t for sp, ts in species.items() for tid, t in ts.items()}
+    add_winter(trees)
     apply_status(trees, read_status(status))
     write_manifest(trees, out, twigs, forest)
     return trees
@@ -504,6 +544,7 @@ def from_graphs(
         if new != t:
             trees[key] = new
             changed.append(key)
+    add_winter(trees)
     apply_status(trees, read_status(status))
     write_manifest(trees, out, twigs, forest)
     return trees, changed

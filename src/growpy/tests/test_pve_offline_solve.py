@@ -706,3 +706,23 @@ class TestConiferTop:
         # a bigger top carries more of the target, so the main layer needs no more
         assert b.leader_instances == a.leader_instances == 3
         assert b.density <= a.density
+
+    def test_the_top_whorl_is_one_node_halfway_up_the_leader(self, tmp_path):
+        # round 4 (owner 2026-12-03): one upward twig at the tip, one small whorl
+        # halfway between the topmost branch and the tip, nothing else
+        path = _tree(tmp_path)
+        ladder = LadderSpec(leader_tier=("_h",), top_scale=2.0, top_whorl_buds=(3, 4))
+        spec = leader_layer_distributor(_base(), ladder, leader_span(path))
+        assert spec.phyllotaxy_type == "WHORLED" and spec.node_buds == (3, 4)
+        assert spec.aim is None and spec.base_scale == 2.0
+        placed = simulate_placements(path, spec)
+        assert len(placed) == 4  # the root sample is discarded; one node of 3-4 buds
+        assert all(p.along_branch == pytest.approx(11.5 / 12.0) for p in placed)
+
+    def test_the_apex_tier_is_named(self):
+        from growpy.io.unreal.pve_offline_solve import apex_index
+
+        names = ("fir_a", "fir_foliage", "fir_h")
+        areas = (0.01, 0.09, 0.02)
+        assert apex_index(names, areas, LadderSpec(top_apex_tier=("_a",))) == 0
+        assert apex_index(names, areas, LadderSpec(top_apex_tier=("_zz",))) == 1
