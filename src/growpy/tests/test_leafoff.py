@@ -169,3 +169,14 @@ def test_a_row_outside_the_library_is_not_planned(tmp_path):
     assert [t["tree_id"] for t in leafoff.library_trees("sycamore_maple", m)] == [
         "r07_h05m"
     ]
+
+
+def test_rebuild_flag_reaches_the_job(tmp_path):
+    m = tmp_path / "m.toml"
+    m.write_text(
+        '[trees.european_beech.r07_h10m]\nvariant = "summer"\n'
+        'mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/european_beech/SK_B_r07_h10m"\n',
+        encoding="utf-8",
+    )
+    assert leafoff.write_job("european_beech", tmp_path / "a", m)[1]["rebuild"] is False
+    assert leafoff.write_job("european_beech", tmp_path / "b", m, rebuild=True)[1]["rebuild"] is True

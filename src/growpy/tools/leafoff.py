@@ -70,7 +70,9 @@ def batches(items: list, size: int) -> list[list]:
     return [items[i : i + size] for i in range(0, len(items), size)]
 
 
-def write_job(species: str, out: Path, manifest: Path = MANIFEST) -> tuple[Path, dict]:
+def write_job(
+    species: str, out: Path, manifest: Path = MANIFEST, rebuild: bool = False
+) -> tuple[Path, dict]:
     trees = library_trees(species, manifest)
     if not trees:
         raise ValueError(f"no summer trees of {species} in {manifest}")
@@ -83,6 +85,7 @@ def write_job(species: str, out: Path, manifest: Path = MANIFEST) -> tuple[Path,
         "bare": BARE,
         "batches": batches(trees, BATCH.get(species, DEFAULT_BATCH)),
         "drop_uv": DROP_UV.get(species, []),
+        "rebuild": rebuild,
         "results": str(out / "results.json"),
     }
     out.mkdir(parents=True, exist_ok=True)
@@ -164,6 +167,11 @@ def main(argv: list[str] | None = None) -> int:
         "--only", type=int, help="build only this batch index (no verify step)"
     )
     parser.add_argument(
+        "--rebuild",
+        action="store_true",
+        help="delete and rebuild leaf-off trees that exist (after the summer meshes were re-exported)",
+    )
+    parser.add_argument(
         "--verify", action="store_true", help="run only the verify step (no batch)"
     )
     parser.add_argument(
@@ -183,7 +191,7 @@ def main(argv: list[str] | None = None) -> int:
     for species in args.species:
         out = args.out / species
         if not args.variants_only:
-            job_path, job = write_job(species, out, args.manifest)
+            job_path, job = write_job(species, out, args.manifest, args.rebuild)
             steps = session_steps(
                 job_path,
                 job,
