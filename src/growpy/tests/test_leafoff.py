@@ -178,5 +178,5 @@ def test_rebuild_flag_reaches_the_job(tmp_path):
         'mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/european_beech/SK_B_r07_h10m"\n',
         encoding="utf-8",
     )
-    assert leafoff.write_job("european_beech", tmp_path / "a", m)[1]["rebuild"] is False
-    assert leafoff.write_job("european_beech", tmp_path / "b", m, rebuild=True)[1]["rebuild"] is True
+    assert leafoff.write_job("european_beech", tmp_path / "a", m)[1]["rebuild"] is None
+    assert leafoff.write_job("european_beech", tmp_path / "b", m, rebuild=1.5, batch_size=1)[1]["rebuild"] == 1.5

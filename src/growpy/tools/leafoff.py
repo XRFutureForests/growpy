@@ -71,7 +71,11 @@ def batches(items: list, size: int) -> list[list]:
 
 
 def write_job(
-    species: str, out: Path, manifest: Path = MANIFEST, rebuild: bool = False
+    species: str,
+    out: Path,
+    manifest: Path = MANIFEST,
+    rebuild: float | None = None,
+    batch_size: int | None = None,
 ) -> tuple[Path, dict]:
     trees = library_trees(species, manifest)
     if not trees:
@@ -83,7 +87,7 @@ def write_job(
         "stage": f"{STAGE_ROOT}/{species}",
         "suffix": SUFFIX,
         "bare": BARE,
-        "batches": batches(trees, BATCH.get(species, DEFAULT_BATCH)),
+        "batches": batches(trees, batch_size or BATCH.get(species, DEFAULT_BATCH)),
         "drop_uv": DROP_UV.get(species, []),
         "rebuild": rebuild,
         "results": str(out / "results.json"),
@@ -168,9 +172,13 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument(
         "--rebuild",
-        action="store_true",
-        help="delete and rebuild leaf-off trees that exist (after the summer meshes were re-exported)",
+        type=float,
+        metavar="SINCE",
+        help="epoch seconds: rebuild the leaf-off trees whose SK or SM is missing "
+        "or older than this (summer meshes re-exported); newer ones stay, so a "
+        "rerun resumes",
     )
+    parser.add_argument("--batch-size", type=int, help="trees per editor batch")
     parser.add_argument(
         "--verify", action="store_true", help="run only the verify step (no batch)"
     )
@@ -191,7 +199,9 @@ def main(argv: list[str] | None = None) -> int:
     for species in args.species:
         out = args.out / species
         if not args.variants_only:
-            job_path, job = write_job(species, out, args.manifest, args.rebuild)
+            job_path, job = write_job(
+                species, out, args.manifest, args.rebuild, args.batch_size
+            )
             steps = session_steps(
                 job_path,
                 job,
