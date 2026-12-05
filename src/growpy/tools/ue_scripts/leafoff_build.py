@@ -162,11 +162,25 @@ def rebuild(path):
 
 
 def run_batch(items):
-    if job.get("rebuild"):  # summer meshes were re-exported: the old leaf-off trees are stale
+    since = job.get("rebuild")  # epoch s: leaf-off trees older than this are stale
+    if since:
+        content = unreal.Paths.convert_relative_path_to_full(
+            unreal.Paths.project_content_dir()
+        )
+
+        def fresh(p):
+            f = os.path.join(content, (p + SUFFIX)[len("/Game/") :] + ".uasset")
+            return os.path.exists(f) and os.path.getmtime(f) > since
+
+        items = [
+            t for t in items if not all(fresh(p) for p in (t["sk"], t.get("sm")) if p)
+        ]
         for t in items:
             for p in (t["sk"], t.get("sm")):
                 if p and eal.does_asset_exist(p + SUFFIX):
-                    eal.delete_asset(p + SUFFIX)
+                    # a silent failure would keep the stale mesh (E213)
+                    if not eal.delete_asset(p + SUFFIX):
+                        raise RuntimeError(f"leafoff: cannot delete {p + SUFFIX}")
     todo = [
         t
         for t in items
