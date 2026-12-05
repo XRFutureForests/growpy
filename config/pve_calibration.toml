@@ -97,9 +97,9 @@ bone_reduction_strength_per_species = { european_oak = 0.7, silver_fir = 1.0, no
 # strips. A Megascans spruce tile is taken in (fab_nordic_spruce_bark) for the
 # owner's atlas-vs-tile review; any switch comes with the template-graph export
 # (XRFF-677).
-# Silver fir: no fir bark in the library; Megascans "Beech Bark" (smooth pale
-# grey, no moss) through the material intake stands in for young-to-mature
-# Abies alba, a tile (approved 2026-11-12, XRFF-679). Old plated fir bark: none.
+# Silver fir (owner 2026-12-04, E212): the Fab "Fir Bark" scan (intake fab_fir_bark) on the whole stem,
+# the smooth Megascans "Beech Bark" scan (the stand-in since 2026-11-12, XRFF-679) on all branches. A tile
+# pair on the TrunkDBH master, no height blend: slot 0 (generation 0) is the stem, slot 2 the branches.
 # Scots pine: Baltic pine's lower bark is a seamless tile, not an atlas
 # (`tiled = true`: Grove wraps, no u_ranges, live without a re-export), on the
 # project instance MI_XRFF_ScotsPine_Bark (Baltic textures and "Lower" values of
@@ -124,7 +124,7 @@ bark_source_per_species.norway_spruce = { trunk = "fab_nordic_spruce_detail_bark
 # Douglas fir: its own Megascans scan through the material intake (XRFF-679,
 # data/input/materials/fab_douglas_fir_bark), a seamless 1 x 2 m tile.
 bark_source_per_species.douglas_fir = { material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/fab_douglas_fir_bark/MI_fab_douglas_fir_bark", tiled = true }
-bark_source_per_species.silver_fir = { material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/fab_beech_bark_silver_fir/MI_fab_beech_bark_silver_fir", tiled = true }
+bark_source_per_species.silver_fir = { trunk = "fab_fir_bark", branch = "fab_beech_bark_silver_fir" }
 # 2026-11-16 (owner: "wire ash and birch first", before the XRFFTwin port): ash and birch wear
 # their own Megascans scans from the intake in place of the Grove bark, as single tiled
 # sources like the firs (live on the species MI, no re-export); tile pairs come with release 2.

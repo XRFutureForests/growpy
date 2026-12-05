@@ -1,0 +1,15 @@
+# Intake: Fab/Megascans 'Fir Bark' (growpy-material-intake fab).
+# Maps rebuilt from the Fab launcher cache; only this file is tracked.
+id = "fab_fir_bark"
+species = "silver_fir"
+bark_stage = "old"
+dbh_cm = [0, 200]
+tile_size_m = [1.0, 2.0]
+normal_convention = "opengl"
+source = "fab"
+source_ref = "megascans:xjbiechlw"
+licence = "Fab Standard License"
+redistributable = false
+capture = { place = "", date = "2024-04-16 11:12:29", note = "Quixel Megascans 'Fir Bark', scan area 1x2 m, relief 0.012 m; US scan, fir species not given; plated lower trunk of old Abies alba (E212)" }
+maps_from = { normal = "Fir_Bark_xjbiechlw_8K_Normal.jpg", albedo = "Fir_Bark_xjbiechlw_8K_BaseColor.jpg", ao = "Fir_Bark_xjbiechlw_8K_AO.jpg", roughness = "Fir_Bark_xjbiechlw_8K_Roughness.jpg", height = "Fir_Bark_xjbiechlw_8K_Displacement.jpg" }
+part = "trunk"
