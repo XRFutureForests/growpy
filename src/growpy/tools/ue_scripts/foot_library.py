@@ -88,20 +88,20 @@ def fresh(asset_path):
     return os.path.exists(f) and os.path.getmtime(f) > job["started"]
 
 
-def tree_mi(src, tree_id, foot_r):
+def tree_mi(src, tree_id, foot_r, mode):
     """The per-tree copy of bark MI ``src`` (``src`` itself when it already is one)."""
     dst = src if src.endswith("_f_" + tree_id) else f"{src}_f_{tree_id}"
     if not eal.does_asset_exist(dst) and eal.duplicate_asset(src, dst) is None:
         raise RuntimeError(f"duplicate failed {src} -> {dst}")
     mi = unreal.load_asset(dst)
     mel.set_material_instance_scalar_parameter_value(mi, P_FOOT, float(foot_r))
-    mel.set_material_instance_scalar_parameter_value(mi, P_MODE, float(job["mode"]))
+    mel.set_material_instance_scalar_parameter_value(mi, P_MODE, float(mode))
     mel.update_material_instance(mi)
     eal.save_asset(dst, only_if_is_dirty=False)
     return mi
 
 
-def assign(mesh_path, tree_id, foot_r):
+def assign(mesh_path, tree_id, foot_r, mode):
     mesh = unreal.load_asset(mesh_path)
     prop = "materials" if isinstance(mesh, unreal.SkeletalMesh) else "static_materials"
     slots = list(mesh.get_editor_property(prop))
@@ -111,7 +111,7 @@ def assign(mesh_path, tree_id, foot_r):
         if mi is None or not on_master(mi):
             continue
         slot.set_editor_property(
-            "material_interface", tree_mi(path_of(mi), tree_id, foot_r)
+            "material_interface", tree_mi(path_of(mi), tree_id, foot_r, mode)
         )
         slots[i] = slot  # struct arrays hand out copies: write back by index
         done.append(i)
@@ -136,14 +136,16 @@ def build_mi():
             a = dbh.get(row, 0.0)
             if a <= 0:
                 raise RuntimeError(f"no DT_TreeLibrary DBH for {row}")
+            ms = job.get("mode_species")  # the species the normal offset is switched on for
+            mode = job["mode"] if not ms or t["species"] in ms else 0
             foot_r = t["rho0_cm"] / (a / 2.0)
-            r.update(A=a, foot_r=round(foot_r, 4), mode=job["mode"])
+            r.update(A=a, foot_r=round(foot_r, 4), mode=mode)
             for key in ("sk", "sm"):
                 if not t.get(key):
                     continue
                 if not fresh(t[key]):
                     raise RuntimeError(f"{t[key]} was not re-exported in this run")
-                r[key] = assign(t[key], tid, foot_r)
+                r[key] = assign(t[key], tid, foot_r, mode)
         except Exception:  # noqa: BLE001
             r["problems"].append(traceback.format_exc().strip().splitlines()[-1][:300])
     with open(os.path.join(job["out"], "results.json"), "w", encoding="utf-8") as fh:

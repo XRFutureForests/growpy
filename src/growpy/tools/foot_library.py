@@ -177,6 +177,10 @@ def main(argv: list[str] | None = None) -> int:
         help="TrunkNormalOffset on the tree MIs",
     )
     parser.add_argument(
+        "--mode-species",
+        help="comma list: only these species get --mode, the others stay at 0",
+    )
+    parser.add_argument(
         "--dry-run",
         action="store_true",
         help="write copies, job and steps; start no editor",
@@ -225,6 +229,7 @@ def main(argv: list[str] | None = None) -> int:
     )  # first run on this host: every exported mesh must be newer
     if not stamp.exists():
         stamp.write_text(str(time.time()), encoding="utf-8")
+    job["mode_species"] = args.mode_species.split(",") if args.mode_species else None
     job.update(
         mode=args.mode,
         out=str(args.out),
