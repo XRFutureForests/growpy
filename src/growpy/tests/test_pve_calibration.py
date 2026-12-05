@@ -1056,8 +1056,14 @@ class TestBarkSource:
         assert got.bark_y_scale == beech.bark_y_scale
 
     def test_the_conifers_leave_the_grove_moss_bark(self, shipped):
-        for sp in ("douglas_fir", "silver_fir"):
-            assert shipped.for_species(sp, "conifer").bark_material_source, sp
+        assert shipped.for_species("douglas_fir", "conifer").bark_material_source
+        # owner 2026-12-04 (E212): silver fir is a tile pair, fir scan on the stem, smooth bark on branches
+        fir = shipped.for_species("silver_fir", "conifer")
+        assert (fir.bark_trunk_source, fir.bark_branch_source) == (
+            "fab_fir_bark",
+            "fab_beech_bark_silver_fir",
+        )
+        assert fir.bark_upper_source is None and fir.bark_blend_height_by_height is None
         # release 1.1: spruce and pine are tile pairs from the material intake
         spruce = shipped.for_species("norway_spruce", "conifer")
         assert spruce.bark_trunk_source == "fab_nordic_spruce_detail_bark"

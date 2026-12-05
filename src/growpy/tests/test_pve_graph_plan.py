@@ -607,10 +607,11 @@ class TestPlanEndToEnd:
     def test_every_chain_carries_grove_bark_wraps(self, tmp_path, forest_root):
         # 2026-10-07: the fixture's stub skeletons cannot be read, so each
         # chain takes the fallback every real catalog tree measured.
-        # A tile pair (beech since release 1.1) carries bark setups instead of wraps.
+        # A tile pair (beech since release 1.1, silver fir since 2026-12-04) carries bark setups
+        # instead of wraps; no fixture species is left on the fallback, so it may be empty.
         plan = plan_pve_graphs(tmp_path, forest_root, content_root="/Game/PVE_Test")
         wraps = {c.bark_wraps for g in plan.graphs for c in g.chains if not c.bark_setups}
-        assert wraps == {(3, 1)}
+        assert wraps <= {(3, 1)}
         assert all(c.bark_wraps == () for g in plan.graphs for c in g.chains if c.bark_setups)
 
     def test_the_measured_twig_pose_travels_with_the_densities(
