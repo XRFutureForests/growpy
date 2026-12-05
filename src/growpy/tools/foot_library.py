@@ -30,7 +30,7 @@ from growpy.config.ue_layout import TREES_ROOT
 from growpy.tools.tree_catalog import MANIFEST
 from growpy.tools.ue_compare import write_stub
 
-CHUNK = 4  # graphs per editor session (the 85 % commit guard stopped 15)
+CHUNK_NODES = 12  # export nodes (SK + SM per tree) per editor slot: beech took about 1 min per node, a slot is 30 min
 CHUNK_TIMEOUT = 1800
 FLARE_DIR = "library_flare"  # E147 copies: map back to the unflared original
 
@@ -122,8 +122,18 @@ def write_foot_copies(
     return rows
 
 
-def chunks(graphs: list[str], size: int = CHUNK) -> list[list[str]]:
-    return [graphs[i : i + size] for i in range(0, len(graphs), size)]
+def chunks(weights: dict[str, int], cap: int = CHUNK_NODES) -> list[list[str]]:
+    """Graphs (sorted) packed into slots of at most ``cap`` export nodes (one graph may exceed it)."""
+    out: list[list[str]] = []
+    used = cap
+    for graph, n in sorted(weights.items()):
+        if out and used + n <= cap:
+            out[-1].append(graph)
+            used += n
+        else:
+            out.append([graph])
+            used = n
+    return out
 
 
 def session_steps(job_path: Path, job: dict, i: int | None, mi: bool) -> list[str]:
@@ -167,6 +177,10 @@ def main(argv: list[str] | None = None) -> int:
         help="TrunkNormalOffset on the tree MIs",
     )
     parser.add_argument(
+        "--mode-species",
+        help="comma list: only these species get --mode, the others stay at 0",
+    )
+    parser.add_argument(
         "--dry-run",
         action="store_true",
         help="write copies, job and steps; start no editor",
@@ -208,12 +222,14 @@ def main(argv: list[str] | None = None) -> int:
             print("no library trees for", args.species, file=sys.stderr)
             return 1
         graphs = sorted({t["graph"] for t in trees})
-        job = {"trees": trees, "chunks": chunks(graphs)}
+        weights = {g: 2 * sum(t["graph"] == g for t in trees) for g in graphs}
+        job = {"trees": trees, "chunks": chunks(weights)}
     stamp = (
         args.out / "started.txt"
     )  # first run on this host: every exported mesh must be newer
     if not stamp.exists():
         stamp.write_text(str(time.time()), encoding="utf-8")
+    job["mode_species"] = args.mode_species.split(",") if args.mode_species else None
     job.update(
         mode=args.mode,
         out=str(args.out),

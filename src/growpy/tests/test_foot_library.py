@@ -48,7 +48,7 @@ def test_foot_copy_widens_the_base_only_and_leaves_the_source_alone():
 
 
 def test_chunks_and_steps(tmp_path):
-    assert fl.chunks(list("abcdefghi")) == [list("abcd"), list("efgh"), list("i")]
+    assert fl.chunks({"a": 6, "b": 4, "c": 4, "d": 16, "e": 2}, cap=12) == [["a", "b"], ["c"], ["d"], ["e"]]
     job = {"chunks": [["/Game/G1", "/Game/G2"]]}
     steps = fl.session_steps(tmp_path / "job.json", job, 0, mi=True)
     assert (

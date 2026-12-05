@@ -162,6 +162,11 @@ def rebuild(path):
 
 
 def run_batch(items):
+    if job.get("rebuild"):  # summer meshes were re-exported: the old leaf-off trees are stale
+        for t in items:
+            for p in (t["sk"], t.get("sm")):
+                if p and eal.does_asset_exist(p + SUFFIX):
+                    eal.delete_asset(p + SUFFIX)
     todo = [
         t
         for t in items
