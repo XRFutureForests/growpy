@@ -12,7 +12,7 @@
 # accepted with origin legacy-r46.
 
 common_ash = { status = "accepted", origin = "legacy-r46" }
-douglas_fir = { status = "accepted", origin = "legacy-r46" }
+douglas_fir = { status = "accepted", origin = "E207" }  # owner 2026-12-04: ladder on the E209 t80jL pose + E207 F65 twig rule passes (board e207_lib_dfir_board)
 european_beech = { status = "accepted", origin = "legacy-r46" }
 european_oak = { status = "accepted", origin = "legacy-r46" }
 norway_spruce = { status = "accepted", origin = "legacy-r46" }
