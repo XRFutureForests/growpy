@@ -5,10 +5,8 @@ Mask rule: pixel differs from the backdrop (per-row median of the left/right ima
 """
 
 import argparse
-import csv
 import datetime as dt
 import json
-import sys
 from pathlib import Path
 
 import numpy as np
@@ -23,17 +21,31 @@ NB = 20
 def _srgb2lab(rgb):
     c = rgb / 255.0
     lin = np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
-    m = np.array([[0.4124, 0.3576, 0.1805], [0.2126, 0.7152, 0.0722], [0.0193, 0.1192, 0.9505]])
+    m = np.array(
+        [[0.4124, 0.3576, 0.1805], [0.2126, 0.7152, 0.0722], [0.0193, 0.1192, 0.9505]]
+    )
     xyz = lin @ m.T / np.array([0.95047, 1.0, 1.08883])
     f = np.where(xyz > 216 / 24389, np.cbrt(xyz), (24389 / 27 * xyz + 16) / 116)
-    return np.stack([116 * f[:, 1] - 16, 500 * (f[:, 0] - f[:, 1]), 200 * (f[:, 1] - f[:, 2])], 1)
+    return np.stack(
+        [116 * f[:, 1] - 16, 500 * (f[:, 0] - f[:, 1]), 200 * (f[:, 1] - f[:, 2])], 1
+    )
 
 
 def _lab2srgb(lab):
     fy = (lab[:, 0] + 16) / 116
     f = np.stack([fy + lab[:, 1] / 500, fy, fy - lab[:, 2] / 200], 1)
-    xyz = np.where(f**3 > 216 / 24389, f**3, (116 * f - 16) * 27 / 24389) * np.array([0.95047, 1.0, 1.08883])
-    m = np.linalg.inv(np.array([[0.4124, 0.3576, 0.1805], [0.2126, 0.7152, 0.0722], [0.0193, 0.1192, 0.9505]]))
+    xyz = np.where(f**3 > 216 / 24389, f**3, (116 * f - 16) * 27 / 24389) * np.array(
+        [0.95047, 1.0, 1.08883]
+    )
+    m = np.linalg.inv(
+        np.array(
+            [
+                [0.4124, 0.3576, 0.1805],
+                [0.2126, 0.7152, 0.0722],
+                [0.0193, 0.1192, 0.9505],
+            ]
+        )
+    )
     lin = np.clip(xyz @ m.T, 0, 1)
     c = np.where(lin <= 0.0031308, 12.92 * lin, 1.055 * lin ** (1 / 2.4) - 0.055)
     return np.round(np.clip(c, 0, 1) * 255).astype(int)
@@ -48,7 +60,9 @@ def _kmeans(x, k, iters=30):
     c = x[rng.choice(len(x), k, replace=False)]
     for _ in range(iters):
         lab = np.argmin(((x[:, None] - c[None]) ** 2).sum(2), 1)
-        c = np.array([x[lab == i].mean(0) if (lab == i).any() else c[i] for i in range(k)])
+        c = np.array(
+            [x[lab == i].mean(0) if (lab == i).any() else c[i] for i in range(k)]
+        )
     return c
 
 
@@ -60,13 +74,17 @@ def _extent(m):
     return np.where(any_, right - left + 1, 0), left
 
 
+def mask_of(im):
+    """Tree mask of an (h, w, 3) int RGB image: differs from the per-row backdrop median by > MASK_DIST."""
+    border = np.concatenate([im[:, :8], im[:, -8:]], 1)
+    bg = np.median(border, 1)[:, None, :]
+    return ndimage.binary_opening(np.abs(im - bg).max(2) > MASK_DIST, np.ones((2, 2)))
+
+
 def extract(png_path):
     p = Path(png_path)
     im = np.asarray(Image.open(p).convert("RGB")).astype(int)
-    border = np.concatenate([im[:, :8], im[:, -8:]], 1)
-    bg = np.median(border, 1)[:, None, :]
-    mask = np.abs(im - bg).max(2) > MASK_DIST
-    mask = ndimage.binary_opening(mask, np.ones((2, 2)))
+    mask = mask_of(im)
     rows = np.where(mask.any(1))[0]
     top, bot = rows[0], rows[-1]
     h = int(bot - top + 1)
@@ -90,13 +108,21 @@ def extract(png_path):
         lab, n = ndimage.label(nonfol[y])
         if n == 0:
             continue
-        runs = [(np.abs(np.where(lab == i)[0].mean() - axis), i) for i in range(1, n + 1)]
+        runs = [
+            (np.abs(np.where(lab == i)[0].mean() - axis), i) for i in range(1, n + 1)
+        ]
         i = min(runs)[1]
         xs = np.where(lab == i)[0]
         tw.append(len(xs))
         tpix.append(im[y, xs])
     trunk_w = float(np.median(tw)) / h if tw else 0.0
-    bark = np.median(np.concatenate(tpix), 0) if tpix else np.median(im[nonfol], 0) if nonfol.any() else np.zeros(3)
+    bark = (
+        np.median(np.concatenate(tpix), 0)
+        if tpix
+        else np.median(im[nonfol], 0)
+        if nonfol.any()
+        else np.zeros(3)
+    )
     px = im[fol_c].astype(float)
     if len(px) > 20000:
         px = px[np.random.default_rng(0).choice(len(px), 20000, replace=False)]
@@ -104,7 +130,9 @@ def extract(png_path):
     cen = cen[np.argsort(cen[:, 0])]
     return {
         "source": str(p),
-        "mtime": dt.datetime.fromtimestamp(p.stat().st_mtime).isoformat(timespec="seconds"),
+        "mtime": dt.datetime.fromtimestamp(p.stat().st_mtime).isoformat(
+            timespec="seconds"
+        ),
         "height_px": h,
         "bands": bands,
         "crown_base_frac": round(float(crown_base), 4),
