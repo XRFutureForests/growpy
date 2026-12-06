@@ -161,6 +161,28 @@ def rebuild(path):
     eal.save_asset(path, only_if_is_dirty=False)
 
 
+def purge(path):
+    """Delete a stale leaf-off mesh. delete_asset answers True and leaves a broken
+    mesh (no skeleton) behind (E213): then unload it, remove the file, rescan."""
+    eal.delete_asset(path)
+    if not eal.does_asset_exist(path):
+        return
+    a = eal.load_asset(path)
+    if a is not None:
+        eal.delete_loaded_asset(a)
+    unreal.SystemLibrary.collect_garbage()
+    if eal.does_asset_exist(path):
+        f = os.path.join(
+            unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_content_dir()),
+            path[len("/Game/") :] + ".uasset",
+        )
+        if os.path.exists(f):
+            os.remove(f)
+        ar.scan_paths_synchronous([path.rsplit("/", 1)[0]], True)
+    if eal.does_asset_exist(path):
+        raise RuntimeError(f"leafoff: cannot delete {path}")
+
+
 def run_batch(items):
     since = job.get("rebuild")  # epoch s: leaf-off trees older than this are stale
     if since:
@@ -178,10 +200,7 @@ def run_batch(items):
         for t in items:
             for p in (t["sk"], t.get("sm")):
                 if p and eal.does_asset_exist(p + SUFFIX):
-                    # a silent failure would keep the stale mesh (E213)
-                    ok = eal.delete_asset(p + SUFFIX)
-                    if not ok or eal.does_asset_exist(p + SUFFIX):
-                        raise RuntimeError(f"leafoff: cannot delete {p + SUFFIX}: {ok}")
+                    purge(p + SUFFIX)
     todo = [
         t
         for t in items
