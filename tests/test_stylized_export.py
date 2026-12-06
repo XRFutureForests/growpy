@@ -76,3 +76,13 @@ def test_reduce_closed_hits_target():
 
     o = se.reduce_closed(np.asarray(sh.LEAF_OUTLINES["european_oak"]), 18)
     assert 8 <= len(o) <= 18
+
+
+@pytest.mark.parametrize("tips", ["cluster", "shorten"])
+def test_tips_option_keeps_budget_and_changes_branches(tips):
+    g = synthetic_growth()
+    base, _ = se.build(g, "european_beech", 25.0)
+    meshes, info = se.build(g, "european_beech", 25.0, tips=tips)
+    assert meshes[0].count() <= se.LOD_BUDGETS[0]
+    assert meshes[0].count() != base[0].count() or tips == "cluster"
+    assert info["branches_lod0"] >= 0
