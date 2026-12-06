@@ -34,6 +34,7 @@ class Profile:
     foliage_size: float  # m at 15 m height
     inner_clear: float  # no foliage closer than this share of crown radius to the trunk axis
     crown_base: float  # share of tree height below which no foliage is placed
+    spray_z: float = -0.45  # vertical share of a spray direction: negative droops (spruce), positive turns the tips up (fir)
 
 
 PROFILES = {
@@ -41,8 +42,8 @@ PROFILES = {
     "european_oak": Profile("broadleaf", 3, 4, 0.02, 1100, 0.60, 0.25, 0.30),
     "sycamore_maple": Profile("broadleaf", 3, 4, 0.02, 1100, 0.62, 0.25, 0.30),
     "norway_spruce": Profile("spray", 2, 5, 0.02, 1500, 0.85, 0.0, 0.08),
-    "silver_fir": Profile("spray", 2, 5, 0.02, 1500, 0.85, 0.0, 0.08),
-    "scots_pine": Profile("pad", 2, 5, 0.02, 120, 1.70, 0.0, 0.22),
+    "silver_fir": Profile("spray", 2, 5, 0.02, 1500, 0.85, 0.0, 0.08, spray_z=0.5),
+    "scots_pine": Profile("pad", 2, 5, 0.02, 120, 1.25, 0.0, 0.10),
 }
 FILE_SPECIES = {  # growth file prefix -> profile key
     "european_beech": "european_beech", "european_oak": "european_oak", "sycamore_maple": "sycamore_maple",
@@ -278,7 +279,7 @@ def build(g: dict, species: str, dbh_cm: float, seed: int = 1, tri_budget: int =
             side = unit(np.cross(d, [0, 0, 1.0]))
             for sgn in (-1, 1):
                 a = math.radians(shapes.SPRAY_ANGLE_DEG)
-                sd = unit(math.cos(a) * d + sgn * math.sin(a) * side + np.array([0, 0, -0.45]))
+                sd = unit(math.cos(a) * d + sgn * math.sin(a) * side + np.array([0, 0, prof.spray_z]))
                 nrm = unit(np.cross(sd, side))
                 if nrm[2] < 0:
                     nrm = -nrm
@@ -289,11 +290,11 @@ def build(g: dict, species: str, dbh_cm: float, seed: int = 1, tri_budget: int =
         else:  # pad
             r0 = size * rng.uniform(0.8, 1.2)
             ring = [p + r0 * np.array([math.cos(t), math.sin(t), 0.0]) * rng.uniform(0.8, 1.1) for t in np.linspace(0, 2 * math.pi, 9)[:-1]]
-            apex = p + np.array([0, 0, 0.35 * r0])
+            apex = p + np.array([0, 0, 0.18 * r0])
             col = foliage[int(rng.integers(len(foliage)))]
             for i in range(8):
                 mesh.add(np.array([[ring[i], ring[(i + 1) % 8], apex]]), col)
-            base = p - np.array([0, 0, 0.12 * r0])
+            base = p - np.array([0, 0, 0.08 * r0])
             for i in range(8):
                 mesh.add(np.array([[ring[(i + 1) % 8], ring[i], base]]), foliage[0])
             n_foliage += 1
