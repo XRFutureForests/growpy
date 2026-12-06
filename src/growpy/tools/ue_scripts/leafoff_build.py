@@ -179,8 +179,9 @@ def run_batch(items):
             for p in (t["sk"], t.get("sm")):
                 if p and eal.does_asset_exist(p + SUFFIX):
                     # a silent failure would keep the stale mesh (E213)
-                    if not eal.delete_asset(p + SUFFIX):
-                        raise RuntimeError(f"leafoff: cannot delete {p + SUFFIX}")
+                    ok = eal.delete_asset(p + SUFFIX)
+                    if not ok or eal.does_asset_exist(p + SUFFIX):
+                        raise RuntimeError(f"leafoff: cannot delete {p + SUFFIX}: {ok}")
     todo = [
         t
         for t in items
@@ -295,7 +296,11 @@ def facts(summer_path, leafoff_path):
             problems.append("slots differ")
         if sms.get_lod_count(s) != sms.get_lod_count(w):
             problems.append("LODs differ")
-        bones = len(w.skeleton.get_editor_property("bone_tree"))
+        if w.skeleton is None:  # verify names the tree instead of crashing the run
+            problems.append("no skeleton")
+            bones = 0
+        else:
+            bones = len(w.skeleton.get_editor_property("bone_tree"))
     else:
         if len(s.static_materials) != len(w.static_materials):
             problems.append("slots differ")
