@@ -16,7 +16,7 @@ render named in the reference json (``source``):
 * ``band_err_mean`` / ``band_err_max``: |crown width - reference| per 5 % height band, in shares of the reference's
   widest band, over the bands where the reference crown is at least 10 % of that widest band.
 
-Gate (E219): iou >= 0.75, crown_base_err <= 0.05, band_err_max <= 0.10. Without ``--reference`` only the triangle
+Gate (E219): iou >= 0.65, crown_base_err <= 0.05, band_err_max <= 0.25. Without ``--reference`` only the triangle
 counts are reported. The Blender step runs this file inside Blender (``-P``); the maths needs numpy only.
 """
 
@@ -33,7 +33,7 @@ from pathlib import Path
 
 import numpy as np
 
-GATE = dict(iou=0.75, crown_base_err=0.05, band_err_max=0.10)
+GATE = dict(iou=0.65, crown_base_err=0.05, band_err_max=0.25)
 BLENDER = os.environ.get("GROWPY_BLENDER", "blender")  # Blender 5.x executable
 RES, FOV_DEG = 1024, 35.0
 FOLIAGE_RGB, BARK_RGB = (

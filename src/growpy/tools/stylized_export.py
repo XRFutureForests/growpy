@@ -9,7 +9,7 @@ branches and, on broadleaves, a sparse sprinkle of leaf polygons on the clump su
 tier plates that taper to a cone), ``_LOD1.ply`` (<= 600: more clumps, plates, 4-sided trunk with a radius floor)
 and ``_LOD2.ply`` (<= 50: three crossed silhouette cards in three colour bands, plus trunk), plus ``<stem>_clumps.json`` with the real counts. Only the look is stylized; height and DBH stay
 those of the growth file. Output is Z up in metres (Blender, glTF convention), unwelded flat-shaded
-triangles with one colour per face. ``--reference`` takes the crown envelope and palette of a library
+triangles with one colour per face. ``--reference`` takes the crown envelope (shape only; colours come from PALETTES) of a library
 render (schema in ``load_reference``). Hub: 05-PRESENTATION-TIER/stylized-lite-tier-plan-2026-12.
 """
 
@@ -475,7 +475,36 @@ def crown_clumps(
             ):
                 continue
         out.append(c)
-    return out
+    return _drop_isolated(out) if prof.kind == "broadleaf" else out
+
+
+def _drop_isolated(cl: list[dict]) -> list[dict]:
+    """Drop low blobs: clumps in the lowest 35 % of the crown that are small against the median clump, then clumps whose
+    surface gap to every other clump exceeds 0.15 of their own radius."""
+    if len(cl) > 6:
+        vol = np.array([float(np.prod(c["a"])) for c in cl])
+        z = np.array([c["centre"][2] for c in cl])
+        low = z < z.min() + 0.35 * np.ptp(z)
+        cl = [
+            c
+            for c, d in zip(cl, low & (vol < 0.8 * np.median(vol)), strict=True)
+            if not d
+        ]
+    while len(cl) > 3:
+        r = [float(np.prod(c["a"])) ** (1 / 3) for c in cl]
+        gap = [
+            min(
+                float(np.linalg.norm(a["centre"] - b["centre"])) - r[i] - r[j]
+                for j, b in enumerate(cl)
+                if j != i
+            )
+            for i, a in enumerate(cl)
+        ]
+        worst = max(range(len(cl)), key=lambda i: gap[i] / r[i])
+        if gap[worst] <= 0.15 * r[worst]:
+            break
+        cl = cl[:worst] + cl[worst + 1 :]
+    return cl
 
 
 def clump_tris(
@@ -547,6 +576,22 @@ def tier_plates(
         tris.append(t.reshape(-1, 3, 3))
         cols.append(clump_colour(dict(hfrac=(z - z0) / H, rfrac=1.0), foliage, rng))
     return tris, cols
+
+
+def spire(z0, H, axis, env, sides, foliage, rng) -> tuple[np.ndarray, np.ndarray]:
+    """Conifer leader tip: a narrow cone from 0.8 H to the full tree height (the reference top_frac stops the crown
+    short of the leader)."""
+    zb = z0 + 0.8 * H
+    R = max(
+        0.4 * float(band_limit(env, np.array([zb]), z0, H)[0]) / ENV_TOLERANCE, 0.02 * H
+    )
+    ang = 2 * math.pi * np.arange(sides) / sides
+    ring = np.c_[
+        axis[0] + R * np.cos(ang), axis[1] + R * np.sin(ang), np.full(sides, zb)
+    ]
+    apex = np.array([*axis, z0 + H])
+    t = np.array([[ring[i], ring[(i + 1) % sides], apex] for i in range(sides)])
+    return t, clump_colour(dict(hfrac=0.9, rfrac=0.5), foliage, rng)
 
 
 def clump_colour(
@@ -695,23 +740,10 @@ def build(
     scale = H / 15.0
     base_r = pipe_radii(g, dbh_cm)
     bark = srgb(
-        ref["palette"]["bark"]
-        if ref and "bark" in ref.get("palette", {})
-        else pal["bark"]
-    )
-    bark_up = (
-        srgb(pal.get("bark_upper", pal["bark"]))
-        if not (ref and "bark" in ref.get("palette", {}))
-        else bark
-    )
-    foliage = [
-        srgb(h)
-        for h in (
-            ref["palette"]["foliage"]
-            if ref and ref.get("palette", {}).get("foliage")
-            else pal["foliage"]
-        )
-    ]
+        pal["bark"]
+    )  # colours always from PALETTES; the reference gives shape only
+    bark_up = srgb(pal.get("bark_upper", pal["bark"]))
+    foliage = [srgb(h) for h in pal["foliage"]]
     crown_base = (
         max(prof.crown_base, ref["crown_base_frac"]) if ref else prof.crown_base
     )
@@ -742,98 +774,8 @@ def build(
     n0 = max(4, round(prof.clumps_per_m * depth))
 
     b0, b1, b2 = LOD_BUDGETS
-    # ---- LOD0
-    trunk = _trunk_and_branches(
-        g, species, prof, base_r, bark, bark_up, scale, prof.sides, 1.0, range(1, 2)
-    )
-    trunk_n = sum(m.count() for _, m in trunk)
-    level = 1 if n0 * 80 <= 0.5 * b0 else 0
-    plates0, pcols0 = (
-        tier_plates(
-            prof, z0, H, axis, env, rng, prof.tier_gap * scale * 0.7, 8, foliage, cb
-        )
-        if prof.kind == "spray"
-        else ([], [])
-    )
-    plate_n = sum(len(t) for t in plates0)
-    tris0, cols0, cl0 = _fit_clumps(
-        pts,
-        n0,
-        level,
-        prof,
-        z0,
-        H,
-        axis,
-        crown_r,
-        rng,
-        env,
-        int(0.62 * b0) - trunk_n - plate_n,
-        foliage,
-    )
-    clump_n = sum(len(t) for t in tris0)
-    m0 = Mesh()
-    for _, m in trunk:
-        for t, c in zip(m.tris, m.cols, strict=True):
-            m0.add(t, c)
-    for t, c in zip(tris0 + plates0, cols0 + pcols0, strict=True):
-        m0.add(t, c)
-    branches = _trunk_and_branches(
-        g, species, prof, base_r, bark, bark_up, scale, prof.sides, 1.0, range(2, 3)
-    )
-    room = int(0.22 * b0)
-    n_branch = 0
-    used = 0
-    for _, m in branches:
-        if (
-            used + m.count() > room
-            or trunk_n + clump_n + plate_n + used + m.count() > b0 - 200
-        ):
-            continue
-        for t, c in zip(m.tris, m.cols, strict=True):
-            m0.add(t, c)
-        used += m.count()
-        n_branch += 1
-    # sprinkle: leaves on clump surfaces, fills up to the budget (conifers: tier plates instead, pads: none)
-    n_spr = 0
-    left = b0 - m0.count() - 10
-    if prof.kind == "broadleaf" and tris0 and left > 20:
-        out_ol = reduce_closed(np.asarray(shapes.LEAF_OUTLINES[species]), 10)
-        per = len(out_ol)
-        all_t = np.concatenate(tris0)
-        all_c = np.concatenate(
-            [np.repeat(c[None], len(t), 0) for t, c in zip(tris0, cols0, strict=True)]
-        )
-        nrm = np.cross(all_t[:, 1] - all_t[:, 0], all_t[:, 2] - all_t[:, 0])
-        nrm = nrm / np.maximum(np.linalg.norm(nrm, axis=1, keepdims=True), 1e-9)
-        cen = all_t.mean(1)
-        ctr = np.concatenate(
-            [
-                np.repeat(c["centre"][None], len(t), 0)
-                for c, t in zip(cl0, tris0, strict=True)
-            ]
-        )
-        nrm = np.where(
-            ((cen - ctr) * nrm).sum(1, keepdims=True) < 0, -nrm, nrm
-        )  # outward
-        ok = np.flatnonzero(nrm[:, 2] > -0.4)
-        size = prof.foliage_size * math.sqrt(scale) * 1.1
-        for i in rng.permutation(ok)[: min(left // per, 150)]:
-            n = nrm[i]
-            y = unit(
-                0.7 * (np.array([0, 0, 1.0]) - n * n[2])
-                + 0.6 * n
-                + rng.normal(0, 0.3, 3)
-            )
-            x = unit(np.cross(y, n) + rng.normal(0, 0.1, 3))
-            tri = polygon_tris(out_ol, cen[i] + n * 0.03, x, y, size)
-            if ref is not None:
-                tri = clamp_envelope(tri.reshape(-1, 3), ref, axis, z0, H).reshape(
-                    -1, 3, 3
-                )
-            m0.add(tri, all_c[i] * 1.12)
-            n_spr += 1
-
-    # ---- LOD1: fewer clumps, 4-sided trunk, no branches or leaves
+    sp_kind = prof.kind == "spray"
+    # ---- LOD1: clumps, tier plates and spire, 4-sided trunk, no branches or leaves
     trunk1 = _trunk_and_branches(
         g,
         species,
@@ -853,9 +795,12 @@ def build(
         tier_plates(
             prof, z0, H, axis, env, rng, prof.tier_gap * scale * 1.6, 6, foliage, cb
         )
-        if prof.kind == "spray"
+        if sp_kind
         else ([], [])
     )
+    if sp_kind:
+        st, sc = spire(z0, H, axis, env, 6, foliage, rng)
+        plates1, pcols1 = plates1 + [st], pcols1 + [sc]
     plate1_n = sum(len(t) for t in plates1)
     tris1, cols1, cl1 = _fit_clumps(
         pts,
@@ -876,6 +821,97 @@ def build(
         [m1.add(t, c) for t, c in zip(m.tris, m.cols, strict=True)]
     for t, c in zip(tris1 + plates1, cols1 + pcols1, strict=True):
         m1.add(t, c)
+
+    # ---- LOD0: LOD1's clumps and plates (same size and silhouette), finer hulls, branches, near accents
+    trunk = _trunk_and_branches(
+        g, species, prof, base_r, bark, bark_up, scale, prof.sides, 1.0, range(1, 2)
+    )
+    trunk_n = sum(m.count() for _, m in trunk)
+    plates0, pcols0 = plates1, pcols1
+    plate_n = plate1_n
+    fine = [clump_tris(c, 1, prof, rng, z0, H, axis, env) for c in cl1]
+    room_c = int(0.66 * b0) - trunk_n - plate_n
+    tris0, cols0, cl0, acc = [], [], [], 0
+    for i in sorted(range(len(cl1)), key=lambda i: -float(np.prod(cl1[i]["a"]))):
+        if acc + len(fine[i]) <= room_c:  # over budget: the smallest clumps go
+            tris0.append(fine[i])
+            cols0.append(cols1[i])
+            cl0.append(cl1[i])
+            acc += len(fine[i])
+    clump_n = acc
+    m0 = Mesh()
+    for _, m in trunk:
+        for t, c in zip(m.tris, m.cols, strict=True):
+            m0.add(t, c)
+    for t, c in zip(tris0 + plates0, cols0 + pcols0, strict=True):
+        m0.add(t, c)
+    branches = _trunk_and_branches(
+        g, species, prof, base_r, bark, bark_up, scale, prof.sides, 1.0, range(2, 3)
+    )
+    room = int(0.18 * b0)
+    n_branch = 0
+    used = 0
+    for _, m in branches:
+        if (
+            used + m.count() > room
+            or trunk_n + clump_n + plate_n + used + m.count() > b0 - 200
+        ):
+            continue
+        for t, c in zip(m.tris, m.cols, strict=True):
+            m0.add(t, c)
+        used += m.count()
+        n_branch += 1
+    # accents: leaves (broadleaf) or spray polygons (conifers) on the clump surfaces, fill up to the budget
+    n_spr = 0
+    left = b0 - m0.count() - 10
+    if tris0 and left > 20:
+        broad = prof.kind == "broadleaf"
+        out_ol = reduce_closed(
+            np.asarray(
+                shapes.LEAF_OUTLINES[species] if broad else shapes.SPRAY_OUTLINE
+            ),
+            10 if broad else 8,
+        )
+        per = len(out_ol)
+        all_t = np.concatenate(tris0)
+        all_c = np.concatenate(
+            [np.repeat(c[None], len(t), 0) for t, c in zip(tris0, cols0, strict=True)]
+        )
+        nrm = np.cross(all_t[:, 1] - all_t[:, 0], all_t[:, 2] - all_t[:, 0])
+        nrm = nrm / np.maximum(np.linalg.norm(nrm, axis=1, keepdims=True), 1e-9)
+        cen = all_t.mean(1)
+        ctr = np.concatenate(
+            [
+                np.repeat(c["centre"][None], len(t), 0)
+                for c, t in zip(cl0, tris0, strict=True)
+            ]
+        )
+        nrm = np.where(
+            ((cen - ctr) * nrm).sum(1, keepdims=True) < 0, -nrm, nrm
+        )  # outward
+        ok = np.flatnonzero(nrm[:, 2] > -0.4)
+        size = (
+            prof.foliage_size * math.sqrt(scale) * 1.1
+            if broad
+            else shapes.SPRAY_LENGTH_M * shapes.SPRAY_LENGTH_SCALE * 2.2 * scale
+        )
+        sgn = 1.0 if broad or prof.droop >= 0 else -1.0  # spruce sprays hang
+        for i in rng.permutation(ok)[: min(left // per, 150)]:
+            n = nrm[i]
+            y = unit(
+                0.7 * sgn * (np.array([0, 0, 1.0]) - n * n[2])
+                + 0.6 * n
+                + rng.normal(0, 0.3, 3)
+            )
+            x = unit(np.cross(y, n) + rng.normal(0, 0.1, 3))
+            tri = polygon_tris(out_ol, cen[i] + n * 0.03, x, y, size)
+            tri = (
+                clamp_envelope(tri.reshape(-1, 3), env, axis, z0, H).reshape(-1, 3, 3)
+                if env
+                else tri
+            )
+            m0.add(tri, all_c[i] * 1.12)
+            n_spr += 1
 
     # ---- LOD2: crossed silhouette cards
     m2 = _card_lod(
@@ -939,7 +975,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument(
         "--reference",
         type=Path,
-        help="crown envelope + palette json (bands, crown_base_frac, top_frac, palette)",
+        help="crown envelope json (bands, crown_base_frac, top_frac); shape only",
     )
     ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args(argv)
