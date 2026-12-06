@@ -629,6 +629,7 @@ def _trunk_and_branches(
     orders: range,
     min_r: float = 0.0,
     top: float | None = None,
+    clip=None,
 ) -> list[tuple[int, Mesh]]:
     """Tubes of the given orders as (order, mesh) per branch; branches of order >= 2 are sorted by base radius, thickest first."""
     pos, lines, order = g["pos"], g["lines"], g["order"]
@@ -641,6 +642,10 @@ def _trunk_and_branches(
         if o >= 2 and np.linalg.norm(p[-1] - p[0]) < 0.4 * scale:
             continue
         q = p[douglas_peucker(p, dp_scale * (0.10 if o == 1 else 0.14) * scale)]
+        if clip is not None and o >= 2:
+            q = clip(q)  # --tips: end the branch inside the crown, or None to drop it
+            if q is None:
+                continue
         if (
             top is not None and o == 1 and q[-1, 2] < top
         ):  # far LODs: the stem reaches the tree top (twigs above it are not drawn)
@@ -662,6 +667,7 @@ def _trunk_and_branches(
             tube(m, q[half:], r[half:], sides, bark_up)
         else:
             tube(m, q, r, sides, bark)
+        m.tip = (q[-1], q[-1] - q[-2])
         out.append((o, float(base_r[bi]), m))
     out.sort(key=lambda t: (t[0] >= 2, -t[1]))
     return [(o, m) for o, _, m in out]
@@ -739,9 +745,41 @@ def _fit_clumps(
     return tris, cols, cl
 
 
+def _inside_clumps(p: np.ndarray, cl: list[dict], shrink: float = 0.8) -> bool:
+    """Is point p inside any clump ellipsoid (semi-axes scaled by ``shrink``)?"""
+    for c in cl:
+        d = p - c["centre"]
+        loc = np.array([d @ c["rad"], d @ c["tan"], d[2]]) / (c["a"] * shrink)
+        if loc @ loc <= 1.0:
+            return True
+    return False
+
+
+def _cushion(tip, dirn, r, prof, z0, H, axis, crown_r, env, foliage, rng):
+    """Small clump (20 triangles) capping a branch or stem end; (triangles, colour)."""
+    ax = unit(np.r_[dirn[:2], 0.0] + [1e-6, 0, 0])
+    cc = dict(
+        centre=tip,
+        rad=ax,
+        tan=np.array([-ax[1], ax[0], 0.0]),
+        a=np.array([r, r, 0.8 * r]),
+        hfrac=float(np.clip((tip[2] - z0) / H, 0, 1)),
+        rfrac=float(np.clip(np.hypot(*(tip[:2] - axis)) / max(crown_r, 1e-6), 0, 1)),
+    )
+    return clump_tris(cc, 0, prof, rng, z0, H, axis, env), clump_colour(cc, foliage, rng)
+
+
 def build(
-    g: dict, species: str, dbh_cm: float, seed: int = 1, ref: dict | None = None
+    g: dict,
+    species: str,
+    dbh_cm: float,
+    seed: int = 1,
+    ref: dict | None = None,
+    tips: str | None = "cluster",
 ) -> tuple[list[Mesh], dict]:
+    """``tips``: 'cluster' (default, owner 2026-12-06) clamps each LOD0 branch into the envelope and caps its end
+    with a small clump; 'shorten' cuts it at its last vertex inside a clump; None keeps the tubes as grown. The stem
+    always keeps its full height (owner 2026-12-06)."""
     prof = PROFILES[species]
     pal = shapes.PALETTES[species]
     rng = np.random.default_rng(seed)
@@ -786,6 +824,7 @@ def build(
 
     b0, b1, b2 = LOD_BUDGETS
     sp_kind = prof.kind == "spray"
+    ztop = z0 + (env.get("top_frac", 1.0) if env else 0.95) * H
     # ---- LOD1: clumps, tier plates and spire, 4-sided trunk, no branches or leaves
     trunk1 = _trunk_and_branches(
         g,
@@ -835,7 +874,7 @@ def build(
 
     # ---- LOD0: LOD1's clumps and plates (same size and silhouette), finer hulls, branches, near accents
     trunk = _trunk_and_branches(
-        g, species, prof, base_r, bark, bark_up, scale, prof.sides, 1.0, range(1, 2)
+        g, species, prof, base_r, bark, bark_up, scale, prof.sides, 1.0, range(1, 2),
     )
     trunk_n = sum(m.count() for _, m in trunk)
     plates0, pcols0 = plates1, pcols1
@@ -856,21 +895,43 @@ def build(
             m0.add(t, c)
     for t, c in zip(tris0 + plates0, cols0 + pcols0, strict=True):
         m0.add(t, c)
+    def in_env(p):
+        w = float(band_limit(env, p[2:3], z0, H)[0])
+        return z0 + env["crown_base_frac"] * H <= p[2] <= ztop and np.hypot(*(p[:2] - axis)) <= w
+
+    def clip(q):  # cluster: end at the last vertex inside the envelope; shorten: inside a clump
+        ok = in_env if tips == "cluster" and env else lambda p: _inside_clumps(p, cl0)
+        i = max((i for i in range(len(q)) if ok(q[i])), default=0)
+        return q[: i + 1] if i >= 1 else None
+
     branches = _trunk_and_branches(
-        g, species, prof, base_r, bark, bark_up, scale, prof.sides, 1.0, range(2, 3)
+        g,
+        species,
+        prof,
+        base_r,
+        bark,
+        bark_up,
+        scale,
+        prof.sides,
+        1.0,
+        range(2, 3),
+        clip=clip if tips else None,
     )
     room = int(0.18 * b0)
     n_branch = 0
     used = 0
     for _, m in branches:
-        if (
-            used + m.count() > room
-            or trunk_n + clump_n + plate_n + used + m.count() > b0 - 200
-        ):
+        cap = None
+        if tips == "cluster":  # cushion (20 triangles) on the tip so no bare end shows
+            cap = _cushion(*m.tip, 0.05 * H, prof, z0, H, axis, crown_r, env, foliage, rng)
+        need = m.count() + (len(cap[0]) if cap else 0)
+        if used + need > room or trunk_n + clump_n + plate_n + used + need > b0 - 200:
             continue
         for t, c in zip(m.tris, m.cols, strict=True):
             m0.add(t, c)
-        used += m.count()
+        if cap:
+            m0.add(*cap)
+        used += need
         n_branch += 1
     # accents: leaves (broadleaf) or spray polygons (conifers) on the clump surfaces, fill up to the budget
     n_spr = 0
@@ -926,7 +987,8 @@ def build(
 
     # ---- LOD2: crossed silhouette cards
     m2 = _card_lod(
-        tris0 + plates0, cols0 + pcols0, z0, H, axis, bark, FAR_TRUNK[1] * H, prof.tip
+        tris0 + plates0, cols0 + pcols0, z0, H, axis, bark,
+        FAR_TRUNK[1] * H, prof.tip,
     )
 
     meshes = [m0, m1, m2]
@@ -988,6 +1050,12 @@ def main(argv: list[str] | None = None) -> int:
         type=Path,
         help="crown envelope json (bands, crown_base_frac, top_frac); shape only",
     )
+    ap.add_argument(
+        "--tips",
+        choices=["cluster", "shorten", "none"],
+        default="cluster",
+        help="LOD0 branch tips: cap with a small clump (default), cut inside the crown, or as grown",
+    )
     ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args(argv)
     species = a.species or species_from_name(a.growth.name)
@@ -996,7 +1064,7 @@ def main(argv: list[str] | None = None) -> int:
     if dbh is None:
         raise SystemExit("DBH unknown: pass --dbh-cm")
     ref = load_reference(a.reference) if a.reference else None
-    meshes, info = build(load_growth(a.growth), species, dbh, a.seed, ref)
+    meshes, info = build(load_growth(a.growth), species, dbh, a.seed, ref, None if a.tips == "none" else a.tips)
     a.out.mkdir(parents=True, exist_ok=True)
     stem = re.sub(r"_full_growth_data.*\.json$", "", a.growth.name)
     for i, mesh in enumerate(meshes):

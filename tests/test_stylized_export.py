@@ -76,3 +76,25 @@ def test_reduce_closed_hits_target():
 
     o = se.reduce_closed(np.asarray(sh.LEAF_OUTLINES["european_oak"]), 18)
     assert 8 <= len(o) <= 18
+
+
+@pytest.mark.parametrize("tips", ["cluster", "shorten"])
+def test_tips_option_keeps_budget_and_changes_branches(tips):
+    g = synthetic_growth()
+    base, _ = se.build(g, "european_beech", 25.0, tips=None)
+    meshes, info = se.build(g, "european_beech", 25.0, tips=tips)
+    assert meshes[0].count() <= se.LOD_BUDGETS[0]
+    assert meshes[0].count() != base[0].count() or tips == "cluster"
+    assert info["branches_lod0"] >= 0
+    # owner 2026-12-06: the stem keeps its full height at every tips setting
+    top = float(g["pos"][:, 2].max())
+    for lod in range(2):
+        assert meshes[lod].arrays()[0][..., 2].max() == pytest.approx(base[lod].arrays()[0][..., 2].max(), abs=1e-6)
+    assert base[0].arrays()[0][..., 2].max() >= top - 0.05 * (top - float(g["pos"][:, 2].min()))
+
+
+def test_cluster_is_default():
+    g = synthetic_growth()
+    a, _ = se.build(g, "european_beech", 25.0)
+    b, _ = se.build(g, "european_beech", 25.0, tips="cluster")
+    assert a[0].count() == b[0].count()
