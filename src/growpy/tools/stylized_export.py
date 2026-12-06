@@ -475,12 +475,23 @@ def crown_clumps(
             ):
                 continue
         out.append(c)
-    return _drop_isolated(out) if prof.kind == "broadleaf" else out
+    return _drop_isolated(out, ref is not None) if prof.kind == "broadleaf" else out
 
 
-def _drop_isolated(cl: list[dict]) -> list[dict]:
-    """Drop low blobs: clumps in the lowest 35 % of the crown that are small against the median clump, then clumps whose
-    surface gap to every other clump exceeds 0.15 of their own radius."""
+def _drop_isolated(cl: list[dict], with_ref: bool = False) -> list[dict]:
+    """Drop low blobs. With a reference every clump above its crown base stays unless isolated (nearest centre further
+    than 2.5 x the median nearest-centre spacing). Without: clumps in the lowest 35 % of the crown that are small against
+    the median clump go, then clumps whose surface gap to every other clump exceeds 0.15 of their own radius."""
+    if with_ref:
+        while len(cl) > 3:
+            c = np.array([k["centre"] for k in cl])
+            d = np.linalg.norm(c[:, None] - c[None], axis=2) + np.eye(len(c)) * 1e9
+            nn = d.min(1)
+            w = int(np.argmax(nn))
+            if nn[w] <= 2.5 * np.median(nn):
+                break
+            cl = cl[:w] + cl[w + 1 :]
+        return cl
     if len(cl) > 6:
         vol = np.array([float(np.prod(c["a"])) for c in cl])
         z = np.array([c["centre"][2] for c in cl])
