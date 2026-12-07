@@ -100,6 +100,8 @@ for folder in sorted({e["folder"] for r in graphs.values() for e in r["exports"]
                 for k in ("ApproxSize", "Triangles", "Bones")
                 if data.get_tag_value(k)
             }
+            # the SK_ prefix also matches the USkeleton assets (SK_<tree>_Skeleton)
+            meshes[p]["class"] = str(data.asset_class_path.asset_name)
             # the slot materials as saved (707 set them after export: not the graph's)
             meshes[p]["materials"] = sorted(
                 str(d)
