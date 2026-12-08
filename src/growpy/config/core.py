@@ -1268,11 +1268,17 @@ class GrowPyConfig:
         # Mapping: CLI arg name -> config field name (see CLI_MAPPINGS above).
         # Only override when the CLI value is not None (was explicitly provided)
         cli_mappings = self.CLI_MAPPINGS
+        # __post_init__ copied project_path into an unset pve_import_base; keep
+        # it following when --unreal-project-path moves project_path afterwards.
+        import_base_follows = self.unreal_pve_import_base == self.unreal_project_path
 
         for cli_name, config_name in cli_mappings.items():
             cli_val = getattr(args, cli_name, None)
             if cli_val is not None:
                 setattr(self, config_name, cli_val)
+
+        if import_base_follows:
+            self.unreal_pve_import_base = self.unreal_project_path
 
         # Special handling: --smooth-iterations comes from generate_forest.py
         # (convert_twigs.py no longer defines it — twigs have no smoothing step)
