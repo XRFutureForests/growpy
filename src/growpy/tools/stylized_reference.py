@@ -52,7 +52,7 @@ def _lab2srgb(lab):
 
 
 def _hex(rgb):
-    return "#%02x%02x%02x" % tuple(int(v) for v in rgb)
+    return "#" + "".join(f"{int(v):02x}" for v in rgb)
 
 
 def _kmeans(x, k, iters=30):
