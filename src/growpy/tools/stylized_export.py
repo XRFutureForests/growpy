@@ -1024,7 +1024,7 @@ def _hex(lin: np.ndarray) -> str:
         )
         * 255
     ).astype(int)
-    return "#%02x%02x%02x" % tuple(c8)
+    return "#" + "".join(f"{int(c):02x}" for c in c8)
 
 
 def species_from_name(name: str) -> str:
