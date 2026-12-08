@@ -23,7 +23,7 @@ class E, owner 2026-11-19). One invocation:
 Usage::
 
     growpy-ue-session --lock editor-e124 --purpose "E124 crown-base fill" \\
-        --run build_graphs.py 1500 --export /Game/Generated/Trees/Graphs/PVG_ScotsPine_1
+        --run build_graphs.py 1500 --export /Game/00_XRFF/30_Forest/TreeLibrary/Structures/PVG_ScotsPine_1
     growpy-ue-session --run-until-done fill.py data/tmp/fill/done.json 3600
 
 Paths come from the arguments or the environment, never from constants:

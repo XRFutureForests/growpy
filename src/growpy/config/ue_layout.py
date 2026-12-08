@@ -19,10 +19,6 @@ Every Unreal path default in growpy comes from here; ``[unreal]`` in
 # layout"): pipeline-written only, wiped and re-imported per dataset run.
 TREES_ROOT = "/Game/00_XRFF/30_Forest/TreeLibrary"
 
-# The root before 2026-11-18. Kept for the one migration: the next full
-# regeneration writes into TREES_ROOT, this stays until the new one is verified.
-LEGACY_TREES_ROOT = "/Game/Generated/Trees"
-
 # Subfolders under a content root (TREES_ROOT or a sandbox root).
 STRUCTURES_DIR = "Structures"  # PVE graphs
 STRUCTURES_STATIC_DIR = "StructuresStatic"

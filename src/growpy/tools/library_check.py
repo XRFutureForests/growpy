@@ -12,9 +12,8 @@ experiment folders, vendor packs, ``30_Forest/Materials``, ``/Game/Generated``. 
 numbered references (``Branch_X_10`` is stored as ``Branch_X`` plus a number) are
 resolved to the packages on disk.
 
-Default roots: ``ue_layout.TREES_ROOT`` and, during the migration,
-``LEGACY_TREES_ROOT``, so the check reports today's violations. Exit 1 on any violation,
-2 when no root holds a package. Run it after every export into the library and before
+Default root: ``ue_layout.TREES_ROOT``. Exit 1 on any violation, 2 when no root holds a
+package. Run it after every export into the library and before
 every port.
 """
 
@@ -26,7 +25,7 @@ import re
 import sys
 from pathlib import Path
 
-from growpy.config.ue_layout import LEGACY_TREES_ROOT, TREES_ROOT
+from growpy.config.ue_layout import TREES_ROOT
 
 ALLOWED_OUTSIDE = ("/Game/00_XRFF/20_DigitalTwinDatabase/",)
 REF_RE = re.compile(rb"/Game/[A-Za-z0-9_/\-\.]+")
@@ -118,13 +117,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--root",
         action="append",
-        help=f"library root, repeatable (default: {TREES_ROOT}, {LEGACY_TREES_ROOT})",
+        help=f"library root, repeatable (default: {TREES_ROOT})",
     )
     args = parser.parse_args(argv)
     if not args.project:
         parser.error("--project or GROWPY_UE_UPROJECT is required")
     content = content_dir(args.project)
-    roots = args.root or [TREES_ROOT, LEGACY_TREES_ROOT]
+    roots = args.root or [TREES_ROOT]
     violations, scanned = check(content, roots)
     if not scanned:
         print(f"no package under {roots} in {content}", file=sys.stderr)
