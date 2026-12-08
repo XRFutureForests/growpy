@@ -381,7 +381,8 @@ def test_graphs_rewrites_each_tree_from_the_graph_that_exports_it(tmp_path):
             f"{lib}/Structures/PVG_P": {
                 "growth_json": "last.json", "grower": None,
                 "exports": [export("Trees", "SK_P1", "SkeletalMesh"),
-                            export("Trees", "SK_P2", "SkeletalMesh")], "deps": []},
+                            export("Trees", "SK_P2", "SkeletalMesh"),
+                            export("TreesStatic", "SM_P2", "StaticMesh")], "deps": []},
         },
         "meshes": {
             f"{lib}/Trees/SK_S": {"Bones": "327", "materials": [
@@ -402,6 +403,7 @@ def test_graphs_rewrites_each_tree_from_the_graph_that_exports_it(tmp_path):
     s = got["norway_spruce"]["r07_h20m"]
     assert (s["generator"], s["grower"]) == ("pve", {"cycles": 12, "seed": 31})
     assert s["height_m"] == 14.89  # the static twin's bounds
+    assert s["static_mesh"] == f"{lib}/TreesStatic/SM_S"  # SK_X -> SM_X, same graph
     for gone in ("growth_json", "dbh_cm", "twigs", "leaf_area_m2", "target"):
         assert gone not in s, gone
     assert (s["graph"], "plan" in s) == (f"{lib}/Structures/PVG_S", False)
@@ -412,5 +414,6 @@ def test_graphs_rewrites_each_tree_from_the_graph_that_exports_it(tmp_path):
     assert (a["growth_json"], a["grown"]) == (flared, "g0")
     p = got["douglas_fir"]["r07_h20m"]
     assert (p["growth_json"], p["twigs"]) == ("p1.json", 5)
+    assert "static_mesh" not in p  # SM_P2 is SK_P2's twin, not SK_P1's
     m = got["sycamore_maple"]["r07_h20m"]
     assert (m["mesh"], m["twigs"], m["plan"]) == ("/Game/G/SK_M", 7, "p")
