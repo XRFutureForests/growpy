@@ -1,5 +1,6 @@
 """Tests for growpy.config.core module."""
 
+import argparse
 from pathlib import Path
 
 import pytest
@@ -257,6 +258,16 @@ pve_import_base = "/Game/Assets/TheGrove"
 
         config = GrowPyConfig.from_toml(toml_file, set_as_global=False)
         assert config.unreal_pve_import_base == "/Game/Assets/TheGrove"
+
+    def test_cli_project_path_propagates(self):
+        args = argparse.Namespace(unreal_project_path="/Game/FromCli")
+        config = GrowPyConfig().resolve(args)
+        assert config.unreal_pve_import_base == "/Game/FromCli"
+
+    def test_cli_project_path_keeps_explicit_split(self):
+        config = GrowPyConfig(unreal_pve_import_base="/Game/Somewhere/Else")
+        config.resolve(argparse.Namespace(unreal_project_path="/Game/FromCli"))
+        assert config.unreal_pve_import_base == "/Game/Somewhere/Else"
 
 
 class TestUnrealLayoutOverride:
