@@ -54,6 +54,7 @@ import tomllib
 from datetime import datetime
 from pathlib import Path
 
+from growpy.io.unreal.pve_graph_builder import static_twin_name
 from growpy.io.unreal.pve_graph_plan import intake_dbh, young_bark
 from growpy.tools.material_intake import CATALOG as MATERIAL_CATALOG
 from growpy.tools.material_intake import _toml_value
@@ -474,14 +475,14 @@ def from_graphs(
     by_mesh = {}
     for gp, g in data["graphs"].items():
         paths = [_mesh(e) for e in g["exports"]]
-        static = next((p for p in paths if p and "/SM_" in p), None)
+        statics = {p.rsplit("/", 1)[1]: p for p in paths if p and "/SM_" in p}
         sks = [p for p in paths if p and "/SK_" in p]
         if len(sks) > 1:
             # a plan graph of several trees has one importer chain per tree, and the
             # dump keeps one importer file per graph; the plan's fields stand
             g = {**g, "growth_json": False}
         for p in sks:
-            by_mesh[p] = (gp, g, static)
+            by_mesh[p] = (gp, g, statics.get(static_twin_name(p.rsplit("/", 1)[1])))
     with out.open("rb") as fh:
         species = tomllib.load(fh).get("trees", {})
     trees = {f"{sp}.{tid}": t for sp, ts in species.items() for tid, t in ts.items()}
@@ -502,6 +503,8 @@ def from_graphs(
         new = dict(t)
         new.pop("plan", None)
         new["graph"] = gp
+        if static:  # the static twin the same graph exports
+            new["static_mesh"] = static
         if replaced:
             for k in PLANNED:
                 new.pop(k, None)

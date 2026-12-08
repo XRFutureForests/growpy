@@ -148,10 +148,12 @@ bones = 6240
 
 [european_oak.r07_h25m]
 mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/european_oak/SK_EuropeanOak_r07_h25m_LeafOff"
+static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/european_oak/SM_EuropeanOak_r07_h25m_LeafOff"
 bones = 9743
 
 [european_oak.r07_h30m]
 mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/european_oak/SK_EuropeanOak_r07_h30m_LeafOff"
+static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/european_oak/SM_EuropeanOak_r07_h30m_LeafOff"
 bones = 10731
 
 [european_oak.r07_h35m]
