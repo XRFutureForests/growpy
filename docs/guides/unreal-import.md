@@ -59,8 +59,7 @@ The paths follow the project's Unreal content layout: generated trees under
 `/Game/00_XRFF/30_Forest/TreeLibrary` (owner 2026-11-18; wiped per dataset run; subfolders `Structures/`,
 `StructuresStatic/`, `Twigs/` (`<species>/` or `_shared/`; vendor parts as re-imported copies, no `ThirdParty/` folder),
 `Materials/` (bark in `Materials/Bark/`), `Trees/`, `TreesStatic/`, `Wind/` and
-`DT_TreeLibrary`; until the next full regeneration the library still sits in the
-legacy `/Game/Generated/Trees` with its `DT_TreeCatalog`), schema under `/Game/XRFF/Forest/Data`, the
+`DT_TreeLibrary`), schema under `/Game/XRFF/Forest/Data`, the
 spawn graph at `/Game/XRFF/Forest/Trees/PCG_Trees`, gallery levels under
 `/Game/Developers/Max/TreeGallery`. Every default comes from
 `src/growpy/config/ue_layout.py`; `config/unreal.toml` overrides them per project
