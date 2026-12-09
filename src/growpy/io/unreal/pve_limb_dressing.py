@@ -114,7 +114,7 @@ def limb_dressing_layout(
             relative_start=spec.spray_relative_start,
             relative_end=1.0,
             base_scale=spec.spray_base_scale * up,
-            generation_band=(spec.spray_generation_start, None),
+            generation_band=spec.spray_generations,
         )
         system = dataclasses.replace(
             flat,

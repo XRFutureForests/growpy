@@ -19,16 +19,20 @@ from growpy.io.unreal.pve_limb_dressing import (
 
 
 def _tree(tmp_path: Path) -> Path:
-    """Y-up growth JSON: a 10 m trunk (1 m steps) and one straight 2 m limb
-    (0.1 m steps) at 5 m."""
+    """Y-up growth JSON: a 10 m trunk (1 m steps), one straight 2 m limb (0.1 m steps)
+    at 5 m and one 0.2 m order-2 lateral at the limb's middle."""
     positions = [[0.0, float(i), 0.0] for i in range(11)]
     trunk = list(range(11))
     limb = [5]
     for j in range(1, 21):
         positions.append([0.1 * j, 5.0, 0.0])
         limb.append(len(positions) - 1)
-    radii = [[0.1, 0.0]] * 11 + [[0.02, 0.0]] * 20
-    gens = [[1]] * 11 + [[2]] * 20
+    lateral = [limb[10]]
+    for j in (1, 2):
+        positions.append([1.0, 5.0, 0.1 * j])
+        lateral.append(len(positions) - 1)
+    radii = [[0.1, 0.0]] * 11 + [[0.02, 0.0]] * 20 + [[0.005, 0.0]] * 2
+    gens = [[1]] * 11 + [[2]] * 20 + [[3]] * 2
     path = tmp_path / "T_r08_h10m_growth_data.json"
     path.write_text(
         json.dumps(
@@ -41,10 +45,10 @@ def _tree(tmp_path: Path) -> Path:
                     },
                 },
                 "primitives": {
-                    "points": [trunk, limb],
+                    "points": [trunk, limb, lateral],
                     "attributes": {
-                        "branchParentNumber": {"values": [-1, 0]},
-                        "branchNumber": {"values": [0, 1]},
+                        "branchParentNumber": {"values": [-1, 0, 1]},
+                        "branchNumber": {"values": [0, 1, 2]},
                     },
                 },
             }
@@ -58,7 +62,7 @@ SPEC = {
     "spray_per_m": 5.0,
     "spray_relative_start": 0.2,
     "spray_base_scale": 2.0,
-    "spray_generation_start": 2,
+    "spray_generations": (2, 2),
     "system_tiers": ("S_p01",),
     "system_per_m": 1.0,
     "system_relative_start": 0.5,
@@ -76,7 +80,8 @@ def test_five_per_metre_on_a_two_metre_limb_is_ten_sprays_from_a_fifth_of_its_le
 ):
     # MegaPlants spruce A-C: 4.1-6.2 hanging parts per metre of limb (E231).
     # L_max = trunk 10 m, so density 50 and the 2 m limb gets int(50 * 2 / 10) = 10
-    # loops over [0.2, 1]; systems: density 10 -> 2 loops over [0.5, 1].
+    # loops over [0.2, 1]; systems: density 10 -> 2 loops over [0.5, 1]. The 0.2 m
+    # lateral would get one spray from PVE's one-per-branch floor; limbs only: none.
     assert density_for(5.0, 10.0) == 50
     lay = limb_dressing_layout(
         _tree(tmp_path),
@@ -125,6 +130,8 @@ def test_spec_rejects_bad_windows_and_loader_rejects_unknown_keys():
         LimbDressingSpec(**{**SPEC, "spray_relative_start": 1.0})
     with pytest.raises(ValueError):
         LimbDressingSpec(**{**SPEC, "max_upscale": 0.9})
+    with pytest.raises(ValueError):
+        LimbDressingSpec(**{**SPEC, "spray_generations": (1, 2)})
     with pytest.raises(TypeError):
         _limb_dressing(
             {

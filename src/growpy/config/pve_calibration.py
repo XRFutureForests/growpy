@@ -572,7 +572,7 @@ class LimbDressingSpec:
     spray_per_m: float
     spray_relative_start: float
     spray_base_scale: float
-    spray_generation_start: int
+    spray_generations: tuple[int, int]
     system_tiers: tuple[str, ...]
     system_per_m: float
     system_relative_start: float
@@ -597,8 +597,11 @@ class LimbDressingSpec:
                 raise ValueError(f"{name}_relative_start must be in [0, 1), got {rs}")
         if self.spray_base_scale <= 0.0 or self.system_base_scale <= 0.0:
             raise ValueError("base scales must be positive")
-        if self.spray_generation_start < 2:
-            raise ValueError("spray_generation_start must be >= 2 (above the trunk)")
+        g0, g1 = self.spray_generations
+        if not 2 <= g0 <= g1:
+            raise ValueError(
+                f"spray_generations needs 2 <= first <= last, got {g0, g1}"
+            )
         lo, hi = self.random_scale
         if not 0.0 < lo <= hi:
             raise ValueError(

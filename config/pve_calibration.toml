@@ -455,7 +455,8 @@ spray_tiers = ["_a", "_b"]         # Grove sprays 0.216 / 0.136 m (spray_spans.p
 spray_per_m = 5.0                  # MegaPlants Branch_Hanging 4.1-6.2 per m of carrying limb (A-C); no literature value
 spray_relative_start = 0.20        # bare inner 0.19 of limb length, Weiskittel & Maguire 2006 (MegaPlants 0.25)
 spray_base_scale = 2.0             # placed 0.43 / 0.27 m, mean 0.35 = MegaPlants hanging (0.22 m x 1.6)
-spray_generation_start = 2
+spray_generations = [2, 2]         # limbs only: PVE's one-per-branch floor put a spray on every short lateral
+                                   # (E231 round 1: 55-57 % of parts at h10; MegaPlants 2-16 % on order 2)
 system_tiers = ["M_p01", "M_p02"]  # foliated compound systems, 0.56 / 0.83 m natural, 12-15 shoots
 system_per_m = 1.0                 # MegaPlants Branch_ 1.0-1.4 per m of carrying limb, 95 % on the outer half
 system_relative_start = 0.5
