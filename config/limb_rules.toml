@@ -8,6 +8,10 @@
 # Store fits: tree-structure data/output/e236_c3_cap_angle (fit_real.py): tier A/B real QSMs, 8-42 m,
 # at most 30 trees per species x 5 m bin; b from a log-log fit of each tree's p90 limb length on its
 # height; coef = p90 of length / H^b per depth bin of 0.2 (knot = bin centre); angle = bin median.
+# [limb_rules.<species>.library]: the species is posed in the tree library path (owner 2026-12-09, E236:
+# angle by crown depth for Douglas fir and Norway spruce only, no length cap for any species).
+#   jitter        per-limb angle / azimuth / length noise growing with height (limb_pose.jitter_spread)
+#   length_scale  limb sub-tree length factor (radii untouched)
 
 [limb_rules.douglas_fir]
 angle_depth = [0.16666666666666666, 0.5, 0.8333333333333334]
@@ -21,6 +25,11 @@ length_exponent = 1.467
 length_height_m = [18.0, 55.0]
 length_source = "derived: maguire1999predicting eq 6c (Table 7) at the library trees h20-h45 (catalog DBH, crown ratio 0.5 assumed) through D[cm] = 1.13 L[m]^0.79 (St. Clair 1994, Can. J. For. Res. 24: 1236-1247, fitted through its crown-third means; paper not in the literature catalog, secondary)"
 
+[limb_rules.douglas_fir.library]
+jitter = true
+length_scale = 0.88
+source = "E209 t80jL pose adopted by the owner (E207 library build, hub decisions 2026-12-04); kept by the E236 verdict 2026-12-09"
+
 [limb_rules.norway_spruce]
 angle_depth = [0.1, 0.3, 0.5, 0.7, 0.9]
 angle_deg = [82.3, 84.0, 80.8, 81.3, 79.6]
@@ -30,6 +39,11 @@ length_coef = [0.437, 0.6107, 0.754, 0.5884, 0.4239]
 length_exponent = 0.632
 length_height_m = [11.0, 37.0]
 length_source = "tree-structure store, same 42 trees, p90; leaf-on fits may inflate branch length (needles), so this cap is loose"
+
+[limb_rules.norway_spruce.library]
+jitter = true
+length_scale = 1.0
+source = "owner E236 verdict 2026-12-09 (hub decisions a9dc93fa): angle part as on the E236 board (rule turn share, E209 jitter), no cap"
 
 [limb_rules.european_beech]
 angle_depth = [0.1, 0.3, 0.5, 0.7, 0.9]

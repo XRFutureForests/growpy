@@ -325,3 +325,10 @@ rows = [
     { label = "sycamore_maple r46 (no flare)", pattern = "/Game/Generated/Trees/Catalog/sycamore_maple/SK_SycamoreMaple_{cell}", cells = ["r07_h25m"], tag = "r46" },
     { label = "sycamore_maple library 2x TapeS", pattern = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/sycamore_maple/SK_SycamoreMaple_{cell}", cells = ["r07_h25m"], tag = "lib" },
 ]
+
+[compare.sets.e237_spruce]
+description = "E237 Norway spruce library limb pose (owner 2026-12-09, E236 angle rule, no cap): the r07 and r10 ladders, shot once before and once after the in-graph pose (same set, two runs)"
+rows = [
+    { label = "norway_spruce r07", pattern = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/norway_spruce/SK_NorwaySpruce_{cell}", cells = ["r07_h05m", "r07_h10m", "r07_h15m", "r07_h20m", "r07_h25m", "r07_h30m", "r07_h35m", "r07_h40m"], tag = "r07" },
+    { label = "norway_spruce r10", pattern = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/norway_spruce/SK_NorwaySpruce_{cell}", cells = ["r10_h05m", "r10_h10m", "r10_h15m", "r10_h20m", "r10_h25m", "r10_h30m", "r10_h35m", "r10_h40m"], tag = "r10" },
+]
