@@ -96,8 +96,8 @@ def limb_dressing_layout(
     """Both tiers on ``growth_json``, thinned to ``spec.max_triangles``.
 
     ``base`` carries the axil angle and phyllotaxy; this function sets the orientation
-    (``spec.flatten_up`` / ``face_up`` / ``roll_deg``), density, window, generation
-    band, scale (flat ramp, ``spec.random_scale``) and drops the picker conditions
+    (``spec.flatten_up`` / ``face_up`` / ``roll_deg`` / ``tilt_jitter_deg``), density,
+    window, generation band, scale (flat ramp, ``spec.random_scale``) and drops the picker conditions
     (uniform pick). Systems sit on limbs of at least ``spec.system_min_limb_m`` (root
     skip, see ``LimbDressingSpec``). Thinning: sprays by density (per metre x f);
     systems by uniform mask entries beside the parts (keep share n / (n + k) ~ f). Parts
@@ -122,7 +122,10 @@ def limb_dressing_layout(
         )
         if spec.face_up > 0.0
         else None,
-        jitter=(JitterSpec(mode="ROLL", degrees=spec.roll_deg, seed=21),),
+        jitter=(
+            JitterSpec(mode="ROLL", degrees=spec.roll_deg, seed=21),
+            JitterSpec(mode="PITCH", degrees=spec.tilt_jitter_deg, seed=22),
+        ),
     )
     sp_faces = sum(p.faces for p in sprays) / len(sprays)
     sy_faces = sum(p.faces for p in systems) / len(systems)

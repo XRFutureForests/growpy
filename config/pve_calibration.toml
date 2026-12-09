@@ -480,6 +480,9 @@ max_upscale = 1.3                  # parts grow at most 1.3x when the cap thins 
 flatten_up = 0.6                   # aim AXIS_FLATTEN on world up: growth axis toward the horizontal
 face_up = 1.0                      # face AXIS_AIM world up: flat side up
 roll_deg = 25.0                    # ROLL jitter +-25 deg (E57 owner 11-12: one flat plane reads as pressed fern fronds)
+tilt_jitter_deg = 7.5              # PITCH jitter +-7.5 deg, middle of the owner's +-5-10 band (12-09: "not all perfectly flat"; no
+                                   # source gives a shoot inclination spread). Offline replay (jitter_measure.py): tilt p50 18.0-18.5
+                                   # -> 18.3-18.7 deg, within 30 deg of flat 94-96 % -> 91-95 %; 5 and 10 deg differ by < 2 points
 
 
 [pve_calibration.species.scots_pine]

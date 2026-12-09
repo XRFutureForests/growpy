@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 from growpy.config.pve_calibration import LimbDressingSpec, _limb_dressing
-from growpy.io.unreal.pve_graph_builder import DistributorSpec
+from growpy.io.unreal.pve_graph_builder import DistributorSpec, _distributor_payload
 from growpy.io.unreal.pve_limb_dressing import (
     Part,
     density_for,
@@ -79,6 +79,7 @@ SPEC = {
     "flatten_up": 0.6,
     "face_up": 1.0,
     "roll_deg": 25.0,
+    "tilt_jitter_deg": 7.5,
 }
 SPRAY = Part("/Game/a", 0.0136, 8673)
 SYSTEM = Part("/Game/S_p01", 0.0623, 60816)
@@ -119,7 +120,8 @@ def test_five_per_metre_sprays_and_systems_only_on_limbs_of_two_metres(tmp_path)
 
 def test_parts_lie_flat_faces_up_with_a_small_roll(tmp_path):
     # E235: the species pose (droop + full roll) is replaced on both tiers by an aim
-    # that flattens the growth axis, a face entry to world up and a +-25 deg roll
+    # that flattens the growth axis, a face entry to world up, a +-25 deg roll and
+    # a +-7.5 deg pitch (owner 2026-12-09: not all perfectly flat)
     lay = limb_dressing_layout(
         _tree(tmp_path),
         DistributorSpec(branch_density=1),
@@ -133,7 +135,14 @@ def test_parts_lie_flat_faces_up_with_a_small_roll(tmp_path):
         assert d.aim.axis == (0.0, 0.0, 1.0)
         assert d.face.vector2 == "AXIS_AIM" and d.face.axis == (0.0, 0.0, 1.0)
         assert d.face.strength == 1.0
-        assert [(j.mode, j.degrees) for j in d.jitter] == [("ROLL", 25.0)]
+        assert [(j.mode, j.degrees) for j in d.jitter] == [
+            ("ROLL", 25.0),
+            ("PITCH", 7.5),
+        ]
+    # the engine takes the half-range as a fraction of 180 deg: 7.5 / 180 = 1 / 24
+    payload = _distributor_payload(lay.distributor)["jitter"]
+    assert payload[1]["mode"] == "PITCH"
+    assert payload[1]["strength"] == pytest.approx(1.0 / 24.0)
     no_flat = limb_dressing_layout(
         _tree(tmp_path),
         DistributorSpec(branch_density=1),
@@ -179,6 +188,8 @@ def test_spec_rejects_bad_windows_and_loader_rejects_unknown_keys():
         LimbDressingSpec(**{**SPEC, "face_up": 1.5})
     with pytest.raises(ValueError):
         LimbDressingSpec(**{**SPEC, "roll_deg": 0.0})
+    with pytest.raises(ValueError):
+        LimbDressingSpec(**{**SPEC, "tilt_jitter_deg": 90.0})
     with pytest.raises(TypeError):
         _limb_dressing(
             {
