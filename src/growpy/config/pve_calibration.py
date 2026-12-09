@@ -558,11 +558,23 @@ class CompoundSpec:
 class LimbDressingSpec:
     """Per-metre limb dressing for grower trees (E231, fitted to the MegaPlants spruce).
 
-    Two tiers, as Epic dresses its spruce: single sprays evenly along every branch from
-    ``spray_relative_start`` to the tip, and foliated compound systems on the outer part
-    of every first-order limb. Counts are per metre of branch (PVE places
+    Two tiers: single sprays evenly along every limb from ``spray_relative_start`` to
+    the tip, and foliated compound systems on the outer part of limbs at least
+    ``system_min_limb_m`` long (E235). Spray counts are per metre of branch (PVE places
     ``int(density * L / L_max)`` per branch, so density = per metre x the longest
-    branch); sizes are constant along the branch (flat scale ramp, no spacing ramp).
+    branch); sizes are constant along the branch (flat scale ramp). Systems use PVE's
+    root skip: at relative start 0 the first sample sits on the branch root and is
+    dropped, so with density 2 x L_max / ``system_min_limb_m`` a limb gets
+    ``int(2 L / min) - 1`` systems -- none below the minimum, then about
+    ``2 / min - 1 / L`` per metre -- and a spacing ramp moves them onto
+    [``system_relative_start``, 1].
+
+    Orientation (E235) replaces the species pose's aim, face and jitter: an aim entry
+    flattens each part's growth axis toward the horizontal (``flatten_up``), a face
+    entry turns its flat side to world up (``face_up``), and a roll jitter of
+    +-``roll_deg`` keeps the sprays from lying in one plane. Every part is flattest
+    along its mesh Y, which PVE sets from the normal (``GetFoliageTransform``).
+
     Leaf area is reported, not solved. Over ``max_triangles`` both tiers thin by one
     factor f and the parts grow by 1/sqrt(f), at most ``max_upscale``. Read only by
     ``io/unreal/pve_limb_dressing.py``; the library plan does not use it.
@@ -574,21 +586,29 @@ class LimbDressingSpec:
     spray_base_scale: float
     spray_generations: tuple[int, int]
     system_tiers: tuple[str, ...]
-    system_per_m: float
+    system_min_limb_m: float
     system_relative_start: float
     system_base_scale: float
     random_scale: tuple[float, float]
     max_triangles: float
     max_upscale: float
+    flatten_up: float
+    face_up: float
+    roll_deg: float
 
     def __post_init__(self) -> None:
         if not self.spray_tiers or not self.system_tiers:
             raise ValueError("limb dressing needs a spray tier and a system tier")
-        if self.spray_per_m <= 0.0 or self.system_per_m < 0.0:
+        if self.spray_per_m <= 0.0 or self.system_min_limb_m <= 0.0:
             raise ValueError(
-                f"per-metre counts must be > 0 (sprays) and >= 0 (systems), "
-                f"got {self.spray_per_m} / {self.system_per_m}"
+                f"spray_per_m and system_min_limb_m must be > 0, "
+                f"got {self.spray_per_m} / {self.system_min_limb_m}"
             )
+        for name, s in (("flatten_up", self.flatten_up), ("face_up", self.face_up)):
+            if not 0.0 <= s <= 1.0:
+                raise ValueError(f"{name} is a vector strength in [0, 1], got {s}")
+        if not 0.0 < self.roll_deg <= 180.0:
+            raise ValueError(f"roll_deg must be in (0, 180], got {self.roll_deg}")
         for name, rs in (
             ("spray", self.spray_relative_start),
             ("system", self.system_relative_start),
