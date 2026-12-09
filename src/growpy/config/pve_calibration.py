@@ -555,6 +555,63 @@ class CompoundSpec:
 
 
 @dataclass(frozen=True)
+class LimbDressingSpec:
+    """Per-metre limb dressing for grower trees (E231, fitted to the MegaPlants spruce).
+
+    Two tiers, as Epic dresses its spruce: single sprays evenly along every branch from
+    ``spray_relative_start`` to the tip, and foliated compound systems on the outer part
+    of every first-order limb. Counts are per metre of branch (PVE places
+    ``int(density * L / L_max)`` per branch, so density = per metre x the longest
+    branch); sizes are constant along the branch (flat scale ramp, no spacing ramp).
+    Leaf area is reported, not solved. Over ``max_triangles`` both tiers thin by one
+    factor f and the parts grow by 1/sqrt(f), at most ``max_upscale``. Read only by
+    ``io/unreal/pve_limb_dressing.py``; the library plan does not use it.
+    """
+
+    spray_tiers: tuple[str, ...]
+    spray_per_m: float
+    spray_relative_start: float
+    spray_base_scale: float
+    spray_generations: tuple[int, int]
+    system_tiers: tuple[str, ...]
+    system_per_m: float
+    system_relative_start: float
+    system_base_scale: float
+    random_scale: tuple[float, float]
+    max_triangles: float
+    max_upscale: float
+
+    def __post_init__(self) -> None:
+        if not self.spray_tiers or not self.system_tiers:
+            raise ValueError("limb dressing needs a spray tier and a system tier")
+        if self.spray_per_m <= 0.0 or self.system_per_m < 0.0:
+            raise ValueError(
+                f"per-metre counts must be > 0 (sprays) and >= 0 (systems), "
+                f"got {self.spray_per_m} / {self.system_per_m}"
+            )
+        for name, rs in (
+            ("spray", self.spray_relative_start),
+            ("system", self.system_relative_start),
+        ):
+            if not 0.0 <= rs < 1.0:
+                raise ValueError(f"{name}_relative_start must be in [0, 1), got {rs}")
+        if self.spray_base_scale <= 0.0 or self.system_base_scale <= 0.0:
+            raise ValueError("base scales must be positive")
+        g0, g1 = self.spray_generations
+        if not 2 <= g0 <= g1:
+            raise ValueError(
+                f"spray_generations needs 2 <= first <= last, got {g0, g1}"
+            )
+        lo, hi = self.random_scale
+        if not 0.0 < lo <= hi:
+            raise ValueError(
+                f"random_scale must be 0 < lo <= hi, got {self.random_scale}"
+            )
+        if self.max_triangles <= 0.0 or self.max_upscale < 1.0:
+            raise ValueError("max_triangles must be positive and max_upscale >= 1")
+
+
+@dataclass(frozen=True)
 class BarkAtlasStrip:
     """A trunk bark taken from one strip of an atlas (spruce's MegaPlants bark)."""
 
@@ -618,6 +675,8 @@ class SpeciesCalibration:
     # a graded ladder cannot take it.
     mask_fraction: float = 0.0
     compound: CompoundSpec | None = None
+    # E231 grower-tree dressing; read only by io/unreal/pve_limb_dressing.py
+    limb_dressing: LimbDressingSpec | None = None
     # "measured": a tree with a row builds from it; "offline": every tree is
     # solved by the plan and the rows stay as the record of what was measured
     # (the 2026-09-15 direction: leaf area is reported, not held).
@@ -1226,6 +1285,15 @@ def _suffixes(value: Any) -> tuple[str, ...]:
     return tuple(str(v) for v in value if v not in ("", None))
 
 
+def _limb_dressing(data: dict[str, Any] | None) -> LimbDressingSpec | None:
+    """Every field required; an unknown key raises (TypeError), lists become tuples."""
+    if data is None:
+        return None
+    return LimbDressingSpec(
+        **{k: tuple(v) if isinstance(v, list) else v for k, v in data.items()}
+    )
+
+
 def _compound(data: dict[str, Any] | None) -> CompoundSpec | None:
     if data is None:
         return None
@@ -1302,6 +1370,7 @@ def _species(
         crown_base_max_share=float(data.get("crown_base_max_share", 0.3)),
         mask_fraction=float(data.get("mask_fraction", 0.0)),
         compound=_compound(data.get("compound")),
+        limb_dressing=_limb_dressing(data.get("limb_dressing")),
         relative_start_by_height=_ramp(data.get("relative_start_by_height")),
         max_base_scale=float(data.get("max_base_scale", 1.0)),
         carve_trim=float(data.get("carve_trim", 0.0)),
