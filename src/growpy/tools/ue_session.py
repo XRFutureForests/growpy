@@ -50,6 +50,7 @@ ENV_PROJECT = "GROWPY_UE_UPROJECT"  # the .uproject path
 UE_REMOTE_PROJECT = "GROWPY_UE_PROJECT"  # ue_remote's own: a project name
 ENV_ENGINE = "GROWPY_UE_ENGINE"
 ENV_LOCK_DIR = "GROWPY_LOCK_DIR"
+ENV_EXTRA_ARGS = "GROWPY_UE_EXTRA_ARGS"  # space-separated launch arguments, e.g. -DisablePlugins=Monolith
 
 ZEN_WAIT_LINE = "Waiting for ZenServer to be ready..."
 LAUNCH_FLAGS = ("-XRFFBatch",)
@@ -371,7 +372,13 @@ def launch_editor(engine: Path, project: Path, start_map: str = "") -> int:
     if sys.platform == "win32":
         flags = subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP
     proc = subprocess.Popen(
-        [str(engine), str(project), *([start_map] if start_map else []), *LAUNCH_FLAGS],
+        [
+            str(engine),
+            str(project),
+            *([start_map] if start_map else []),
+            *LAUNCH_FLAGS,
+            *os.environ.get(ENV_EXTRA_ARGS, "").split(),
+        ],
         cwd=str(project.parent),
         stdin=subprocess.DEVNULL,
         stdout=subprocess.DEVNULL,
