@@ -44,6 +44,7 @@ import time
 from pathlib import Path
 
 from growpy.config.ue_layout import STRUCTURES_PATH
+from growpy.io.unreal.pvlink import STRIP_SOURCE
 
 logger = logging.getLogger("growpy.pve_export")
 
@@ -102,6 +103,7 @@ unreal.log("PVEXPORT_OPEN %s" % aes.open_editor_for_assets([asset]))
 
 UE_SAVE_SCRIPT = """\
 import unreal
+{strip}
 
 # Every dirty package under the content root, not just the export folder:
 # the export converts each palette static mesh into a skeletal-mesh part
@@ -115,6 +117,14 @@ import unreal
 roots = sorted(set("/".join(f.split("/")[:3]) for f in {folders!r}))
 dirty = [str(p.get_name()) for p in unreal.EditorLoadingAndSavingUtils.get_dirty_content_packages()]
 keep = [p for p in dirty if any(p.startswith(r + "/") for r in roots) or p in {assets!r}]
+# The exported mesh, skeleton and physics asset carry a hard link to the PVE graph (XRFF-757): strip it before saving.
+LINKED = (unreal.SkeletalMesh, unreal.StaticMesh, unreal.Skeleton, unreal.PhysicsAsset)
+stripped = 0
+for path in keep:
+    asset = unreal.load_asset(path)
+    if isinstance(asset, LINKED) and strip_pvlink(asset):
+        stripped += 1
+unreal.log("PVEXPORT_STRIPPED %d" % stripped)
 saved = 0
 for path in keep:
     if unreal.EditorAssetLibrary.save_asset(path, only_if_is_dirty=True):
@@ -378,9 +388,9 @@ def export_graphs(
             )
             assets = sorted({p for group in exported for p in group.split()})
             for line in _run_in_editor(
-                UE_SAVE_SCRIPT.format(folders=folders, assets=assets), timeout=1800
+                UE_SAVE_SCRIPT.format(strip=STRIP_SOURCE, folders=folders, assets=assets), timeout=1800
             ):
-                if "PVEXPORT_SAVED" in line or "PVEXPORT_PART" in line:
+                if "PVEXPORT_STRIPPED" in line or "PVEXPORT_SAVED" in line or "PVEXPORT_PART" in line:
                     logger.info("  %s", line.split("LogPython:")[-1].strip())
         if not keep_open:
             _run_in_editor(UE_CLOSE_SCRIPT.format(path=path))
