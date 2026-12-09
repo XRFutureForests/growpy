@@ -103,6 +103,20 @@ class TestArguments:
         assert seen[0][2:] == ["/Game/Maps/L_Lit", "-XRFFBatch"]
         assert seen[1][2:] == ["-XRFFBatch"]
 
+    def test_extra_launch_arguments_come_from_the_environment(self, paths, monkeypatch):
+        seen = []
+
+        class FakePopen:
+            pid = 7
+
+            def __init__(self, cmd, **_kw):
+                seen.append(cmd)
+
+        monkeypatch.setattr(ue_session.subprocess, "Popen", FakePopen)
+        monkeypatch.setenv(ue_session.ENV_EXTRA_ARGS, "-DisablePlugins=Monolith -nosplash")
+        ue_session.launch_editor(paths["engine"], paths["project"])
+        assert seen[0][2:] == ["-XRFFBatch", "-DisablePlugins=Monolith", "-nosplash"]
+
     def test_a_path_that_does_not_exist_is_refused(self, paths, capsys):
         with pytest.raises(SystemExit):
             parse_args(["--engine", "nope.exe"], env=_env(paths))
