@@ -47,6 +47,7 @@ GROWPY_CONFIG=/path/to/custom/config python -m growpy.cli.generate_forest
 | `pve_calibration.toml` | `[pve_calibration]` | PVE foliage graph authoring (read on its own, **not** via the merge -- see below) |
 | `twig_audit.toml` | `[twig_audit]` | pass/fail thresholds of `growpy-twig-audit` (read on its own, like `pve_calibration.toml`) |
 | `compare_sets.toml` | `[compare]` | the named compare-board sets of `growpy-ue-compare` (read on its own, like `pve_calibration.toml`) |
+| `limb_rules.toml` | `[limb_rules]` | limb rule per species: target insertion angle and maximum limb length by crown depth, read by `growpy.utils.limb_rule` for `growpy.tools.limb_pose` (read on its own, like `pve_calibration.toml`) |
 | `tree_asset_lookup.csv` | -- | species name/preset/twig/growth-model resolution |
 
 Regenerate a fresh starter set (without touching files that already exist)
