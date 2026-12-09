@@ -4,6 +4,7 @@
 //   points.positions [x, y, z] m, y-up ([X, Z, Y] / 100 of PVE's Z-up cm; a plain swap, as PVE's importer does)
 //   points.attributes.budLateralMeristem [[r]] m (PVE point Scale / 100 = the radius before the mesh builder's
 //     profile, DaVinci and min-radius passes; for an imported growpy tree this is the file's own value)
+//   points.attributes.budNumber [b] (PVE's per-point bud number, the index of Manual Edit's per-point arrays; E236)
 //   primitives.points: polylines parents first, trunk first; PVE point indices kept (a branch shares its parent's
 //     attachment vertex, as in Grove files); branchNumber / branchParentNumber (trunk parent -1), branchOrder
 //   metadata {source, asset, node, units, up, engine, points, branches, + the caller's fields}
@@ -58,6 +59,14 @@ public:
 	 *  "; reach <r> m: <t> branches trimmed, <w> removed whole", or "ERROR: ...". */
 	UFUNCTION(BlueprintCallable, Category = "XRFF|PVE")
 	static FString MarkCrownTrim(UObject* Run, const FString& Node, float CrownBaseM, float MaxShare, float ReachM);
+
+	/** Library limb pose (E236, owner 2026-12-09): write Offsets into the RelativeOffsets of the Manual Edit node `Node`
+	 *  (node name or title) of a ProceduralVegetation asset or its graph. Offsets[b] is the move of every point with bud
+	 *  number b in PVE units (cm, Z-up); PVE's Manual Edit adds it to each point except a branch's attachment vertex
+	 *  (UE 5.8 PVManualEditSettings.cpp). RemovedPoints is left as it is. The graph is marked dirty; the caller saves.
+	 *  Returns "set <n> offsets on <node>" or "ERROR: ...". */
+	UFUNCTION(BlueprintCallable, Category = "XRFF|PVE")
+	static FString SetManualEditOffsets(UObject* ProceduralVegetationOrGraph, const FString& Node, const TArray<FVector>& Offsets);
 
 	/** Stop and forget a run. */
 	UFUNCTION(BlueprintCallable, Category = "XRFF|PVE")

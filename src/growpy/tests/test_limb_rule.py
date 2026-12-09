@@ -77,3 +77,21 @@ def test_cap_is_not_extrapolated_below_the_source_heights():
     _, at10 = limb_targets(rule, 0.9, 10.0)
     _, at18 = limb_targets(rule, 0.9, 18.0)
     assert float(at10) == float(at18)
+
+
+def test_library_pose_only_for_douglas_fir_and_spruce():
+    # owner 2026-12-09 (E236 verdict): angle in the library for Douglas fir and Norway spruce, beech/oak keep theirs
+    assert {s for s, r in RULES.items() if r.library} == {"douglas_fir", "norway_spruce"}
+    # Douglas fir keeps the adopted E209 t80jL pose: 80 % turn, jitter, limbs x0.88
+    d = RULES["douglas_fir"]
+    assert (d.turn_share, d.library.jitter, d.library.length_scale) == (0.8, True, 0.88)
+    s = RULES["norway_spruce"]
+    assert (s.turn_share, s.library.jitter, s.library.length_scale) == (1.0, True, 1.0)
+
+
+@pytest.mark.parametrize("length_scale, source", [(0.3, "x"), (1.0, " ")])
+def test_invalid_library_entries_raise(length_scale, source):
+    from growpy.utils.limb_rule import LibraryPose
+
+    with pytest.raises(ValueError):
+        LibraryPose(jitter=True, length_scale=length_scale, source=source)

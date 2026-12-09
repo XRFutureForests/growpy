@@ -273,7 +273,17 @@ FString UXRFFPVESkeletonDump::DumpPVESkeleton(UObject* Run, const FString& Node,
 	{
 		Parts.Add(TEXT("[") + Num((*Scale)[I] / 100.0) + TEXT("]"));
 	}
-	Out += TEXT("\"budLateralMeristem\":{\"isArray\":true,\"size\":1,\"type\":\"float\",\"values\":[") + FString::Join(Parts, TEXT(",")) + TEXT("]}}},");
+	Out += TEXT("\"budLateralMeristem\":{\"isArray\":true,\"size\":1,\"type\":\"float\",\"values\":[") + FString::Join(Parts, TEXT(",")) + TEXT("]}");
+	if (const TManagedArray<int32>* Bud = C.FindAttributeTyped<int32>(FName(TEXT("budNumber")), PointGroup))  // E236: Manual Edit index
+	{
+		Parts.Reset();
+		for (int32 I = 0; I < NP; ++I)
+		{
+			Parts.Add(FString::FromInt((*Bud)[I]));
+		}
+		Out += TEXT(",\"budNumber\":{\"isArray\":false,\"size\":1,\"type\":\"int\",\"values\":[") + FString::Join(Parts, TEXT(",")) + TEXT("]}");
+	}
+	Out += TEXT("}},");
 
 	TArray<FString> Lines, Numbers, ParentNumbers, Orders;
 	for (const int32 B : Order)
@@ -522,6 +532,63 @@ FString UXRFFPVESkeletonDump::MarkCrownTrim(UObject* Run, const FString& Node, f
 		Below > Remove.Num() ? *FString::Printf(TEXT(", CAPPED at %.2f"), MaxShare) : TEXT(""),
 		ReachM > 0.0f ? *FString::Printf(TEXT("; reach %.2f m: %d branches trimmed, %d removed whole"), ReachM, Trimmed, Whole) : TEXT(""));
 	UE_LOG(LogXRFFPVEDump, Display, TEXT("PVE_CROWNBASE %s: %s"), *Target->GetName(), *Out);
+	return Out;
+}
+
+FString UXRFFPVESkeletonDump::SetManualEditOffsets(UObject* ProceduralVegetationOrGraph, const FString& Node, const TArray<FVector>& Offsets)
+{
+	using namespace XRFFPVEDump;
+	UPCGGraphInterface* GraphInterface = Cast<UPCGGraphInterface>(ProceduralVegetationOrGraph);
+	if (UProceduralVegetation* PV = Cast<UProceduralVegetation>(ProceduralVegetationOrGraph))
+	{
+		GraphInterface = PV->GetGraph();
+	}
+	UPCGGraph* Graph = GraphInterface ? GraphInterface->GetGraph() : nullptr;
+	if (!Graph)
+	{
+		return TEXT("ERROR: neither a ProceduralVegetation asset nor a PCG graph");
+	}
+	UPCGNode* Target = nullptr;
+	for (UPCGNode* N : Graph->GetNodes())
+	{
+		if (SettingsClass(N) == TEXT("PVManualEditSettings") && Matches(N, Node))
+		{
+			if (Target)
+			{
+				return FString::Printf(TEXT("ERROR: more than one Manual Edit node %s"), *Node);
+			}
+			Target = N;
+		}
+	}
+	if (!Target)
+	{
+		return FString::Printf(TEXT("ERROR: no Manual Edit node %s"), *Node);
+	}
+	// the settings class is not exported: written by reflection, as MarkCrownTrim does
+	UPCGSettings* Settings = Target->GetSettings();
+	FStructProperty* ParamsProp = Settings ? CastField<FStructProperty>(Settings->GetClass()->FindPropertyByName(TEXT("ManualEditSettings"))) : nullptr;
+	if (!ParamsProp)
+	{
+		return TEXT("ERROR: Manual Edit settings have no ManualEditSettings property");
+	}
+	void* Params = ParamsProp->ContainerPtrToValuePtr<void>(Settings);
+	FArrayProperty* OffsetsProp = CastField<FArrayProperty>(ParamsProp->Struct->FindPropertyByName(TEXT("RelativeOffsets")));
+	FStructProperty* Inner = OffsetsProp ? CastField<FStructProperty>(OffsetsProp->Inner) : nullptr;
+	if (!Inner || Inner->Struct->GetFName() != NAME_Vector3f)
+	{
+		return TEXT("ERROR: ManualEditSettings has no FVector3f array RelativeOffsets");
+	}
+	Settings->Modify();
+	FScriptArrayHelper Arr(OffsetsProp, OffsetsProp->ContainerPtrToValuePtr<void>(Params));
+	Arr.Resize(Offsets.Num());
+	for (int32 I = 0; I < Offsets.Num(); ++I)
+	{
+		*reinterpret_cast<FVector3f*>(Arr.GetRawPtr(I)) = FVector3f(Offsets[I]);
+	}
+	Settings->PostEditChange();
+	Settings->MarkPackageDirty();
+	const FString Out = FString::Printf(TEXT("set %d offsets on %s"), Offsets.Num(), *Target->GetName());
+	UE_LOG(LogXRFFPVEDump, Display, TEXT("PVE_OFFSETS %s"), *Out);
 	return Out;
 }
 

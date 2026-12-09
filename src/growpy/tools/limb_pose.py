@@ -10,6 +10,11 @@ species from ``config/limb_rules.toml``). The limb keeps its shape (no
 added bend) and its azimuth; ``budDirection`` turns with it. The trunk is not touched, so
 DBH, base flare and the export path stay Grove-native.
 
+``--library`` (owner 2026-12-09, E236 verdict) poses with the species' library settings
+(``[limb_rules.<species>.library]``: the rule's turn share, jitter, length factor, never the cap) and
+stamps ``metadata.limb_pose`` into the output; it refuses a file that already carries the stamp, so a
+library tree is never posed twice. Species without a library entry are refused (they keep their pose).
+
 ``--cap-length`` (E236, candidate C3) scales a limb sub-tree about its attach point when the limb
 axis is longer than the rule's maximum length at its crown depth.
 
@@ -21,6 +26,7 @@ Crown depth follows tree-structure's ``trunk_branches_of``: crown base = p10 of 
 heights of first-order limbs >= 0.5 m, relative depth = (height - attach) / crown length,
 head = the point 0.3 m along the limb. Files are Y-up (json[1] = height).
 
+    python -m growpy.tools.limb_pose <growth JSON>... --out-dir DIR --species douglas_fir --library
     python -m growpy.tools.limb_pose <growth JSON>... --out-dir DIR --species douglas_fir
         [--rules config/limb_rules.toml] [--cap-length] [--thickness] [--turn-share 0.8] [--jitter]
         [--length-scale 0.88]
@@ -236,12 +242,32 @@ def limb_pose(
     return out, rows
 
 
+def library_pose(data: dict, rule: LimbRule) -> tuple[dict, list[dict]]:
+    """The tree library's pose of one growth JSON (owner 2026-12-09): the rule's angle with the species'
+    library settings, no length cap; the output carries ``metadata.limb_pose``."""
+    lib = rule.library
+    if lib is None:
+        raise ValueError(f"{rule.species} has no library pose (keeps the pose it grows with)")
+    if "limb_pose" in data.get("metadata", {}):
+        raise ValueError(f"input is already posed: {data['metadata']['limb_pose']}")
+    out, rows = limb_pose(data, rule, jitter=lib.jitter, length_scale=lib.length_scale)
+    out.setdefault("metadata", {})["limb_pose"] = {
+        "species": rule.species,
+        "turn_share": rule.turn_share,
+        "jitter": lib.jitter,
+        "length_scale": lib.length_scale,
+        "cap_length": False,
+    }
+    return out, rows
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("files", nargs="+", type=Path)
     ap.add_argument("--out-dir", type=Path, required=True)
     ap.add_argument("--species", required=True, help="entry of the limb rules file")
     ap.add_argument("--rules", type=Path, default=None, help="limb rules TOML (default config/limb_rules.toml)")
+    ap.add_argument("--library", action="store_true", help="the species' library pose (no other pose flags)")
     ap.add_argument("--cap-length", action="store_true", help="cap limb length by crown depth (E236)")
     ap.add_argument(
         "--thickness", action="store_true", help="also cap limb diameters at eq 6c"
@@ -256,6 +282,9 @@ def main(argv: list[str] | None = None) -> int:
         "--length-scale", type=float, default=1.0, help="limb sub-tree length factor"
     )
     args = ap.parse_args(argv)
+    manual = (args.cap_length, args.thickness, args.jitter, args.turn_share is not None, args.length_scale != 1.0)
+    if args.library and any(manual):
+        ap.error("--library takes its settings from the rules file; drop the other pose flags")
     rule = load_limb_rules(args.rules)[args.species]
     args.out_dir.mkdir(parents=True, exist_ok=True)
     import csv
@@ -264,16 +293,20 @@ def main(argv: list[str] | None = None) -> int:
         w = None
         for f in args.files:
             m = re.search(r"_d(\d+)cm_", f.name)
-            posed, rows = limb_pose(
-                json.loads(f.read_text(encoding="utf-8")),
-                rule,
-                thickness=args.thickness,
-                dbh_cm=float(m[1]) if m else None,
-                turn_share=args.turn_share,
-                jitter=args.jitter,
-                length_scale=args.length_scale,
-                cap_length=args.cap_length,
-            )
+            data = json.loads(f.read_text(encoding="utf-8"))
+            if args.library:
+                posed, rows = library_pose(data, rule)
+            else:
+                posed, rows = limb_pose(
+                    data,
+                    rule,
+                    thickness=args.thickness,
+                    dbh_cm=float(m[1]) if m else None,
+                    turn_share=args.turn_share,
+                    jitter=args.jitter,
+                    length_scale=args.length_scale,
+                    cap_length=args.cap_length,
+                )
             (args.out_dir / f.name).write_text(json.dumps(posed), encoding="utf-8")
             for r in rows:
                 r = {"file": f.name, **r}

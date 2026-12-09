@@ -15,6 +15,10 @@ length source covers; outside it the cap of the nearest covered height applies, 
 exponent is never extrapolated). Both curves are knots, linearly interpolated and held flat
 outside the knots.
 Every species entry names its sources; values without a source say ``assumed``.
+
+A species with a ``[limb_rules.<species>.library]`` table is posed in the tree library path (owner
+2026-12-09, E236: the angle part for Douglas fir and Norway spruce, no length cap); the table holds
+the pass's other settings (``LibraryPose``). Species without it keep the pose they grow with.
 """
 
 from __future__ import annotations
@@ -25,7 +29,7 @@ from pathlib import Path
 
 import numpy as np
 
-__all__ = ["LimbRule", "limb_targets", "load_limb_rules"]
+__all__ = ["LibraryPose", "LimbRule", "limb_targets", "load_limb_rules"]
 
 
 def _increasing_unit(name: str, xs: tuple[float, ...]) -> None:
@@ -35,6 +39,22 @@ def _increasing_unit(name: str, xs: tuple[float, ...]) -> None:
         raise ValueError(f"{name}: relative depths must lie in [0, 1], got {xs}")
     if any(b <= a for a, b in zip(xs, xs[1:], strict=False)):
         raise ValueError(f"{name}: relative depths must increase strictly, got {xs}")
+
+
+@dataclass(frozen=True)
+class LibraryPose:
+    """How the library path poses a species: per-limb jitter on or off and a limb length factor.
+    The turn share is the rule's own; the length cap is never applied in the library (owner 2026-12-09)."""
+
+    jitter: bool
+    length_scale: float
+    source: str
+
+    def __post_init__(self) -> None:
+        if not 0.5 <= self.length_scale <= 1.5:
+            raise ValueError(f"library length_scale must lie in [0.5, 1.5], got {self.length_scale}")
+        if not self.source.strip():
+            raise ValueError("library source is empty (write 'assumed' if it has none)")
 
 
 @dataclass(frozen=True)
@@ -52,6 +72,7 @@ class LimbRule:
     length_source: str
     turn_share: float = 1.0
     turn_share_source: str = "assumed (full turn)"
+    library: LibraryPose | None = None
 
     def __post_init__(self) -> None:
         if not self.species:
@@ -119,6 +140,12 @@ def _default_path() -> Path:
     return cfg_dir / "limb_rules.toml"
 
 
+def _library(e: dict | None) -> LibraryPose | None:
+    if e is None:
+        return None
+    return LibraryPose(jitter=bool(e["jitter"]), length_scale=float(e["length_scale"]), source=str(e["source"]))
+
+
 def load_limb_rules(path: Path | str | None = None) -> dict[str, LimbRule]:
     """Every species entry of ``[limb_rules.<species>]``; raises on a missing file or a bad entry."""
     toml_path = Path(path) if path is not None else _default_path()
@@ -143,5 +170,6 @@ def load_limb_rules(path: Path | str | None = None) -> dict[str, LimbRule]:
             length_source=str(e["length_source"]),
             turn_share=float(e.get("turn_share", 1.0)),
             turn_share_source=str(e.get("turn_share_source", "assumed (full turn)")),
+            library=_library(e.get("library")),
         )
     return rules

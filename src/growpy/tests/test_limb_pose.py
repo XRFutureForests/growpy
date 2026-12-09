@@ -177,3 +177,20 @@ def test_pve_dump_layout_branch_order_without_bud_direction():
     _, rows = limb_pose(data, DFIR, turn_share=1.0, cap_length=True)
     assert len(rows) == 8
     assert all(abs(r["after_deg"] - r["target_deg"]) < 0.5 for r in rows)
+
+
+def test_library_pose_is_the_e209_pose_without_cap_and_poses_once():
+    import pytest
+
+    from growpy.tools.limb_pose import library_pose
+
+    data = _skeleton()
+    posed, rows = library_pose(data, DFIR)
+    want, _ = limb_pose(data, DFIR, turn_share=0.8, jitter=True, length_scale=0.88)
+    assert posed["points"]["positions"] == want["points"]["positions"]
+    assert not any(r["capped"] for r in rows)
+    assert posed["metadata"]["limb_pose"]["cap_length"] is False
+    with pytest.raises(ValueError, match="already posed"):
+        library_pose(posed, DFIR)
+    with pytest.raises(ValueError, match="no library pose"):
+        library_pose(data, RULES["european_beech"])
