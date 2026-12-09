@@ -458,12 +458,26 @@ spray_base_scale = 2.0             # placed 0.43 / 0.27 m, mean 0.35 = MegaPlant
 spray_generations = [2, 2]         # limbs only: PVE's one-per-branch floor put a spray on every short lateral
                                    # (E231 round 1: 55-57 % of parts at h10; MegaPlants 2-16 % on order 2)
 system_tiers = ["M_p01", "M_p02"]  # foliated compound systems, 0.56 / 0.83 m natural, 12-15 shoots
-system_per_m = 1.0                 # MegaPlants Branch_ 1.0-1.4 per m of carrying limb, 95 % on the outer half
-system_relative_start = 0.5
-system_base_scale = 1.6            # MegaPlants Branch_ BaseScale 1.6; placed 0.90 / 1.33 m (MegaPlants 1.44 m)
+system_min_limb_m = 2.0            # E235: systems only on limbs >= 2 m, then 1 - 1/L per m (MegaPlants Branch_ 1.05-1.36 per m of
+                                   # carrying limb). A lateral at fraction a of a limb L is ~ w (1 - a) L long, w = 0.7 (Ford, Avery
+                                   # & Ford 1990 pp. 17, 19; Picea/Abies model setting): 0.56-0.83 m systems on the outer half need
+                                   # L >= 1.6-2.4 m. E231 r2 put one 0.9-1.3 m system on every 0.6 m limb at h10 (73 % of its leaf
+                                   # area, the column); MegaPlants' 6.8 m sapling D carries no Branch_ complexes (E231 mp_measure)
+system_relative_start = 0.5        # MegaPlants Branch_ 95 % on the outer half (E231)
+system_base_scale = 1.0            # E235: natural size 0.56 / 0.83 m (owner 12-09: "mostly larger twigs or compounds"; E225:
+                                   # never rescale complex parts); E231 r2 had 1.6 (MegaPlants Branch_ placed 1.44 m)
 random_scale = [0.85, 1.15]        # MegaPlants spruce 0.8-1.1
 max_triangles = 120e6              # per-export source triangle cap (E226)
 max_upscale = 1.3                  # parts grow at most 1.3x when the cap thins the counts
+# E235 orientation (owner 12-09: "a lot of the twigs look to be placed sideways"). E231 r2 used the species pose
+# (RANDOM_ROLL: droop 0.5 + roll +-180): spray-plane tilt p50 58-62 deg, ~50 % on edge (> 60 deg), 5-10 % within 30 deg of
+# flat (orient_measure.py, PVE 5.8 replay). Douglas fir limbs are planar (Ford & Ford 1990 p. 4) with side shoots
+# projecting above and hanging below that plane (Maguire & Bennett 1996 p. 1995; no angle given): flat parts, faces up,
+# a modest roll. Values are assumptions; with them tilt p50 18 deg, 94-96 % within 30 deg (MegaPlants spruce Branch_
+# complexes p50 14-26 deg, 58-82 % within 30 deg).
+flatten_up = 0.6                   # aim AXIS_FLATTEN on world up: growth axis toward the horizontal
+face_up = 1.0                      # face AXIS_AIM world up: flat side up
+roll_deg = 25.0                    # ROLL jitter +-25 deg (E57 owner 11-12: one flat plane reads as pressed fern fronds)
 
 
 [pve_calibration.species.scots_pine]

@@ -1,5 +1,5 @@
-"""Limb dressing (E231): per-metre counts on a hand-worked skeleton, budget thinning,
-spec validation."""
+"""Limb dressing (E231, E235): per-metre counts on a hand-worked skeleton, systems only
+on long limbs, flat-lying orientation, budget thinning, spec validation."""
 
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ from growpy.io.unreal.pve_limb_dressing import (
 
 def _tree(tmp_path: Path) -> Path:
     """Y-up growth JSON: a 10 m trunk (1 m steps), one straight 2 m limb (0.1 m steps)
-    at 5 m and one 0.2 m order-2 lateral at the limb's middle."""
+    at 5 m, one 0.2 m order-2 lateral at the limb's middle and a 1 m limb at 8 m."""
     positions = [[0.0, float(i), 0.0] for i in range(11)]
     trunk = list(range(11))
     limb = [5]
@@ -31,8 +31,14 @@ def _tree(tmp_path: Path) -> Path:
     for j in (1, 2):
         positions.append([1.0, 5.0, 0.1 * j])
         lateral.append(len(positions) - 1)
-    radii = [[0.1, 0.0]] * 11 + [[0.02, 0.0]] * 20 + [[0.005, 0.0]] * 2
-    gens = [[1]] * 11 + [[2]] * 20 + [[3]] * 2
+    short = [8]
+    for j in range(1, 11):
+        positions.append([-0.1 * j, 8.0, 0.0])
+        short.append(len(positions) - 1)
+    radii = (
+        [[0.1, 0.0]] * 11 + [[0.02, 0.0]] * 20 + [[0.005, 0.0]] * 2 + [[0.01, 0.0]] * 10
+    )
+    gens = [[1]] * 11 + [[2]] * 20 + [[3]] * 2 + [[2]] * 10
     path = tmp_path / "T_r08_h10m_growth_data.json"
     path.write_text(
         json.dumps(
@@ -45,10 +51,10 @@ def _tree(tmp_path: Path) -> Path:
                     },
                 },
                 "primitives": {
-                    "points": [trunk, limb, lateral],
+                    "points": [trunk, limb, lateral, short],
                     "attributes": {
-                        "branchParentNumber": {"values": [-1, 0, 1]},
-                        "branchNumber": {"values": [0, 1, 2]},
+                        "branchParentNumber": {"values": [-1, 0, 1, 0]},
+                        "branchNumber": {"values": [0, 1, 2, 3]},
                     },
                 },
             }
@@ -64,24 +70,28 @@ SPEC = {
     "spray_base_scale": 2.0,
     "spray_generations": (2, 2),
     "system_tiers": ("S_p01",),
-    "system_per_m": 1.0,
+    "system_min_limb_m": 2.0,
     "system_relative_start": 0.5,
     "system_base_scale": 1.6,
     "random_scale": (1.0, 1.0),
     "max_triangles": 1e9,
     "max_upscale": 1.3,
+    "flatten_up": 0.6,
+    "face_up": 1.0,
+    "roll_deg": 25.0,
 }
 SPRAY = Part("/Game/a", 0.0136, 8673)
 SYSTEM = Part("/Game/S_p01", 0.0623, 60816)
 
 
-def test_five_per_metre_on_a_two_metre_limb_is_ten_sprays_from_a_fifth_of_its_length(
-    tmp_path,
-):
+def test_five_per_metre_sprays_and_systems_only_on_limbs_of_two_metres(tmp_path):
     # MegaPlants spruce A-C: 4.1-6.2 hanging parts per metre of limb (E231).
-    # L_max = trunk 10 m, so density 50 and the 2 m limb gets int(50 * 2 / 10) = 10
-    # loops over [0.2, 1]; systems: density 10 -> 2 loops over [0.5, 1]. The 0.2 m
-    # lateral would get one spray from PVE's one-per-branch floor; limbs only: none.
+    # L_max = trunk 10 m, so spray density 50: the 2 m limb gets int(50 * 2 / 10) = 10
+    # loops over [0.2, 1], the 1 m limb 5. The 0.2 m lateral would get one spray from
+    # PVE's one-per-branch floor; limbs only: none.
+    # Systems (E235): density 2 x 10 / 2.0 = 10 at relative start 0, so the 2 m limb
+    # gets int(10 * 2 / 10) = 2 loops, the first on the root (dropped by PVE), the
+    # second at the tip: one system. The 1 m limb gets 1 loop, on its root: none.
     assert density_for(5.0, 10.0) == 50
     lay = limb_dressing_layout(
         _tree(tmp_path),
@@ -91,17 +101,48 @@ def test_five_per_metre_on_a_two_metre_limb_is_ten_sprays_from_a_fifth_of_its_le
         [SPRAY],
         [SYSTEM],
     )
-    assert lay.spray_instances == 10
-    assert lay.system_instances == 2
+    assert lay.spray_instances == 10 + 5
+    assert lay.system_instances == 1
     assert (
         lay.distributor.relative_start == 0.2 and lay.distributor.spacing_ramp is None
     )
     assert (
         lay.distributor.scale_ramp == (1.0, 1.0) and lay.distributor.conditions is None
     )
-    assert lay.triangles == 10 * 8673 + 2 * 60816
+    system = lay.layers[0].distributor
+    assert system.relative_start == 0.0 and system.branch_density == 10
+    assert system.spacing_ramp == ((0.0, 0.0), (1e-3, 0.5), (1.0, 1.0))
+    assert lay.triangles == 15 * 8673 + 1 * 60816
     # leaf area = n * area * base_scale^2 (random 1..1)
-    assert lay.area_m2 == pytest.approx(10 * 0.0136 * 4.0 + 2 * 0.0623 * 1.6**2)
+    assert lay.area_m2 == pytest.approx(15 * 0.0136 * 4.0 + 1 * 0.0623 * 1.6**2)
+
+
+def test_parts_lie_flat_faces_up_with_a_small_roll(tmp_path):
+    # E235: the species pose (droop + full roll) is replaced on both tiers by an aim
+    # that flattens the growth axis, a face entry to world up and a +-25 deg roll
+    lay = limb_dressing_layout(
+        _tree(tmp_path),
+        DistributorSpec(branch_density=1),
+        LimbDressingSpec(**SPEC),
+        10.0,
+        [SPRAY],
+        [SYSTEM],
+    )
+    for d in (lay.distributor, lay.layers[0].distributor):
+        assert d.aim.vector2 == "AXIS_FLATTEN" and d.aim.strength == 0.6
+        assert d.aim.axis == (0.0, 0.0, 1.0)
+        assert d.face.vector2 == "AXIS_AIM" and d.face.axis == (0.0, 0.0, 1.0)
+        assert d.face.strength == 1.0
+        assert [(j.mode, j.degrees) for j in d.jitter] == [("ROLL", 25.0)]
+    no_flat = limb_dressing_layout(
+        _tree(tmp_path),
+        DistributorSpec(branch_density=1),
+        LimbDressingSpec(**{**SPEC, "flatten_up": 0.0}),
+        10.0,
+        [SPRAY],
+        [SYSTEM],
+    )
+    assert no_flat.distributor.aim is None
 
 
 def test_over_the_cap_both_tiers_thin_and_parts_grow_at_most_max_upscale(tmp_path):
@@ -132,6 +173,12 @@ def test_spec_rejects_bad_windows_and_loader_rejects_unknown_keys():
         LimbDressingSpec(**{**SPEC, "max_upscale": 0.9})
     with pytest.raises(ValueError):
         LimbDressingSpec(**{**SPEC, "spray_generations": (1, 2)})
+    with pytest.raises(ValueError):
+        LimbDressingSpec(**{**SPEC, "system_min_limb_m": 0.0})
+    with pytest.raises(ValueError):
+        LimbDressingSpec(**{**SPEC, "face_up": 1.5})
+    with pytest.raises(ValueError):
+        LimbDressingSpec(**{**SPEC, "roll_deg": 0.0})
     with pytest.raises(TypeError):
         _limb_dressing(
             {
