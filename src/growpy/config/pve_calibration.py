@@ -572,8 +572,10 @@ class LimbDressingSpec:
     Orientation (E235) replaces the species pose's aim, face and jitter: an aim entry
     flattens each part's growth axis toward the horizontal (``flatten_up``), a face
     entry turns its flat side to world up (``face_up``), and a roll jitter of
-    +-``roll_deg`` keeps the sprays from lying in one plane. Every part is flattest
-    along its mesh Y, which PVE sets from the normal (``GetFoliageTransform``).
+    +-``roll_deg`` keeps the sprays from lying in one plane. A pitch jitter of
+    +-``tilt_jitter_deg`` (owner 2026-12-09) tips each part's growth axis up or down so
+    the sprays are not all perfectly flat. Every part is flattest along its mesh Y,
+    which PVE sets from the normal (``GetFoliageTransform``).
 
     Leaf area is reported, not solved. Over ``max_triangles`` both tiers thin by one
     factor f and the parts grow by 1/sqrt(f), at most ``max_upscale``. Read only by
@@ -595,6 +597,7 @@ class LimbDressingSpec:
     flatten_up: float
     face_up: float
     roll_deg: float
+    tilt_jitter_deg: float
 
     def __post_init__(self) -> None:
         if not self.spray_tiers or not self.system_tiers:
@@ -609,6 +612,11 @@ class LimbDressingSpec:
                 raise ValueError(f"{name} is a vector strength in [0, 1], got {s}")
         if not 0.0 < self.roll_deg <= 180.0:
             raise ValueError(f"roll_deg must be in (0, 180], got {self.roll_deg}")
+        if not 0.0 < self.tilt_jitter_deg < 90.0:
+            # at 90 deg a pitched part stands on end (growth axis vertical)
+            raise ValueError(
+                f"tilt_jitter_deg must be in (0, 90), got {self.tilt_jitter_deg}"
+            )
         for name, rs in (
             ("spray", self.spray_relative_start),
             ("system", self.system_relative_start),
