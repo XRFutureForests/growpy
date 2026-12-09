@@ -1,14 +1,19 @@
 # ruff: noqa: E501
-"""Limb pose post-process on a growth JSON (E205, owner-directed for Douglas fir, 2026-12-02).
+"""Limb pose post-process on a growth JSON (E205, owner-directed for Douglas fir, 2026-12-02;
+species rules and the length cap since E236).
 
 Grove's Douglas fir limbs leave the stem at 92-103 deg in every crown third; the literature
 says 58 / 76 / 79 deg (top / mid / bottom, Hein 2008), and no Grove knob reaches it (E197).
 This rotates each first-order limb on the trunk, with its whole sub-tree, rigidly about its
-attach point to the target insertion angle of its crown depth. The limb keeps its shape (no
+attach point to the target insertion angle of its crown depth (``growpy.utils.limb_rule``, per
+species from ``config/limb_rules.toml``). The limb keeps its shape (no
 added bend) and its azimuth; ``budDirection`` turns with it. The trunk is not touched, so
 DBH, base flare and the export path stay Grove-native.
 
-Second, separately reported lever (``--thickness``): every limb sub-tree is scaled down so the
+``--cap-length`` (E236, candidate C3) scales a limb sub-tree about its attach point when the limb
+axis is longer than the rule's maximum length at its crown depth.
+
+Separately reported lever (``--thickness``): every limb sub-tree is scaled down so the
 limb's own base diameter (its second point; the first is the shared trunk point) stays at or
 below Maguire et al. 1999 eq 6c, the max branch diameter per whorl at that crown depth.
 
@@ -16,8 +21,9 @@ Crown depth follows tree-structure's ``trunk_branches_of``: crown base = p10 of 
 heights of first-order limbs >= 0.5 m, relative depth = (height - attach) / crown length,
 head = the point 0.3 m along the limb. Files are Y-up (json[1] = height).
 
-    python -m growpy.tools.limb_pose <growth JSON>... --out-dir DIR [--thickness]
-        [--turn-share 0.8] [--jitter] [--length-scale 0.88]
+    python -m growpy.tools.limb_pose <growth JSON>... --out-dir DIR --species douglas_fir
+        [--rules config/limb_rules.toml] [--cap-length] [--thickness] [--turn-share 0.8] [--jitter]
+        [--length-scale 0.88]
 """
 
 from __future__ import annotations
@@ -32,10 +38,8 @@ from pathlib import Path
 
 import numpy as np
 
-# Hein 2008 insertion angle per crown third (tree-structure conifer_branch_curves.csv medians),
-# placed at the third centres and interpolated, so no step appears at a third boundary
-DEPTH_KNOTS = (1 / 6, 1 / 2, 5 / 6)
-HEIN2008_DEG = (57.8, 75.6, 79.2)
+from growpy.utils.limb_rule import LimbRule, limb_targets, load_limb_rules
+
 HEAD_M = 0.3
 MIN_BRANCH_M = 0.5
 PROFILE_MEAN = (
@@ -93,28 +97,14 @@ def _angle_deg(a: np.ndarray, b: np.ndarray) -> float:
     return float(np.degrees(np.arccos(np.clip(c, -1.0, 1.0))))
 
 
-def limb_pose(
-    data: dict,
-    target_deg=HEIN2008_DEG,
-    thickness: bool = False,
-    dbh_cm: float | None = None,
-    turn_share: float = 1.0,
-    jitter: bool = False,
-    length_scale: float = 1.0,
-    seed: int = 0,
-) -> tuple[dict, list[dict]]:
-    """Return a posed copy of ``data`` and one stats row per first-order limb on the trunk.
-
-    ``turn_share`` turns each limb that share of the way to its target (E209: 0.6 / 0.8).
-    ``jitter`` adds per-limb noise to insertion angle, azimuth and length, keyed on the limb's
-    attach height and azimuth so it stays with the limb across the ladder stages; its spread
-    grows with tree height (``jitter_spread``). ``length_scale`` scales each limb sub-tree about
-    its base (radii untouched)."""
-    out = copy.deepcopy(data)
-    pos = np.asarray(out["points"]["positions"], dtype=float)
-    prims = out["primitives"]["points"]
-    attrs = out["primitives"]["attributes"]
-    hier = attrs["branchHierarchyNumber"]["values"]
+def _topology(attrs: dict, prims: list) -> tuple[dict[int, list[int]], dict, list[int]]:
+    """Children per primitive, trunk point -> (trunk primitive, index), first-order limbs on the trunk.
+    Grove files carry branchHierarchyNumber (1 = trunk); PVE skeleton dumps carry
+    branchOrder (0 = trunk)."""
+    if "branchHierarchyNumber" in attrs:
+        hier = attrs["branchHierarchyNumber"]["values"]
+    else:
+        hier = [o + 1 for o in attrs["branchOrder"]["values"]]
     index_of = {n: i for i, n in enumerate(attrs["branchNumber"]["values"])}
     children: dict[int, list[int]] = {}
     for i, pn in enumerate(attrs["branchParentNumber"]["values"]):
@@ -123,6 +113,44 @@ def limb_pose(
     trunk = [i for i, h in enumerate(hier) if h == 1]
     trunk_pts = {p: (t, k) for t in trunk for k, p in enumerate(prims[t])}
     limbs = [i for t in trunk for i in children.get(t, []) if len(prims[i]) >= 2]
+    return children, trunk_pts, limbs
+
+
+def _subtree_points(limb: int, children: dict, prims: list, trunk_pts: dict) -> list[int]:
+    """Every point of a limb and its sub-tree except the shared trunk points."""
+    sub, stack = [], [limb]
+    while stack:
+        j = stack.pop()
+        sub.append(j)
+        stack.extend(children.get(j, []))
+    return sorted({p for j in sub for p in prims[j]} - set(trunk_pts))
+
+
+def limb_pose(
+    data: dict,
+    rule: LimbRule,
+    thickness: bool = False,
+    dbh_cm: float | None = None,
+    turn_share: float | None = None,
+    jitter: bool = False,
+    length_scale: float = 1.0,
+    seed: int = 0,
+    cap_length: bool = False,
+) -> tuple[dict, list[dict]]:
+    """Return a posed copy of ``data`` and one stats row per first-order limb on the trunk.
+
+    ``turn_share`` turns each limb that share of the way to its target (E209: 0.6 / 0.8); None
+    takes the rule's. ``cap_length`` scales a limb sub-tree down so the limb axis is no longer than
+    the rule's maximum length at its depth (after ``length_scale`` and jitter).
+    ``jitter`` adds per-limb noise to insertion angle, azimuth and length, keyed on the limb's
+    attach height and azimuth so it stays with the limb across the ladder stages; its spread
+    grows with tree height (``jitter_spread``). ``length_scale`` scales each limb sub-tree about
+    its base (radii untouched)."""
+    share = rule.turn_share if turn_share is None else turn_share
+    out = copy.deepcopy(data)
+    pos = np.asarray(out["points"]["positions"], dtype=float)
+    prims = out["primitives"]["points"]
+    children, trunk_pts, limbs = _topology(out["primitives"]["attributes"], prims)
 
     def length(i):
         return float(np.linalg.norm(np.diff(pos[prims[i]], axis=0), axis=1).sum())
@@ -134,18 +162,14 @@ def limb_pose(
     base = float(np.quantile(z_attach, 0.1))
     crown_len = height - base
     radius = out["points"]["attributes"]["budLateralMeristem"]["values"]
-    bud_dir = out["points"]["attributes"]["budDirection"]["values"]
+    bud_attr = out["points"]["attributes"].get("budDirection")
+    bud_dir = bud_attr["values"] if bud_attr else None
     rows = []
     for i in limbs:
         pivot_idx = prims[i][0]
         if pivot_idx not in trunk_pts:
             continue
-        sub, stack = [], [i]
-        while stack:
-            j = stack.pop()
-            sub.append(j)
-            stack.extend(children.get(j, []))
-        moving = sorted({p for j in sub for p in prims[j]} - set(trunk_pts))
+        moving = _subtree_points(i, children, prims, trunk_pts)
         pivot = pos[pivot_idx].copy()
         t, k = trunk_pts[pivot_idx]
         tp = prims[t]
@@ -153,7 +177,9 @@ def limb_pose(
         head = _at_arc(pos[prims[i]], HEAD_M) - pivot
         rel = (height - pivot[1]) / crown_len if crown_len > 0 else 1.0
         before = _angle_deg(head, stem)
-        target = float(np.interp(rel, DEPTH_KNOTS, target_deg))
+        target_a, cap_a = limb_targets(rule, rel, height)
+        target, cap_m = float(target_a), float(cap_a)
+        own_len = length(i)
         z_ang = z_az = z_len = 0.0
         if jitter:
             z_ang, z_az, z_len = _limb_noise(pivot[1], head, seed)
@@ -165,12 +191,15 @@ def limb_pose(
         turned = 0.0
         if np.linalg.norm(axis) > 1e-9:
             # positive turns the head toward the stem
-            turned = turn_share * (before - target) + z_ang * sd_ang
+            turned = share * (before - target) + z_ang * sd_ang
             rot = _rotation(axis, np.radians(turned)) @ rot
         scale_len = length_scale * float(np.clip(1.0 + z_len * cv_len, 0.7, 1.3))
+        capped = cap_length and own_len * scale_len > cap_m
+        if capped:
+            scale_len = cap_m / own_len
         if moving:
             pos[moving] = scale_len * (pos[moving] - pivot) @ rot.T + pivot
-            for p in moving:
+            for p in moving if bud_dir is not None else ():
                 v = np.asarray(bud_dir[p], dtype=float).reshape(-1, 3) @ rot.T
                 bud_dir[p] = v.ravel().tolist()
         r_own = radius[prims[i][1]][0]
@@ -187,6 +216,9 @@ def limb_pose(
                 "branch": i,
                 "rel_depth": round(rel, 3),
                 "length_m": round(length(i), 3),
+                "length_before_m": round(own_len, 3),
+                "cap_m": round(cap_m, 3),
+                "capped": capped,
                 "before_deg": round(before, 2),
                 "target_deg": round(target, 2),
                 "turned_deg": round(turned, 2),
@@ -208,11 +240,14 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("files", nargs="+", type=Path)
     ap.add_argument("--out-dir", type=Path, required=True)
+    ap.add_argument("--species", required=True, help="entry of the limb rules file")
+    ap.add_argument("--rules", type=Path, default=None, help="limb rules TOML (default config/limb_rules.toml)")
+    ap.add_argument("--cap-length", action="store_true", help="cap limb length by crown depth (E236)")
     ap.add_argument(
         "--thickness", action="store_true", help="also cap limb diameters at eq 6c"
     )
     ap.add_argument(
-        "--turn-share", type=float, default=1.0, help="share of the turn (E209)"
+        "--turn-share", type=float, default=None, help="share of the turn (E209); default: the rule's"
     )
     ap.add_argument(
         "--jitter", action="store_true", help="per-limb noise growing with height"
@@ -221,6 +256,7 @@ def main(argv: list[str] | None = None) -> int:
         "--length-scale", type=float, default=1.0, help="limb sub-tree length factor"
     )
     args = ap.parse_args(argv)
+    rule = load_limb_rules(args.rules)[args.species]
     args.out_dir.mkdir(parents=True, exist_ok=True)
     import csv
 
@@ -230,11 +266,13 @@ def main(argv: list[str] | None = None) -> int:
             m = re.search(r"_d(\d+)cm_", f.name)
             posed, rows = limb_pose(
                 json.loads(f.read_text(encoding="utf-8")),
+                rule,
                 thickness=args.thickness,
                 dbh_cm=float(m[1]) if m else None,
                 turn_share=args.turn_share,
                 jitter=args.jitter,
                 length_scale=args.length_scale,
+                cap_length=args.cap_length,
             )
             (args.out_dir / f.name).write_text(json.dumps(posed), encoding="utf-8")
             for r in rows:
@@ -246,7 +284,8 @@ def main(argv: list[str] | None = None) -> int:
             turned = [r["turned_deg"] for r in rows]
             print(
                 f"{f.name}: {len(rows)} limbs, turned median {np.median(turned):.1f} deg, "
-                f"scaled {sum(r['diam_scale'] < 1 for r in rows)}"
+                f"scaled {sum(r['diam_scale'] < 1 for r in rows)}, "
+                f"capped {sum(r['capped'] for r in rows)}"
             )
     return 0
 

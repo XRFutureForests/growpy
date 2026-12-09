@@ -1,0 +1,52 @@
+# Limb rule per species (E236, combination candidate C3): target insertion angle and maximum limb
+# length by relative depth in the crown (0 = apex, 1 = crown base). Read only through
+# growpy.utils.limb_rule (typed, checked on load); used by growpy.tools.limb_pose.
+#   angle_deg(depth)   insertion angle of the limb's first 0.3 m to the stem [deg], knots interpolated
+#   max length [m]     = length_coef(depth) * H ** length_exponent, limb axis arc length, with H =
+#                        the tree height held inside length_height_m (heights the source covers)
+#   turn_share         share of the way each limb turns from its angle to the target
+# Store fits: tree-structure data/output/e236_c3_cap_angle (fit_real.py): tier A/B real QSMs, 8-42 m,
+# at most 30 trees per species x 5 m bin; b from a log-log fit of each tree's p90 limb length on its
+# height; coef = p90 of length / H^b per depth bin of 0.2 (knot = bin centre); angle = bin median.
+
+[limb_rules.douglas_fir]
+angle_depth = [0.16666666666666666, 0.5, 0.8333333333333334]
+angle_deg = [57.8, 75.6, 79.2]
+angle_source = "hein2008effect Table 3 (whorl-block means, 100 trees/ha; tree-structure conifer_branch_curves.csv), third centres; adopted pose E205/E209"
+turn_share = 0.8
+turn_share_source = "owner 2026-12-03 (E205 verdict 'a bit less steep', E209 t80, hub decisions 1e0b5261)"
+length_depth = [0.1, 0.3, 0.5, 0.7, 0.9]
+length_coef = [0.0067, 0.0199, 0.0284, 0.0317, 0.0324]
+length_exponent = 1.467
+length_height_m = [18.0, 55.0]
+length_source = "derived: maguire1999predicting eq 6c (Table 7) at the library trees h20-h45 (catalog DBH, crown ratio 0.5 assumed) through D[cm] = 1.13 L[m]^0.79 (St. Clair 1994, Can. J. For. Res. 24: 1236-1247, fitted through its crown-third means; paper not in the literature catalog, secondary)"
+
+[limb_rules.norway_spruce]
+angle_depth = [0.1, 0.3, 0.5, 0.7, 0.9]
+angle_deg = [82.3, 84.0, 80.8, 81.3, 79.6]
+angle_source = "tree-structure store, 42 tier-B spruce (own_conifer_s2, leaf-on S2 fits), median per bin; colin1992branchiness eq 8 rises 60 -> 98 deg instead (reported, not used)"
+length_depth = [0.1, 0.3, 0.5, 0.7, 0.9]
+length_coef = [0.437, 0.6107, 0.754, 0.5884, 0.4239]
+length_exponent = 0.632
+length_height_m = [11.0, 37.0]
+length_source = "tree-structure store, same 42 trees, p90; leaf-on fits may inflate branch length (needles), so this cap is loose"
+
+[limb_rules.european_beech]
+angle_depth = [0.1, 0.3, 0.5, 0.7, 0.9]
+angle_deg = [61.4, 56.2, 61.8, 67.6, 76.1]
+angle_source = "tree-structure store, 180 tier-A/B beech (BioDiv, Belgium), median per bin; kint2010modelling Table 4 gives 42 -> 57 deg (young trees, reported)"
+length_depth = [0.1, 0.3, 0.5, 0.7, 0.9]
+length_coef = [0.2331, 0.412, 0.5501, 0.5701, 0.5239]
+length_exponent = 0.838
+length_height_m = [9.0, 37.0]
+length_source = "tree-structure store, same 180 trees, p90"
+
+[limb_rules.european_oak]
+angle_depth = [0.1, 0.3, 0.5, 0.7, 0.9]
+angle_deg = [62.1, 59.2, 66.8, 66.9, 69.3]
+angle_source = "tree-structure store, 56 tier-A oak (BioDiv), median per bin; kint2010modelling Table 4 gives 43 -> 54 deg (young trees, reported)"
+length_depth = [0.1, 0.3, 0.5, 0.7, 0.9]
+length_coef = [0.3361, 0.6059, 0.8813, 0.7805, 0.5355]
+length_exponent = 0.736
+length_height_m = [10.0, 35.0]
+length_source = "tree-structure store, same 56 trees, p90"
