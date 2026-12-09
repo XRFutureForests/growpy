@@ -452,7 +452,9 @@ bare_radius_quantile = 0.9
 # the library plan above does not use it. Counts per metre of branch, constant size, leaf area reported.
 [pve_calibration.species.douglas_fir.limb_dressing]
 spray_tiers = ["_a", "_b"]         # Grove sprays 0.216 / 0.136 m (spray_spans.py)
-spray_per_m = 5.0                  # MegaPlants Branch_Hanging 4.1-6.2 per m of carrying limb (A-C); no literature value
+spray_per_m = 8.0                  # top of MegaPlants A-C all parts 5.5-8.4 per m (sapling D 14.6); no literature value.
+                                   # E235: 5 per m read skeletal once systems left short limbs (in-crown cover h10
+                                   # 0.52-0.54 -> 0.60-0.64 at 8, MegaPlants 0.66-0.71)
 spray_relative_start = 0.20        # bare inner 0.19 of limb length, Weiskittel & Maguire 2006 (MegaPlants 0.25)
 spray_base_scale = 2.0             # placed 0.43 / 0.27 m, mean 0.35 = MegaPlants hanging (0.22 m x 1.6)
 spray_generations = [2, 2]         # limbs only: PVE's one-per-branch floor put a spray on every short lateral
