@@ -36,8 +36,8 @@ flush = 117.3                 # DWD Stiel-Eiche, phase 4
 colouring = 289.8             # DWD Stiel-Eiche, phase 31
 leaf_fall = 309.2             # DWD Stiel-Eiche, phase 32
 spring = [170, 185, 85]       # yellowish young leaves (stand-in, by eye)
-autumn1 = [190, 155, 50]      # yellow ("yellow and red", Woodland Trust English oak)
-autumn2 = [125, 85, 45]       # brown (stand-in; no source opened for the late brown stage)
+autumn1 = [215, 175, 55]      # yellow ("yellow and red", Woodland Trust English oak); E240: lighter than E200 [190, 155, 50], whose yellow sat on a dark crown
+autumn2 = [150, 100, 45]      # brown (stand-in; no source opened for the late brown stage); E240: lighter than E200 [125, 85, 45]
 
 [season.species.silver_birch]
 habit = "broadleaf"
@@ -57,8 +57,9 @@ leaf_fall = 302.6
 colouring_stand_in = "Rotbuche (no linden autumn phase in DWD)"
 leaf_fall_stand_in = "Rotbuche (no linden autumn phase in DWD)"
 spring = [165, 200, 85]
-autumn1 = [205, 180, 60]      # yellow (common knowledge only; no source opened)
-autumn2 = [145, 110, 50]
+autumn1 = [205, 148, 47]      # yellow (common knowledge only; no source opened). E240: the E200 target [205, 180, 60] rendered olive
+                              # (crown mean hue 65 deg, not 50: this leaf texture shifts the hue green), so the target is set redder
+autumn2 = [145, 95, 45]       # E240: E200 [145, 110, 50] rendered hue 52, not 41; set redder the same way
 
 [season.species.common_ash]
 habit = "broadleaf"
