@@ -23,11 +23,6 @@ from growpy.io.unreal.pve_distributor_model import _walk_order
 
 RADIUS = 0  # budLateralMeristem[0]: radius in metres
 ROOT_DISTANCE = 5  # budLateralMeristem[5]: PVE's LengthFromRoot when the JSON has none
-# A growth JSON whose source declares it may mark dead wood (bare limbs the twig layers
-# skip) with generation 9: budDevelopment[0] on every point of the branch but its
-# attach point. The value is passed in, never assumed: Grove JSONs use generation 9
-# and above on live branches.
-DEAD_GENERATION = 9
 
 
 def _meristem(data: dict) -> list[list[float]]:
@@ -120,7 +115,9 @@ def carve_skeleton(data: dict, carve: float) -> dict:
 def dead_branches(data: dict, dead_generation: int | None = None) -> frozenset[int]:
     """Indices of the branches marked as dead wood with ``dead_generation``.
 
-    ``None`` (the default): the JSON declares no dead wood, so none is found.
+    The value is the source's declaration (:class:`GrowthSource`), never assumed:
+    Grove JSONs use the same generations on live branches. ``None`` (the default)
+    finds none.
     Read off the last point, as PVE's distributor reads a branch's generation.
     """
     development = data["points"].get("attributes", {}).get("budDevelopment")
