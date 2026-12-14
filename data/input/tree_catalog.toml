@@ -3316,7 +3316,7 @@ bones = 57
 status = "accepted"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/scots_pine/PVG_ScotsPine_8"
 twig_parts = ["Branch_Baltic_Pine_01", "Branch_Baltic_Pine_02", "Branch_Baltic_Pine_03", "Branch_Baltic_Pine_04", "Branch_Baltic_Pine_05", "Twig_Baltic_Pine_01", "Twig_Baltic_Pine_02", "Twig_Baltic_Pine_03"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_BarkNubs01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_SaplingBark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_branch_f_r07_h05m", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_zone_h05_f_r07_h05m"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_bark_nubs", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_sapling_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_branch_f_r07_h05m", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_zone_h05_f_r07_h05m"]
 origin = "legacy-r46"
 target.dbh_m = { value = 0.044, p25 = 0.035, p75 = 0.047, inside = true, n = 3 }
 target.crown_base_m = { value = 5.0, p25 = 4.46, p75 = 6.895, inside = true, n = 4 }
@@ -3348,7 +3348,7 @@ bones = 93
 status = "accepted"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/scots_pine/PVG_ScotsPine_9"
 twig_parts = ["Branch_Baltic_Pine_01", "Branch_Baltic_Pine_02", "Branch_Baltic_Pine_03", "Branch_Baltic_Pine_04", "Branch_Baltic_Pine_05", "Twig_Baltic_Pine_01", "Twig_Baltic_Pine_02", "Twig_Baltic_Pine_03"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_BarkNubs01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_SaplingBark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_branch_f_r07_h10m", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_zone_h10_f_r07_h10m"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_bark_nubs", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_sapling_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_branch_f_r07_h10m", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_zone_h10_f_r07_h10m"]
 origin = "legacy-r46"
 target.dbh_m = { value = 0.105, p25 = 0.101, p75 = 0.154, inside = true, n = 90 }
 target.crown_base_m = { value = 4.0, p25 = 5.0, p75 = 7.5, inside = false, n = 90 }
@@ -3380,7 +3380,7 @@ bones = 118
 status = "accepted"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/scots_pine/PVG_ScotsPine_8"
 twig_parts = ["Branch_Baltic_Pine_01", "Branch_Baltic_Pine_02", "Branch_Baltic_Pine_03", "Branch_Baltic_Pine_04", "Branch_Baltic_Pine_05", "Twig_Baltic_Pine_01", "Twig_Baltic_Pine_02", "Twig_Baltic_Pine_03"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_BarkNubs01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_SaplingBark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_branch_f_r07_h15m", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_zone_h15_f_r07_h15m"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_bark_nubs", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_sapling_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_branch_f_r07_h15m", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_zone_h15_f_r07_h15m"]
 origin = "legacy-r46"
 target.dbh_m = { value = 0.155, p25 = 0.135, p75 = 0.189, inside = true, n = 643 }
 target.crown_base_m = { value = 10.0, p25 = 7.5, p75 = 11.0, inside = true, n = 643 }
@@ -3412,7 +3412,7 @@ bones = 288
 status = "accepted"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/scots_pine/PVG_ScotsPine_6"
 twig_parts = ["Branch_Baltic_Pine_01", "Branch_Baltic_Pine_02", "Branch_Baltic_Pine_03", "Branch_Baltic_Pine_04", "Branch_Baltic_Pine_05", "Twig_Baltic_Pine_01", "Twig_Baltic_Pine_02", "Twig_Baltic_Pine_03"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_BarkNubs01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_SaplingBark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_branch_f_r07_h20m", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_zone_h20_f_r07_h20m"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_bark_nubs", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_sapling_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_branch_f_r07_h20m", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_zone_h20_f_r07_h20m"]
 origin = "legacy-r46"
 target.dbh_m = { value = 0.232, p25 = 0.19, p75 = 0.27, inside = true, n = 932 }
 target.crown_base_m = { value = 12.0, p25 = 9.5, p75 = 13.5, inside = true, n = 932 }
@@ -3444,7 +3444,7 @@ bones = 384
 status = "accepted"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/scots_pine/PVG_ScotsPine_4"
 twig_parts = ["Branch_Baltic_Pine_01", "Branch_Baltic_Pine_02", "Branch_Baltic_Pine_03", "Branch_Baltic_Pine_04", "Branch_Baltic_Pine_05", "Twig_Baltic_Pine_01", "Twig_Baltic_Pine_02", "Twig_Baltic_Pine_03"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_BarkNubs01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_SaplingBark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_branch_f_r07_h25m", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_zone_h25_f_r07_h25m"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_bark_nubs", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_sapling_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_branch_f_r07_h25m", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_zone_h25_f_r07_h25m"]
 origin = "legacy-r46"
 target.dbh_m = { value = 0.321, p25 = 0.265, p75 = 0.356, inside = true, n = 618 }
 target.crown_base_m = { value = 16.0, p25 = 10.0, p75 = 15.5, inside = false, n = 619 }
@@ -3503,7 +3503,7 @@ bones = 45
 status = "accepted"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/scots_pine/PVG_ScotsPine_7"
 twig_parts = ["Branch_Baltic_Pine_01", "Branch_Baltic_Pine_02", "Branch_Baltic_Pine_03", "Branch_Baltic_Pine_04", "Branch_Baltic_Pine_05", "Twig_Baltic_Pine_01", "Twig_Baltic_Pine_02", "Twig_Baltic_Pine_03"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_BarkNubs01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_SaplingBark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_branch_f_r10_h05m", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_zone_h05_f_r10_h05m"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_bark_nubs", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_sapling_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_branch_f_r10_h05m", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_zone_h05_f_r10_h05m"]
 origin = "legacy-r46"
 target.dbh_m = { value = 0.043, p25 = 0.035, p75 = 0.047, inside = true, n = 3 }
 target.crown_base_m = { value = 1.5, p25 = 4.46, p75 = 6.895, inside = false, n = 4 }
@@ -3535,7 +3535,7 @@ bones = 121
 status = "accepted"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/scots_pine/PVG_ScotsPine_7"
 twig_parts = ["Branch_Baltic_Pine_01", "Branch_Baltic_Pine_02", "Branch_Baltic_Pine_03", "Branch_Baltic_Pine_04", "Branch_Baltic_Pine_05", "Twig_Baltic_Pine_01", "Twig_Baltic_Pine_02", "Twig_Baltic_Pine_03"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_BarkNubs01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_SaplingBark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_branch_f_r10_h10m", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_zone_h10_f_r10_h10m"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_bark_nubs", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_sapling_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_branch_f_r10_h10m", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_zone_h10_f_r10_h10m"]
 origin = "legacy-r46"
 target.dbh_m = { value = 0.103, p25 = 0.101, p75 = 0.154, inside = true, n = 90 }
 target.crown_base_m = { value = 3.0, p25 = 5.0, p75 = 7.5, inside = false, n = 90 }
@@ -3567,7 +3567,7 @@ bones = 288
 status = "accepted"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/scots_pine/PVG_ScotsPine_5"
 twig_parts = ["Branch_Baltic_Pine_01", "Branch_Baltic_Pine_02", "Branch_Baltic_Pine_03", "Branch_Baltic_Pine_04", "Branch_Baltic_Pine_05", "Twig_Baltic_Pine_01", "Twig_Baltic_Pine_02", "Twig_Baltic_Pine_03"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_BarkNubs01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_SaplingBark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_branch_f_r10_h15m", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_zone_h15_f_r10_h15m"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_bark_nubs", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_sapling_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_branch_f_r10_h15m", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_zone_h15_f_r10_h15m"]
 origin = "legacy-r46"
 target.dbh_m = { value = 0.155, p25 = 0.135, p75 = 0.189, inside = true, n = 643 }
 target.crown_base_m = { value = 5.0, p25 = 7.5, p75 = 11.0, inside = false, n = 643 }
@@ -3599,7 +3599,7 @@ bones = 450
 status = "accepted"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/scots_pine/PVG_ScotsPine_2"
 twig_parts = ["Branch_Baltic_Pine_01", "Branch_Baltic_Pine_02", "Branch_Baltic_Pine_03", "Branch_Baltic_Pine_04", "Branch_Baltic_Pine_05", "Twig_Baltic_Pine_01", "Twig_Baltic_Pine_02", "Twig_Baltic_Pine_03"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_BarkNubs01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_SaplingBark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_branch_f_r10_h20m", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_zone_h20_f_r10_h20m"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_bark_nubs", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_sapling_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_branch_f_r10_h20m", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_zone_h20_f_r10_h20m"]
 origin = "legacy-r46"
 target.dbh_m = { value = 0.231, p25 = 0.19, p75 = 0.27, inside = true, n = 932 }
 target.crown_base_m = { value = 8.0, p25 = 9.5, p75 = 13.5, inside = false, n = 932 }
@@ -3631,7 +3631,7 @@ bones = 424
 status = "accepted"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/scots_pine/PVG_ScotsPine_3"
 twig_parts = ["Branch_Baltic_Pine_01", "Branch_Baltic_Pine_02", "Branch_Baltic_Pine_03", "Branch_Baltic_Pine_04", "Branch_Baltic_Pine_05", "Twig_Baltic_Pine_01", "Twig_Baltic_Pine_02", "Twig_Baltic_Pine_03"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_BarkNubs01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_SaplingBark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_branch_f_r10_h25m", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_zone_h25_f_r10_h25m"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_bark_nubs", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_sapling_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_branch_f_r10_h25m", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_zone_h25_f_r10_h25m"]
 origin = "legacy-r46"
 target.dbh_m = { value = 0.321, p25 = 0.265, p75 = 0.356, inside = true, n = 618 }
 target.crown_base_m = { value = 12.0, p25 = 10.0, p75 = 15.5, inside = true, n = 619 }
@@ -3663,7 +3663,7 @@ bones = 783
 status = "accepted"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/scots_pine/PVG_ScotsPine_1"
 twig_parts = ["Branch_Baltic_Pine_01", "Branch_Baltic_Pine_02", "Branch_Baltic_Pine_03", "Branch_Baltic_Pine_04", "Branch_Baltic_Pine_05", "Twig_Baltic_Pine_01", "Twig_Baltic_Pine_02", "Twig_Baltic_Pine_03"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_BarkNubs01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_SaplingBark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_branch_f_r10_h30m", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_zone_h30_f_r10_h30m"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_bark_nubs", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_sapling_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_branch_f_r10_h30m", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_zone_h30_f_r10_h30m"]
 origin = "legacy-r46"
 target.dbh_m = { value = 0.406, p25 = 0.364, p75 = 0.454, inside = true, n = 428 }
 target.crown_base_m = { value = 9.0, p25 = 7.5, p75 = 15.0, inside = true, n = 428 }
@@ -3690,7 +3690,7 @@ status = "accepted"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/silver_birch/SM_SilverBirch_r07_h05m"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/silver_birch/PVG_SilverBirch_9"
 twig_parts = ["SM_Branch_Silver_Birch_01_s20", "SM_Branch_Silver_Birch_02_s20", "SM_Branch_Silver_Birch_03_s20", "SM_Branch_Silver_Birch_04_s20", "SM_Branch_Silver_Birch_05_s20", "SM_Branch_Silver_Birch_06_s20", "SM_Branch_Silver_Birch_07_s20", "SM_Branch_Silver_Birch_08_s20"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_SilverBirch_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_silver_birch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/e156/MI_so_MI_Silver_Birch_01_Foliage_opaque_ad9fe4"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_silver_birch_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_silver_birch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/e156/MI_so_MI_Silver_Birch_01_Foliage_opaque_ad9fe4"]
 origin = "legacy-r46"
 
 [trees.silver_birch.r07_h05m_leafoff]
@@ -3712,7 +3712,7 @@ mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/silver_birch/SK_SilverBirch_r0
 bones = 240
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/silver_birch/PVG_SilverBirch_9"
 twig_parts = ["SM_Branch_Silver_Birch_01_s20", "SM_Branch_Silver_Birch_02_s20", "SM_Branch_Silver_Birch_03_s20", "SM_Branch_Silver_Birch_04_s20", "SM_Branch_Silver_Birch_05_s20", "SM_Branch_Silver_Birch_06_s20", "SM_Branch_Silver_Birch_07_s20", "SM_Branch_Silver_Birch_08_s20"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_SilverBirch_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_silver_birch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/e156/MI_so_MI_Silver_Birch_01_Foliage_opaque_ad9fe4"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_silver_birch_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_silver_birch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/e156/MI_so_MI_Silver_Birch_01_Foliage_opaque_ad9fe4"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/silver_birch/SK_SilverBirch_r07_h05m"
 leaf_area_m2 = 0.0
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/silver_birch/SM_SilverBirch_r07_h05m_LeafOff"
@@ -3744,7 +3744,7 @@ status = "accepted"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/silver_birch/SM_SilverBirch_r07_h10m"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/silver_birch/PVG_SilverBirch_8"
 twig_parts = ["SM_Branch_Silver_Birch_01_s20", "SM_Branch_Silver_Birch_02_s20", "SM_Branch_Silver_Birch_03_s20", "SM_Branch_Silver_Birch_04_s20", "SM_Branch_Silver_Birch_05_s20", "SM_Branch_Silver_Birch_06_s20", "SM_Branch_Silver_Birch_07_s20", "SM_Branch_Silver_Birch_08_s20"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_SilverBirch_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_silver_birch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/e156/MI_so_MI_Silver_Birch_01_Foliage_opaque_ad9fe4"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_silver_birch_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_silver_birch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/e156/MI_so_MI_Silver_Birch_01_Foliage_opaque_ad9fe4"]
 origin = "legacy-r46"
 
 [trees.silver_birch.r07_h10m_leafoff]
@@ -3769,7 +3769,7 @@ leaf_area_m2 = 0.0
 bones = 451
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/silver_birch/PVG_SilverBirch_8"
 twig_parts = ["SM_Branch_Silver_Birch_01_s20", "SM_Branch_Silver_Birch_02_s20", "SM_Branch_Silver_Birch_03_s20", "SM_Branch_Silver_Birch_04_s20", "SM_Branch_Silver_Birch_05_s20", "SM_Branch_Silver_Birch_06_s20", "SM_Branch_Silver_Birch_07_s20", "SM_Branch_Silver_Birch_08_s20"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_SilverBirch_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_silver_birch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/e156/MI_so_MI_Silver_Birch_01_Foliage_opaque_ad9fe4"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_silver_birch_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_silver_birch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/e156/MI_so_MI_Silver_Birch_01_Foliage_opaque_ad9fe4"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/silver_birch/SK_SilverBirch_r07_h10m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/silver_birch/SM_SilverBirch_r07_h10m_LeafOff"
 status = "accepted"
@@ -3796,7 +3796,7 @@ status = "accepted"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/silver_birch/SM_SilverBirch_r07_h15m"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/silver_birch/PVG_SilverBirch_6"
 twig_parts = ["SM_Branch_Silver_Birch_01_s20", "SM_Branch_Silver_Birch_02_s20", "SM_Branch_Silver_Birch_03_s20", "SM_Branch_Silver_Birch_04_s20", "SM_Branch_Silver_Birch_05_s20", "SM_Branch_Silver_Birch_06_s20", "SM_Branch_Silver_Birch_07_s20", "SM_Branch_Silver_Birch_08_s20"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_SilverBirch_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_silver_birch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/e156/MI_so_MI_Silver_Birch_01_Foliage_opaque_ad9fe4"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_silver_birch_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_silver_birch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/e156/MI_so_MI_Silver_Birch_01_Foliage_opaque_ad9fe4"]
 origin = "legacy-r46"
 
 [trees.silver_birch.r07_h15m_leafoff]
@@ -3818,7 +3818,7 @@ mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/silver_birch/SK_SilverBirch_r0
 bones = 677
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/silver_birch/PVG_SilverBirch_6"
 twig_parts = ["SM_Branch_Silver_Birch_01_s20", "SM_Branch_Silver_Birch_02_s20", "SM_Branch_Silver_Birch_03_s20", "SM_Branch_Silver_Birch_04_s20", "SM_Branch_Silver_Birch_05_s20", "SM_Branch_Silver_Birch_06_s20", "SM_Branch_Silver_Birch_07_s20", "SM_Branch_Silver_Birch_08_s20"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_SilverBirch_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_silver_birch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/e156/MI_so_MI_Silver_Birch_01_Foliage_opaque_ad9fe4"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_silver_birch_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_silver_birch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/e156/MI_so_MI_Silver_Birch_01_Foliage_opaque_ad9fe4"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/silver_birch/SK_SilverBirch_r07_h15m"
 leaf_area_m2 = 0.0
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/silver_birch/SM_SilverBirch_r07_h15m_LeafOff"
@@ -3846,7 +3846,7 @@ status = "accepted"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/silver_birch/SM_SilverBirch_r07_h20m"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/silver_birch/PVG_SilverBirch_1"
 twig_parts = ["SM_Branch_Silver_Birch_01_s20", "SM_Branch_Silver_Birch_02_s20", "SM_Branch_Silver_Birch_03_s20", "SM_Branch_Silver_Birch_04_s20", "SM_Branch_Silver_Birch_05_s20", "SM_Branch_Silver_Birch_06_s20", "SM_Branch_Silver_Birch_07_s20", "SM_Branch_Silver_Birch_08_s20"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_SilverBirch_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_silver_birch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/e156/MI_so_MI_Silver_Birch_01_Foliage_opaque_ad9fe4"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_silver_birch_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_silver_birch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/e156/MI_so_MI_Silver_Birch_01_Foliage_opaque_ad9fe4"]
 origin = "legacy-r46"
 
 [trees.silver_birch.r07_h20m_leafoff]
@@ -3868,7 +3868,7 @@ mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/silver_birch/SK_SilverBirch_r0
 bones = 1404
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/silver_birch/PVG_SilverBirch_1"
 twig_parts = ["SM_Branch_Silver_Birch_01_s20", "SM_Branch_Silver_Birch_02_s20", "SM_Branch_Silver_Birch_03_s20", "SM_Branch_Silver_Birch_04_s20", "SM_Branch_Silver_Birch_05_s20", "SM_Branch_Silver_Birch_06_s20", "SM_Branch_Silver_Birch_07_s20", "SM_Branch_Silver_Birch_08_s20"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_SilverBirch_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_silver_birch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/e156/MI_so_MI_Silver_Birch_01_Foliage_opaque_ad9fe4"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_silver_birch_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_silver_birch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/e156/MI_so_MI_Silver_Birch_01_Foliage_opaque_ad9fe4"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/silver_birch/SK_SilverBirch_r07_h20m"
 leaf_area_m2 = 0.0
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/silver_birch/SM_SilverBirch_r07_h20m_LeafOff"
@@ -3896,7 +3896,7 @@ status = "accepted"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/silver_birch/SM_SilverBirch_r07_h25m"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/silver_birch/PVG_SilverBirch_4"
 twig_parts = ["SM_Branch_Silver_Birch_01_s20", "SM_Branch_Silver_Birch_02_s20", "SM_Branch_Silver_Birch_03_s20", "SM_Branch_Silver_Birch_04_s20", "SM_Branch_Silver_Birch_05_s20", "SM_Branch_Silver_Birch_06_s20", "SM_Branch_Silver_Birch_07_s20", "SM_Branch_Silver_Birch_08_s20"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_SilverBirch_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_silver_birch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/e156/MI_so_MI_Silver_Birch_01_Foliage_opaque_ad9fe4"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_silver_birch_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_silver_birch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/e156/MI_so_MI_Silver_Birch_01_Foliage_opaque_ad9fe4"]
 origin = "legacy-r46"
 
 [trees.silver_birch.r07_h25m_leafoff]
@@ -3918,7 +3918,7 @@ mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/silver_birch/SK_SilverBirch_r0
 bones = 2359
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/silver_birch/PVG_SilverBirch_4"
 twig_parts = ["SM_Branch_Silver_Birch_01_s20", "SM_Branch_Silver_Birch_02_s20", "SM_Branch_Silver_Birch_03_s20", "SM_Branch_Silver_Birch_04_s20", "SM_Branch_Silver_Birch_05_s20", "SM_Branch_Silver_Birch_06_s20", "SM_Branch_Silver_Birch_07_s20", "SM_Branch_Silver_Birch_08_s20"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_SilverBirch_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_silver_birch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/e156/MI_so_MI_Silver_Birch_01_Foliage_opaque_ad9fe4"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_silver_birch_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_silver_birch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/e156/MI_so_MI_Silver_Birch_01_Foliage_opaque_ad9fe4"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/silver_birch/SK_SilverBirch_r07_h25m"
 leaf_area_m2 = 0.0
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/silver_birch/SM_SilverBirch_r07_h25m_LeafOff"
@@ -3950,7 +3950,7 @@ status = "accepted"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/silver_birch/SM_SilverBirch_r10_h05m"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/silver_birch/PVG_SilverBirch_8"
 twig_parts = ["SM_Branch_Silver_Birch_01_s20", "SM_Branch_Silver_Birch_02_s20", "SM_Branch_Silver_Birch_03_s20", "SM_Branch_Silver_Birch_04_s20", "SM_Branch_Silver_Birch_05_s20", "SM_Branch_Silver_Birch_06_s20", "SM_Branch_Silver_Birch_07_s20", "SM_Branch_Silver_Birch_08_s20"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_SilverBirch_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_silver_birch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/e156/MI_so_MI_Silver_Birch_01_Foliage_opaque_ad9fe4"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_silver_birch_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_silver_birch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/e156/MI_so_MI_Silver_Birch_01_Foliage_opaque_ad9fe4"]
 origin = "legacy-r46"
 
 [trees.silver_birch.r10_h05m_leafoff]
@@ -3975,7 +3975,7 @@ leaf_area_m2 = 0.0
 bones = 293
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/silver_birch/PVG_SilverBirch_8"
 twig_parts = ["SM_Branch_Silver_Birch_01_s20", "SM_Branch_Silver_Birch_02_s20", "SM_Branch_Silver_Birch_03_s20", "SM_Branch_Silver_Birch_04_s20", "SM_Branch_Silver_Birch_05_s20", "SM_Branch_Silver_Birch_06_s20", "SM_Branch_Silver_Birch_07_s20", "SM_Branch_Silver_Birch_08_s20"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_SilverBirch_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_silver_birch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/e156/MI_so_MI_Silver_Birch_01_Foliage_opaque_ad9fe4"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_silver_birch_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_silver_birch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/e156/MI_so_MI_Silver_Birch_01_Foliage_opaque_ad9fe4"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/silver_birch/SK_SilverBirch_r10_h05m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/silver_birch/SM_SilverBirch_r10_h05m_LeafOff"
 status = "accepted"
@@ -4002,7 +4002,7 @@ status = "accepted"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/silver_birch/SM_SilverBirch_r10_h10m"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/silver_birch/PVG_SilverBirch_7"
 twig_parts = ["SM_Branch_Silver_Birch_01_s20", "SM_Branch_Silver_Birch_02_s20", "SM_Branch_Silver_Birch_03_s20", "SM_Branch_Silver_Birch_04_s20", "SM_Branch_Silver_Birch_05_s20", "SM_Branch_Silver_Birch_06_s20", "SM_Branch_Silver_Birch_07_s20", "SM_Branch_Silver_Birch_08_s20"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_SilverBirch_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_silver_birch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/e156/MI_so_MI_Silver_Birch_01_Foliage_opaque_ad9fe4"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_silver_birch_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_silver_birch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/e156/MI_so_MI_Silver_Birch_01_Foliage_opaque_ad9fe4"]
 origin = "legacy-r46"
 
 [trees.silver_birch.r10_h10m_leafoff]
@@ -4024,7 +4024,7 @@ mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/silver_birch/SK_SilverBirch_r1
 bones = 467
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/silver_birch/PVG_SilverBirch_7"
 twig_parts = ["SM_Branch_Silver_Birch_01_s20", "SM_Branch_Silver_Birch_02_s20", "SM_Branch_Silver_Birch_03_s20", "SM_Branch_Silver_Birch_04_s20", "SM_Branch_Silver_Birch_05_s20", "SM_Branch_Silver_Birch_06_s20", "SM_Branch_Silver_Birch_07_s20", "SM_Branch_Silver_Birch_08_s20"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_SilverBirch_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_silver_birch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/e156/MI_so_MI_Silver_Birch_01_Foliage_opaque_ad9fe4"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_silver_birch_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_silver_birch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/e156/MI_so_MI_Silver_Birch_01_Foliage_opaque_ad9fe4"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/silver_birch/SK_SilverBirch_r10_h10m"
 leaf_area_m2 = 0.0
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/silver_birch/SM_SilverBirch_r10_h10m_LeafOff"
@@ -4052,7 +4052,7 @@ status = "accepted"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/silver_birch/SM_SilverBirch_r10_h15m"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/silver_birch/PVG_SilverBirch_2"
 twig_parts = ["SM_Branch_Silver_Birch_01_s20", "SM_Branch_Silver_Birch_02_s20", "SM_Branch_Silver_Birch_03_s20", "SM_Branch_Silver_Birch_04_s20", "SM_Branch_Silver_Birch_05_s20", "SM_Branch_Silver_Birch_06_s20", "SM_Branch_Silver_Birch_07_s20", "SM_Branch_Silver_Birch_08_s20"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_SilverBirch_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_silver_birch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/e156/MI_so_MI_Silver_Birch_01_Foliage_opaque_ad9fe4"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_silver_birch_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_silver_birch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/e156/MI_so_MI_Silver_Birch_01_Foliage_opaque_ad9fe4"]
 origin = "legacy-r46"
 
 [trees.silver_birch.r10_h15m_leafoff]
@@ -4074,7 +4074,7 @@ mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/silver_birch/SK_SilverBirch_r1
 bones = 680
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/silver_birch/PVG_SilverBirch_2"
 twig_parts = ["SM_Branch_Silver_Birch_01_s20", "SM_Branch_Silver_Birch_02_s20", "SM_Branch_Silver_Birch_03_s20", "SM_Branch_Silver_Birch_04_s20", "SM_Branch_Silver_Birch_05_s20", "SM_Branch_Silver_Birch_06_s20", "SM_Branch_Silver_Birch_07_s20", "SM_Branch_Silver_Birch_08_s20"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_SilverBirch_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_silver_birch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/e156/MI_so_MI_Silver_Birch_01_Foliage_opaque_ad9fe4"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_silver_birch_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_silver_birch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/e156/MI_so_MI_Silver_Birch_01_Foliage_opaque_ad9fe4"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/silver_birch/SK_SilverBirch_r10_h15m"
 leaf_area_m2 = 0.0
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/silver_birch/SM_SilverBirch_r10_h15m_LeafOff"
@@ -4102,7 +4102,7 @@ status = "accepted"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/silver_birch/SM_SilverBirch_r10_h20m"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/silver_birch/PVG_SilverBirch_3"
 twig_parts = ["SM_Branch_Silver_Birch_01_s20", "SM_Branch_Silver_Birch_02_s20", "SM_Branch_Silver_Birch_03_s20", "SM_Branch_Silver_Birch_04_s20", "SM_Branch_Silver_Birch_05_s20", "SM_Branch_Silver_Birch_06_s20", "SM_Branch_Silver_Birch_07_s20", "SM_Branch_Silver_Birch_08_s20"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_SilverBirch_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_silver_birch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/e156/MI_so_MI_Silver_Birch_01_Foliage_opaque_ad9fe4"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_silver_birch_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_silver_birch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/e156/MI_so_MI_Silver_Birch_01_Foliage_opaque_ad9fe4"]
 origin = "legacy-r46"
 
 [trees.silver_birch.r10_h20m_leafoff]
@@ -4124,7 +4124,7 @@ mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/silver_birch/SK_SilverBirch_r1
 bones = 1203
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/silver_birch/PVG_SilverBirch_3"
 twig_parts = ["SM_Branch_Silver_Birch_01_s20", "SM_Branch_Silver_Birch_02_s20", "SM_Branch_Silver_Birch_03_s20", "SM_Branch_Silver_Birch_04_s20", "SM_Branch_Silver_Birch_05_s20", "SM_Branch_Silver_Birch_06_s20", "SM_Branch_Silver_Birch_07_s20", "SM_Branch_Silver_Birch_08_s20"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_SilverBirch_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_silver_birch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/e156/MI_so_MI_Silver_Birch_01_Foliage_opaque_ad9fe4"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_silver_birch_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_silver_birch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/e156/MI_so_MI_Silver_Birch_01_Foliage_opaque_ad9fe4"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/silver_birch/SK_SilverBirch_r10_h20m"
 leaf_area_m2 = 0.0
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/silver_birch/SM_SilverBirch_r10_h20m_LeafOff"
@@ -4152,7 +4152,7 @@ status = "accepted"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/silver_birch/SM_SilverBirch_r10_h25m"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/silver_birch/PVG_SilverBirch_5"
 twig_parts = ["SM_Branch_Silver_Birch_01_s20", "SM_Branch_Silver_Birch_02_s20", "SM_Branch_Silver_Birch_03_s20", "SM_Branch_Silver_Birch_04_s20", "SM_Branch_Silver_Birch_05_s20", "SM_Branch_Silver_Birch_06_s20", "SM_Branch_Silver_Birch_07_s20", "SM_Branch_Silver_Birch_08_s20"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_SilverBirch_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_silver_birch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/e156/MI_so_MI_Silver_Birch_01_Foliage_opaque_ad9fe4"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_silver_birch_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_silver_birch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/e156/MI_so_MI_Silver_Birch_01_Foliage_opaque_ad9fe4"]
 origin = "legacy-r46"
 
 [trees.silver_birch.r10_h25m_leafoff]
@@ -4174,7 +4174,7 @@ mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/silver_birch/SK_SilverBirch_r1
 bones = 1871
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/silver_birch/PVG_SilverBirch_5"
 twig_parts = ["SM_Branch_Silver_Birch_01_s20", "SM_Branch_Silver_Birch_02_s20", "SM_Branch_Silver_Birch_03_s20", "SM_Branch_Silver_Birch_04_s20", "SM_Branch_Silver_Birch_05_s20", "SM_Branch_Silver_Birch_06_s20", "SM_Branch_Silver_Birch_07_s20", "SM_Branch_Silver_Birch_08_s20"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_SilverBirch_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_silver_birch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/e156/MI_so_MI_Silver_Birch_01_Foliage_opaque_ad9fe4"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_silver_birch_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_silver_birch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/e156/MI_so_MI_Silver_Birch_01_Foliage_opaque_ad9fe4"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/silver_birch/SK_SilverBirch_r10_h25m"
 leaf_area_m2 = 0.0
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/silver_birch/SM_SilverBirch_r10_h25m_LeafOff"
@@ -5166,7 +5166,7 @@ bones = 366
 status = "accepted"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/sycamore_maple/PVG_SycamoreMaple_10"
 twig_parts = ["SM_NorwayMaple_BranchFlat01", "SM_NorwayMaple_BranchFlat02", "SM_NorwayMaple_BranchLive01", "SM_NorwayMaple_BranchLive02", "SM_NorwayMaple_BranchLive03"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark_branch"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_sycamore_maple_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark_branch"]
 origin = "E190"
 
 [trees.sycamore_maple.r07_h05m_leafoff]
@@ -5191,7 +5191,7 @@ leaf_area_m2 = 0.0
 bones = 366
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/sycamore_maple/PVG_SycamoreMaple_10"
 twig_parts = ["SM_NorwayMaple_BranchFlat01", "SM_NorwayMaple_BranchFlat02", "SM_NorwayMaple_BranchLive01", "SM_NorwayMaple_BranchLive02", "SM_NorwayMaple_BranchLive03"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark_branch"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_sycamore_maple_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark_branch"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/sycamore_maple/SK_SycamoreMaple_r07_h05m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/sycamore_maple/SM_SycamoreMaple_r07_h05m_LeafOff"
 status = "accepted"
@@ -5218,7 +5218,7 @@ bones = 596
 status = "accepted"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/sycamore_maple/PVG_SycamoreMaple_9"
 twig_parts = ["SM_NorwayMaple_BranchFlat01", "SM_NorwayMaple_BranchFlat02", "SM_NorwayMaple_BranchLive01", "SM_NorwayMaple_BranchLive02", "SM_NorwayMaple_BranchLive03"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark_branch"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_sycamore_maple_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark_branch"]
 origin = "E190"
 
 [trees.sycamore_maple.r07_h10m_leafoff]
@@ -5240,7 +5240,7 @@ mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/sycamore_maple/SK_SycamoreMapl
 bones = 596
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/sycamore_maple/PVG_SycamoreMaple_9"
 twig_parts = ["SM_NorwayMaple_BranchFlat01", "SM_NorwayMaple_BranchFlat02", "SM_NorwayMaple_BranchLive01", "SM_NorwayMaple_BranchLive02", "SM_NorwayMaple_BranchLive03"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark_branch"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_sycamore_maple_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark_branch"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/sycamore_maple/SK_SycamoreMaple_r07_h10m"
 leaf_area_m2 = 0.0
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/sycamore_maple/SM_SycamoreMaple_r07_h10m_LeafOff"
@@ -5272,7 +5272,7 @@ bones = 828
 status = "accepted"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/sycamore_maple/PVG_SycamoreMaple_1"
 twig_parts = ["SM_NorwayMaple_BranchFlat01", "SM_NorwayMaple_BranchFlat02", "SM_NorwayMaple_BranchLive01", "SM_NorwayMaple_BranchLive02", "SM_NorwayMaple_BranchLive03"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark_branch"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_sycamore_maple_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark_branch"]
 origin = "E190"
 
 [trees.sycamore_maple.r07_h15m_leafoff]
@@ -5297,7 +5297,7 @@ leaf_area_m2 = 0.0
 bones = 828
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/sycamore_maple/PVG_SycamoreMaple_1"
 twig_parts = ["SM_NorwayMaple_BranchFlat01", "SM_NorwayMaple_BranchFlat02", "SM_NorwayMaple_BranchLive01", "SM_NorwayMaple_BranchLive02", "SM_NorwayMaple_BranchLive03"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark_branch"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_sycamore_maple_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark_branch"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/sycamore_maple/SK_SycamoreMaple_r07_h15m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/sycamore_maple/SM_SycamoreMaple_r07_h15m_LeafOff"
 status = "accepted"
@@ -5324,7 +5324,7 @@ bones = 935
 status = "accepted"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/sycamore_maple/PVG_SycamoreMaple_2"
 twig_parts = ["SM_NorwayMaple_BranchFlat01", "SM_NorwayMaple_BranchFlat02", "SM_NorwayMaple_BranchLive01", "SM_NorwayMaple_BranchLive02", "SM_NorwayMaple_BranchLive03"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark_branch"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_sycamore_maple_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark_branch"]
 origin = "E190"
 
 [trees.sycamore_maple.r07_h20m_leafoff]
@@ -5346,7 +5346,7 @@ mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/sycamore_maple/SK_SycamoreMapl
 bones = 935
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/sycamore_maple/PVG_SycamoreMaple_2"
 twig_parts = ["SM_NorwayMaple_BranchFlat01", "SM_NorwayMaple_BranchFlat02", "SM_NorwayMaple_BranchLive01", "SM_NorwayMaple_BranchLive02", "SM_NorwayMaple_BranchLive03"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark_branch"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_sycamore_maple_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark_branch"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/sycamore_maple/SK_SycamoreMaple_r07_h20m"
 leaf_area_m2 = 0.0
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/sycamore_maple/SM_SycamoreMaple_r07_h20m_LeafOff"
@@ -5374,7 +5374,7 @@ bones = 1176
 status = "accepted"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/sycamore_maple/PVG_SycamoreMaple_3"
 twig_parts = ["SM_NorwayMaple_BranchFlat01", "SM_NorwayMaple_BranchFlat02", "SM_NorwayMaple_BranchLive01", "SM_NorwayMaple_BranchLive02", "SM_NorwayMaple_BranchLive03"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark_branch"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_sycamore_maple_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark_branch"]
 origin = "E190"
 
 [trees.sycamore_maple.r07_h25m_leafoff]
@@ -5396,7 +5396,7 @@ mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/sycamore_maple/SK_SycamoreMapl
 bones = 1176
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/sycamore_maple/PVG_SycamoreMaple_3"
 twig_parts = ["SM_NorwayMaple_BranchFlat01", "SM_NorwayMaple_BranchFlat02", "SM_NorwayMaple_BranchLive01", "SM_NorwayMaple_BranchLive02", "SM_NorwayMaple_BranchLive03"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark_branch"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_sycamore_maple_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark_branch"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/sycamore_maple/SK_SycamoreMaple_r07_h25m"
 leaf_area_m2 = 0.0
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/sycamore_maple/SM_SycamoreMaple_r07_h25m_LeafOff"
@@ -5453,7 +5453,7 @@ bones = 404
 status = "accepted"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/sycamore_maple/PVG_SycamoreMaple_10"
 twig_parts = ["SM_NorwayMaple_BranchFlat01", "SM_NorwayMaple_BranchFlat02", "SM_NorwayMaple_BranchLive01", "SM_NorwayMaple_BranchLive02", "SM_NorwayMaple_BranchLive03"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark_branch"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_sycamore_maple_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark_branch"]
 origin = "E190"
 
 [trees.sycamore_maple.r10_h05m_leafoff]
@@ -5478,7 +5478,7 @@ leaf_area_m2 = 0.0
 bones = 404
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/sycamore_maple/PVG_SycamoreMaple_10"
 twig_parts = ["SM_NorwayMaple_BranchFlat01", "SM_NorwayMaple_BranchFlat02", "SM_NorwayMaple_BranchLive01", "SM_NorwayMaple_BranchLive02", "SM_NorwayMaple_BranchLive03"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark_branch"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_sycamore_maple_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark_branch"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/sycamore_maple/SK_SycamoreMaple_r10_h05m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/sycamore_maple/SM_SycamoreMaple_r10_h05m_LeafOff"
 status = "accepted"
@@ -5505,7 +5505,7 @@ bones = 749
 status = "accepted"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/sycamore_maple/PVG_SycamoreMaple_8"
 twig_parts = ["SM_NorwayMaple_BranchFlat01", "SM_NorwayMaple_BranchFlat02", "SM_NorwayMaple_BranchLive01", "SM_NorwayMaple_BranchLive02", "SM_NorwayMaple_BranchLive03"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark_branch"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_sycamore_maple_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark_branch"]
 origin = "E190"
 
 [trees.sycamore_maple.r10_h10m_leafoff]
@@ -5527,7 +5527,7 @@ mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/sycamore_maple/SK_SycamoreMapl
 bones = 749
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/sycamore_maple/PVG_SycamoreMaple_8"
 twig_parts = ["SM_NorwayMaple_BranchFlat01", "SM_NorwayMaple_BranchFlat02", "SM_NorwayMaple_BranchLive01", "SM_NorwayMaple_BranchLive02", "SM_NorwayMaple_BranchLive03"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark_branch"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_sycamore_maple_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark_branch"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/sycamore_maple/SK_SycamoreMaple_r10_h10m"
 leaf_area_m2 = 0.0
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/sycamore_maple/SM_SycamoreMaple_r10_h10m_LeafOff"
@@ -5559,7 +5559,7 @@ bones = 1430
 status = "accepted"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/sycamore_maple/PVG_SycamoreMaple_4"
 twig_parts = ["SM_NorwayMaple_BranchFlat01", "SM_NorwayMaple_BranchFlat02", "SM_NorwayMaple_BranchLive01", "SM_NorwayMaple_BranchLive02", "SM_NorwayMaple_BranchLive03"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark_branch"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_sycamore_maple_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark_branch"]
 origin = "E190"
 
 [trees.sycamore_maple.r10_h15m_leafoff]
@@ -5584,7 +5584,7 @@ leaf_area_m2 = 0.0
 bones = 1430
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/sycamore_maple/PVG_SycamoreMaple_4"
 twig_parts = ["SM_NorwayMaple_BranchFlat01", "SM_NorwayMaple_BranchFlat02", "SM_NorwayMaple_BranchLive01", "SM_NorwayMaple_BranchLive02", "SM_NorwayMaple_BranchLive03"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark_branch"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_sycamore_maple_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark_branch"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/sycamore_maple/SK_SycamoreMaple_r10_h15m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/sycamore_maple/SM_SycamoreMaple_r10_h15m_LeafOff"
 status = "accepted"
@@ -5611,7 +5611,7 @@ bones = 2077
 status = "accepted"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/sycamore_maple/PVG_SycamoreMaple_6"
 twig_parts = ["SM_NorwayMaple_BranchFlat01", "SM_NorwayMaple_BranchFlat02", "SM_NorwayMaple_BranchLive01", "SM_NorwayMaple_BranchLive02", "SM_NorwayMaple_BranchLive03"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark_branch"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_sycamore_maple_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark_branch"]
 origin = "E190"
 
 [trees.sycamore_maple.r10_h20m_leafoff]
@@ -5633,7 +5633,7 @@ mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/sycamore_maple/SK_SycamoreMapl
 bones = 2077
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/sycamore_maple/PVG_SycamoreMaple_6"
 twig_parts = ["SM_NorwayMaple_BranchFlat01", "SM_NorwayMaple_BranchFlat02", "SM_NorwayMaple_BranchLive01", "SM_NorwayMaple_BranchLive02", "SM_NorwayMaple_BranchLive03"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark_branch"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_sycamore_maple_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark_branch"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/sycamore_maple/SK_SycamoreMaple_r10_h20m"
 leaf_area_m2 = 0.0
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/sycamore_maple/SM_SycamoreMaple_r10_h20m_LeafOff"
@@ -5661,7 +5661,7 @@ bones = 2630
 status = "accepted"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/sycamore_maple/PVG_SycamoreMaple_7"
 twig_parts = ["SM_NorwayMaple_BranchFlat01", "SM_NorwayMaple_BranchFlat02", "SM_NorwayMaple_BranchLive01", "SM_NorwayMaple_BranchLive02", "SM_NorwayMaple_BranchLive03"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark_branch"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_sycamore_maple_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark_branch"]
 origin = "E190"
 
 [trees.sycamore_maple.r10_h25m_leafoff]
@@ -5683,7 +5683,7 @@ mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/sycamore_maple/SK_SycamoreMapl
 bones = 2630
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/sycamore_maple/PVG_SycamoreMaple_7"
 twig_parts = ["SM_NorwayMaple_BranchFlat01", "SM_NorwayMaple_BranchFlat02", "SM_NorwayMaple_BranchLive01", "SM_NorwayMaple_BranchLive02", "SM_NorwayMaple_BranchLive03"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark_branch"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_sycamore_maple_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark_branch"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/sycamore_maple/SK_SycamoreMaple_r10_h25m"
 leaf_area_m2 = 0.0
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/sycamore_maple/SM_SycamoreMaple_r10_h25m_LeafOff"
@@ -5715,7 +5715,7 @@ bones = 3157
 status = "accepted"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/sycamore_maple/PVG_SycamoreMaple_5"
 twig_parts = ["SM_NorwayMaple_BranchFlat01", "SM_NorwayMaple_BranchFlat02", "SM_NorwayMaple_BranchLive01", "SM_NorwayMaple_BranchLive02", "SM_NorwayMaple_BranchLive03"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark_branch"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_sycamore_maple_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark_branch"]
 origin = "E190"
 
 [trees.sycamore_maple.r10_h30m_leafoff]
@@ -5740,7 +5740,7 @@ leaf_area_m2 = 0.0
 bones = 3157
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/sycamore_maple/PVG_SycamoreMaple_5"
 twig_parts = ["SM_NorwayMaple_BranchFlat01", "SM_NorwayMaple_BranchFlat02", "SM_NorwayMaple_BranchLive01", "SM_NorwayMaple_BranchLive02", "SM_NorwayMaple_BranchLive03"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark_branch"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_sycamore_maple_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_sycamore_maple_bark_branch"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/sycamore_maple/SK_SycamoreMaple_r10_h30m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/sycamore_maple/SM_SycamoreMaple_r10_h30m_LeafOff"
 status = "accepted"
@@ -5771,7 +5771,7 @@ status = "accepted"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/wild_cherry/SM_WildCherry_r07_h05m"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/wild_cherry/PVG_WildCherry_5_e168s2"
 twig_parts = ["SM_Branch_Yoshino_Cherry_01_s20", "SM_Branch_Yoshino_Cherry_02_s20", "SM_Branch_Yoshino_Cherry_03_s20", "SM_Branch_Yoshino_Cherry_04_s20", "SM_Branch_Yoshino_Cherry_05_s20"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_WildCherry_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_wild_cherry_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/e162/MI_Yoshino_Cherry_01_Foliage_green"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_wild_cherry_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_wild_cherry_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/e162/MI_Yoshino_Cherry_01_Foliage_green"]
 origin = "legacy-r46"
 
 [trees.wild_cherry.r07_h05m_leafoff]
@@ -5796,7 +5796,7 @@ leaf_area_m2 = 0.0
 bones = 146
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/wild_cherry/PVG_WildCherry_5_e168s2"
 twig_parts = ["SM_Branch_Yoshino_Cherry_01_s20", "SM_Branch_Yoshino_Cherry_02_s20", "SM_Branch_Yoshino_Cherry_03_s20", "SM_Branch_Yoshino_Cherry_04_s20", "SM_Branch_Yoshino_Cherry_05_s20"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_WildCherry_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_wild_cherry_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/e162/MI_Yoshino_Cherry_01_Foliage_green"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_wild_cherry_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_wild_cherry_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/e162/MI_Yoshino_Cherry_01_Foliage_green"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/wild_cherry/SK_WildCherry_r07_h05m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/wild_cherry/SM_WildCherry_r07_h05m_LeafOff"
 status = "accepted"
@@ -5827,7 +5827,7 @@ status = "accepted"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/wild_cherry/SM_WildCherry_r07_h10m"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/wild_cherry/PVG_WildCherry_7"
 twig_parts = ["SM_Branch_Yoshino_Cherry_01_s20", "SM_Branch_Yoshino_Cherry_02_s20", "SM_Branch_Yoshino_Cherry_03_s20", "SM_Branch_Yoshino_Cherry_04_s20", "SM_Branch_Yoshino_Cherry_05_s20"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_WildCherry_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_wild_cherry_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/e162/MI_Yoshino_Cherry_01_Foliage_green"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_wild_cherry_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_wild_cherry_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/e162/MI_Yoshino_Cherry_01_Foliage_green"]
 origin = "legacy-r46"
 
 [trees.wild_cherry.r07_h10m_leafoff]
@@ -5852,7 +5852,7 @@ leaf_area_m2 = 0.0
 bones = 613
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/wild_cherry/PVG_WildCherry_7"
 twig_parts = ["SM_Branch_Yoshino_Cherry_01_s20", "SM_Branch_Yoshino_Cherry_02_s20", "SM_Branch_Yoshino_Cherry_03_s20", "SM_Branch_Yoshino_Cherry_04_s20", "SM_Branch_Yoshino_Cherry_05_s20"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_WildCherry_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_wild_cherry_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/e162/MI_Yoshino_Cherry_01_Foliage_green"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_wild_cherry_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_wild_cherry_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/e162/MI_Yoshino_Cherry_01_Foliage_green"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/wild_cherry/SK_WildCherry_r07_h10m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/wild_cherry/SM_WildCherry_r07_h10m_LeafOff"
 status = "accepted"
@@ -5879,7 +5879,7 @@ status = "accepted"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/wild_cherry/SM_WildCherry_r07_h15m"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/wild_cherry/PVG_WildCherry_6"
 twig_parts = ["SM_Branch_Yoshino_Cherry_01_s20", "SM_Branch_Yoshino_Cherry_02_s20", "SM_Branch_Yoshino_Cherry_03_s20", "SM_Branch_Yoshino_Cherry_04_s20", "SM_Branch_Yoshino_Cherry_05_s20"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_WildCherry_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_wild_cherry_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/e162/MI_Yoshino_Cherry_01_Foliage_green"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_wild_cherry_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_wild_cherry_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/e162/MI_Yoshino_Cherry_01_Foliage_green"]
 origin = "legacy-r46"
 
 [trees.wild_cherry.r07_h15m_leafoff]
@@ -5901,7 +5901,7 @@ mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/wild_cherry/SK_WildCherry_r07_
 bones = 1263
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/wild_cherry/PVG_WildCherry_6"
 twig_parts = ["SM_Branch_Yoshino_Cherry_01_s20", "SM_Branch_Yoshino_Cherry_02_s20", "SM_Branch_Yoshino_Cherry_03_s20", "SM_Branch_Yoshino_Cherry_04_s20", "SM_Branch_Yoshino_Cherry_05_s20"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_WildCherry_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_wild_cherry_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/e162/MI_Yoshino_Cherry_01_Foliage_green"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_wild_cherry_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_wild_cherry_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/e162/MI_Yoshino_Cherry_01_Foliage_green"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/wild_cherry/SK_WildCherry_r07_h15m"
 leaf_area_m2 = 0.0
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/wild_cherry/SM_WildCherry_r07_h15m_LeafOff"
@@ -5929,7 +5929,7 @@ status = "accepted"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/wild_cherry/SM_WildCherry_r07_h20m"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/wild_cherry/PVG_WildCherry_4"
 twig_parts = ["SM_Branch_Yoshino_Cherry_01_s20", "SM_Branch_Yoshino_Cherry_02_s20", "SM_Branch_Yoshino_Cherry_03_s20", "SM_Branch_Yoshino_Cherry_04_s20", "SM_Branch_Yoshino_Cherry_05_s20"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_WildCherry_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_wild_cherry_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/e162/MI_Yoshino_Cherry_01_Foliage_green"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_wild_cherry_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_wild_cherry_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/e162/MI_Yoshino_Cherry_01_Foliage_green"]
 origin = "legacy-r46"
 
 [trees.wild_cherry.r07_h20m_leafoff]
@@ -5951,7 +5951,7 @@ mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/wild_cherry/SK_WildCherry_r07_
 bones = 1357
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/wild_cherry/PVG_WildCherry_4"
 twig_parts = ["SM_Branch_Yoshino_Cherry_01_s20", "SM_Branch_Yoshino_Cherry_02_s20", "SM_Branch_Yoshino_Cherry_03_s20", "SM_Branch_Yoshino_Cherry_04_s20", "SM_Branch_Yoshino_Cherry_05_s20"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_WildCherry_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_wild_cherry_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/e162/MI_Yoshino_Cherry_01_Foliage_green"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_wild_cherry_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_wild_cherry_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/e162/MI_Yoshino_Cherry_01_Foliage_green"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/wild_cherry/SK_WildCherry_r07_h20m"
 leaf_area_m2 = 0.0
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/wild_cherry/SM_WildCherry_r07_h20m_LeafOff"
@@ -5979,7 +5979,7 @@ status = "accepted"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/wild_cherry/SM_WildCherry_r07_h25m"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/wild_cherry/PVG_WildCherry_2"
 twig_parts = ["SM_Branch_Yoshino_Cherry_01_s20", "SM_Branch_Yoshino_Cherry_02_s20", "SM_Branch_Yoshino_Cherry_03_s20", "SM_Branch_Yoshino_Cherry_04_s20", "SM_Branch_Yoshino_Cherry_05_s20"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_WildCherry_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_wild_cherry_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/e162/MI_Yoshino_Cherry_01_Foliage_green"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_wild_cherry_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_wild_cherry_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/e162/MI_Yoshino_Cherry_01_Foliage_green"]
 origin = "legacy-r46"
 
 [trees.wild_cherry.r07_h25m_leafoff]
@@ -6001,7 +6001,7 @@ mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/wild_cherry/SK_WildCherry_r07_
 bones = 1560
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/wild_cherry/PVG_WildCherry_2"
 twig_parts = ["SM_Branch_Yoshino_Cherry_01_s20", "SM_Branch_Yoshino_Cherry_02_s20", "SM_Branch_Yoshino_Cherry_03_s20", "SM_Branch_Yoshino_Cherry_04_s20", "SM_Branch_Yoshino_Cherry_05_s20"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_WildCherry_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_wild_cherry_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/e162/MI_Yoshino_Cherry_01_Foliage_green"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_wild_cherry_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_wild_cherry_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/e162/MI_Yoshino_Cherry_01_Foliage_green"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/wild_cherry/SK_WildCherry_r07_h25m"
 leaf_area_m2 = 0.0
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/wild_cherry/SM_WildCherry_r07_h25m_LeafOff"
@@ -6033,7 +6033,7 @@ status = "accepted"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/wild_cherry/SM_WildCherry_r10_h05m"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/wild_cherry/PVG_WildCherry_5_e168s2"
 twig_parts = ["SM_Branch_Yoshino_Cherry_01_s20", "SM_Branch_Yoshino_Cherry_02_s20", "SM_Branch_Yoshino_Cherry_03_s20", "SM_Branch_Yoshino_Cherry_04_s20", "SM_Branch_Yoshino_Cherry_05_s20"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_WildCherry_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_wild_cherry_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/e162/MI_Yoshino_Cherry_01_Foliage_green"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_wild_cherry_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_wild_cherry_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/e162/MI_Yoshino_Cherry_01_Foliage_green"]
 origin = "legacy-r46"
 
 [trees.wild_cherry.r10_h05m_leafoff]
@@ -6058,7 +6058,7 @@ leaf_area_m2 = 0.0
 bones = 145
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/wild_cherry/PVG_WildCherry_5_e168s2"
 twig_parts = ["SM_Branch_Yoshino_Cherry_01_s20", "SM_Branch_Yoshino_Cherry_02_s20", "SM_Branch_Yoshino_Cherry_03_s20", "SM_Branch_Yoshino_Cherry_04_s20", "SM_Branch_Yoshino_Cherry_05_s20"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_WildCherry_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_wild_cherry_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/e162/MI_Yoshino_Cherry_01_Foliage_green"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_wild_cherry_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_wild_cherry_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/e162/MI_Yoshino_Cherry_01_Foliage_green"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/wild_cherry/SK_WildCherry_r10_h05m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/wild_cherry/SM_WildCherry_r10_h05m_LeafOff"
 status = "accepted"
@@ -6089,7 +6089,7 @@ status = "accepted"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/wild_cherry/SM_WildCherry_r10_h10m"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/wild_cherry/PVG_WildCherry_7"
 twig_parts = ["SM_Branch_Yoshino_Cherry_01_s20", "SM_Branch_Yoshino_Cherry_02_s20", "SM_Branch_Yoshino_Cherry_03_s20", "SM_Branch_Yoshino_Cherry_04_s20", "SM_Branch_Yoshino_Cherry_05_s20"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_WildCherry_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_wild_cherry_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/e162/MI_Yoshino_Cherry_01_Foliage_green"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_wild_cherry_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_wild_cherry_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/e162/MI_Yoshino_Cherry_01_Foliage_green"]
 origin = "legacy-r46"
 
 [trees.wild_cherry.r10_h10m_leafoff]
@@ -6114,7 +6114,7 @@ leaf_area_m2 = 0.0
 bones = 645
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/wild_cherry/PVG_WildCherry_7"
 twig_parts = ["SM_Branch_Yoshino_Cherry_01_s20", "SM_Branch_Yoshino_Cherry_02_s20", "SM_Branch_Yoshino_Cherry_03_s20", "SM_Branch_Yoshino_Cherry_04_s20", "SM_Branch_Yoshino_Cherry_05_s20"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_WildCherry_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_wild_cherry_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/e162/MI_Yoshino_Cherry_01_Foliage_green"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_wild_cherry_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_wild_cherry_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/e162/MI_Yoshino_Cherry_01_Foliage_green"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/wild_cherry/SK_WildCherry_r10_h10m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/wild_cherry/SM_WildCherry_r10_h10m_LeafOff"
 status = "accepted"
@@ -6141,7 +6141,7 @@ status = "accepted"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/wild_cherry/SM_WildCherry_r10_h15m"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/wild_cherry/PVG_WildCherry_5"
 twig_parts = ["SM_Branch_Yoshino_Cherry_01_s20", "SM_Branch_Yoshino_Cherry_02_s20", "SM_Branch_Yoshino_Cherry_03_s20", "SM_Branch_Yoshino_Cherry_04_s20", "SM_Branch_Yoshino_Cherry_05_s20"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_WildCherry_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_wild_cherry_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/e162/MI_Yoshino_Cherry_01_Foliage_green"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_wild_cherry_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_wild_cherry_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/e162/MI_Yoshino_Cherry_01_Foliage_green"]
 origin = "legacy-r46"
 
 [trees.wild_cherry.r10_h15m_leafoff]
@@ -6163,7 +6163,7 @@ mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/wild_cherry/SK_WildCherry_r10_
 bones = 1342
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/wild_cherry/PVG_WildCherry_5"
 twig_parts = ["SM_Branch_Yoshino_Cherry_01_s20", "SM_Branch_Yoshino_Cherry_02_s20", "SM_Branch_Yoshino_Cherry_03_s20", "SM_Branch_Yoshino_Cherry_04_s20", "SM_Branch_Yoshino_Cherry_05_s20"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_WildCherry_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_wild_cherry_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/e162/MI_Yoshino_Cherry_01_Foliage_green"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_wild_cherry_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_wild_cherry_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/e162/MI_Yoshino_Cherry_01_Foliage_green"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/wild_cherry/SK_WildCherry_r10_h15m"
 leaf_area_m2 = 0.0
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/wild_cherry/SM_WildCherry_r10_h15m_LeafOff"
@@ -6191,7 +6191,7 @@ status = "accepted"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/wild_cherry/SM_WildCherry_r10_h20m"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/wild_cherry/PVG_WildCherry_3"
 twig_parts = ["SM_Branch_Yoshino_Cherry_01_s20", "SM_Branch_Yoshino_Cherry_02_s20", "SM_Branch_Yoshino_Cherry_03_s20", "SM_Branch_Yoshino_Cherry_04_s20", "SM_Branch_Yoshino_Cherry_05_s20"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_WildCherry_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_wild_cherry_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/e162/MI_Yoshino_Cherry_01_Foliage_green"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_wild_cherry_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_wild_cherry_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/e162/MI_Yoshino_Cherry_01_Foliage_green"]
 origin = "legacy-r46"
 
 [trees.wild_cherry.r10_h20m_leafoff]
@@ -6213,7 +6213,7 @@ mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/wild_cherry/SK_WildCherry_r10_
 bones = 1718
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/wild_cherry/PVG_WildCherry_3"
 twig_parts = ["SM_Branch_Yoshino_Cherry_01_s20", "SM_Branch_Yoshino_Cherry_02_s20", "SM_Branch_Yoshino_Cherry_03_s20", "SM_Branch_Yoshino_Cherry_04_s20", "SM_Branch_Yoshino_Cherry_05_s20"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_WildCherry_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_wild_cherry_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/e162/MI_Yoshino_Cherry_01_Foliage_green"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_wild_cherry_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_wild_cherry_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/e162/MI_Yoshino_Cherry_01_Foliage_green"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/wild_cherry/SK_WildCherry_r10_h20m"
 leaf_area_m2 = 0.0
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/wild_cherry/SM_WildCherry_r10_h20m_LeafOff"
@@ -6241,7 +6241,7 @@ status = "accepted"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/wild_cherry/SM_WildCherry_r10_h25m"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/wild_cherry/PVG_WildCherry_1"
 twig_parts = ["SM_Branch_Yoshino_Cherry_01_s20", "SM_Branch_Yoshino_Cherry_02_s20", "SM_Branch_Yoshino_Cherry_03_s20", "SM_Branch_Yoshino_Cherry_04_s20", "SM_Branch_Yoshino_Cherry_05_s20"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_WildCherry_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_wild_cherry_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/e162/MI_Yoshino_Cherry_01_Foliage_green"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_wild_cherry_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_wild_cherry_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/e162/MI_Yoshino_Cherry_01_Foliage_green"]
 origin = "legacy-r46"
 
 [trees.wild_cherry.r10_h25m_leafoff]
@@ -6263,7 +6263,7 @@ mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/wild_cherry/SK_WildCherry_r10_
 bones = 3073
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/wild_cherry/PVG_WildCherry_1"
 twig_parts = ["SM_Branch_Yoshino_Cherry_01_s20", "SM_Branch_Yoshino_Cherry_02_s20", "SM_Branch_Yoshino_Cherry_03_s20", "SM_Branch_Yoshino_Cherry_04_s20", "SM_Branch_Yoshino_Cherry_05_s20"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_WildCherry_Bark01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_wild_cherry_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/e162/MI_Yoshino_Cherry_01_Foliage_green"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_wild_cherry_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_wild_cherry_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/e162/MI_Yoshino_Cherry_01_Foliage_green"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/wild_cherry/SK_WildCherry_r10_h25m"
 leaf_area_m2 = 0.0
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/wild_cherry/SM_WildCherry_r10_h25m_LeafOff"

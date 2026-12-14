@@ -1,7 +1,9 @@
 # Vendor intake (XRFF-705, decision 2026-11-28): one row per vendor texture, mesh or material
 # instance a library tree needs. Each is exported to a file (data/assets/vendor_intake/, regenerable
 # from the pack, never committed) and re-imported under our name at target; a pack MI is never
-# copied, it becomes our MI on the same plugin master (route convert). status: planned |
+# copied, it becomes our MI on the same plugin master (route convert), or, for a wood slot of a tree mesh, on the
+# library trunk-DBH master (route convert-trunk: target is the MI that the parts wear and that a re-export hands to
+# the tree meshes; a wood MI left on the plugin master floats off the stem, XRFF-786/788). status: planned |
 # imported | duplicated (no round trip; library check passed) | skipped. Packs marked
 # "AI usage: No" (Greenleaf) have no rows: owner skip list 2026-11-28.
 # No skeletal_mesh rows: the PVE export builds its SKM_SM_* parts from the static_mesh rows (XRFF-707, 2026-11-29).
@@ -22,8 +24,8 @@ kind = "material_instance"
 source = "pack:Megaplant_Library/Tree_Norway_Spruce/Materials/MI_Norway_Spruce_Decorations_01"
 licence = "MegaPlants (Fab), Fab Standard License: use in the lab's UE projects; no standalone redistribution"
 used_by = "norway_spruce,silver_fir"
-target = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/_shared/MI_NorwaySpruce_Decorations01"
-route = "convert"
+target = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_decorations"
+route = "convert-trunk"
 status = "imported"
 
 [[vendor]]
