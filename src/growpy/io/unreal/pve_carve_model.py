@@ -23,8 +23,10 @@ from growpy.io.unreal.pve_distributor_model import _walk_order
 
 RADIUS = 0  # budLateralMeristem[0]: radius in metres
 ROOT_DISTANCE = 5  # budLateralMeristem[5]: PVE's LengthFromRoot when the JSON has none
-# A growth JSON may mark dead wood (bare limbs the twig layers skip) with generation 9:
-# budDevelopment[0] on every point of the branch but its attach point.
+# A growth JSON whose source declares it may mark dead wood (bare limbs the twig layers
+# skip) with generation 9: budDevelopment[0] on every point of the branch but its
+# attach point. The value is passed in, never assumed: Grove JSONs use generation 9
+# and above on live branches.
 DEAD_GENERATION = 9
 
 
@@ -115,32 +117,34 @@ def carve_skeleton(data: dict, carve: float) -> dict:
     return out
 
 
-def dead_branches(data: dict) -> frozenset[int]:
-    """Indices of the branches marked as dead wood (generation ``DEAD_GENERATION``).
+def dead_branches(data: dict, dead_generation: int | None = None) -> frozenset[int]:
+    """Indices of the branches marked as dead wood with ``dead_generation``.
 
+    ``None`` (the default): the JSON declares no dead wood, so none is found.
     Read off the last point, as PVE's distributor reads a branch's generation.
     """
     development = data["points"].get("attributes", {}).get("budDevelopment")
-    if development is None:
+    if dead_generation is None or development is None:
         return frozenset()
     gen = development["values"]
     return frozenset(
         b
         for b, pts in enumerate(_branches(data)[0])
-        if len(pts) > 1 and gen[pts[-1]][0] == DEAD_GENERATION
+        if len(pts) > 1 and gen[pts[-1]][0] == dead_generation
     )
 
 
-def lateral_length(data: dict) -> float:
+def lateral_length(data: dict, dead_generation: int | None = None) -> float:
     """Summed length of every live non-trunk branch, in the JSON's units.
 
-    Dead wood is left out: the trim is a share of the live laterals, so a
-    tree wearing dead limbs gets the Carve it would get without them.
+    Branches marked ``dead_generation`` are left out: the trim is a share of the
+    live laterals, so a tree wearing dead limbs gets the Carve it would get
+    without them.
     """
     positions = data["points"]["positions"]
     branch_points, parent, number = _branches(data)
     _order, roots = _walk_order(_flat(parent), _flat(number))
-    skip = set(roots) | dead_branches(data)
+    skip = set(roots) | dead_branches(data, dead_generation)
     total = 0.0
     for b, pts in enumerate(branch_points):
         if b in skip:
@@ -150,17 +154,24 @@ def lateral_length(data: dict) -> float:
     return total
 
 
-def carve_for_trim(data: dict, trim: float, tolerance: float = 0.005) -> float:
-    """The Carve value that removes ``trim`` of the lateral branch length."""
+def carve_for_trim(
+    data: dict,
+    trim: float,
+    tolerance: float = 0.005,
+    dead_generation: int | None = None,
+) -> float:
+    """The Carve value that removes ``trim`` of the live lateral branch length."""
     if not 0.0 <= trim < 1.0:
         raise ValueError(f"trim must be in [0, 1), got {trim}")
     if trim == 0.0:
         return 0.0
-    full = lateral_length(data)
+    full = lateral_length(data, dead_generation)
     lo, hi = 0.0, 1.0
     for _ in range(40):
         mid = (lo + hi) / 2
-        removed = 1.0 - lateral_length(carve_skeleton(data, mid)) / full
+        removed = (
+            1.0 - lateral_length(carve_skeleton(data, mid), dead_generation) / full
+        )
         if abs(removed - trim) <= tolerance:
             return round(mid, 6)
         lo, hi = (mid, hi) if removed < trim else (lo, mid)

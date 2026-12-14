@@ -68,7 +68,10 @@ def _with_dead_lateral(tree):
     attach point marked generation 9."""
     out = copy.deepcopy(tree)
     attach = out["primitives"]["points"][0][3]
-    pos, meristem = out["points"]["positions"], out["points"]["attributes"]["budLateralMeristem"]["values"]
+    pos, meristem = (
+        out["points"]["positions"],
+        out["points"]["attributes"]["budLateralMeristem"]["values"],
+    )
     new = []
     for x in (1, 2):
         pos.append([x, 3, 0])
@@ -85,22 +88,48 @@ def _with_dead_lateral(tree):
 
 def test_dead_wood_is_not_lateral_length_nor_part_of_the_trim():
     tree, dead = _tree(), _with_dead_lateral(_tree())
-    assert dead_branches(dead) == {4}
+    assert dead_branches(dead, DEAD_GENERATION) == {4}
     assert lateral_length(tree) == 10.0  # hand value: 4 + 4 + 2
-    assert lateral_length(dead) == 10.0  # the dead lateral (length 2) is not counted
+    assert (
+        lateral_length(dead, DEAD_GENERATION) == 10.0
+    )  # the dead lateral (2) is left out
     assert carve_for_trim(tree, 0.3) == 0.015137  # pinned before the change
-    assert carve_for_trim(dead, 0.3) == carve_for_trim(tree, 0.3)
+    assert carve_for_trim(dead, 0.3, dead_generation=DEAD_GENERATION) == 0.015137
 
 
-def test_a_json_without_the_marker_has_no_dead_branches():
-    assert dead_branches(_tree()) == frozenset()
+def test_a_json_that_declares_no_dead_wood_counts_every_branch():
+    dead = _with_dead_lateral(_tree())
+    assert dead_branches(dead) == frozenset()
+    assert lateral_length(dead) == 12.0  # 10 live + the generation-9 lateral (2)
+    assert lateral_length(_tree()) == 10.0
+    assert carve_for_trim(_tree(), 0.3) == 0.015137  # pinned before the change
+
+
+# 24 branches cut from a Grove oak JSON, live generations 1-12; both values taken from
+# the carve model before the dead-wood argument existed.
+GROVE_JSON = Path(__file__).parent / "data" / "grove_live_generation_9_12.json"
+GROVE_LATERAL_LENGTH = 59.60778126448124
+GROVE_CARVE = 0.001221
+
+
+def test_a_grove_json_with_live_generation_9_to_12_is_untouched_by_default():
+    data = json.loads(GROVE_JSON.read_text(encoding="utf-8"))
+    gens = {v[0] for v in data["points"]["attributes"]["budDevelopment"]["values"]}
+    assert {9, 10, 11, 12} <= gens  # live Grove branches carry the marker value
+    assert dead_branches(data) == frozenset()
+    assert lateral_length(data) == pytest.approx(GROVE_LATERAL_LENGTH)
+    assert carve_for_trim(data, 0.15) == GROVE_CARVE
+    # the marker value would have cut live wood here, which is why it is passed in
+    assert len(dead_branches(data, DEAD_GENERATION)) == 3
 
 
 # The growth-JSON dead-wood marker is a format fact shared with the repo that writes
 # it: both repos carry this fixture and pin its hash, so a change on one side fails
 # the other's test until the fixture is updated there too.
 MARKER_FIXTURE = Path(__file__).parent / "data" / "dead_wood_marker.json"
-MARKER_FIXTURE_SHA256 = "9c0e30d7c6236599509f50d454decd5b8edfd840cac9109eb83464b9067f4e0d"
+MARKER_FIXTURE_SHA256 = (
+    "9c0e30d7c6236599509f50d454decd5b8edfd840cac9109eb83464b9067f4e0d"
+)
 
 
 def test_the_dead_wood_marker_fixture_is_read_as_dead():
@@ -108,8 +137,10 @@ def test_the_dead_wood_marker_fixture_is_read_as_dead():
     canonical = json.dumps(data, sort_keys=True, separators=(",", ":")).encode()
     assert hashlib.sha256(canonical).hexdigest() == MARKER_FIXTURE_SHA256
     assert DEAD_GENERATION == 9
-    assert dead_branches(data) == {2}  # branch 1 is live, branch 2 is the dead limb
-    assert lateral_length(data) == 1.0  # the live lateral only
+    assert dead_branches(data, DEAD_GENERATION) == {
+        2
+    }  # branch 1 is live, 2 is the dead limb
+    assert lateral_length(data, DEAD_GENERATION) == 1.0  # the live lateral only
 
 
 def test_zero_carve_keeps_everything_and_never_edits_the_input():
