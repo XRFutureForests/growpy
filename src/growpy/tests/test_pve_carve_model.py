@@ -1,12 +1,17 @@
 """PVE Carve (radius basis) model and its wiring (owner, 2026-11-12)."""
 
+import copy
+import hashlib
+import json
 from pathlib import Path
 
 import pytest
 
 from growpy.io.unreal.pve_carve_model import (
+    DEAD_GENERATION,
     carve_for_trim,
     carve_skeleton,
+    dead_branches,
     lateral_length,
 )
 from growpy.io.unreal.pve_graph_builder import (
@@ -55,6 +60,56 @@ def _tree():
             },
         },
     }
+
+
+def _with_dead_lateral(tree):
+    """``_tree()`` plus a bare dead lateral: two unit segments off the trunk's fourth
+    point, radius 0.3 cm (inside the tree's 0.2-10 cm range), every point but the
+    attach point marked generation 9."""
+    out = copy.deepcopy(tree)
+    attach = out["primitives"]["points"][0][3]
+    pos, meristem = out["points"]["positions"], out["points"]["attributes"]["budLateralMeristem"]["values"]
+    new = []
+    for x in (1, 2):
+        pos.append([x, 3, 0])
+        meristem.append([0.003, 1.0, 0.0, 0.0, 1.0, 3 + x, 0.0])
+        new.append(len(pos) - 1)
+    out["points"]["attributes"]["budDevelopment"] = {
+        "values": [[DEAD_GENERATION if i in new else 1] for i in range(len(pos))]
+    }
+    out["primitives"]["points"].append([attach, *new])
+    out["primitives"]["attributes"]["branchNumber"]["values"].append(5)
+    out["primitives"]["attributes"]["branchParentNumber"]["values"].append(1)
+    return out
+
+
+def test_dead_wood_is_not_lateral_length_nor_part_of_the_trim():
+    tree, dead = _tree(), _with_dead_lateral(_tree())
+    assert dead_branches(dead) == {4}
+    assert lateral_length(tree) == 10.0  # hand value: 4 + 4 + 2
+    assert lateral_length(dead) == 10.0  # the dead lateral (length 2) is not counted
+    assert carve_for_trim(tree, 0.3) == 0.015137  # pinned before the change
+    assert carve_for_trim(dead, 0.3) == carve_for_trim(tree, 0.3)
+
+
+def test_a_json_without_the_marker_has_no_dead_branches():
+    assert dead_branches(_tree()) == frozenset()
+
+
+# The growth-JSON dead-wood marker is a format fact shared with the repo that writes
+# it: both repos carry this fixture and pin its hash, so a change on one side fails
+# the other's test until the fixture is updated there too.
+MARKER_FIXTURE = Path(__file__).parent / "data" / "dead_wood_marker.json"
+MARKER_FIXTURE_SHA256 = "9c0e30d7c6236599509f50d454decd5b8edfd840cac9109eb83464b9067f4e0d"
+
+
+def test_the_dead_wood_marker_fixture_is_read_as_dead():
+    data = json.loads(MARKER_FIXTURE.read_text(encoding="utf-8"))
+    canonical = json.dumps(data, sort_keys=True, separators=(",", ":")).encode()
+    assert hashlib.sha256(canonical).hexdigest() == MARKER_FIXTURE_SHA256
+    assert DEAD_GENERATION == 9
+    assert dead_branches(data) == {2}  # branch 1 is live, branch 2 is the dead limb
+    assert lateral_length(data) == 1.0  # the live lateral only
 
 
 def test_zero_carve_keeps_everything_and_never_edits_the_input():

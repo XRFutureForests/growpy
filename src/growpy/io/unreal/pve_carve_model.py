@@ -23,6 +23,9 @@ from growpy.io.unreal.pve_distributor_model import _walk_order
 
 RADIUS = 0  # budLateralMeristem[0]: radius in metres
 ROOT_DISTANCE = 5  # budLateralMeristem[5]: PVE's LengthFromRoot when the JSON has none
+# A growth JSON may mark dead wood (bare limbs the twig layers skip) with generation 9:
+# budDevelopment[0] on every point of the branch but its attach point.
+DEAD_GENERATION = 9
 
 
 def _meristem(data: dict) -> list[list[float]]:
@@ -112,15 +115,35 @@ def carve_skeleton(data: dict, carve: float) -> dict:
     return out
 
 
+def dead_branches(data: dict) -> frozenset[int]:
+    """Indices of the branches marked as dead wood (generation ``DEAD_GENERATION``).
+
+    Read off the last point, as PVE's distributor reads a branch's generation.
+    """
+    development = data["points"].get("attributes", {}).get("budDevelopment")
+    if development is None:
+        return frozenset()
+    gen = development["values"]
+    return frozenset(
+        b
+        for b, pts in enumerate(_branches(data)[0])
+        if len(pts) > 1 and gen[pts[-1]][0] == DEAD_GENERATION
+    )
+
+
 def lateral_length(data: dict) -> float:
-    """Summed length of every non-trunk branch, in the JSON's units."""
+    """Summed length of every live non-trunk branch, in the JSON's units.
+
+    Dead wood is left out: the trim is a share of the live laterals, so a
+    tree wearing dead limbs gets the Carve it would get without them.
+    """
     positions = data["points"]["positions"]
     branch_points, parent, number = _branches(data)
     _order, roots = _walk_order(_flat(parent), _flat(number))
-    root_set = set(roots)
+    skip = set(roots) | dead_branches(data)
     total = 0.0
     for b, pts in enumerate(branch_points):
-        if b in root_set:
+        if b in skip:
             continue
         for i in range(1, len(pts)):
             total += math.dist(positions[pts[i - 1]], positions[pts[i]])
