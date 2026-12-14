@@ -41,6 +41,7 @@ from growpy.config.ue_layout import (
     TREES_ROOT,
     TREES_STATIC_DIR,
 )
+from growpy.io.unreal.growth_source import GrowthSource
 from growpy.io.unreal.pve_graph_builder import (
     CROWN_BASE_NODE,
     DEFAULT_SAPLING_WIND_SETTINGS,
@@ -108,6 +109,8 @@ class GrowthJson:
     path: Path
     species: str
     tree_id: str
+    # the source's dead-wood generation when it declares one (growth_source.toml)
+    dead_generation: int | None = None
 
 
 @dataclass(frozen=True)
@@ -166,6 +169,7 @@ def discover_growth_jsons(forest_root: Path) -> dict[str, list[GrowthJson]]:
     found: dict[str, list[GrowthJson]] = {}
     if not forest_root.is_dir():
         return found
+    dead_generation = GrowthSource.load(forest_root).dead_generation
 
     for path in sorted(forest_root.rglob(f"*{GROWTH_JSON_SUFFIX}")):
         try:
@@ -177,7 +181,12 @@ def discover_growth_jsons(forest_root: Path) -> dict[str, list[GrowthJson]]:
             logger.debug("no tree id readable from %s", path)
             continue
         found.setdefault(species, []).append(
-            GrowthJson(path=path, species=species, tree_id=tree_id)
+            GrowthJson(
+                path=path,
+                species=species,
+                tree_id=tree_id,
+                dead_generation=dead_generation,
+            )
         )
     return found
 
@@ -290,7 +299,7 @@ def apply_carve(entry: GrowthJson, trim: float) -> tuple[Path, float]:
     from growpy.io.unreal.pve_carve_model import carve_for_trim, carve_skeleton
 
     data = json.loads(entry.path.read_text(encoding="utf-8"))
-    carve = carve_for_trim(data, trim)
+    carve = carve_for_trim(data, trim, dead_generation=entry.dead_generation)
     out = entry.path.with_name(entry.path.stem + CARVE_MODEL_SUFFIX)
     out.write_text(
         json.dumps(carve_skeleton(data, carve), separators=(",", ":")),
