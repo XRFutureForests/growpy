@@ -12,6 +12,13 @@ experiment folders, vendor packs, ``30_Forest/Materials``, ``/Game/Generated``. 
 numbered references (``Branch_X_10`` is stored as ``Branch_X`` plus a number) are
 resolved to the packages on disk.
 
+Second rule (tree library standard, section 1; E206 item 12): every material a tree
+mesh (``SK_``/``SM_`` under ``Trees``/``TreesStatic``) wears outside ``Twigs``, foliage
+excepted, descends from a trunk-DBH master. A bark, branch or decoration slot on any
+other master keeps the unnarrowed position while the stem is pulled in to the database
+DBH, so its limbs float (spruce decorations, 2026-12-14). Every such slot fails, not
+only the stem's.
+
 Default root: ``ue_layout.TREES_ROOT``. Exit 1 on any violation, 2 when no root holds a
 package. Run it after every export into the library and before
 every port.
@@ -30,6 +37,10 @@ from growpy.config.ue_layout import TREES_ROOT
 ALLOWED_OUTSIDE = ("/Game/00_XRFF/20_DigitalTwinDatabase/",)
 REF_RE = re.compile(rb"/Game/[A-Za-z0-9_/\-\.]+")
 EXTS = (".uasset", ".umap")
+TRUNK_MASTERS = ("MA_Foliage_Trees_TrunkDBH", "MA_Foliage_Trees_TwoBarkBlend_TrunkDBH")
+MATERIAL_RE = re.compile(r"^(MI|M|MA|MM)_")
+FOLIAGE_RE = re.compile(r"foliage|leaf|needle", re.IGNORECASE)
+MESH_RE = re.compile(r"/(Trees|TreesStatic)/.*/S[KM]_[^/]*$")
 
 
 def pkg_file(content: Path, pkg: str) -> Path | None:
@@ -101,6 +112,55 @@ def check(content: Path, roots: list[str]) -> tuple[dict[str, list[str]], int]:
     return out, scanned
 
 
+def root_material(content: Path, pkg: str) -> str:
+    """Follow an MI's parent (its one material-named reference) up to the master.
+
+    Returns the master's path, or ``<pkg> (missing)`` / ``<pkg> (parent unclear)``.
+    """
+    seen = []
+    while pkg.rsplit("/", 1)[1].startswith("MI_"):
+        f = pkg_file(content, pkg)
+        if f is None:
+            return pkg + " (missing)"
+        seen.append(pkg)
+        parents = [
+            r
+            for r in refs(f)
+            if r not in seen and MATERIAL_RE.match(r.rsplit("/", 1)[1])
+        ]
+        if len(parents) != 1 or len(seen) > 8:
+            return pkg + " (parent unclear)"
+        pkg = parents[0]
+    return pkg
+
+
+def master_violations(content: Path, roots: list[str]) -> dict[str, list[str]]:
+    """-> {tree mesh: sorted "MI > master"}, each non-foliage MI off the trunk masters.
+
+    Foliage = an MI named foliage, leaf or needle; ``Twigs`` parts are not checked.
+    """
+    out = {}
+    for root in roots:
+        for p in packages(content, root):
+            if not MESH_RE.search(p) or p.endswith(("_Skeleton", "_Physics")):
+                continue
+            bad = []
+            for r in refs(pkg_file(content, p)):
+                name = r.rsplit("/", 1)[1]
+                if (
+                    not name.startswith("MI_")
+                    or "/Twigs/" in r
+                    or FOLIAGE_RE.search(name)
+                ):
+                    continue
+                top = root_material(content, r)
+                if top.rsplit("/", 1)[1] not in TRUNK_MASTERS:
+                    bad.append(f"{r} > {top}")
+            if bad:
+                out[p] = sorted(bad)
+    return out
+
+
 def content_dir(project: str) -> Path:
     """``.uproject`` file or project folder -> its ``Content`` folder."""
     path = Path(project)
@@ -134,7 +194,14 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  -> {r}" + ("" if pkg_file(content, r) else "  (no package)"))
     n = sum(map(len, violations.values()))
     print(f"{len(violations)} of {scanned} packages reference {n} outside the library")
-    return 1 if violations else 0
+    off_master = master_violations(content, roots)
+    for p, bad in off_master.items():
+        print(p)
+        for r in bad:
+            print(f"  off the trunk masters: {r}")
+    n_off = len(off_master)
+    print(f"{n_off} tree meshes wear a non-foliage material off the trunk masters")
+    return 1 if violations or off_master else 0
 
 
 if __name__ == "__main__":
