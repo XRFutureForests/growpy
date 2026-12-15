@@ -12,6 +12,7 @@ import json
 import logging
 from typing import Any
 
+from growpy.config import vendor_intake
 from growpy.config.ue_layout import MATERIALS_DIR, TREES_DIR, TWIGS_DIR
 from .pve_asset_script import DEFAULT_MASTER_MATERIAL
 
@@ -73,6 +74,10 @@ def _build_material_script(
     # assets are top/bottom pairs, so this is the only route their two-sided
     # information has into the material.
     twig_params_json = json.dumps(twig_params or {}, indent=2)
+    reference_mic = {
+        "leaves": vendor_intake.target("MI_NorwaySpruce_Foliage01"),
+        "trunk": vendor_intake.target("MI_NorwaySpruce_Bark01"),
+    }
 
     colors_json = json.dumps(
         {s: {k: list(v) for k, v in d.items()} for s, d in species_colors.items()},
@@ -211,13 +216,14 @@ def _set_static_switch(mic, name, value):
 # (magenta leaves, green bark). Cloning their shipped instance and overriding
 # only textures and species tint renders correctly on our meshes -- verified in
 # the editor 2026-09-08 with our own packed beech atlas.
-# XRFF-705 (decision 2026-11-28): our converted copies of the MegaPlants spruce instances (same
-# plugin parent, every override), so a clone never reaches into the pack.
+# XRFF-705 (decision 2026-11-28): our copies of the MegaPlants spruce instances, so
+# a clone never reaches into the pack; both paths are the vendor intake targets.
+# The trunk reference is the spruce bark on the library trunk-DBH master (XRFF-788,
+# decision 2026-12-15): a cloned trunk instance keeps that master, so its wood
+# stays on the narrowed stem.
 _REFERENCE_MIC = {{
-    "leaves": "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/_shared/"
-              "MI_NorwaySpruce_Foliage01",
-    "trunk": "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/_shared/"
-             "MI_NorwaySpruce_Bark01",
+    "leaves": "{reference_mic['leaves']}",
+    "trunk": "{reference_mic['trunk']}",
 }}
 
 
@@ -266,9 +272,9 @@ def _create_mic(name, parent, sub_path="", role=None):
         return None
     if full_path not in _CLONED:
         # Only a factory-built instance needs its parent assigned. A clone
-        # already points at the master its reference used -- the PVE plugin's
-        # /ProceduralVegetationEditor/.../MA_Foliage_Trees. Re-pointing it at
-        # the project's same-named copy in the schema folder silently swaps
+        # already points at the master its reference used (leaves: the PVE
+        # plugin's MA_Foliage_Trees; trunk: the library trunk-DBH master).
+        # Re-pointing it at the project's same-named copy in the schema folder silently swaps
         # the graph underneath: every parameter name still resolves, so the
         # instances compare identical, but the tree renders violet.
         try:
