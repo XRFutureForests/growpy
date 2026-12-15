@@ -27,10 +27,19 @@ ladder in metres (0 = open-grown, 7, 10 -- ``[surround] radii``), read off the
 ``r<NN>`` tag of the tree id. The boolean ``Competition`` column it replaces
 collapsed r00 and r07 onto one key and called the open-grown tree competed.
 
+THE DBH COLUMN (E206, owner 2026-12-15) is the trunk-DBH shader's A: the mesh's own
+stem width at 1.3 m, from the measured widths in ``data/input/stem_width_1p3m.csv``
+(:mod:`growpy.io.unreal.stem_width`), never the growth's DBH label. A mesh without a
+measured width stops the build. Per-tree foot materials (``<bark MI>_f_<tree id>``,
+E213) carry ``TrunkFootR`` = base radius / (A / 2); when A changes the editor step
+rescales them by A_old / A_new so the base radius in cm stays.
+
 Usage::
 
     growpy-pve-catalog data/output/forest/unreal_scripts/pve_export_manifest.json
     growpy-pve-catalog <manifest> --catalog <TREES_ROOT>/DT_TreeLibrary --no-pcg
+    growpy-pve-catalog --library --out DIR --no-pcg --no-load --script-only
+        (every accepted summer tree of data/input/tree_catalog.toml)
 """
 
 from __future__ import annotations
@@ -42,9 +51,13 @@ import json
 import logging
 import re
 import sys
+import tomllib
 from pathlib import Path
 
 from growpy.config.ue_layout import PCG_TREES_GRAPH, SCHEMA_ROOT, TREES_ROOT
+from growpy.io.unreal.pve_graph_builder import static_twin_name
+from growpy.io.unreal.stem_width import STEM_WIDTHS, StemWidths
+from growpy.tools.tree_catalog import MANIFEST as LIBRARY_MANIFEST
 
 logger = logging.getLogger("growpy.pve_catalog")
 
@@ -80,8 +93,29 @@ def parse_tree_id(tree_id: str) -> tuple[float, float]:
     return float(match.group(1)), float(match.group(2))
 
 
-def catalog_rows(manifest: dict) -> list[dict]:
-    """One catalog row per expected mesh, from the manifest alone."""
+def _row(
+    mesh_name: str, asset: str, species: str, tree_id: str, widths: StemWidths, **extra
+) -> dict:
+    """One catalog row; DBH = the measured stem width of the mesh (the shader's A)."""
+    radius_m, height_m = parse_tree_id(tree_id)
+    return {
+        "Name": mesh_name,
+        "SkeletalMesh": f"{asset}.{mesh_name}",
+        "Species": species_display_name(species),
+        "Height": height_m,
+        "DBH": widths.width_cm(mesh_name),
+        "Radius": int(radius_m),
+        # Not catalog columns; kept in the inventory beside it.
+        "species": species,
+        "tree_id": tree_id,
+        "radius_m": radius_m,
+        "asset": asset,
+        **extra,
+    }
+
+
+def catalog_rows(manifest: dict, widths: StemWidths) -> list[dict]:
+    """One catalog row per expected mesh of a plan manifest."""
     rows = []
     for graph in manifest["graphs"]:
         for mesh in graph["meshes"]:
@@ -92,29 +126,58 @@ def catalog_rows(manifest: dict) -> list[dict]:
                     f"manifest mesh {mesh.get('mesh_name')!r} carries no species / "
                     f"tree_id -- re-run the plan; the catalog cannot guess them"
                 )
-            radius_m, height_m = parse_tree_id(tree_id)
             rows.append(
-                {
-                    "Name": mesh["mesh_name"],
-                    "SkeletalMesh": f"{mesh['asset']}.{mesh['mesh_name']}",
-                    "Species": species_display_name(species),
-                    "Height": height_m,
-                    "DBH": round(float(mesh.get("dbh_cm") or 0.0), 2),
-                    "Radius": int(radius_m),
-                    # Not catalog columns; kept in the inventory beside it.
-                    "species": species,
-                    "tree_id": tree_id,
-                    "radius_m": radius_m,
-                    "asset": mesh["asset"],
-                    "graph": graph["graph_asset"],
-                    "density_source": mesh.get("density_source"),
-                    "layout": mesh.get("layout"),
-                    "predicted_instances": mesh.get("predicted_instances"),
-                    "predicted_m2": mesh.get("predicted_m2"),
-                    "target_m2": mesh.get("target_m2"),
-                }
+                _row(
+                    mesh["mesh_name"],
+                    mesh["asset"],
+                    species,
+                    tree_id,
+                    widths,
+                    static=None,
+                    graph=graph["graph_asset"],
+                    density_source=mesh.get("density_source"),
+                    layout=mesh.get("layout"),
+                    predicted_instances=mesh.get("predicted_instances"),
+                    predicted_m2=mesh.get("predicted_m2"),
+                    target_m2=mesh.get("target_m2"),
+                )
             )
     return rows
+
+
+def library_rows(library: Path, widths: StemWidths) -> list[dict]:
+    """One catalog row per accepted summer tree of the library manifest."""
+    with Path(library).open("rb") as fh:
+        species_trees = tomllib.load(fh).get("trees", {})
+    rows = []
+    for trees in species_trees.values():
+        for tree in trees.values():
+            if (
+                tree.get("status") != "accepted"
+                or tree.get("variant", "summer") != "summer"
+            ):
+                continue
+            asset = tree["mesh"]
+            name = asset.rsplit("/", 1)[1]
+            static = tree.get("static_mesh")
+            if static and static.rsplit("/", 1)[1] != static_twin_name(name):
+                raise ValueError(
+                    f"{name}: static twin {static} does not follow the SK_ -> SM_ rule"
+                )
+            rows.append(
+                _row(
+                    name,
+                    asset,
+                    tree["species"],
+                    tree["tree_id"],
+                    widths,
+                    static=static,
+                    graph=tree.get("graph"),
+                )
+            )
+    if not rows:
+        raise ValueError(f"{library}: no accepted summer tree")
+    return sorted(rows, key=lambda r: r["Name"])
 
 
 def rows_to_csv(rows: list[dict]) -> str:
@@ -198,6 +261,8 @@ folder = CATALOG.rsplit("/", 1)[0]
 if not eal.does_directory_exist(folder):
     eal.make_directory(folder)
 table = None
+dfl = unreal.DataTableFunctionLibrary
+old_a = {{}}
 if eal.does_asset_exist(CATALOG):
     # Reuse a catalog that already exists: once PCG_Trees points at it the
     # delete fails (it is referenced) and the duplicate then finds the path
@@ -205,6 +270,9 @@ if eal.does_asset_exist(CATALOG):
     table = eal.load_asset(CATALOG)
     if table is not None:
         unreal.get_editor_subsystem(unreal.AssetEditorSubsystem).close_all_editors_for_asset(table)
+        old_names = [str(n) for n in dfl.get_data_table_row_names(table)]
+        old_col = dfl.get_data_table_column_as_string(table, "DBH")
+        old_a = {{n: float(v) for n, v in zip(old_names, old_col)}}
 if table is None and eal.does_asset_exist(TEMPLATE_TABLE):
     table = eal.duplicate_asset(TEMPLATE_TABLE, CATALOG)
 if table is None:
@@ -222,19 +290,68 @@ if table is None:
 present_names = set(r["Name"] for r in present)
 lines = CSV.splitlines()
 kept = [lines[0]] + [ln for ln in lines[1:] if ln.split(",", 1)[0] in present_names]
-ok = unreal.DataTableFunctionLibrary.fill_data_table_from_csv_string(
-    table, "\\n".join(kept)
-)
+ok = dfl.fill_data_table_from_csv_string(table, "\\n".join(kept))
 if not ok:
     raise RuntimeError("fill_data_table_from_csv_string failed for %s" % CATALOG)
-names = unreal.DataTableFunctionLibrary.get_data_table_row_names(table)
+names = [str(n) for n in dfl.get_data_table_row_names(table)]
 report["rows"] = len(names)
 if len(names) != len(present):
     raise RuntimeError(
         "catalog holds %d rows, expected %d" % (len(names), len(present))
     )
-eal.save_asset(CATALOG)
+dbh_back = dfl.get_data_table_column_as_string(table, "DBH")
+back = dict(zip(names, (float(v) for v in dbh_back)))
+wrong = [r["Name"] for r in present if abs(back.get(r["Name"], -1) - r["DBH"]) > 0.006]
+if wrong:
+    raise RuntimeError("DBH read back wrong for %s" % wrong[:10])
+if not eal.save_asset(CATALOG, only_if_is_dirty=False):
+    raise RuntimeError("save failed: %s (file ACL?)" % CATALOG)
+report["dbh"] = {{r["Name"]: [old_a.get(r["Name"]), r["DBH"]] for r in present}}
 unreal.log("PVECATALOG %s: %d rows" % (CATALOG, len(names)))
+
+# 2b. per-tree foot MIs (E213: TrunkFootR = base radius / (A / 2)) keep their base
+# radius in cm when A changes: TrunkFootR *= A_old / A_new, once per MI.
+MASTERS = ("MA_Foliage_Trees_TrunkDBH", "MA_Foliage_Trees_TwoBarkBlend_TrunkDBH")
+mel = unreal.MaterialEditingLibrary
+foot = {{}}
+for row in present:
+    suffix = "_f_" + row["tree_id"]
+    for path in (row["asset"], row.get("static")):
+        if not path:
+            continue
+        mesh = eal.load_asset(path)
+        is_sk = isinstance(mesh, unreal.SkeletalMesh)
+        prop = "materials" if is_sk else "static_materials"
+        for slot in mesh.get_editor_property(prop):
+            mi = slot.get_editor_property("material_interface")
+            if mi is None or not mi.get_name().endswith(suffix):
+                continue
+            mi_path = mi.get_path_name().split(".")[0]
+            if mi_path in foot:
+                continue
+            cur = mi
+            while isinstance(cur, unreal.MaterialInstance):
+                cur = cur.get_editor_property("parent")
+            if cur is None or cur.get_name() not in MASTERS:
+                raise RuntimeError("%s: foot MI not on a TrunkDBH master" % mi_path)
+            a_old = old_a.get(row["Name"])
+            if not a_old:
+                raise RuntimeError("%s: no old A for %s" % (mi_path, row["Name"]))
+            get_scalar = mel.get_material_instance_scalar_parameter_value
+            f_old = float(get_scalar(mi, "TrunkFootR"))
+            f_new = f_old * a_old / row["DBH"]
+            mel.set_material_instance_scalar_parameter_value(mi, "TrunkFootR", f_new)
+            mel.update_material_instance(mi)
+            if not eal.save_asset(mi_path, only_if_is_dirty=False):
+                raise RuntimeError("save failed: %s (file ACL?)" % mi_path)
+            f_back = float(get_scalar(eal.load_asset(mi_path), "TrunkFootR"))
+            if abs(f_back - f_new) > 1e-4:
+                raise RuntimeError(
+                    "%s: TrunkFootR read back %.5f, set %.5f" % (mi_path, f_back, f_new)
+                )
+            foot[mi_path] = [round(f_old, 5), round(f_new, 5), row["Name"]]
+report["foot"] = foot
+unreal.log("PVECATALOG foot MIs rescaled: %d" % len(foot))
 
 # 3. point PCG_Trees at it
 if SET_PCG:
@@ -266,7 +383,7 @@ unreal.log("PVECATALOG_REPORT " + json.dumps(report))
 
 
 def write_ue_script(
-    manifest_path: Path,
+    out_dir: Path,
     rows: list[dict],
     *,
     catalog: str,
@@ -275,7 +392,7 @@ def write_ue_script(
     load_meshes: bool = True,
     schema_root: str = SCHEMA_ROOT,
 ) -> Path:
-    script = manifest_path.parent / "growpy_pve_catalog.py"
+    script = out_dir / "growpy_pve_catalog.py"
     script.write_text(
         UE_SCRIPT.format(
             rows=rows,
@@ -293,9 +410,9 @@ def write_ue_script(
     return script
 
 
-def write_inventory(manifest_path: Path, rows: list[dict]) -> tuple[Path, Path]:
-    json_path = manifest_path.parent / "tree_inventory.json"
-    csv_path = manifest_path.parent / "tree_inventory.csv"
+def write_inventory(out_dir: Path, rows: list[dict]) -> tuple[Path, Path]:
+    json_path = out_dir / "tree_inventory.json"
+    csv_path = out_dir / "tree_inventory.csv"
     json_path.write_text(json.dumps(rows, indent=1), encoding="utf-8")
     with open(csv_path, "w", newline="", encoding="utf-8") as fh:
         writer = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
@@ -306,8 +423,28 @@ def write_inventory(manifest_path: Path, rows: list[dict]) -> tuple[Path, Path]:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    src = parser.add_mutually_exclusive_group(required=True)
+    src.add_argument(
+        "manifest", type=Path, nargs="?", help="pve_export_manifest.json of the run"
+    )
+    src.add_argument(
+        "--library",
+        type=Path,
+        nargs="?",
+        const=LIBRARY_MANIFEST,
+        help="build from every accepted summer tree of the library manifest"
+        f" (default {LIBRARY_MANIFEST})",
+    )
     parser.add_argument(
-        "manifest", type=Path, help="pve_export_manifest.json of the run"
+        "--out",
+        type=Path,
+        help="output folder (default: the manifest's folder; required with --library)",
+    )
+    parser.add_argument(
+        "--stem-widths",
+        type=Path,
+        default=STEM_WIDTHS,
+        help=f"measured stem widths at 1.3 m, the DBH column (default {STEM_WIDTHS})",
     )
     parser.add_argument(
         "--catalog",
@@ -334,12 +471,21 @@ def main(argv: list[str] | None = None) -> int:
         level=logging.DEBUG if args.verbose else logging.INFO, format="%(message)s"
     )
 
-    manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
-    rows = catalog_rows(manifest)
-    if not rows:
-        logger.error("manifest lists no meshes")
-        return 1
-    json_path, csv_path = write_inventory(args.manifest, rows)
+    widths = StemWidths.load(args.stem_widths)
+    if args.library:
+        if not args.out:
+            parser.error("--library needs --out")
+        rows = library_rows(args.library, widths)
+    else:
+        rows = catalog_rows(
+            json.loads(args.manifest.read_text(encoding="utf-8")), widths
+        )
+        if not rows:
+            logger.error("manifest lists no meshes")
+            return 1
+    out = args.out or args.manifest.parent
+    out.mkdir(parents=True, exist_ok=True)
+    json_path, csv_path = write_inventory(out, rows)
     logger.info("inventory: %s, %s (%d trees)", json_path, csv_path, len(rows))
     from growpy.config.core import get_config
 
@@ -347,7 +493,7 @@ def main(argv: list[str] | None = None) -> int:
     # defaults: the schema and the spawn graph sit elsewhere in XRFF_Twin.
     config = get_config()
     script = write_ue_script(
-        args.manifest,
+        out,
         rows,
         catalog=args.catalog or f"{config.unreal_pve_content_root}/{CATALOG_NAME}",
         set_pcg=not args.no_pcg,
@@ -375,7 +521,7 @@ def main(argv: list[str] | None = None) -> int:
     if report is None:
         logger.error("no report from the editor")
         return 1
-    report_path = args.manifest.parent / "pve_catalog_report.json"
+    report_path = out / "pve_catalog_report.json"
     report_path.write_text(json.dumps(report, indent=1), encoding="utf-8")
     logger.info(
         "catalog %s: %d rows, %d missing mesh(es), pcg=%s -> %s",

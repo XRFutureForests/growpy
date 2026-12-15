@@ -355,6 +355,14 @@ The PVE plan (`growpy-pve-plan`) builds its manifest by scanning `data/output/fo
 entering the catalog. Move it out of the tree (r00 was parked in
 `data/tmp/r00_parked_2026-10-05/`) before regenerating the plan.
 
+**`growpy-pve-catalog` stops with "no measured stem width"**
+The `DBH` column of `DT_TreeLibrary` is the trunk-DBH shader's A: the mesh's own stem width at
+1.3 m, from `data/input/stem_width_1p3m.csv`, never the growth's DBH label (E206, 2026-12-15). A
+new or re-exported mesh needs its row first: measure it in the editor (hub lab book E206 item 19,
+`m1_measure.py`), add the row, then build. Rebuild the whole library table with
+`growpy-pve-catalog --library --out <dir> --no-pcg --no-load --script-only` and run the script
+in the editor; it also rescales the per-tree foot MIs (`TrunkFootR`) when A changes.
+
 **`growpy-…` is not on PATH**
 `pip install -e .` was not run in the active environment, or you are in the wrong one. The
 `python src/growpy/cli/<step>.py` form works either way.

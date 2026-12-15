@@ -5,6 +5,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### 2026-12-15 — DT_TreeLibrary.DBH from measured stem widths
+
+#### Changed
+
+- **`growpy-pve-catalog`**: the `DBH` column (the trunk-DBH shader's A) is the mesh's measured
+  stem width at 1.3 m from `data/input/stem_width_1p3m.csv` (typed reader
+  `growpy.io.unreal.stem_width.StemWidths`), no longer the manifest's `dbh_cm` label; a mesh
+  without a row stops the build. New `--library [tree_catalog.toml] --out DIR` builds the table
+  from every accepted summer tree of the library manifest; `--stem-widths` names the file. The
+  editor step reads the DBH column back, fails on a refused save, and rescales the per-tree foot
+  MIs (`TrunkFootR` x A_old / A_new) so their base radius in cm stays.
+
 ### 2026-11-30 — Library manifest from the graphs, vendor section check
 
 #### Added
