@@ -4,10 +4,14 @@ from __future__ import annotations
 
 import ast
 
+import pytest
+
 from growpy.config.ue_layout import STRUCTURES_PATH, TREES_PATH
+from growpy.io.unreal.stem_width import MissingStemWidth, StemWidth, StemWidths
 from growpy.tools.pve_catalog import (
     DEFAULT_CATALOG,
     catalog_rows,
+    library_rows,
     main,
     parse_tree_id,
     rows_to_csv,
@@ -39,11 +43,27 @@ MANIFEST = {
 }
 
 
+SK_PATH = (
+    "/Game/T/Trees/european_beech/SK_EuropeanBeech_r07_h05m.SK_EuropeanBeech_r07_h05m"
+)
+# Widths of the two manifest meshes (made-up meshes, made-up widths; the tracked
+# file is tested in test_stem_width).
+WIDTHS = StemWidths(
+    {
+        "SK_EuropeanBeech_r07_h05m": StemWidth(
+            "SK_EuropeanBeech_r07_h05m", 5.1, 4.9, "2026-12-15", "test"
+        ),
+        "SK_EuropeanBeech_r10_h10m": StemWidth(
+            "SK_EuropeanBeech_r10_h10m", 12.0, 12.4, "2026-12-15", "test"
+        ),
+    }
+)
+
+
 def _script(tmp_path, **kwargs) -> str:
-    manifest_path = tmp_path / "pve_export_manifest.json"
     path = write_ue_script(
-        manifest_path,
-        catalog_rows(MANIFEST),
+        tmp_path,
+        catalog_rows(MANIFEST, WIDTHS),
         catalog=DEFAULT_CATALOG,
         set_pcg=False,
         **kwargs,
@@ -53,19 +73,30 @@ def _script(tmp_path, **kwargs) -> str:
 
 class TestCatalogRows:
     def test_one_row_per_mesh_with_radius_and_height_from_the_tree_id(self):
-        rows = catalog_rows(MANIFEST)
+        rows = catalog_rows(MANIFEST, WIDTHS)
         assert [(r["Radius"], r["Height"]) for r in rows] == [(7, 5.0), (10, 10.0)]
         assert rows[0]["Species"] == "European Beech"
 
     def test_no_r00_row_unless_the_manifest_has_one(self):
         # the stand ladder is r07/r10 since 2026-10-05 (XRFF-522)
-        assert all(r["Radius"] != 0 for r in catalog_rows(MANIFEST))
+        assert all(r["Radius"] != 0 for r in catalog_rows(MANIFEST, WIDTHS))
+
+    def test_dbh_is_the_measured_stem_width_not_the_growth_label(self):
+        # manifest dbh_cm 7.04 / 17.2 are the growth's labels; A is the mesh's own width
+        assert [r["DBH"] for r in catalog_rows(MANIFEST, WIDTHS)] == [5.0, 12.2]
+
+    def test_a_mesh_without_a_measured_width_stops_the_build(self):
+        widths = StemWidths(
+            {"SK_EuropeanBeech_r07_h05m": WIDTHS.rows["SK_EuropeanBeech_r07_h05m"]}
+        )
+        with pytest.raises(MissingStemWidth, match="SK_EuropeanBeech_r10_h10m"):
+            catalog_rows(MANIFEST, widths)
 
     def test_parse_tree_id(self):
         assert parse_tree_id("r07_h25m") == (7.0, 25.0)
 
     def test_csv_header_and_row_names(self):
-        lines = rows_to_csv(catalog_rows(MANIFEST)).splitlines()
+        lines = rows_to_csv(catalog_rows(MANIFEST, WIDTHS)).splitlines()
         assert lines[0] == "---,SkeletalMesh,Species,Height,DBH,Radius"
         assert lines[1].startswith("SK_EuropeanBeech_r07_h05m,")
 
@@ -101,7 +132,14 @@ class TestEditorScript:
         monkeypatch.setattr("growpy.config.core.get_config", lambda: config)
         manifest_path = tmp_path / "pve_export_manifest.json"
         manifest_path.write_text(json.dumps(MANIFEST), encoding="utf-8")
-        assert main([str(manifest_path), "--script-only"]) == 0
+        widths_path = tmp_path / "w.csv"
+        WIDTHS.save(widths_path)
+        assert (
+            main(
+                [str(manifest_path), "--stem-widths", str(widths_path), "--script-only"]
+            )
+            == 0
+        )
         text = (tmp_path / "growpy_pve_catalog.py").read_text(encoding="utf-8")
         assert "TEMPLATE_STRUCT = '/Game/Schema/ST_TreeCatalogEntry'" in text
         assert "CATALOG = '/Game/Trees/DT_TreeLibrary'" in text
@@ -113,3 +151,65 @@ class TestEditorScript:
         guard = text.index("if not LOAD_MESHES:")
         first_mesh_load = text.index("mesh = eal.load_asset(path)")
         assert guard < first_mesh_load
+
+
+class TestLibraryRows:
+    LIBRARY = """
+[trees.european_beech.r07_h05m]
+species = "european_beech"
+tree_id = "r07_h05m"
+variant = "summer"
+status = "accepted"
+dbh_cm = 7.04
+mesh = "/Game/T/Trees/european_beech/SK_EuropeanBeech_r07_h05m"
+static_mesh = "/Game/T/TreesStatic/european_beech/SM_EuropeanBeech_r07_h05m"
+
+[trees.european_beech.r07_h05m_leafoff]
+species = "european_beech"
+tree_id = "r07_h05m_leafoff"
+variant = "winter"
+status = "accepted"
+mesh = "/Game/T/Trees/european_beech/SK_EuropeanBeech_r07_h05m_LeafOff"
+
+[trees.european_beech.r10_h10m]
+species = "european_beech"
+tree_id = "r10_h10m"
+variant = "summer"
+status = "candidate"
+mesh = "/Game/T/Trees/european_beech/SK_EuropeanBeech_r10_h10m"
+"""
+
+    def test_accepted_summer_trees_only_with_their_static_twin(self, tmp_path):
+        lib = tmp_path / "tree_catalog.toml"
+        lib.write_text(self.LIBRARY, encoding="utf-8")
+        rows = library_rows(lib, WIDTHS)
+        assert [(r["Name"], r["DBH"], r["Radius"], r["Height"]) for r in rows] == [
+            ("SK_EuropeanBeech_r07_h05m", 5.0, 7, 5.0)
+        ]
+        assert rows[0]["SkeletalMesh"] == SK_PATH
+        assert (
+            rows[0]["static"]
+            == "/Game/T/TreesStatic/european_beech/SM_EuropeanBeech_r07_h05m"
+        )
+
+    def test_main_library_mode_writes_script_and_inventory(self, tmp_path):
+        lib = tmp_path / "tree_catalog.toml"
+        lib.write_text(self.LIBRARY, encoding="utf-8")
+        widths_path = tmp_path / "w.csv"
+        WIDTHS.save(widths_path)
+        out = tmp_path / "out"
+        args = [
+            "--library",
+            str(lib),
+            "--stem-widths",
+            str(widths_path),
+            "--out",
+            str(out),
+            "--no-pcg",
+            "--script-only",
+        ]
+        assert main(args) == 0
+        text = (out / "growpy_pve_catalog.py").read_text(encoding="utf-8")
+        ast.parse(text)
+        assert f"SK_EuropeanBeech_r07_h05m,{SK_PATH},European Beech,5,5,7" in text
+        assert (out / "tree_inventory.csv").is_file()
