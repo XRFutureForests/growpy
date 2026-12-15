@@ -1279,6 +1279,8 @@ def repoint_compound_bark(spec):
             overrides.set_editor_property("two_sided", True)
             mi.set_editor_property("base_property_overrides", overrides)
             mi.set_editor_property("parent", parent)
+            # the new parent's parameters are known to the instance only after an update
+            mel.update_material_instance(mi)
             if not mel.set_material_instance_scalar_parameter_value(
                     mi, "TrunkNormalOffset", 0.0):
                 problems.append("%s: no TrunkNormalOffset on %s" % (path, want))
