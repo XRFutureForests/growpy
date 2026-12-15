@@ -181,10 +181,17 @@ class PalettePrototype:
     # natural size under a ladder base scale tuned for single sprays); its leaf
     # area scales as part_scale squared.
     part_scale: float = 1.0
+    # A baked compound part (XRFF-463): its woody faces wear the TREE bark, so
+    # the import's bark instances go onto the species' limb bark (XRFF-788).
+    compound: bool = False
 
     def __post_init__(self) -> None:
         if not self.name:
             raise ValueError("prototype name must not be empty")
+        if self.compound and self.existing:
+            raise ValueError(
+                "a compound part is baked and imported, never used in place"
+            )
         if not self.part_scale > 0.0 or (self.existing and self.part_scale != 1.0):
             raise ValueError(
                 "part_scale must be > 0, and 1.0 for an existing mesh, got "
@@ -460,7 +467,9 @@ def _compound_prototypes(species: str) -> tuple[PalettePrototype, ...]:
                 f"{species!r} compound part {entry.get('name')!r} named by "
                 f"{manifest.name} is missing at {source}"
             )
-        prototypes.append(PalettePrototype(name=str(entry["name"]), source=source))
+        prototypes.append(
+            PalettePrototype(name=str(entry["name"]), source=source, compound=True)
+        )
     return tuple(prototypes)
 
 
@@ -616,6 +625,7 @@ def _plan_payload(plan: PVEAssetPlan) -> dict:
                         "mesh": p.mesh_path(s.foliage_folder),
                         "part": p.part_path(s.foliage_folder),
                         "existing": bool(p.existing),
+                        "compound": p.compound,
                         "scale": p.part_scale,
                     }
                     for p in s.prototypes
@@ -1220,6 +1230,71 @@ def repoint_leaf_materials(spec):
     return problems
 
 
+def compound_bark_parent(spec):
+    """The limb bark a compound part's wood wears: the branch tile where the
+    species has one, else the species bark -- both on the trunk master."""
+    if spec["bark_branch_source_material"]:
+        return spec["bark_material"] + "_branch"
+    return spec["bark_material"]
+
+
+def repoint_compound_bark(spec):
+    """Re-parent every *_bark* instance of the species' compound parts to the
+    species' limb bark, IN PLACE (XRFF-788, owner 2026-12-15).
+
+    The USD import parents them to UsdPreviewSurfaceTwoSided, off the trunk
+    master; the exported trees reference them by path, so re-parenting here
+    reaches every tree without a re-export. Overrides are cleared (texture and
+    values come from the limb bark), two-sided is carried as an override, and
+    TrunkNormalOffset 0 keeps the trunk-DBH offset in its window mode: only wood
+    within 2.4 Rz of the stem axis can move, as the stem it touches does.
+    Twig prototypes keep their bark: it samples the foliage atlas.
+    """
+    want = compound_bark_parent(spec)
+    parent = eal.load_asset(want)
+    if parent is None:
+        return ["limb bark for the compound parts missing: %s" % want]
+    problems = []
+    seen = moved = 0
+    for proto in spec["prototypes"]:
+        if not proto["compound"]:
+            continue
+        folder = "%s/%s/Materials" % (spec["foliage_folder"], proto["name"])
+        if not eal.does_directory_exist(folder):
+            problems.append("compound part materials folder missing: %s" % folder)
+            continue
+        for listed in eal.list_assets(folder, recursive=False, include_folder=False):
+            path = str(listed).split(".")[0]
+            if "_bark" not in path.rsplit("/", 1)[1]:
+                continue
+            mi = eal.load_asset(path)
+            if not isinstance(mi, unreal.MaterialInstanceConstant):
+                continue
+            seen += 1
+            if _path_of(mi.get_editor_property("parent")) == want:
+                continue
+            mel.clear_all_material_instance_parameters(mi)
+            overrides = unreal.MaterialInstanceBasePropertyOverrides()
+            overrides.set_editor_property("override_two_sided", True)
+            overrides.set_editor_property("two_sided", True)
+            mi.set_editor_property("base_property_overrides", overrides)
+            mi.set_editor_property("parent", parent)
+            # the new parent's parameters are known to the instance only after an update
+            mel.update_material_instance(mi)
+            if not mel.set_material_instance_scalar_parameter_value(
+                    mi, "TrunkNormalOffset", 0.0):
+                problems.append("%s: no TrunkNormalOffset on %s" % (path, want))
+                continue
+            mel.update_material_instance(mi)
+            eal.save_asset(path, only_if_is_dirty=False)
+            moved += 1
+            if _path_of(eal.load_asset(path).get_editor_property("parent")) != want:
+                problems.append("%s did not take its new parent %s" % (path, want))
+    print("   compound wood: %d bark material(s), %d re-parented to %s"
+          % (seen, moved, want.rsplit("/", 1)[1]))
+    return problems
+
+
 def trees_in_open_level():
     """Skinned-mesh components in the open level showing a tree of this content.
 
@@ -1301,6 +1376,8 @@ for spec in PLAN["species"]:
     for stage, blend_height in spec["bark_zone_heights"]:
         failures.extend(build_zone_material(spec, stage, blend_height, zone_master))
     failures.extend(audit_for_usd_stubs(spec["bark_folder"]))
+    # Compound wood after the limb bark it is parented to exists (XRFF-788).
+    failures.extend(repoint_compound_bark(spec))
 
     # Leaves: the same order, maps before the material that samples them.
     if spec["foliage"]:

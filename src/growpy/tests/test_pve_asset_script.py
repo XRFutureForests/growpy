@@ -869,3 +869,131 @@ class TestCompoundPaletteExistingParts:
         )
         with pytest.raises(FileNotFoundError, match="twig catalog entry missing"):
             pas._compound_prototypes("scots_pine")
+
+
+LIBRARY_MATERIALS = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials"
+
+
+class _Folder(_Eal):
+    """Fake asset library with folder listing, for the in-place re-parent passes."""
+
+    def does_directory_exist(self, path):
+        return any(p.startswith(path + "/") for p in self.assets)
+
+    def list_assets(self, folder, recursive=False, include_folder=False):
+        return [
+            p + "." + p.rsplit("/", 1)[1]
+            for p in self.assets
+            if p.rsplit("/", 1)[0] == folder
+        ]
+
+
+class TestCompoundBark:
+    """XRFF-788 (owner 2026-12-15): compound-part wood goes onto the species' limb
+    bark on the trunk master, also on a re-export -- never back to the USD import's
+    UsdPreviewSurfaceTwoSided."""
+
+    TWIGS = "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs"
+    USD = "/USDCore/Materials/UsdPreviewSurfaceTwoSided"
+
+    def test_baked_parts_are_compound_and_parts_used_in_place_are_not(
+        self, tmp_path, monkeypatch
+    ):
+        part = tmp_path / "assets/compound_parts/dfir_compound_L_p00_static.usda"
+        entry = tmp_path / "data/input/twigs/x/twig.toml"
+        entry.parent.mkdir(parents=True)
+        entry.write_text("")
+        pas = TestCompoundPaletteExistingParts()._manifest(
+            tmp_path,
+            monkeypatch,
+            [
+                {"name": "dfir_compound_L_p00", "file": part.name},
+                {
+                    "name": "mp",
+                    "entry": "data/input/twigs/x/twig.toml",
+                    "existing": "/Game/A",
+                },
+            ],
+        )
+        part.write_text("")
+        baked, used = pas._compound_prototypes("scots_pine")
+        assert baked.compound and not used.compound
+
+    def test_a_compound_part_used_in_place_is_refused(self):
+        with pytest.raises(ValueError, match="compound part is baked"):
+            PalettePrototype("p", Path("x.toml"), existing="/Game/A", compound=True)
+
+    def test_the_script_re_parents_after_the_limb_bark_is_built(self, tmp_path):
+        proto = PalettePrototype(
+            "douglas_fir_compound_L_p00", Path("a_static.usda"), compound=True
+        )
+        script = generate_pve_asset_script(
+            tmp_path, _plan(species=(_spec(prototypes=(proto,)),))
+        ).read_text(encoding="utf-8")
+        assert "'compound': True" in script
+        loop = script.split("for spec in PLAN[", 1)[1]
+        built = loop.index("build_bark_material(spec, master, spec_master)")
+        assert built < loop.index("repoint_compound_bark(spec)")
+
+    def _repoint(self, tmp_path, eal):
+        from unittest import mock
+
+        script = generate_pve_asset_script(tmp_path, _plan())
+        script = script.read_text(encoding="utf-8")
+        defs = script.split("USD_STUB = ", 1)[1].split('print("=" * 64)', 1)[0]
+        unreal = mock.MagicMock()
+        unreal.MaterialInstanceConstant = _Asset
+        mel = mock.MagicMock()
+        ns = {"unreal": unreal, "eal": eal, "mel": mel, "failures": [], "PLAN": {}}
+        exec("USD_STUB = " + defs, ns)
+        return ns["repoint_compound_bark"], mel
+
+    @pytest.mark.parametrize(
+        "species,branch,parent",
+        [
+            ("douglas_fir", "", f"{LIBRARY_MATERIALS}/douglas_fir/MI_douglas_fir_bark"),
+            (
+                "european_beech",
+                "/Game/MegaPlants/MI_Beech_Branch",
+                f"{LIBRARY_MATERIALS}/european_beech/MI_european_beech_bark_branch",
+            ),
+        ],
+    )
+    def test_compound_wood_takes_the_limb_bark_twigs_and_leaves_stay(
+        self, tmp_path, species, branch, parent
+    ):
+        folder = f"{self.TWIGS}/{species}"
+        usd = _Asset(self.USD)
+        mats = f"{folder}/{species}_compound_L_p00/Materials"
+        wood = f"{mats}/MI_{species}_bark_8_TwoSided"
+        leaf = f"{mats}/MI_{species}_leaf_8_TwoSided"
+        twig = f"{folder}/{species}_foliage_a/Materials/MI_{species}_bark_0_TwoSided"
+        eal = _Folder(
+            {
+                parent: _Asset(parent, _Asset(TRUNK_DBH)),
+                wood: _Asset(wood, usd),
+                leaf: _Asset(leaf, usd),
+                twig: _Asset(twig, usd),
+            }
+        )
+        repoint, mel = self._repoint(tmp_path, eal)
+        spec = {
+            "species": species,
+            "foliage_folder": folder,
+            "bark_material": f"{LIBRARY_MATERIALS}/{species}/MI_{species}_bark",
+            "bark_branch_source_material": branch,
+            "prototypes": [
+                {"name": f"{species}_compound_L_p00", "compound": True},
+                {"name": f"{species}_foliage_a", "compound": False},
+            ],
+        }
+        assert repoint(spec) == []
+        assert eal.assets[wood].parent.path == parent
+        assert eal.assets[leaf].parent is usd and eal.assets[twig].parent is usd
+        clear = mel.clear_all_material_instance_parameters
+        clear.assert_called_once_with(eal.assets[wood])
+        mel.set_material_instance_scalar_parameter_value.assert_called_once_with(
+            eal.assets[wood], "TrunkNormalOffset", 0.0
+        )
+        overrides = dict(eal.assets[wood].writes)["base_property_overrides"]
+        overrides.set_editor_property.assert_any_call("two_sided", True)
