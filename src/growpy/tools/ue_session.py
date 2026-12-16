@@ -35,6 +35,7 @@ from __future__ import annotations
 
 import argparse
 import contextlib
+import functools
 import json
 import os
 import subprocess
@@ -173,6 +174,11 @@ def build_parser() -> argparse.ArgumentParser:
         metavar="GRAPH",
         help="export a PVE graph asset through growpy-pve-export; repeatable",
     )
+    parser.add_argument(
+        "--no-catalog-print",
+        action="store_true",
+        help="exports skip the catalog print (growpy-pve-export --no-catalog-print)",
+    )
     parser.set_defaults(steps=[])
     return parser
 
@@ -189,6 +195,7 @@ class SessionArgs:
     ready_timeout: float
     steps: tuple[Step, ...] = field(default=())
     map: str = ""
+    catalog_print: bool = True
 
     @property
     def editor_log(self) -> Path:
@@ -231,6 +238,7 @@ def parse_args(argv: list[str] | None = None, env=None) -> SessionArgs:
         ready_timeout=ns.ready_timeout,
         steps=tuple(ns.steps),
         map=ns.map,
+        catalog_print=not ns.no_catalog_print,
     )
 
 
@@ -537,12 +545,15 @@ def print_result(result: dict) -> bool:
     return ok
 
 
-def export_with_pve_export(graphs: list[str], editor_log: Path) -> bool:
+def export_with_pve_export(
+    graphs: list[str], editor_log: Path, catalog_print: bool = True
+) -> bool:
     """``growpy-pve-export`` on the graphs, as the session scripts ran it (it
-    also rebuilds the catalog print)."""
+    also rebuilds the catalog print unless ``catalog_print`` is off)."""
     from growpy.tools import pve_export
 
-    return pve_export.main([*graphs, "--log", str(editor_log)]) == 0
+    extra = [] if catalog_print else ["--no-catalog-print"]
+    return pve_export.main([*graphs, "--log", str(editor_log), *extra]) == 0
 
 
 # ----------------------------------------------------------------- steps --
@@ -622,7 +633,11 @@ def wait_for_exit(pid: int, timeout: float = 120.0) -> bool:
 
 def session(args: SessionArgs, runner: Runner | None = None) -> bool:
     """Steps 2-7 of the module docstring; the caller holds the lock."""
-    runner = runner or Runner()
+    runner = runner or Runner(
+        export=functools.partial(
+            export_with_pve_export, catalog_print=args.catalog_print
+        )
+    )
     # ue_remote pins the editor by project NAME from its own variable
     os.environ[UE_REMOTE_PROJECT] = args.project.stem
     log(restore_guard(args.project))

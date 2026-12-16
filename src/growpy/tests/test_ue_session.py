@@ -113,7 +113,9 @@ class TestArguments:
                 seen.append(cmd)
 
         monkeypatch.setattr(ue_session.subprocess, "Popen", FakePopen)
-        monkeypatch.setenv(ue_session.ENV_EXTRA_ARGS, "-DisablePlugins=Monolith -nosplash")
+        monkeypatch.setenv(
+            ue_session.ENV_EXTRA_ARGS, "-DisablePlugins=Monolith -nosplash"
+        )
         ue_session.launch_editor(paths["engine"], paths["project"])
         assert seen[0][2:] == ["-XRFFBatch", "-DisablePlugins=Monolith", "-nosplash"]
 
@@ -136,6 +138,18 @@ class TestArguments:
             Step("until", "t.py", 600.0, Path("done.json")),
             Step("run", "b.py", 30.0),
         )
+
+    def test_no_catalog_print_reaches_pve_export(self, paths, monkeypatch):
+        from growpy.tools import pve_export
+
+        seen = []
+        monkeypatch.setattr(pve_export, "main", lambda argv: seen.append(argv) or 0)
+        for argv, flag in (([], False), (["--no-catalog-print"], True)):
+            args = parse_args(argv, env=_env(paths))
+            ue_session.export_with_pve_export(
+                ["/Game/G/PVG_1"], Path("e.log"), args.catalog_print
+            )
+            assert ("--no-catalog-print" in seen[-1]) is flag
 
     @pytest.mark.parametrize(
         "argv",
