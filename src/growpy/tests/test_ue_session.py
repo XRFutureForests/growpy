@@ -384,3 +384,33 @@ class TestCommitGuard:
         )
         guard.run()
         assert guard.fired is False
+
+    @pytest.mark.parametrize(("alive", "pct"), [(False, 10.0), (True, 90.0)])
+    def test_a_dead_or_killed_editor_ends_the_session(self, alive, pct):
+        # 2026-12-16: the guard killed the editor mid-export; the session waited on
+        died = []
+        guard = ue_session.CommitGuard(
+            4242,
+            85.0,
+            percent=lambda: pct,
+            alive=lambda pid: alive,
+            kill=lambda pid: None,
+            poll=0.0,
+            on_death=lambda: died.append(1),
+        )
+        guard.run()
+        assert died == [1]
+
+    def test_a_stopped_guard_does_not_end_the_session(self):
+        died = []
+        guard = ue_session.CommitGuard(
+            4242,
+            85.0,
+            percent=lambda: 10.0,
+            alive=lambda pid: False,
+            kill=None,
+            on_death=lambda: died.append(1),
+        )
+        guard.stop()
+        guard.run()
+        assert died == []
