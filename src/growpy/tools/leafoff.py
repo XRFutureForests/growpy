@@ -195,6 +195,9 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     from growpy.tools import ue_session
 
+    # only a run that verifies (or rereads with --variants-only) may judge results.json;
+    # after a build-only batch it is the previous run's verdict
+    judge = args.variants_only or args.verify or args.only is None
     results, rc = {}, 0
     for species in args.species:
         out = args.out / species
@@ -207,7 +210,7 @@ def main(argv: list[str] | None = None) -> int:
                 job,
                 args.only,
                 build=not args.verify,
-                verify=args.verify or args.only is None,
+                verify=judge,
             )
             n = sum(len(b) for b in job["batches"])
             print(
@@ -232,7 +235,7 @@ def main(argv: list[str] | None = None) -> int:
             ]
             rc = ue_session.main(session + steps) or rc
         res = out / "results.json"
-        if res.is_file():
+        if judge and res.is_file():
             results[species] = json.loads(res.read_text(encoding="utf-8"))
             ok = verified(results[species])
             print(f"{species}: {len(ok)} of {len(results[species])} verified")

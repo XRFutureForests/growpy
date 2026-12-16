@@ -180,3 +180,26 @@ def test_rebuild_flag_reaches_the_job(tmp_path):
     )
     assert leafoff.write_job("european_beech", tmp_path / "a", m)[1]["rebuild"] is None
     assert leafoff.write_job("european_beech", tmp_path / "b", m, rebuild=1.5, batch_size=1)[1]["rebuild"] == 1.5
+
+
+def test_a_build_only_batch_does_not_judge_the_last_results(tmp_path, monkeypatch):
+    """--only builds one batch without verify; its exit code is the session's, and the
+    results.json left by an earlier verify (here: one failed tree) is not re-judged."""
+    from growpy.tools import ue_session
+
+    m = _manifest(tmp_path / "m.toml", n=2)
+    out = tmp_path / "out"
+    (out / "european_oak").mkdir(parents=True)
+    (out / "european_oak" / "results.json").write_text(
+        json.dumps({"r07_h05m": {"mesh": "/Game/O_LeafOff", "sk": {"ok": False}}}),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(ue_session, "main", lambda argv: 0)
+    written = []
+    monkeypatch.setattr(leafoff, "write_variants", lambda r: written.append(r))
+    args = ["european_oak", "--manifest", str(m), "--out", str(out)]
+    assert leafoff.main([*args, "--only", "0"]) == 0
+    assert written == []
+    # a run that verifies judges the same file: the failed tree fails it
+    assert leafoff.main(args) == 1
+    assert written
