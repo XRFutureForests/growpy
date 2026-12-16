@@ -49,10 +49,13 @@ stms = unreal.get_editor_subsystem(unreal.StaticMeshEditorSubsystem)
 READ = unreal.GeometryScriptMeshReadLOD(
     lod_type=unreal.GeometryScriptLODType.SOURCE_MODEL, lod_index=0
 )
-# Consolidating onto a library Material or MaterialFunction re-saves the original
-# (E210: MA_Foliage_Trees_TrunkDBH and two functions); their staged copies are left
-# to the staging delete instead.
-RESAVES_TARGET = ("Material", "MaterialFunction")
+# Staged copies left to the staging delete, never consolidated. Material and
+# MaterialFunction: consolidating re-saves the library original (E210:
+# MA_Foliage_Trees_TrunkDBH and two functions). MaterialParameterCollection: the staged
+# MIs' shaders hold the staged MPC's GUID; consolidating it away while they still
+# draw is an editor fatal (ShaderBaseClasses.cpp:251, oak lo_b0 2026-12-16).
+LEFT_IN_STAGE = ("Material", "MaterialFunction", "MaterialParameterCollection")
+DEPS = unreal.AssetRegistryDependencyOptions(True, True, False, False, False)
 NANITE = (
     "enabled",
     "shape_preservation",
@@ -183,7 +186,21 @@ def purge(path):
         raise RuntimeError(f"leafoff: cannot delete {path}")
 
 
+def into_stage(path):
+    """True when a library asset still points into the staging folder: a crashed batch
+    moved it out before it consolidated the staged copies (oak lo_b0, 2026-12-16)."""
+    deps = ar.get_dependencies(path, DEPS) or []
+    return any(str(d).startswith(job["stage"] + "/") for d in deps)
+
+
 def run_batch(items):
+    # A crashed batch's half-made trees are rebuilt, not taken as built.
+    # shortcut: new _Bare parts a crashed batch made are not checked (the oak ones
+    # predate it); check them too if a species' first batch crashes after the moves.
+    for t in items:
+        for p in (t["sk"], t.get("sm")):
+            if p and eal.does_asset_exist(p + SUFFIX) and into_stage(p + SUFFIX):
+                purge(p + SUFFIX)
     since = job.get("rebuild")  # epoch s: leaf-off trees older than this are stale
     if since:
         content = unreal.Paths.convert_relative_path_to_full(
@@ -214,7 +231,7 @@ def run_batch(items):
     if eal.does_directory_exist(stage):
         eal.delete_directory(
             stage
-        )  # left by a crashed run: nothing in the library points into it
+        )  # left by a crashed run; its library trees were purged above
     src = [t["sk"] for t in todo] + [t["sm"] for t in todo if t.get("sm")]
     gone = [p for p in src if not eal.does_asset_exist(p)]
     if gone:  # Advanced Copy of a missing asset "succeeds" with nothing (maple, E210)
@@ -283,7 +300,7 @@ def run_batch(items):
         copy = unreal.load_asset(p)
         if is_redirector(copy):
             continue
-        if copy.get_class().get_name() in RESAVES_TARGET:
+        if copy.get_class().get_name() in LEFT_IN_STAGE:
             continue  # unreferenced after the MI consolidation; goes with the stage
         target = unreal.load_asset(original(p))
         if target is None or type(target) is not type(copy):
@@ -332,8 +349,7 @@ def facts(summer_path, leafoff_path):
         str(ns.get_editor_property(k)) != str(nw.get_editor_property(k)) for k in NANITE
     ):
         problems.append("Nanite settings differ")
-    opts = unreal.AssetRegistryDependencyOptions(True, True, False, False, False)
-    deps = [str(d) for d in ar.get_dependencies(leafoff_path, opts) or []]
+    deps = [str(d) for d in ar.get_dependencies(leafoff_path, DEPS) or []]
     if any(
         not d.startswith(("/Engine", "/Script", LIB)) and d.startswith("/Game")
         for d in deps
