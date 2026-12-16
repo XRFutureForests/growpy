@@ -113,7 +113,9 @@ class TestArguments:
                 seen.append(cmd)
 
         monkeypatch.setattr(ue_session.subprocess, "Popen", FakePopen)
-        monkeypatch.setenv(ue_session.ENV_EXTRA_ARGS, "-DisablePlugins=Monolith -nosplash")
+        monkeypatch.setenv(
+            ue_session.ENV_EXTRA_ARGS, "-DisablePlugins=Monolith -nosplash"
+        )
         ue_session.launch_editor(paths["engine"], paths["project"])
         assert seen[0][2:] == ["-XRFFBatch", "-DisablePlugins=Monolith", "-nosplash"]
 
@@ -136,6 +138,18 @@ class TestArguments:
             Step("until", "t.py", 600.0, Path("done.json")),
             Step("run", "b.py", 30.0),
         )
+
+    def test_no_catalog_print_reaches_pve_export(self, paths, monkeypatch):
+        from growpy.tools import pve_export
+
+        seen = []
+        monkeypatch.setattr(pve_export, "main", lambda argv: seen.append(argv) or 0)
+        for argv, flag in (([], False), (["--no-catalog-print"], True)):
+            args = parse_args(argv, env=_env(paths))
+            ue_session.export_with_pve_export(
+                ["/Game/G/PVG_1"], Path("e.log"), args.catalog_print
+            )
+            assert ("--no-catalog-print" in seen[-1]) is flag
 
     @pytest.mark.parametrize(
         "argv",
@@ -370,3 +384,33 @@ class TestCommitGuard:
         )
         guard.run()
         assert guard.fired is False
+
+    @pytest.mark.parametrize(("alive", "pct"), [(False, 10.0), (True, 90.0)])
+    def test_a_dead_or_killed_editor_ends_the_session(self, alive, pct):
+        # 2026-12-16: the guard killed the editor mid-export; the session waited on
+        died = []
+        guard = ue_session.CommitGuard(
+            4242,
+            85.0,
+            percent=lambda: pct,
+            alive=lambda pid: alive,
+            kill=lambda pid: None,
+            poll=0.0,
+            on_death=lambda: died.append(1),
+        )
+        guard.run()
+        assert died == [1]
+
+    def test_a_stopped_guard_does_not_end_the_session(self):
+        died = []
+        guard = ue_session.CommitGuard(
+            4242,
+            85.0,
+            percent=lambda: 10.0,
+            alive=lambda pid: False,
+            kill=None,
+            on_death=lambda: died.append(1),
+        )
+        guard.stop()
+        guard.run()
+        assert died == []
