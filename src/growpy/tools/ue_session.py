@@ -9,7 +9,10 @@ class E, owner 2026-11-19). One invocation:
 2. set ``PackageRestoreData.json`` aside when it would show UE's Restore
    Packages dialog, which blocks a headless start (the restore guard);
 3. launch the editor (``-XRFFBatch``), print ``editor pid N`` and start a
-   commit-charge guard that kills only that PID above ``--commit-limit``;
+   commit-charge guard that kills only that PID above ``--commit-limit``.
+   When that editor is gone before the session quits it (guard kill or
+   crash), the session ends at once with exit 4 (``EDITOR_DIED``): a step
+   would otherwise wait on the dead editor for hours (pve-export, 2026-12-16);
 4. wait for a remote-exec ping. Zen splash trap: when the editor log's last
    line is "Waiting for ZenServer to be ready..." and no ping answered within
    ``--zen-timeout``, kill the own PID and its CrashReportClient, relaunch once;
@@ -35,6 +38,7 @@ from __future__ import annotations
 
 import argparse
 import contextlib
+import functools
 import json
 import os
 import subprocess
@@ -54,6 +58,7 @@ ENV_EXTRA_ARGS = "GROWPY_UE_EXTRA_ARGS"  # space-separated launch arguments, e.g
 
 ZEN_WAIT_LINE = "Waiting for ZenServer to be ready..."
 LAUNCH_FLAGS = ("-XRFFBatch",)
+EDITOR_DIED = 4  # exit code: the editor died while the session ran
 
 PING_SOURCE = "import unreal\nprint('project:', unreal.SystemLibrary.get_game_name())\n"
 QUIT_SOURCE = "import unreal\nunreal.SystemLibrary.quit_editor()\n"
@@ -173,6 +178,11 @@ def build_parser() -> argparse.ArgumentParser:
         metavar="GRAPH",
         help="export a PVE graph asset through growpy-pve-export; repeatable",
     )
+    parser.add_argument(
+        "--no-catalog-print",
+        action="store_true",
+        help="exports skip the catalog print (growpy-pve-export --no-catalog-print)",
+    )
     parser.set_defaults(steps=[])
     return parser
 
@@ -189,6 +199,7 @@ class SessionArgs:
     ready_timeout: float
     steps: tuple[Step, ...] = field(default=())
     map: str = ""
+    catalog_print: bool = True
 
     @property
     def editor_log(self) -> Path:
@@ -231,6 +242,7 @@ def parse_args(argv: list[str] | None = None, env=None) -> SessionArgs:
         ready_timeout=ns.ready_timeout,
         steps=tuple(ns.steps),
         map=ns.map,
+        catalog_print=not ns.no_catalog_print,
     )
 
 
@@ -463,7 +475,8 @@ def commit_percent() -> float:
 
 class CommitGuard(threading.Thread):
     """Kill only ``pid`` when the commit charge passes ``limit`` %; ends with the
-    editor or on ``stop()``."""
+    editor or on ``stop()``. ``on_death`` runs when the editor is gone (killed
+    here or crashed) before ``stop()`` was called."""
 
     def __init__(
         self,
@@ -474,10 +487,12 @@ class CommitGuard(threading.Thread):
         alive=pid_alive,
         kill=kill_own_editor,
         poll=10.0,
+        on_death: Callable[[], None] | None = None,
     ):
         super().__init__(daemon=True, name=f"commit-guard-{pid}")
         self.pid, self.limit, self.poll = pid, limit, poll
         self._percent, self._alive, self._kill = percent, alive, kill
+        self._on_death = on_death
         self._stop_event = threading.Event()
         self.fired = False
 
@@ -490,8 +505,10 @@ class CommitGuard(threading.Thread):
                 log(
                     f"KILLED editor {self.pid}: commit {pct:.0f} % > {self.limit:.0f} %"
                 )
-                return
+                break
             self._stop_event.wait(self.poll)
+        if self._on_death and not self._stop_event.is_set():
+            self._on_death()
 
     def stop(self) -> None:
         self._stop_event.set()
@@ -537,12 +554,15 @@ def print_result(result: dict) -> bool:
     return ok
 
 
-def export_with_pve_export(graphs: list[str], editor_log: Path) -> bool:
+def export_with_pve_export(
+    graphs: list[str], editor_log: Path, catalog_print: bool = True
+) -> bool:
     """``growpy-pve-export`` on the graphs, as the session scripts ran it (it
-    also rebuilds the catalog print)."""
+    also rebuilds the catalog print unless ``catalog_print`` is off)."""
     from growpy.tools import pve_export
 
-    return pve_export.main([*graphs, "--log", str(editor_log)]) == 0
+    extra = [] if catalog_print else ["--no-catalog-print"]
+    return pve_export.main([*graphs, "--log", str(editor_log), *extra]) == 0
 
 
 # ----------------------------------------------------------------- steps --
@@ -594,10 +614,31 @@ def run_steps(steps: tuple[Step, ...], editor_log: Path, runner: Runner) -> bool
 # --------------------------------------------------------------- session --
 
 
+def end_on_editor_death(project: Path, pid: int) -> None:
+    """The editor died while the session ran: stop the own child processes (a
+    pve-export driver waits up to an hour), restore guard, exit ``EDITOR_DIED``.
+    ``os._exit``: the main thread may sit in a blocking read that no exception
+    reaches."""
+    import psutil
+
+    log(f"editor {pid} gone while the session ran: exit {EDITOR_DIED}")
+    for child in psutil.Process().children(recursive=True):
+        with contextlib.suppress(psutil.Error):
+            child.kill()
+    with contextlib.suppress(Exception):
+        log(restore_guard(project))
+    sys.stdout.flush()
+    os._exit(EDITOR_DIED)
+
+
 def _start_editor(args: SessionArgs) -> tuple[int, CommitGuard]:
     pid = launch_editor(args.engine, args.project, args.map)
     log(f"editor pid {pid}")
-    guard = CommitGuard(pid, args.commit_limit)
+    guard = CommitGuard(
+        pid,
+        args.commit_limit,
+        on_death=functools.partial(end_on_editor_death, args.project, pid),
+    )
     guard.start()
     return pid, guard
 
@@ -622,7 +663,11 @@ def wait_for_exit(pid: int, timeout: float = 120.0) -> bool:
 
 def session(args: SessionArgs, runner: Runner | None = None) -> bool:
     """Steps 2-7 of the module docstring; the caller holds the lock."""
-    runner = runner or Runner()
+    runner = runner or Runner(
+        export=functools.partial(
+            export_with_pve_export, catalog_print=args.catalog_print
+        )
+    )
     # ue_remote pins the editor by project NAME from its own variable
     os.environ[UE_REMOTE_PROJECT] = args.project.stem
     log(restore_guard(args.project))
@@ -647,8 +692,8 @@ def session(args: SessionArgs, runner: Runner | None = None) -> bool:
         log("editor ready")
         return run_steps(args.steps, args.editor_log, runner)
     finally:
+        guard.stop()  # before the quit: a quit editor is not a dead one
         _quit_editor(pid)
-        guard.stop()
         log(restore_guard(args.project))
         with contextlib.suppress(Exception):
             log(f"session end; commit {commit_percent():.0f} %")
