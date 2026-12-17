@@ -3032,7 +3032,7 @@ tree_id = "r07_h05m"
 radius = 7
 height_m = 5.56
 generator = "pve"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_bark"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_bark_n1"
 variant = "summer"
 mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/norway_spruce/SK_NorwaySpruce_r07_h05m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/norway_spruce/SM_NorwaySpruce_r07_h05m"
@@ -3041,7 +3041,7 @@ status = "accepted"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/norway_spruce/PVG_swap_norway_spruce_r07_h05m"
 grower = { cycles = 12, seed = 31 }
 twig_parts = ["SM_NorwaySpruce_Branch01", "SM_NorwaySpruce_Branch02", "SM_NorwaySpruce_Branch03", "SM_NorwaySpruce_Branch04", "SM_NorwaySpruce_Branch05", "SM_NorwaySpruce_Branch06", "SM_NorwaySpruce_Branch07", "SM_NorwaySpruce_Branch08", "SM_NorwaySpruce_Branch09", "SM_NorwaySpruce_Branch10", "SM_NorwaySpruce_Branch11", "SM_NorwaySpruce_Branch13", "SM_NorwaySpruce_BranchHanging01", "SM_NorwaySpruce_BranchHanging02", "SM_NorwaySpruce_BranchHanging03", "SM_NorwaySpruce_BranchTop01", "SM_NorwaySpruce_BranchTop02", "SM_NorwaySpruce_Decoration01", "SM_NorwaySpruce_Decoration02", "SM_NorwaySpruce_Decoration03", "SM_NorwaySpruce_Decoration04", "SM_NorwaySpruce_Decoration05", "SM_NorwaySpruce_Decoration06", "SM_NorwaySpruce_Decoration07", "SM_NorwaySpruce_Decoration08", "SM_NorwaySpruce_Decoration09", "SM_NorwaySpruce_Decoration10", "SM_NorwaySpruce_Twig01", "SM_NorwaySpruce_Twig02", "SM_NorwaySpruce_Twig03", "SM_NorwaySpruce_Twig04", "SM_NorwaySpruce_Twig05", "SM_NorwaySpruce_Twig06", "SM_NorwaySpruce_Twig07", "SM_NorwaySpruce_TwigDead01", "SM_NorwaySpruce_TwigDead02", "SM_NorwaySpruce_TwigDead03"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_decorations", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/_shared/MI_NorwaySpruce_Foliage01"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_bark_n1", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_decorations", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/_shared/MI_NorwaySpruce_Foliage01"]
 origin = "legacy-r46"
 
 [trees.norway_spruce.r07_h10m]
@@ -3050,7 +3050,7 @@ tree_id = "r07_h10m"
 radius = 7
 height_m = 11.19
 generator = "pve"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_bark"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_bark_n1"
 variant = "summer"
 mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/norway_spruce/SK_NorwaySpruce_r07_h10m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/norway_spruce/SM_NorwaySpruce_r07_h10m"
@@ -3059,7 +3059,7 @@ status = "accepted"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/norway_spruce/PVG_swap_norway_spruce_r07_h10m"
 grower = { cycles = 23, seed = 31 }
 twig_parts = ["SM_NorwaySpruce_Branch01", "SM_NorwaySpruce_Branch02", "SM_NorwaySpruce_Branch03", "SM_NorwaySpruce_Branch04", "SM_NorwaySpruce_Branch05", "SM_NorwaySpruce_Branch06", "SM_NorwaySpruce_Branch07", "SM_NorwaySpruce_Branch08", "SM_NorwaySpruce_Branch09", "SM_NorwaySpruce_Branch10", "SM_NorwaySpruce_Branch11", "SM_NorwaySpruce_Branch13", "SM_NorwaySpruce_BranchHanging01", "SM_NorwaySpruce_BranchHanging02", "SM_NorwaySpruce_BranchHanging03", "SM_NorwaySpruce_BranchTop01", "SM_NorwaySpruce_BranchTop02", "SM_NorwaySpruce_Decoration01", "SM_NorwaySpruce_Decoration02", "SM_NorwaySpruce_Decoration03", "SM_NorwaySpruce_Decoration04", "SM_NorwaySpruce_Decoration05", "SM_NorwaySpruce_Decoration06", "SM_NorwaySpruce_Decoration07", "SM_NorwaySpruce_Decoration08", "SM_NorwaySpruce_Decoration09", "SM_NorwaySpruce_Decoration10", "SM_NorwaySpruce_Twig01", "SM_NorwaySpruce_Twig02", "SM_NorwaySpruce_Twig03", "SM_NorwaySpruce_Twig04", "SM_NorwaySpruce_Twig05", "SM_NorwaySpruce_Twig06", "SM_NorwaySpruce_Twig07", "SM_NorwaySpruce_TwigDead01", "SM_NorwaySpruce_TwigDead02", "SM_NorwaySpruce_TwigDead03"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_decorations", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/_shared/MI_NorwaySpruce_Foliage01"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_bark_n1", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_decorations", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/_shared/MI_NorwaySpruce_Foliage01"]
 origin = "legacy-r46"
 
 [trees.norway_spruce.r07_h15m]
@@ -3068,7 +3068,7 @@ tree_id = "r07_h15m"
 radius = 7
 height_m = 14.88
 generator = "pve"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_bark"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_bark_n1"
 variant = "summer"
 mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/norway_spruce/SK_NorwaySpruce_r07_h15m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/norway_spruce/SM_NorwaySpruce_r07_h15m"
@@ -3077,7 +3077,7 @@ status = "accepted"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/norway_spruce/PVG_swap_norway_spruce_r07_h15m"
 grower = { cycles = 31, seed = 31 }
 twig_parts = ["SM_NorwaySpruce_Branch01", "SM_NorwaySpruce_Branch02", "SM_NorwaySpruce_Branch03", "SM_NorwaySpruce_Branch04", "SM_NorwaySpruce_Branch05", "SM_NorwaySpruce_Branch06", "SM_NorwaySpruce_Branch07", "SM_NorwaySpruce_Branch08", "SM_NorwaySpruce_Branch09", "SM_NorwaySpruce_Branch10", "SM_NorwaySpruce_Branch11", "SM_NorwaySpruce_Branch13", "SM_NorwaySpruce_BranchHanging01", "SM_NorwaySpruce_BranchHanging02", "SM_NorwaySpruce_BranchHanging03", "SM_NorwaySpruce_BranchTop01", "SM_NorwaySpruce_BranchTop02", "SM_NorwaySpruce_Decoration01", "SM_NorwaySpruce_Decoration02", "SM_NorwaySpruce_Decoration03", "SM_NorwaySpruce_Decoration04", "SM_NorwaySpruce_Decoration05", "SM_NorwaySpruce_Decoration06", "SM_NorwaySpruce_Decoration07", "SM_NorwaySpruce_Decoration08", "SM_NorwaySpruce_Decoration09", "SM_NorwaySpruce_Decoration10", "SM_NorwaySpruce_Twig01", "SM_NorwaySpruce_Twig02", "SM_NorwaySpruce_Twig03", "SM_NorwaySpruce_Twig04", "SM_NorwaySpruce_Twig05", "SM_NorwaySpruce_Twig06", "SM_NorwaySpruce_Twig07", "SM_NorwaySpruce_TwigDead01", "SM_NorwaySpruce_TwigDead02", "SM_NorwaySpruce_TwigDead03"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_decorations", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/_shared/MI_NorwaySpruce_Foliage01"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_bark_n1", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_decorations", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/_shared/MI_NorwaySpruce_Foliage01"]
 origin = "legacy-r46"
 
 [trees.norway_spruce.r07_h20m]
@@ -3138,7 +3138,7 @@ origin = "legacy-r46"
 species = "norway_spruce"
 tree_id = "r07_h35m"
 radius = 7
-height_m = 33.55
+height_m = 33.56
 generator = "pve"
 material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_bark"
 variant = "summer"
@@ -3156,7 +3156,7 @@ origin = "legacy-r46"
 species = "norway_spruce"
 tree_id = "r07_h40m"
 radius = 7
-height_m = 39.68
+height_m = 39.67
 generator = "pve"
 material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_bark"
 variant = "summer"
@@ -3176,7 +3176,7 @@ tree_id = "r10_h05m"
 radius = 10
 height_m = 5.52
 generator = "pve"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_bark"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_bark_n1"
 variant = "summer"
 mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/norway_spruce/SK_NorwaySpruce_r10_h05m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/norway_spruce/SM_NorwaySpruce_r10_h05m"
@@ -3185,7 +3185,7 @@ status = "accepted"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/norway_spruce/PVG_swap_norway_spruce_r10_h05m"
 grower = { cycles = 12, seed = 17 }
 twig_parts = ["SM_NorwaySpruce_Branch01", "SM_NorwaySpruce_Branch02", "SM_NorwaySpruce_Branch03", "SM_NorwaySpruce_Branch04", "SM_NorwaySpruce_Branch05", "SM_NorwaySpruce_Branch06", "SM_NorwaySpruce_Branch07", "SM_NorwaySpruce_Branch08", "SM_NorwaySpruce_Branch09", "SM_NorwaySpruce_Branch10", "SM_NorwaySpruce_Branch11", "SM_NorwaySpruce_Branch13", "SM_NorwaySpruce_BranchHanging01", "SM_NorwaySpruce_BranchHanging02", "SM_NorwaySpruce_BranchHanging03", "SM_NorwaySpruce_BranchTop01", "SM_NorwaySpruce_BranchTop02", "SM_NorwaySpruce_Decoration01", "SM_NorwaySpruce_Decoration02", "SM_NorwaySpruce_Decoration03", "SM_NorwaySpruce_Decoration04", "SM_NorwaySpruce_Decoration05", "SM_NorwaySpruce_Decoration06", "SM_NorwaySpruce_Decoration07", "SM_NorwaySpruce_Decoration08", "SM_NorwaySpruce_Decoration09", "SM_NorwaySpruce_Decoration10", "SM_NorwaySpruce_Twig01", "SM_NorwaySpruce_Twig02", "SM_NorwaySpruce_Twig03", "SM_NorwaySpruce_Twig04", "SM_NorwaySpruce_Twig05", "SM_NorwaySpruce_Twig06", "SM_NorwaySpruce_Twig07", "SM_NorwaySpruce_TwigDead01", "SM_NorwaySpruce_TwigDead02", "SM_NorwaySpruce_TwigDead03"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_decorations", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/_shared/MI_NorwaySpruce_Foliage01"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_bark_n1", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_decorations", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/_shared/MI_NorwaySpruce_Foliage01"]
 origin = "legacy-r46"
 
 [trees.norway_spruce.r10_h10m]
@@ -3194,7 +3194,7 @@ tree_id = "r10_h10m"
 radius = 10
 height_m = 11.19
 generator = "pve"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_bark"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_bark_n1"
 variant = "summer"
 mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/norway_spruce/SK_NorwaySpruce_r10_h10m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/norway_spruce/SM_NorwaySpruce_r10_h10m"
@@ -3203,7 +3203,7 @@ status = "accepted"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/norway_spruce/PVG_swap_norway_spruce_r10_h10m"
 grower = { cycles = 23, seed = 17 }
 twig_parts = ["SM_NorwaySpruce_Branch01", "SM_NorwaySpruce_Branch02", "SM_NorwaySpruce_Branch03", "SM_NorwaySpruce_Branch04", "SM_NorwaySpruce_Branch05", "SM_NorwaySpruce_Branch06", "SM_NorwaySpruce_Branch07", "SM_NorwaySpruce_Branch08", "SM_NorwaySpruce_Branch09", "SM_NorwaySpruce_Branch10", "SM_NorwaySpruce_Branch11", "SM_NorwaySpruce_Branch13", "SM_NorwaySpruce_BranchHanging01", "SM_NorwaySpruce_BranchHanging02", "SM_NorwaySpruce_BranchHanging03", "SM_NorwaySpruce_BranchTop01", "SM_NorwaySpruce_BranchTop02", "SM_NorwaySpruce_Decoration01", "SM_NorwaySpruce_Decoration02", "SM_NorwaySpruce_Decoration03", "SM_NorwaySpruce_Decoration04", "SM_NorwaySpruce_Decoration05", "SM_NorwaySpruce_Decoration06", "SM_NorwaySpruce_Decoration07", "SM_NorwaySpruce_Decoration08", "SM_NorwaySpruce_Decoration09", "SM_NorwaySpruce_Decoration10", "SM_NorwaySpruce_Twig01", "SM_NorwaySpruce_Twig02", "SM_NorwaySpruce_Twig03", "SM_NorwaySpruce_Twig04", "SM_NorwaySpruce_Twig05", "SM_NorwaySpruce_Twig06", "SM_NorwaySpruce_Twig07", "SM_NorwaySpruce_TwigDead01", "SM_NorwaySpruce_TwigDead02", "SM_NorwaySpruce_TwigDead03"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_decorations", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/_shared/MI_NorwaySpruce_Foliage01"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_bark_n1", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_decorations", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/_shared/MI_NorwaySpruce_Foliage01"]
 origin = "legacy-r46"
 
 [trees.norway_spruce.r10_h15m]
@@ -3212,7 +3212,7 @@ tree_id = "r10_h15m"
 radius = 10
 height_m = 15.34
 generator = "pve"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_bark"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_bark_n1"
 variant = "summer"
 mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/norway_spruce/SK_NorwaySpruce_r10_h15m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/norway_spruce/SM_NorwaySpruce_r10_h15m"
@@ -3221,7 +3221,7 @@ status = "accepted"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/norway_spruce/PVG_swap_norway_spruce_r10_h15m"
 grower = { cycles = 31, seed = 17 }
 twig_parts = ["SM_NorwaySpruce_Branch01", "SM_NorwaySpruce_Branch02", "SM_NorwaySpruce_Branch03", "SM_NorwaySpruce_Branch04", "SM_NorwaySpruce_Branch05", "SM_NorwaySpruce_Branch06", "SM_NorwaySpruce_Branch07", "SM_NorwaySpruce_Branch08", "SM_NorwaySpruce_Branch09", "SM_NorwaySpruce_Branch10", "SM_NorwaySpruce_Branch11", "SM_NorwaySpruce_Branch13", "SM_NorwaySpruce_BranchHanging01", "SM_NorwaySpruce_BranchHanging02", "SM_NorwaySpruce_BranchHanging03", "SM_NorwaySpruce_BranchTop01", "SM_NorwaySpruce_BranchTop02", "SM_NorwaySpruce_Decoration01", "SM_NorwaySpruce_Decoration02", "SM_NorwaySpruce_Decoration03", "SM_NorwaySpruce_Decoration04", "SM_NorwaySpruce_Decoration05", "SM_NorwaySpruce_Decoration06", "SM_NorwaySpruce_Decoration07", "SM_NorwaySpruce_Decoration08", "SM_NorwaySpruce_Decoration09", "SM_NorwaySpruce_Decoration10", "SM_NorwaySpruce_Twig01", "SM_NorwaySpruce_Twig02", "SM_NorwaySpruce_Twig03", "SM_NorwaySpruce_Twig04", "SM_NorwaySpruce_Twig05", "SM_NorwaySpruce_Twig06", "SM_NorwaySpruce_Twig07", "SM_NorwaySpruce_TwigDead01", "SM_NorwaySpruce_TwigDead02", "SM_NorwaySpruce_TwigDead03"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_decorations", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/_shared/MI_NorwaySpruce_Foliage01"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_bark_n1", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_decorations", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/_shared/MI_NorwaySpruce_Foliage01"]
 origin = "legacy-r46"
 
 [trees.norway_spruce.r10_h20m]
@@ -3264,7 +3264,7 @@ origin = "legacy-r46"
 species = "norway_spruce"
 tree_id = "r10_h30m"
 radius = 10
-height_m = 30.3
+height_m = 30.29
 generator = "pve"
 material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_bark"
 variant = "summer"
@@ -3324,7 +3324,7 @@ generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/forest/scots_pine/r07/Scots_Pine_r07_h05m_d05cm_full_growth_data.json"
 twig_set = "compound"
 twig_entries = ["scots_pine__cutL_p00", "scots_pine__cutL_p01", "scots_pine__cutL_p02", "scots_pine__cutL_p03", "scots_pine__cutL_p04", "scots_pine__cutM_p00", "scots_pine__cutM_p01", "scots_pine__cutM_p02", "scots_pine__cutM_p03", "scots_pine__cutM_p04", "scots_pine__cutS_p00", "scots_pine__cutS_p01", "scots_pine__cutS_p02", "scots_pine__scots_pine_compound_p00", "scots_pine__scots_pine_compound_p01", "scots_pine__scots_pine_compound_p02", "scots_pine__scots_pine_compound_p03", "scots_pine__scots_pine_compound_p04"]
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_BarkNubs01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_bark_nubs"
 bark_trunk = "fab_pine_bark_plated"
 bark_branch = "fab_pine_bark_orange_branch"
 structure_settings = { drop_shaded = 0.15, drop_obsolete = 0.15, turn_random = 0.0 }
@@ -3340,7 +3340,7 @@ bones = 57
 status = "accepted"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/scots_pine/PVG_ScotsPine_8"
 twig_parts = ["Branch_Baltic_Pine_01", "Branch_Baltic_Pine_02", "Branch_Baltic_Pine_03", "Branch_Baltic_Pine_04", "Branch_Baltic_Pine_05", "Twig_Baltic_Pine_01", "Twig_Baltic_Pine_02", "Twig_Baltic_Pine_03"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_bark_nubs", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_sapling_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_branch_f_r07_h05m", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_zone_h05_f_r07_h05m"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_bark_nubs", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_sapling_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_branch_f_r07_h05m", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_zone_h05_f_r07_h05m"]
 origin = "legacy-r46"
 target.dbh_m = { value = 0.044, p25 = 0.035, p75 = 0.047, inside = true, n = 3 }
 target.crown_base_m = { value = 5.0, p25 = 4.46, p75 = 6.895, inside = true, n = 4 }
@@ -3356,7 +3356,7 @@ generator = "grove"
 growth_json = "D:/xrff/e213_foot/output/forest/scots_pine/r07/Scots_Pine_r07_h10m_d11cm_full_growth_data.json"
 twig_set = "compound"
 twig_entries = ["scots_pine__cutL_p00", "scots_pine__cutL_p01", "scots_pine__cutL_p02", "scots_pine__cutL_p03", "scots_pine__cutL_p04", "scots_pine__cutM_p00", "scots_pine__cutM_p01", "scots_pine__cutM_p02", "scots_pine__cutM_p03", "scots_pine__cutM_p04", "scots_pine__cutS_p00", "scots_pine__cutS_p01", "scots_pine__cutS_p02", "scots_pine__scots_pine_compound_p00", "scots_pine__scots_pine_compound_p01", "scots_pine__scots_pine_compound_p02", "scots_pine__scots_pine_compound_p03", "scots_pine__scots_pine_compound_p04"]
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_BarkNubs01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_bark_nubs"
 bark_trunk = "fab_pine_bark_plated"
 bark_branch = "fab_pine_bark_orange_branch"
 structure_settings = { drop_shaded = 0.15, drop_obsolete = 0.15, turn_random = 0.0 }
@@ -3372,7 +3372,7 @@ bones = 93
 status = "accepted"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/scots_pine/PVG_ScotsPine_9"
 twig_parts = ["Branch_Baltic_Pine_01", "Branch_Baltic_Pine_02", "Branch_Baltic_Pine_03", "Branch_Baltic_Pine_04", "Branch_Baltic_Pine_05", "Twig_Baltic_Pine_01", "Twig_Baltic_Pine_02", "Twig_Baltic_Pine_03"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_bark_nubs", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_sapling_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_branch_f_r07_h10m", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_zone_h10_f_r07_h10m"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_bark_nubs", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_sapling_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_branch_f_r07_h10m", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_zone_h10_f_r07_h10m"]
 origin = "legacy-r46"
 target.dbh_m = { value = 0.105, p25 = 0.101, p75 = 0.154, inside = true, n = 90 }
 target.crown_base_m = { value = 4.0, p25 = 5.0, p75 = 7.5, inside = false, n = 90 }
@@ -3388,7 +3388,7 @@ generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/forest/scots_pine/r07/Scots_Pine_r07_h15m_d16cm_full_growth_data.json"
 twig_set = "compound"
 twig_entries = ["scots_pine__cutL_p00", "scots_pine__cutL_p01", "scots_pine__cutL_p02", "scots_pine__cutL_p03", "scots_pine__cutL_p04", "scots_pine__cutM_p00", "scots_pine__cutM_p01", "scots_pine__cutM_p02", "scots_pine__cutM_p03", "scots_pine__cutM_p04", "scots_pine__cutS_p00", "scots_pine__cutS_p01", "scots_pine__cutS_p02", "scots_pine__scots_pine_compound_p00", "scots_pine__scots_pine_compound_p01", "scots_pine__scots_pine_compound_p02", "scots_pine__scots_pine_compound_p03", "scots_pine__scots_pine_compound_p04"]
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_BarkNubs01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_bark_nubs"
 bark_trunk = "fab_pine_bark_plated"
 bark_branch = "fab_pine_bark_orange_branch"
 structure_settings = { drop_shaded = 0.15, drop_obsolete = 0.15, turn_random = 0.0 }
@@ -3404,7 +3404,7 @@ bones = 118
 status = "accepted"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/scots_pine/PVG_ScotsPine_8"
 twig_parts = ["Branch_Baltic_Pine_01", "Branch_Baltic_Pine_02", "Branch_Baltic_Pine_03", "Branch_Baltic_Pine_04", "Branch_Baltic_Pine_05", "Twig_Baltic_Pine_01", "Twig_Baltic_Pine_02", "Twig_Baltic_Pine_03"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_bark_nubs", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_sapling_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_branch_f_r07_h15m", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_zone_h15_f_r07_h15m"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_bark_nubs", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_sapling_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_branch_f_r07_h15m", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_zone_h15_f_r07_h15m"]
 origin = "legacy-r46"
 target.dbh_m = { value = 0.155, p25 = 0.135, p75 = 0.189, inside = true, n = 643 }
 target.crown_base_m = { value = 10.0, p25 = 7.5, p75 = 11.0, inside = true, n = 643 }
@@ -3420,7 +3420,7 @@ generator = "grove"
 growth_json = "D:/xrff/e213_foot/output/forest/scots_pine/r07/Scots_Pine_r07_h20m_d23cm_full_growth_data.json"
 twig_set = "compound"
 twig_entries = ["scots_pine__cutL_p00", "scots_pine__cutL_p01", "scots_pine__cutL_p02", "scots_pine__cutL_p03", "scots_pine__cutL_p04", "scots_pine__cutM_p00", "scots_pine__cutM_p01", "scots_pine__cutM_p02", "scots_pine__cutM_p03", "scots_pine__cutM_p04", "scots_pine__cutS_p00", "scots_pine__cutS_p01", "scots_pine__cutS_p02", "scots_pine__scots_pine_compound_p00", "scots_pine__scots_pine_compound_p01", "scots_pine__scots_pine_compound_p02", "scots_pine__scots_pine_compound_p03", "scots_pine__scots_pine_compound_p04"]
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_BarkNubs01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_bark_nubs"
 bark_trunk = "fab_pine_bark_plated"
 bark_branch = "fab_pine_bark_orange_branch"
 structure_settings = { drop_shaded = 0.15, drop_obsolete = 0.15, turn_random = 0.0 }
@@ -3436,7 +3436,7 @@ bones = 288
 status = "accepted"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/scots_pine/PVG_ScotsPine_6"
 twig_parts = ["Branch_Baltic_Pine_01", "Branch_Baltic_Pine_02", "Branch_Baltic_Pine_03", "Branch_Baltic_Pine_04", "Branch_Baltic_Pine_05", "Twig_Baltic_Pine_01", "Twig_Baltic_Pine_02", "Twig_Baltic_Pine_03"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_bark_nubs", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_sapling_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_branch_f_r07_h20m", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_zone_h20_f_r07_h20m"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_bark_nubs", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_sapling_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_branch_f_r07_h20m", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_zone_h20_f_r07_h20m"]
 origin = "legacy-r46"
 target.dbh_m = { value = 0.232, p25 = 0.19, p75 = 0.27, inside = true, n = 932 }
 target.crown_base_m = { value = 12.0, p25 = 9.5, p75 = 13.5, inside = true, n = 932 }
@@ -3452,7 +3452,7 @@ generator = "grove"
 growth_json = "D:/xrff/e213_foot/output/forest/scots_pine/r07/Scots_Pine_r07_h25m_d32cm_full_growth_data.json"
 twig_set = "compound"
 twig_entries = ["scots_pine__cutL_p00", "scots_pine__cutL_p01", "scots_pine__cutL_p02", "scots_pine__cutL_p03", "scots_pine__cutL_p04", "scots_pine__cutM_p00", "scots_pine__cutM_p01", "scots_pine__cutM_p02", "scots_pine__cutM_p03", "scots_pine__cutM_p04", "scots_pine__cutS_p00", "scots_pine__cutS_p01", "scots_pine__cutS_p02", "scots_pine__scots_pine_compound_p00", "scots_pine__scots_pine_compound_p01", "scots_pine__scots_pine_compound_p02", "scots_pine__scots_pine_compound_p03", "scots_pine__scots_pine_compound_p04"]
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_BarkNubs01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_bark_nubs"
 bark_trunk = "fab_pine_bark_plated"
 bark_branch = "fab_pine_bark_orange_branch"
 structure_settings = { drop_shaded = 0.15, drop_obsolete = 0.15, turn_random = 0.0 }
@@ -3468,7 +3468,7 @@ bones = 384
 status = "accepted"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/scots_pine/PVG_ScotsPine_4"
 twig_parts = ["Branch_Baltic_Pine_01", "Branch_Baltic_Pine_02", "Branch_Baltic_Pine_03", "Branch_Baltic_Pine_04", "Branch_Baltic_Pine_05", "Twig_Baltic_Pine_01", "Twig_Baltic_Pine_02", "Twig_Baltic_Pine_03"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_bark_nubs", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_sapling_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_branch_f_r07_h25m", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_zone_h25_f_r07_h25m"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_bark_nubs", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_sapling_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_branch_f_r07_h25m", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_zone_h25_f_r07_h25m"]
 origin = "legacy-r46"
 target.dbh_m = { value = 0.321, p25 = 0.265, p75 = 0.356, inside = true, n = 618 }
 target.crown_base_m = { value = 16.0, p25 = 10.0, p75 = 15.5, inside = false, n = 619 }
@@ -3511,7 +3511,7 @@ generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/forest/scots_pine/r10/Scots_Pine_r10_h05m_d04cm_full_growth_data.json"
 twig_set = "compound"
 twig_entries = ["scots_pine__cutL_p00", "scots_pine__cutL_p01", "scots_pine__cutL_p02", "scots_pine__cutL_p03", "scots_pine__cutL_p04", "scots_pine__cutM_p00", "scots_pine__cutM_p01", "scots_pine__cutM_p02", "scots_pine__cutM_p03", "scots_pine__cutM_p04", "scots_pine__cutS_p00", "scots_pine__cutS_p01", "scots_pine__cutS_p02", "scots_pine__scots_pine_compound_p00", "scots_pine__scots_pine_compound_p01", "scots_pine__scots_pine_compound_p02", "scots_pine__scots_pine_compound_p03", "scots_pine__scots_pine_compound_p04"]
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_BarkNubs01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_bark_nubs"
 bark_trunk = "fab_pine_bark_plated"
 bark_branch = "fab_pine_bark_orange_branch"
 structure_settings = { drop_shaded = 0.15, drop_obsolete = 0.15, turn_random = 0.0 }
@@ -3527,7 +3527,7 @@ bones = 45
 status = "accepted"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/scots_pine/PVG_ScotsPine_7"
 twig_parts = ["Branch_Baltic_Pine_01", "Branch_Baltic_Pine_02", "Branch_Baltic_Pine_03", "Branch_Baltic_Pine_04", "Branch_Baltic_Pine_05", "Twig_Baltic_Pine_01", "Twig_Baltic_Pine_02", "Twig_Baltic_Pine_03"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_bark_nubs", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_sapling_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_branch_f_r10_h05m", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_zone_h05_f_r10_h05m"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_bark_nubs", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_sapling_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_branch_f_r10_h05m", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_zone_h05_f_r10_h05m"]
 origin = "legacy-r46"
 target.dbh_m = { value = 0.043, p25 = 0.035, p75 = 0.047, inside = true, n = 3 }
 target.crown_base_m = { value = 1.5, p25 = 4.46, p75 = 6.895, inside = false, n = 4 }
@@ -3543,7 +3543,7 @@ generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/forest/scots_pine/r10/Scots_Pine_r10_h10m_d10cm_full_growth_data.json"
 twig_set = "compound"
 twig_entries = ["scots_pine__cutL_p00", "scots_pine__cutL_p01", "scots_pine__cutL_p02", "scots_pine__cutL_p03", "scots_pine__cutL_p04", "scots_pine__cutM_p00", "scots_pine__cutM_p01", "scots_pine__cutM_p02", "scots_pine__cutM_p03", "scots_pine__cutM_p04", "scots_pine__cutS_p00", "scots_pine__cutS_p01", "scots_pine__cutS_p02", "scots_pine__scots_pine_compound_p00", "scots_pine__scots_pine_compound_p01", "scots_pine__scots_pine_compound_p02", "scots_pine__scots_pine_compound_p03", "scots_pine__scots_pine_compound_p04"]
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_BarkNubs01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_bark_nubs"
 bark_trunk = "fab_pine_bark_plated"
 bark_branch = "fab_pine_bark_orange_branch"
 structure_settings = { drop_shaded = 0.15, drop_obsolete = 0.15, turn_random = 0.0 }
@@ -3559,7 +3559,7 @@ bones = 121
 status = "accepted"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/scots_pine/PVG_ScotsPine_7"
 twig_parts = ["Branch_Baltic_Pine_01", "Branch_Baltic_Pine_02", "Branch_Baltic_Pine_03", "Branch_Baltic_Pine_04", "Branch_Baltic_Pine_05", "Twig_Baltic_Pine_01", "Twig_Baltic_Pine_02", "Twig_Baltic_Pine_03"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_bark_nubs", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_sapling_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_branch_f_r10_h10m", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_zone_h10_f_r10_h10m"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_bark_nubs", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_sapling_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_branch_f_r10_h10m", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_zone_h10_f_r10_h10m"]
 origin = "legacy-r46"
 target.dbh_m = { value = 0.103, p25 = 0.101, p75 = 0.154, inside = true, n = 90 }
 target.crown_base_m = { value = 3.0, p25 = 5.0, p75 = 7.5, inside = false, n = 90 }
@@ -3575,7 +3575,7 @@ generator = "grove"
 growth_json = "D:/xrff/e213_foot/output/forest/scots_pine/r10/Scots_Pine_r10_h15m_d16cm_full_growth_data.json"
 twig_set = "compound"
 twig_entries = ["scots_pine__cutL_p00", "scots_pine__cutL_p01", "scots_pine__cutL_p02", "scots_pine__cutL_p03", "scots_pine__cutL_p04", "scots_pine__cutM_p00", "scots_pine__cutM_p01", "scots_pine__cutM_p02", "scots_pine__cutM_p03", "scots_pine__cutM_p04", "scots_pine__cutS_p00", "scots_pine__cutS_p01", "scots_pine__cutS_p02", "scots_pine__scots_pine_compound_p00", "scots_pine__scots_pine_compound_p01", "scots_pine__scots_pine_compound_p02", "scots_pine__scots_pine_compound_p03", "scots_pine__scots_pine_compound_p04"]
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_BarkNubs01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_bark_nubs"
 bark_trunk = "fab_pine_bark_plated"
 bark_branch = "fab_pine_bark_orange_branch"
 structure_settings = { drop_shaded = 0.15, drop_obsolete = 0.15, turn_random = 0.0 }
@@ -3591,7 +3591,7 @@ bones = 288
 status = "accepted"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/scots_pine/PVG_ScotsPine_5"
 twig_parts = ["Branch_Baltic_Pine_01", "Branch_Baltic_Pine_02", "Branch_Baltic_Pine_03", "Branch_Baltic_Pine_04", "Branch_Baltic_Pine_05", "Twig_Baltic_Pine_01", "Twig_Baltic_Pine_02", "Twig_Baltic_Pine_03"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_bark_nubs", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_sapling_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_branch_f_r10_h15m", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_zone_h15_f_r10_h15m"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_bark_nubs", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_sapling_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_branch_f_r10_h15m", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_zone_h15_f_r10_h15m"]
 origin = "legacy-r46"
 target.dbh_m = { value = 0.155, p25 = 0.135, p75 = 0.189, inside = true, n = 643 }
 target.crown_base_m = { value = 5.0, p25 = 7.5, p75 = 11.0, inside = false, n = 643 }
@@ -3607,7 +3607,7 @@ generator = "grove"
 growth_json = "D:/xrff/e213_foot/output/forest/scots_pine/r10/Scots_Pine_r10_h20m_d23cm_full_growth_data.json"
 twig_set = "compound"
 twig_entries = ["scots_pine__cutL_p00", "scots_pine__cutL_p01", "scots_pine__cutL_p02", "scots_pine__cutL_p03", "scots_pine__cutL_p04", "scots_pine__cutM_p00", "scots_pine__cutM_p01", "scots_pine__cutM_p02", "scots_pine__cutM_p03", "scots_pine__cutM_p04", "scots_pine__cutS_p00", "scots_pine__cutS_p01", "scots_pine__cutS_p02", "scots_pine__scots_pine_compound_p00", "scots_pine__scots_pine_compound_p01", "scots_pine__scots_pine_compound_p02", "scots_pine__scots_pine_compound_p03", "scots_pine__scots_pine_compound_p04"]
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_BarkNubs01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_bark_nubs"
 bark_trunk = "fab_pine_bark_plated"
 bark_branch = "fab_pine_bark_orange_branch"
 structure_settings = { drop_shaded = 0.15, drop_obsolete = 0.15, turn_random = 0.0 }
@@ -3623,7 +3623,7 @@ bones = 450
 status = "accepted"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/scots_pine/PVG_ScotsPine_2"
 twig_parts = ["Branch_Baltic_Pine_01", "Branch_Baltic_Pine_02", "Branch_Baltic_Pine_03", "Branch_Baltic_Pine_04", "Branch_Baltic_Pine_05", "Twig_Baltic_Pine_01", "Twig_Baltic_Pine_02", "Twig_Baltic_Pine_03"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_bark_nubs", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_sapling_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_branch_f_r10_h20m", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_zone_h20_f_r10_h20m"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_bark_nubs", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_sapling_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_branch_f_r10_h20m", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_zone_h20_f_r10_h20m"]
 origin = "legacy-r46"
 target.dbh_m = { value = 0.231, p25 = 0.19, p75 = 0.27, inside = true, n = 932 }
 target.crown_base_m = { value = 8.0, p25 = 9.5, p75 = 13.5, inside = false, n = 932 }
@@ -3639,7 +3639,7 @@ generator = "grove"
 growth_json = "D:/xrff/e213_foot/output/forest/scots_pine/r10/Scots_Pine_r10_h25m_d32cm_full_growth_data.json"
 twig_set = "compound"
 twig_entries = ["scots_pine__cutL_p00", "scots_pine__cutL_p01", "scots_pine__cutL_p02", "scots_pine__cutL_p03", "scots_pine__cutL_p04", "scots_pine__cutM_p00", "scots_pine__cutM_p01", "scots_pine__cutM_p02", "scots_pine__cutM_p03", "scots_pine__cutM_p04", "scots_pine__cutS_p00", "scots_pine__cutS_p01", "scots_pine__cutS_p02", "scots_pine__scots_pine_compound_p00", "scots_pine__scots_pine_compound_p01", "scots_pine__scots_pine_compound_p02", "scots_pine__scots_pine_compound_p03", "scots_pine__scots_pine_compound_p04"]
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_BarkNubs01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_bark_nubs"
 bark_trunk = "fab_pine_bark_plated"
 bark_branch = "fab_pine_bark_orange_branch"
 structure_settings = { drop_shaded = 0.15, drop_obsolete = 0.15, turn_random = 0.0 }
@@ -3655,7 +3655,7 @@ bones = 424
 status = "accepted"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/scots_pine/PVG_ScotsPine_3"
 twig_parts = ["Branch_Baltic_Pine_01", "Branch_Baltic_Pine_02", "Branch_Baltic_Pine_03", "Branch_Baltic_Pine_04", "Branch_Baltic_Pine_05", "Twig_Baltic_Pine_01", "Twig_Baltic_Pine_02", "Twig_Baltic_Pine_03"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_bark_nubs", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_sapling_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_branch_f_r10_h25m", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_zone_h25_f_r10_h25m"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_bark_nubs", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_sapling_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_branch_f_r10_h25m", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_zone_h25_f_r10_h25m"]
 origin = "legacy-r46"
 target.dbh_m = { value = 0.321, p25 = 0.265, p75 = 0.356, inside = true, n = 618 }
 target.crown_base_m = { value = 12.0, p25 = 10.0, p75 = 15.5, inside = true, n = 619 }
@@ -3671,7 +3671,7 @@ generator = "grove"
 growth_json = "D:/xrff/e213_foot/output/forest/scots_pine/r10/Scots_Pine_r10_h30m_d41cm_full_growth_data.json"
 twig_set = "compound"
 twig_entries = ["scots_pine__cutL_p00", "scots_pine__cutL_p01", "scots_pine__cutL_p02", "scots_pine__cutL_p03", "scots_pine__cutL_p04", "scots_pine__cutM_p00", "scots_pine__cutM_p01", "scots_pine__cutM_p02", "scots_pine__cutM_p03", "scots_pine__cutM_p04", "scots_pine__cutS_p00", "scots_pine__cutS_p01", "scots_pine__cutS_p02", "scots_pine__scots_pine_compound_p00", "scots_pine__scots_pine_compound_p01", "scots_pine__scots_pine_compound_p02", "scots_pine__scots_pine_compound_p03", "scots_pine__scots_pine_compound_p04"]
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_BarkNubs01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_bark_nubs"
 bark_trunk = "fab_pine_bark_plated"
 bark_branch = "fab_pine_bark_orange_branch"
 structure_settings = { drop_shaded = 0.15, drop_obsolete = 0.15, turn_random = 0.0 }
@@ -3687,7 +3687,7 @@ bones = 783
 status = "accepted"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/scots_pine/PVG_ScotsPine_1"
 twig_parts = ["Branch_Baltic_Pine_01", "Branch_Baltic_Pine_02", "Branch_Baltic_Pine_03", "Branch_Baltic_Pine_04", "Branch_Baltic_Pine_05", "Twig_Baltic_Pine_01", "Twig_Baltic_Pine_02", "Twig_Baltic_Pine_03"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_bark_nubs", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_sapling_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_branch_f_r10_h30m", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_zone_h30_f_r10_h30m"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_bark_nubs", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_scots_pine_sapling_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_ScotsPine_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_branch_f_r10_h30m", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/scots_pine/MI_scots_pine_bark_zone_h30_f_r10_h30m"]
 origin = "legacy-r46"
 target.dbh_m = { value = 0.406, p25 = 0.364, p75 = 0.454, inside = true, n = 428 }
 target.crown_base_m = { value = 9.0, p25 = 7.5, p75 = 15.0, inside = true, n = 428 }
@@ -3701,7 +3701,7 @@ height_m = 5.19
 dbh_cm = 7.0
 generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/library_flare/tmp/e172/e172e_forest/silver_birch/r07/Silver_Birch_r07_h05m_d04cm_full_growth_data.json"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_SilverBirch_Bark01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_silver_birch_branch_bark"
 bark_trunk = "fab_silver_birch_bark"
 bark_branch = "fab_silver_birch_bark"
 structure_settings = { drop_decay = 0.36, drop_weak = 0.3, add_regenerate = 0.3, drop_shaded = 0.15, drop_obsolete = 0.15 }
@@ -3725,7 +3725,7 @@ height_m = 5.19
 dbh_cm = 7.0
 generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/library_flare/tmp/e172/e172e_forest/silver_birch/r07/Silver_Birch_r07_h05m_d04cm_full_growth_data.json"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_SilverBirch_Bark01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_silver_birch_branch_bark"
 bark_trunk = "fab_silver_birch_bark"
 bark_branch = "fab_silver_birch_bark"
 structure_settings = { drop_decay = 0.36, drop_weak = 0.3, add_regenerate = 0.3, drop_shaded = 0.15, drop_obsolete = 0.15 }
@@ -3752,7 +3752,7 @@ dbh_cm = 12.0
 generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/forest/silver_birch/r07/Silver_Birch_r07_h10m_d12cm_full_growth_data.json"
 twig_set = "twigs"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_SilverBirch_Bark01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_silver_birch_branch_bark"
 bark_trunk = "fab_silver_birch_bark"
 bark_branch = "fab_silver_birch_bark"
 structure_settings = { drop_decay = 0.36, drop_weak = 0.3, add_regenerate = 0.3, drop_shaded = 0.15, drop_obsolete = 0.15 }
@@ -3780,7 +3780,7 @@ dbh_cm = 12.0
 generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/forest/silver_birch/r07/Silver_Birch_r07_h10m_d12cm_full_growth_data.json"
 twig_set = "twigs"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_SilverBirch_Bark01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_silver_birch_branch_bark"
 bark_trunk = "fab_silver_birch_bark"
 bark_branch = "fab_silver_birch_bark"
 structure_settings = { drop_decay = 0.36, drop_weak = 0.3, add_regenerate = 0.3, drop_shaded = 0.15, drop_obsolete = 0.15 }
@@ -3807,7 +3807,7 @@ height_m = 15.06
 dbh_cm = 21.1
 generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/library_flare/tmp/e172/e172e_forest/silver_birch/r07/Silver_Birch_r07_h15m_d21cm_full_growth_data.json"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_SilverBirch_Bark01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_silver_birch_branch_bark"
 bark_trunk = "fab_silver_birch_bark"
 bark_branch = "fab_silver_birch_bark"
 structure_settings = { drop_decay = 0.36, drop_weak = 0.3, add_regenerate = 0.3, drop_shaded = 0.15, drop_obsolete = 0.15 }
@@ -3831,7 +3831,7 @@ height_m = 15.06
 dbh_cm = 21.1
 generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/library_flare/tmp/e172/e172e_forest/silver_birch/r07/Silver_Birch_r07_h15m_d21cm_full_growth_data.json"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_SilverBirch_Bark01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_silver_birch_branch_bark"
 bark_trunk = "fab_silver_birch_bark"
 bark_branch = "fab_silver_birch_bark"
 structure_settings = { drop_decay = 0.36, drop_weak = 0.3, add_regenerate = 0.3, drop_shaded = 0.15, drop_obsolete = 0.15 }
@@ -3857,7 +3857,7 @@ height_m = 20.13
 dbh_cm = 31.3
 generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/library_flare/tmp/e172/e172e_forest/silver_birch/r07/Silver_Birch_r07_h20m_d31cm_full_growth_data.json"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_SilverBirch_Bark01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_silver_birch_branch_bark"
 bark_trunk = "fab_silver_birch_bark"
 bark_branch = "fab_silver_birch_bark"
 structure_settings = { drop_decay = 0.36, drop_weak = 0.3, add_regenerate = 0.3, drop_shaded = 0.15, drop_obsolete = 0.15 }
@@ -3881,7 +3881,7 @@ height_m = 20.13
 dbh_cm = 31.3
 generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/library_flare/tmp/e172/e172e_forest/silver_birch/r07/Silver_Birch_r07_h20m_d31cm_full_growth_data.json"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_SilverBirch_Bark01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_silver_birch_branch_bark"
 bark_trunk = "fab_silver_birch_bark"
 bark_branch = "fab_silver_birch_bark"
 structure_settings = { drop_decay = 0.36, drop_weak = 0.3, add_regenerate = 0.3, drop_shaded = 0.15, drop_obsolete = 0.15 }
@@ -3907,7 +3907,7 @@ height_m = 24.8
 dbh_cm = 41.0
 generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/library_flare/tmp/e172/e172e_forest/silver_birch/r07/Silver_Birch_r07_h25m_d41cm_full_growth_data.json"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_SilverBirch_Bark01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_silver_birch_branch_bark"
 bark_trunk = "fab_silver_birch_bark"
 bark_branch = "fab_silver_birch_bark"
 structure_settings = { drop_decay = 0.36, drop_weak = 0.3, add_regenerate = 0.3, drop_shaded = 0.15, drop_obsolete = 0.15 }
@@ -3931,7 +3931,7 @@ height_m = 24.8
 dbh_cm = 41.0
 generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/library_flare/tmp/e172/e172e_forest/silver_birch/r07/Silver_Birch_r07_h25m_d41cm_full_growth_data.json"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_SilverBirch_Bark01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_silver_birch_branch_bark"
 bark_trunk = "fab_silver_birch_bark"
 bark_branch = "fab_silver_birch_bark"
 structure_settings = { drop_decay = 0.36, drop_weak = 0.3, add_regenerate = 0.3, drop_shaded = 0.15, drop_obsolete = 0.15 }
@@ -3958,7 +3958,7 @@ dbh_cm = 5.6
 generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/forest/silver_birch/r10/Silver_Birch_r10_h05m_d04cm_full_growth_data.json"
 twig_set = "twigs"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_SilverBirch_Bark01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_silver_birch_branch_bark"
 bark_trunk = "fab_silver_birch_bark"
 bark_branch = "fab_silver_birch_bark"
 structure_settings = { drop_decay = 0.36, drop_weak = 0.3, add_regenerate = 0.3, drop_shaded = 0.15, drop_obsolete = 0.15 }
@@ -3986,7 +3986,7 @@ dbh_cm = 5.6
 generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/forest/silver_birch/r10/Silver_Birch_r10_h05m_d04cm_full_growth_data.json"
 twig_set = "twigs"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_SilverBirch_Bark01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_silver_birch_branch_bark"
 bark_trunk = "fab_silver_birch_bark"
 bark_branch = "fab_silver_birch_bark"
 structure_settings = { drop_decay = 0.36, drop_weak = 0.3, add_regenerate = 0.3, drop_shaded = 0.15, drop_obsolete = 0.15 }
@@ -4013,7 +4013,7 @@ height_m = 10.28
 dbh_cm = 14.1
 generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/library_flare/tmp/e172/e172e_forest/silver_birch/r10/Silver_Birch_r10_h10m_d14cm_full_growth_data.json"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_SilverBirch_Bark01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_silver_birch_branch_bark"
 bark_trunk = "fab_silver_birch_bark"
 bark_branch = "fab_silver_birch_bark"
 structure_settings = { drop_decay = 0.36, drop_weak = 0.3, add_regenerate = 0.3, drop_shaded = 0.15, drop_obsolete = 0.15 }
@@ -4037,7 +4037,7 @@ height_m = 10.28
 dbh_cm = 14.1
 generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/library_flare/tmp/e172/e172e_forest/silver_birch/r10/Silver_Birch_r10_h10m_d14cm_full_growth_data.json"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_SilverBirch_Bark01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_silver_birch_branch_bark"
 bark_trunk = "fab_silver_birch_bark"
 bark_branch = "fab_silver_birch_bark"
 structure_settings = { drop_decay = 0.36, drop_weak = 0.3, add_regenerate = 0.3, drop_shaded = 0.15, drop_obsolete = 0.15 }
@@ -4063,7 +4063,7 @@ height_m = 15.09
 dbh_cm = 23.0
 generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/library_flare/tmp/e172/e172e_forest/silver_birch/r10/Silver_Birch_r10_h15m_d23cm_full_growth_data.json"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_SilverBirch_Bark01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_silver_birch_branch_bark"
 bark_trunk = "fab_silver_birch_bark"
 bark_branch = "fab_silver_birch_bark"
 structure_settings = { drop_decay = 0.36, drop_weak = 0.3, add_regenerate = 0.3, drop_shaded = 0.15, drop_obsolete = 0.15 }
@@ -4087,7 +4087,7 @@ height_m = 15.09
 dbh_cm = 23.0
 generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/library_flare/tmp/e172/e172e_forest/silver_birch/r10/Silver_Birch_r10_h15m_d23cm_full_growth_data.json"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_SilverBirch_Bark01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_silver_birch_branch_bark"
 bark_trunk = "fab_silver_birch_bark"
 bark_branch = "fab_silver_birch_bark"
 structure_settings = { drop_decay = 0.36, drop_weak = 0.3, add_regenerate = 0.3, drop_shaded = 0.15, drop_obsolete = 0.15 }
@@ -4113,7 +4113,7 @@ height_m = 19.97
 dbh_cm = 33.2
 generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/library_flare/tmp/e172/e172e_forest/silver_birch/r10/Silver_Birch_r10_h20m_d33cm_full_growth_data.json"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_SilverBirch_Bark01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_silver_birch_branch_bark"
 bark_trunk = "fab_silver_birch_bark"
 bark_branch = "fab_silver_birch_bark"
 structure_settings = { drop_decay = 0.36, drop_weak = 0.3, add_regenerate = 0.3, drop_shaded = 0.15, drop_obsolete = 0.15 }
@@ -4137,7 +4137,7 @@ height_m = 19.97
 dbh_cm = 33.2
 generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/library_flare/tmp/e172/e172e_forest/silver_birch/r10/Silver_Birch_r10_h20m_d33cm_full_growth_data.json"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_SilverBirch_Bark01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_silver_birch_branch_bark"
 bark_trunk = "fab_silver_birch_bark"
 bark_branch = "fab_silver_birch_bark"
 structure_settings = { drop_decay = 0.36, drop_weak = 0.3, add_regenerate = 0.3, drop_shaded = 0.15, drop_obsolete = 0.15 }
@@ -4163,7 +4163,7 @@ height_m = 24.78
 dbh_cm = 43.4
 generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/library_flare/tmp/e172/e172e_forest/silver_birch/r10/Silver_Birch_r10_h25m_d43cm_full_growth_data.json"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_SilverBirch_Bark01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_silver_birch_branch_bark"
 bark_trunk = "fab_silver_birch_bark"
 bark_branch = "fab_silver_birch_bark"
 structure_settings = { drop_decay = 0.36, drop_weak = 0.3, add_regenerate = 0.3, drop_shaded = 0.15, drop_obsolete = 0.15 }
@@ -4187,7 +4187,7 @@ height_m = 24.78
 dbh_cm = 43.4
 generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/library_flare/tmp/e172/e172e_forest/silver_birch/r10/Silver_Birch_r10_h25m_d43cm_full_growth_data.json"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_birch/MI_SilverBirch_Bark01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_silver_birch_branch_bark"
 bark_trunk = "fab_silver_birch_bark"
 bark_branch = "fab_silver_birch_bark"
 structure_settings = { drop_decay = 0.36, drop_weak = 0.3, add_regenerate = 0.3, drop_shaded = 0.15, drop_obsolete = 0.15 }
@@ -4211,7 +4211,7 @@ tree_id = "r07_h05m"
 radius = 7
 height_m = 5.62
 generator = "pve"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_fir/MI_silver_fir_bark"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_fir/MI_silver_fir_bark_branch"
 variant = "summer"
 mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/silver_fir/SK_SilverFir_r07_h05m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/silver_fir/SM_SilverFir_r07_h05m"
@@ -4220,7 +4220,7 @@ status = "accepted"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/silver_fir/PVG_swap_silver_fir_r07_h05m"
 grower = { cycles = 12, seed = 149 }
 twig_parts = ["SM_NorwaySpruce_Branch01", "SM_NorwaySpruce_Branch02", "SM_NorwaySpruce_Branch03", "SM_NorwaySpruce_Branch04", "SM_NorwaySpruce_Branch05", "SM_NorwaySpruce_Branch06", "SM_NorwaySpruce_Branch07", "SM_NorwaySpruce_Branch08", "SM_NorwaySpruce_Branch09", "SM_NorwaySpruce_Branch10", "SM_NorwaySpruce_Branch11", "SM_NorwaySpruce_Branch13", "SM_NorwaySpruce_BranchHanging01", "SM_NorwaySpruce_BranchHanging02", "SM_NorwaySpruce_BranchHanging03", "SM_NorwaySpruce_BranchTop01", "SM_NorwaySpruce_BranchTop02", "SM_NorwaySpruce_Decoration01", "SM_NorwaySpruce_Decoration02", "SM_NorwaySpruce_Decoration03", "SM_NorwaySpruce_Decoration04", "SM_NorwaySpruce_Decoration05", "SM_NorwaySpruce_Decoration06", "SM_NorwaySpruce_Decoration07", "SM_NorwaySpruce_Decoration08", "SM_NorwaySpruce_Decoration09", "SM_NorwaySpruce_Decoration10", "SM_NorwaySpruce_Twig01", "SM_NorwaySpruce_Twig02", "SM_NorwaySpruce_Twig03", "SM_NorwaySpruce_Twig04", "SM_NorwaySpruce_Twig05", "SM_NorwaySpruce_Twig06", "SM_NorwaySpruce_Twig07", "SM_NorwaySpruce_TwigDead01", "SM_NorwaySpruce_TwigDead02", "SM_NorwaySpruce_TwigDead03"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_decorations", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/_shared/MI_NorwaySpruce_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_fir/MI_silver_fir_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_fir/MI_silver_fir_bark_branch"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_decorations", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/_shared/MI_NorwaySpruce_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_fir/MI_silver_fir_bark_branch", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_fir/MI_silver_fir_bark_n1"]
 origin = "legacy-r46"
 
 [trees.silver_fir.r07_h10m]
@@ -4229,7 +4229,7 @@ tree_id = "r07_h10m"
 radius = 7
 height_m = 11.17
 generator = "pve"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_fir/MI_silver_fir_bark"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_fir/MI_silver_fir_bark_branch"
 variant = "summer"
 mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/silver_fir/SK_SilverFir_r07_h10m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/silver_fir/SM_SilverFir_r07_h10m"
@@ -4238,7 +4238,7 @@ status = "accepted"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/silver_fir/PVG_swap_silver_fir_r07_h10m"
 grower = { cycles = 23, seed = 149 }
 twig_parts = ["SM_NorwaySpruce_Branch01", "SM_NorwaySpruce_Branch02", "SM_NorwaySpruce_Branch03", "SM_NorwaySpruce_Branch04", "SM_NorwaySpruce_Branch05", "SM_NorwaySpruce_Branch06", "SM_NorwaySpruce_Branch07", "SM_NorwaySpruce_Branch08", "SM_NorwaySpruce_Branch09", "SM_NorwaySpruce_Branch10", "SM_NorwaySpruce_Branch11", "SM_NorwaySpruce_Branch13", "SM_NorwaySpruce_BranchHanging01", "SM_NorwaySpruce_BranchHanging02", "SM_NorwaySpruce_BranchHanging03", "SM_NorwaySpruce_BranchTop01", "SM_NorwaySpruce_BranchTop02", "SM_NorwaySpruce_Decoration01", "SM_NorwaySpruce_Decoration02", "SM_NorwaySpruce_Decoration03", "SM_NorwaySpruce_Decoration04", "SM_NorwaySpruce_Decoration05", "SM_NorwaySpruce_Decoration06", "SM_NorwaySpruce_Decoration07", "SM_NorwaySpruce_Decoration08", "SM_NorwaySpruce_Decoration09", "SM_NorwaySpruce_Decoration10", "SM_NorwaySpruce_Twig01", "SM_NorwaySpruce_Twig02", "SM_NorwaySpruce_Twig03", "SM_NorwaySpruce_Twig04", "SM_NorwaySpruce_Twig05", "SM_NorwaySpruce_Twig06", "SM_NorwaySpruce_Twig07", "SM_NorwaySpruce_TwigDead01", "SM_NorwaySpruce_TwigDead02", "SM_NorwaySpruce_TwigDead03"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_decorations", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/_shared/MI_NorwaySpruce_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_fir/MI_silver_fir_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_fir/MI_silver_fir_bark_branch"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_decorations", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/_shared/MI_NorwaySpruce_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_fir/MI_silver_fir_bark_branch", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_fir/MI_silver_fir_bark_n1"]
 origin = "legacy-r46"
 
 [trees.silver_fir.r07_h15m]
@@ -4247,7 +4247,7 @@ tree_id = "r07_h15m"
 radius = 7
 height_m = 15.34
 generator = "pve"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_fir/MI_silver_fir_bark"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_fir/MI_silver_fir_bark_branch"
 variant = "summer"
 mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/silver_fir/SK_SilverFir_r07_h15m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/silver_fir/SM_SilverFir_r07_h15m"
@@ -4256,7 +4256,7 @@ status = "accepted"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/silver_fir/PVG_swap_silver_fir_r07_h15m"
 grower = { cycles = 31, seed = 149 }
 twig_parts = ["SM_NorwaySpruce_Branch01", "SM_NorwaySpruce_Branch02", "SM_NorwaySpruce_Branch03", "SM_NorwaySpruce_Branch04", "SM_NorwaySpruce_Branch05", "SM_NorwaySpruce_Branch06", "SM_NorwaySpruce_Branch07", "SM_NorwaySpruce_Branch08", "SM_NorwaySpruce_Branch09", "SM_NorwaySpruce_Branch10", "SM_NorwaySpruce_Branch11", "SM_NorwaySpruce_Branch13", "SM_NorwaySpruce_BranchHanging01", "SM_NorwaySpruce_BranchHanging02", "SM_NorwaySpruce_BranchHanging03", "SM_NorwaySpruce_BranchTop01", "SM_NorwaySpruce_BranchTop02", "SM_NorwaySpruce_Decoration01", "SM_NorwaySpruce_Decoration02", "SM_NorwaySpruce_Decoration03", "SM_NorwaySpruce_Decoration04", "SM_NorwaySpruce_Decoration05", "SM_NorwaySpruce_Decoration06", "SM_NorwaySpruce_Decoration07", "SM_NorwaySpruce_Decoration08", "SM_NorwaySpruce_Decoration09", "SM_NorwaySpruce_Decoration10", "SM_NorwaySpruce_Twig01", "SM_NorwaySpruce_Twig02", "SM_NorwaySpruce_Twig03", "SM_NorwaySpruce_Twig04", "SM_NorwaySpruce_Twig05", "SM_NorwaySpruce_Twig06", "SM_NorwaySpruce_Twig07", "SM_NorwaySpruce_TwigDead01", "SM_NorwaySpruce_TwigDead02", "SM_NorwaySpruce_TwigDead03"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_decorations", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/_shared/MI_NorwaySpruce_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_fir/MI_silver_fir_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_fir/MI_silver_fir_bark_branch"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_decorations", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/_shared/MI_NorwaySpruce_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_fir/MI_silver_fir_bark_branch", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_fir/MI_silver_fir_bark_n1"]
 origin = "legacy-r46"
 
 [trees.silver_fir.r07_h20m]
@@ -4355,7 +4355,7 @@ tree_id = "r10_h05m"
 radius = 10
 height_m = 5.61
 generator = "pve"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_fir/MI_silver_fir_bark"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_fir/MI_silver_fir_bark_branch"
 variant = "summer"
 mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/silver_fir/SK_SilverFir_r10_h05m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/silver_fir/SM_SilverFir_r10_h05m"
@@ -4364,7 +4364,7 @@ status = "accepted"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/silver_fir/PVG_swap_silver_fir_r10_h05m"
 grower = { cycles = 12, seed = 47 }
 twig_parts = ["SM_NorwaySpruce_Branch01", "SM_NorwaySpruce_Branch02", "SM_NorwaySpruce_Branch03", "SM_NorwaySpruce_Branch04", "SM_NorwaySpruce_Branch05", "SM_NorwaySpruce_Branch06", "SM_NorwaySpruce_Branch07", "SM_NorwaySpruce_Branch08", "SM_NorwaySpruce_Branch09", "SM_NorwaySpruce_Branch10", "SM_NorwaySpruce_Branch11", "SM_NorwaySpruce_Branch13", "SM_NorwaySpruce_BranchHanging01", "SM_NorwaySpruce_BranchHanging02", "SM_NorwaySpruce_BranchHanging03", "SM_NorwaySpruce_BranchTop01", "SM_NorwaySpruce_BranchTop02", "SM_NorwaySpruce_Decoration01", "SM_NorwaySpruce_Decoration02", "SM_NorwaySpruce_Decoration03", "SM_NorwaySpruce_Decoration04", "SM_NorwaySpruce_Decoration05", "SM_NorwaySpruce_Decoration06", "SM_NorwaySpruce_Decoration07", "SM_NorwaySpruce_Decoration08", "SM_NorwaySpruce_Decoration09", "SM_NorwaySpruce_Decoration10", "SM_NorwaySpruce_Twig01", "SM_NorwaySpruce_Twig02", "SM_NorwaySpruce_Twig03", "SM_NorwaySpruce_Twig04", "SM_NorwaySpruce_Twig05", "SM_NorwaySpruce_Twig06", "SM_NorwaySpruce_Twig07", "SM_NorwaySpruce_TwigDead01", "SM_NorwaySpruce_TwigDead02", "SM_NorwaySpruce_TwigDead03"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_decorations", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/_shared/MI_NorwaySpruce_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_fir/MI_silver_fir_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_fir/MI_silver_fir_bark_branch"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_decorations", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/_shared/MI_NorwaySpruce_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_fir/MI_silver_fir_bark_branch", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_fir/MI_silver_fir_bark_n1"]
 origin = "legacy-r46"
 
 [trees.silver_fir.r10_h10m]
@@ -4373,7 +4373,7 @@ tree_id = "r10_h10m"
 radius = 10
 height_m = 11.18
 generator = "pve"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_fir/MI_silver_fir_bark"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_fir/MI_silver_fir_bark_branch"
 variant = "summer"
 mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/silver_fir/SK_SilverFir_r10_h10m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/silver_fir/SM_SilverFir_r10_h10m"
@@ -4382,7 +4382,7 @@ status = "accepted"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/silver_fir/PVG_swap_silver_fir_r10_h10m"
 grower = { cycles = 23, seed = 47 }
 twig_parts = ["SM_NorwaySpruce_Branch01", "SM_NorwaySpruce_Branch02", "SM_NorwaySpruce_Branch03", "SM_NorwaySpruce_Branch04", "SM_NorwaySpruce_Branch05", "SM_NorwaySpruce_Branch06", "SM_NorwaySpruce_Branch07", "SM_NorwaySpruce_Branch08", "SM_NorwaySpruce_Branch09", "SM_NorwaySpruce_Branch10", "SM_NorwaySpruce_Branch11", "SM_NorwaySpruce_Branch13", "SM_NorwaySpruce_BranchHanging01", "SM_NorwaySpruce_BranchHanging02", "SM_NorwaySpruce_BranchHanging03", "SM_NorwaySpruce_BranchTop01", "SM_NorwaySpruce_BranchTop02", "SM_NorwaySpruce_Decoration01", "SM_NorwaySpruce_Decoration02", "SM_NorwaySpruce_Decoration03", "SM_NorwaySpruce_Decoration04", "SM_NorwaySpruce_Decoration05", "SM_NorwaySpruce_Decoration06", "SM_NorwaySpruce_Decoration07", "SM_NorwaySpruce_Decoration08", "SM_NorwaySpruce_Decoration09", "SM_NorwaySpruce_Decoration10", "SM_NorwaySpruce_Twig01", "SM_NorwaySpruce_Twig02", "SM_NorwaySpruce_Twig03", "SM_NorwaySpruce_Twig04", "SM_NorwaySpruce_Twig05", "SM_NorwaySpruce_Twig06", "SM_NorwaySpruce_Twig07", "SM_NorwaySpruce_TwigDead01", "SM_NorwaySpruce_TwigDead02", "SM_NorwaySpruce_TwigDead03"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_decorations", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/_shared/MI_NorwaySpruce_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_fir/MI_silver_fir_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_fir/MI_silver_fir_bark_branch"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_decorations", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/_shared/MI_NorwaySpruce_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_fir/MI_silver_fir_bark_branch", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_fir/MI_silver_fir_bark_n1"]
 origin = "legacy-r46"
 
 [trees.silver_fir.r10_h15m]
@@ -4391,7 +4391,7 @@ tree_id = "r10_h15m"
 radius = 10
 height_m = 15.34
 generator = "pve"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_fir/MI_silver_fir_bark"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_fir/MI_silver_fir_bark_branch"
 variant = "summer"
 mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/silver_fir/SK_SilverFir_r10_h15m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/silver_fir/SM_SilverFir_r10_h15m"
@@ -4400,7 +4400,7 @@ status = "accepted"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/silver_fir/PVG_swap_silver_fir_r10_h15m"
 grower = { cycles = 31, seed = 47 }
 twig_parts = ["SM_NorwaySpruce_Branch01", "SM_NorwaySpruce_Branch02", "SM_NorwaySpruce_Branch03", "SM_NorwaySpruce_Branch04", "SM_NorwaySpruce_Branch05", "SM_NorwaySpruce_Branch06", "SM_NorwaySpruce_Branch07", "SM_NorwaySpruce_Branch08", "SM_NorwaySpruce_Branch09", "SM_NorwaySpruce_Branch10", "SM_NorwaySpruce_Branch11", "SM_NorwaySpruce_Branch13", "SM_NorwaySpruce_BranchHanging01", "SM_NorwaySpruce_BranchHanging02", "SM_NorwaySpruce_BranchHanging03", "SM_NorwaySpruce_BranchTop01", "SM_NorwaySpruce_BranchTop02", "SM_NorwaySpruce_Decoration01", "SM_NorwaySpruce_Decoration02", "SM_NorwaySpruce_Decoration03", "SM_NorwaySpruce_Decoration04", "SM_NorwaySpruce_Decoration05", "SM_NorwaySpruce_Decoration06", "SM_NorwaySpruce_Decoration07", "SM_NorwaySpruce_Decoration08", "SM_NorwaySpruce_Decoration09", "SM_NorwaySpruce_Decoration10", "SM_NorwaySpruce_Twig01", "SM_NorwaySpruce_Twig02", "SM_NorwaySpruce_Twig03", "SM_NorwaySpruce_Twig04", "SM_NorwaySpruce_Twig05", "SM_NorwaySpruce_Twig06", "SM_NorwaySpruce_Twig07", "SM_NorwaySpruce_TwigDead01", "SM_NorwaySpruce_TwigDead02", "SM_NorwaySpruce_TwigDead03"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_decorations", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/_shared/MI_NorwaySpruce_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_fir/MI_silver_fir_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_fir/MI_silver_fir_bark_branch"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_decorations", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/_shared/MI_NorwaySpruce_Foliage01", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_fir/MI_silver_fir_bark_branch", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/silver_fir/MI_silver_fir_bark_n1"]
 origin = "legacy-r46"
 
 [trees.silver_fir.r10_h20m]
@@ -5174,7 +5174,7 @@ dbh_cm = 5.9
 generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/forest/sycamore_maple/r07/Sycamore_Maple_r07_h05m_d06cm_full_growth_data.json"
 twig_set = "twigs"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Bark01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_sycamore_maple_branch_bark"
 bark_trunk = "grove_maple_a60"
 bark_branch = "fab_beech_bark_maple_branch"
 structure_settings = { drop_shaded = 0.15, drop_obsolete = 0.15 }
@@ -5202,7 +5202,7 @@ dbh_cm = 5.9
 generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/forest/sycamore_maple/r07/Sycamore_Maple_r07_h05m_d06cm_full_growth_data.json"
 twig_set = "twigs"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Bark01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_sycamore_maple_branch_bark"
 bark_trunk = "grove_maple_a60"
 bark_branch = "fab_beech_bark_maple_branch"
 structure_settings = { drop_shaded = 0.15, drop_obsolete = 0.15 }
@@ -5229,7 +5229,7 @@ height_m = 10.27
 dbh_cm = 9.2
 generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/library_flare/tmp/maple_pilot/r6_ladder_syc_n14_r3/c27p5/forest/sycamore_maple/r07/Sycamore_Maple_r07_h10m_d09cm_full_growth_data.json"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Bark01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_sycamore_maple_branch_bark"
 bark_trunk = "grove_maple_a60"
 bark_branch = "fab_beech_bark_maple_branch"
 structure_settings = { drop_shaded = 0.15, drop_obsolete = 0.15 }
@@ -5253,7 +5253,7 @@ height_m = 10.27
 dbh_cm = 9.2
 generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/library_flare/tmp/maple_pilot/r6_ladder_syc_n14_r3/c27p5/forest/sycamore_maple/r07/Sycamore_Maple_r07_h10m_d09cm_full_growth_data.json"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Bark01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_sycamore_maple_branch_bark"
 bark_trunk = "grove_maple_a60"
 bark_branch = "fab_beech_bark_maple_branch"
 structure_settings = { drop_shaded = 0.15, drop_obsolete = 0.15 }
@@ -5280,7 +5280,7 @@ dbh_cm = 14.2
 generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/library_flare/tmp/maple_pilot/r6_ladder_syc_n14_r3/c27p5/forest/sycamore_maple/r07/Sycamore_Maple_r07_h15m_d14cm_full_growth_data.json"
 twig_set = "twigs"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Bark01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_sycamore_maple_branch_bark"
 bark_trunk = "grove_maple_a60"
 bark_branch = "fab_beech_bark_maple_branch"
 structure_settings = { drop_shaded = 0.15, drop_obsolete = 0.15 }
@@ -5308,7 +5308,7 @@ dbh_cm = 14.2
 generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/library_flare/tmp/maple_pilot/r6_ladder_syc_n14_r3/c27p5/forest/sycamore_maple/r07/Sycamore_Maple_r07_h15m_d14cm_full_growth_data.json"
 twig_set = "twigs"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Bark01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_sycamore_maple_branch_bark"
 bark_trunk = "grove_maple_a60"
 bark_branch = "fab_beech_bark_maple_branch"
 structure_settings = { drop_shaded = 0.15, drop_obsolete = 0.15 }
@@ -5335,7 +5335,7 @@ height_m = 20.32
 dbh_cm = 16.8
 generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/library_flare/tmp/maple_pilot/r6_ladder_syc_n14_r3/c27p5/forest/sycamore_maple/r07/Sycamore_Maple_r07_h20m_d17cm_full_growth_data.json"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Bark01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_sycamore_maple_branch_bark"
 bark_trunk = "grove_maple_a60"
 bark_branch = "fab_beech_bark_maple_branch"
 structure_settings = { drop_shaded = 0.15, drop_obsolete = 0.15 }
@@ -5359,7 +5359,7 @@ height_m = 20.32
 dbh_cm = 16.8
 generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/library_flare/tmp/maple_pilot/r6_ladder_syc_n14_r3/c27p5/forest/sycamore_maple/r07/Sycamore_Maple_r07_h20m_d17cm_full_growth_data.json"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Bark01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_sycamore_maple_branch_bark"
 bark_trunk = "grove_maple_a60"
 bark_branch = "fab_beech_bark_maple_branch"
 structure_settings = { drop_shaded = 0.15, drop_obsolete = 0.15 }
@@ -5385,7 +5385,7 @@ height_m = 24.95
 dbh_cm = 20.3
 generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/library_flare/tmp/maple_pilot/r6_ladder_syc_n14_r3/c27p5/forest/sycamore_maple/r07/Sycamore_Maple_r07_h25m_d20cm_full_growth_data.json"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Bark01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_sycamore_maple_branch_bark"
 bark_trunk = "grove_maple_a60"
 bark_branch = "fab_beech_bark_maple_branch"
 structure_settings = { drop_shaded = 0.15, drop_obsolete = 0.15 }
@@ -5409,7 +5409,7 @@ height_m = 24.95
 dbh_cm = 20.3
 generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/library_flare/tmp/maple_pilot/r6_ladder_syc_n14_r3/c27p5/forest/sycamore_maple/r07/Sycamore_Maple_r07_h25m_d20cm_full_growth_data.json"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Bark01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_sycamore_maple_branch_bark"
 bark_trunk = "grove_maple_a60"
 bark_branch = "fab_beech_bark_maple_branch"
 structure_settings = { drop_shaded = 0.15, drop_obsolete = 0.15 }
@@ -5461,7 +5461,7 @@ dbh_cm = 6.0
 generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/forest/sycamore_maple/r10/Sycamore_Maple_r10_h05m_d06cm_full_growth_data.json"
 twig_set = "twigs"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Bark01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_sycamore_maple_branch_bark"
 bark_trunk = "grove_maple_a60"
 bark_branch = "fab_beech_bark_maple_branch"
 structure_settings = { drop_shaded = 0.15, drop_obsolete = 0.15 }
@@ -5489,7 +5489,7 @@ dbh_cm = 6.0
 generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/forest/sycamore_maple/r10/Sycamore_Maple_r10_h05m_d06cm_full_growth_data.json"
 twig_set = "twigs"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Bark01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_sycamore_maple_branch_bark"
 bark_trunk = "grove_maple_a60"
 bark_branch = "fab_beech_bark_maple_branch"
 structure_settings = { drop_shaded = 0.15, drop_obsolete = 0.15 }
@@ -5516,7 +5516,7 @@ height_m = 10.12
 dbh_cm = 10.1
 generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/library_flare/tmp/maple_pilot/r6_ladder_syc_n14_r3/c27p5/forest/sycamore_maple/r10/Sycamore_Maple_r10_h10m_d10cm_full_growth_data.json"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Bark01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_sycamore_maple_branch_bark"
 bark_trunk = "grove_maple_a60"
 bark_branch = "fab_beech_bark_maple_branch"
 structure_settings = { drop_shaded = 0.15, drop_obsolete = 0.15 }
@@ -5540,7 +5540,7 @@ height_m = 10.12
 dbh_cm = 10.1
 generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/library_flare/tmp/maple_pilot/r6_ladder_syc_n14_r3/c27p5/forest/sycamore_maple/r10/Sycamore_Maple_r10_h10m_d10cm_full_growth_data.json"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Bark01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_sycamore_maple_branch_bark"
 bark_trunk = "grove_maple_a60"
 bark_branch = "fab_beech_bark_maple_branch"
 structure_settings = { drop_shaded = 0.15, drop_obsolete = 0.15 }
@@ -5567,7 +5567,7 @@ dbh_cm = 16.3
 generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/library_flare/tmp/maple_pilot/r6_ladder_syc_n14_r3/c27p5/forest/sycamore_maple/r10/Sycamore_Maple_r10_h15m_d16cm_full_growth_data.json"
 twig_set = "twigs"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Bark01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_sycamore_maple_branch_bark"
 bark_trunk = "grove_maple_a60"
 bark_branch = "fab_beech_bark_maple_branch"
 structure_settings = { drop_shaded = 0.15, drop_obsolete = 0.15 }
@@ -5595,7 +5595,7 @@ dbh_cm = 16.3
 generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/library_flare/tmp/maple_pilot/r6_ladder_syc_n14_r3/c27p5/forest/sycamore_maple/r10/Sycamore_Maple_r10_h15m_d16cm_full_growth_data.json"
 twig_set = "twigs"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Bark01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_sycamore_maple_branch_bark"
 bark_trunk = "grove_maple_a60"
 bark_branch = "fab_beech_bark_maple_branch"
 structure_settings = { drop_shaded = 0.15, drop_obsolete = 0.15 }
@@ -5622,7 +5622,7 @@ height_m = 20.29
 dbh_cm = 21.1
 generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/library_flare/tmp/maple_pilot/r6_ladder_syc_n14_r3/c27p5/forest/sycamore_maple/r10/Sycamore_Maple_r10_h20m_d21cm_full_growth_data.json"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Bark01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_sycamore_maple_branch_bark"
 bark_trunk = "grove_maple_a60"
 bark_branch = "fab_beech_bark_maple_branch"
 structure_settings = { drop_shaded = 0.15, drop_obsolete = 0.15 }
@@ -5646,7 +5646,7 @@ height_m = 20.29
 dbh_cm = 21.1
 generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/library_flare/tmp/maple_pilot/r6_ladder_syc_n14_r3/c27p5/forest/sycamore_maple/r10/Sycamore_Maple_r10_h20m_d21cm_full_growth_data.json"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Bark01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_sycamore_maple_branch_bark"
 bark_trunk = "grove_maple_a60"
 bark_branch = "fab_beech_bark_maple_branch"
 structure_settings = { drop_shaded = 0.15, drop_obsolete = 0.15 }
@@ -5672,7 +5672,7 @@ height_m = 25.01
 dbh_cm = 26.5
 generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/library_flare/tmp/maple_pilot/r6_ladder_syc_n14_r3/c27p5/forest/sycamore_maple/r10/Sycamore_Maple_r10_h25m_d27cm_full_growth_data.json"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Bark01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_sycamore_maple_branch_bark"
 bark_trunk = "grove_maple_a60"
 bark_branch = "fab_beech_bark_maple_branch"
 structure_settings = { drop_shaded = 0.15, drop_obsolete = 0.15 }
@@ -5696,7 +5696,7 @@ height_m = 25.01
 dbh_cm = 26.5
 generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/library_flare/tmp/maple_pilot/r6_ladder_syc_n14_r3/c27p5/forest/sycamore_maple/r10/Sycamore_Maple_r10_h25m_d27cm_full_growth_data.json"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Bark01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_sycamore_maple_branch_bark"
 bark_trunk = "grove_maple_a60"
 bark_branch = "fab_beech_bark_maple_branch"
 structure_settings = { drop_shaded = 0.15, drop_obsolete = 0.15 }
@@ -5723,7 +5723,7 @@ dbh_cm = 31.8
 generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/library_flare/tmp/maple_pilot/r6_ladder_syc_n14_r3/c27p5/forest/sycamore_maple/r10/Sycamore_Maple_r10_h30m_d32cm_full_growth_data.json"
 twig_set = "twigs"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Bark01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_sycamore_maple_branch_bark"
 bark_trunk = "grove_maple_a60"
 bark_branch = "fab_beech_bark_maple_branch"
 structure_settings = { drop_shaded = 0.15, drop_obsolete = 0.15 }
@@ -5751,7 +5751,7 @@ dbh_cm = 31.8
 generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/library_flare/tmp/maple_pilot/r6_ladder_syc_n14_r3/c27p5/forest/sycamore_maple/r10/Sycamore_Maple_r10_h30m_d32cm_full_growth_data.json"
 twig_set = "twigs"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/sycamore_maple/MI_NorwayMaple_Bark01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_sycamore_maple_branch_bark"
 bark_trunk = "grove_maple_a60"
 bark_branch = "fab_beech_bark_maple_branch"
 structure_settings = { drop_shaded = 0.15, drop_obsolete = 0.15 }
@@ -5779,7 +5779,7 @@ dbh_cm = 7.0
 generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/forest/wild_cherry/r07/Wild_Cherry_r07_h05m_d02cm_full_growth_data.json"
 twig_set = "twigs"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_WildCherry_Bark01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_wild_cherry_branch_bark"
 bark_trunk = "grove"
 bark_branch = "grove"
 structure_settings = { drop_decay = 0.24, drop_weak = 0.18, drop_shaded = 0.15, drop_obsolete = 0.15 }
@@ -5807,7 +5807,7 @@ dbh_cm = 7.0
 generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/forest/wild_cherry/r07/Wild_Cherry_r07_h05m_d02cm_full_growth_data.json"
 twig_set = "twigs"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_WildCherry_Bark01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_wild_cherry_branch_bark"
 bark_trunk = "grove"
 bark_branch = "grove"
 structure_settings = { drop_decay = 0.24, drop_weak = 0.18, drop_shaded = 0.15, drop_obsolete = 0.15 }
@@ -5835,7 +5835,7 @@ dbh_cm = 13.5
 generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/forest/wild_cherry/r07/Wild_Cherry_r07_h10m_d13cm_full_growth_data.json"
 twig_set = "twigs"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_WildCherry_Bark01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_wild_cherry_branch_bark"
 bark_trunk = "grove"
 bark_branch = "grove"
 structure_settings = { drop_decay = 0.24, drop_weak = 0.18, drop_shaded = 0.15, drop_obsolete = 0.15 }
@@ -5863,7 +5863,7 @@ dbh_cm = 13.5
 generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/forest/wild_cherry/r07/Wild_Cherry_r07_h10m_d13cm_full_growth_data.json"
 twig_set = "twigs"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_WildCherry_Bark01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_wild_cherry_branch_bark"
 bark_trunk = "grove"
 bark_branch = "grove"
 structure_settings = { drop_decay = 0.24, drop_weak = 0.18, drop_shaded = 0.15, drop_obsolete = 0.15 }
@@ -5890,7 +5890,7 @@ height_m = 15.33
 dbh_cm = 20.8
 generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/library_flare/tmp/bl/cherry_forest/wild_cherry/r07/Wild_Cherry_r07_h15m_d21cm_full_growth_data.json"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_WildCherry_Bark01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_wild_cherry_branch_bark"
 bark_trunk = "grove"
 bark_branch = "grove"
 structure_settings = { drop_decay = 0.24, drop_weak = 0.18, drop_shaded = 0.15, drop_obsolete = 0.15 }
@@ -5914,7 +5914,7 @@ height_m = 15.33
 dbh_cm = 20.8
 generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/library_flare/tmp/bl/cherry_forest/wild_cherry/r07/Wild_Cherry_r07_h15m_d21cm_full_growth_data.json"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_WildCherry_Bark01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_wild_cherry_branch_bark"
 bark_trunk = "grove"
 bark_branch = "grove"
 structure_settings = { drop_decay = 0.24, drop_weak = 0.18, drop_shaded = 0.15, drop_obsolete = 0.15 }
@@ -5940,7 +5940,7 @@ height_m = 20.48
 dbh_cm = 29.2
 generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/library_flare/tmp/bl/cherry_forest/wild_cherry/r07/Wild_Cherry_r07_h20m_d29cm_full_growth_data.json"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_WildCherry_Bark01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_wild_cherry_branch_bark"
 bark_trunk = "grove"
 bark_branch = "grove"
 structure_settings = { drop_decay = 0.24, drop_weak = 0.18, drop_shaded = 0.15, drop_obsolete = 0.15 }
@@ -5964,7 +5964,7 @@ height_m = 20.48
 dbh_cm = 29.2
 generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/library_flare/tmp/bl/cherry_forest/wild_cherry/r07/Wild_Cherry_r07_h20m_d29cm_full_growth_data.json"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_WildCherry_Bark01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_wild_cherry_branch_bark"
 bark_trunk = "grove"
 bark_branch = "grove"
 structure_settings = { drop_decay = 0.24, drop_weak = 0.18, drop_shaded = 0.15, drop_obsolete = 0.15 }
@@ -5990,7 +5990,7 @@ height_m = 25.22
 dbh_cm = 39.6
 generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/library_flare/tmp/bl/cherry_forest/wild_cherry/r07/Wild_Cherry_r07_h25m_d40cm_full_growth_data.json"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_WildCherry_Bark01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_wild_cherry_branch_bark"
 bark_trunk = "grove"
 bark_branch = "grove"
 structure_settings = { drop_decay = 0.24, drop_weak = 0.18, drop_shaded = 0.15, drop_obsolete = 0.15 }
@@ -6014,7 +6014,7 @@ height_m = 25.22
 dbh_cm = 39.6
 generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/library_flare/tmp/bl/cherry_forest/wild_cherry/r07/Wild_Cherry_r07_h25m_d40cm_full_growth_data.json"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_WildCherry_Bark01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_wild_cherry_branch_bark"
 bark_trunk = "grove"
 bark_branch = "grove"
 structure_settings = { drop_decay = 0.24, drop_weak = 0.18, drop_shaded = 0.15, drop_obsolete = 0.15 }
@@ -6041,7 +6041,7 @@ dbh_cm = 7.2
 generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/forest/wild_cherry/r10/Wild_Cherry_r10_h05m_d02cm_full_growth_data.json"
 twig_set = "twigs"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_WildCherry_Bark01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_wild_cherry_branch_bark"
 bark_trunk = "grove"
 bark_branch = "grove"
 structure_settings = { drop_decay = 0.24, drop_weak = 0.18, drop_shaded = 0.15, drop_obsolete = 0.15 }
@@ -6069,7 +6069,7 @@ dbh_cm = 7.2
 generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/forest/wild_cherry/r10/Wild_Cherry_r10_h05m_d02cm_full_growth_data.json"
 twig_set = "twigs"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_WildCherry_Bark01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_wild_cherry_branch_bark"
 bark_trunk = "grove"
 bark_branch = "grove"
 structure_settings = { drop_decay = 0.24, drop_weak = 0.18, drop_shaded = 0.15, drop_obsolete = 0.15 }
@@ -6097,7 +6097,7 @@ dbh_cm = 13.4
 generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/forest/wild_cherry/r10/Wild_Cherry_r10_h10m_d13cm_full_growth_data.json"
 twig_set = "twigs"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_WildCherry_Bark01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_wild_cherry_branch_bark"
 bark_trunk = "grove"
 bark_branch = "grove"
 structure_settings = { drop_decay = 0.24, drop_weak = 0.18, drop_shaded = 0.15, drop_obsolete = 0.15 }
@@ -6125,7 +6125,7 @@ dbh_cm = 13.4
 generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/forest/wild_cherry/r10/Wild_Cherry_r10_h10m_d13cm_full_growth_data.json"
 twig_set = "twigs"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_WildCherry_Bark01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_wild_cherry_branch_bark"
 bark_trunk = "grove"
 bark_branch = "grove"
 structure_settings = { drop_decay = 0.24, drop_weak = 0.18, drop_shaded = 0.15, drop_obsolete = 0.15 }
@@ -6152,7 +6152,7 @@ height_m = 15.3
 dbh_cm = 23.9
 generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/library_flare/tmp/bl/cherry_forest/wild_cherry/r10/Wild_Cherry_r10_h15m_d24cm_full_growth_data.json"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_WildCherry_Bark01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_wild_cherry_branch_bark"
 bark_trunk = "grove"
 bark_branch = "grove"
 structure_settings = { drop_decay = 0.24, drop_weak = 0.18, drop_shaded = 0.15, drop_obsolete = 0.15 }
@@ -6176,7 +6176,7 @@ height_m = 15.3
 dbh_cm = 23.9
 generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/library_flare/tmp/bl/cherry_forest/wild_cherry/r10/Wild_Cherry_r10_h15m_d24cm_full_growth_data.json"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_WildCherry_Bark01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_wild_cherry_branch_bark"
 bark_trunk = "grove"
 bark_branch = "grove"
 structure_settings = { drop_decay = 0.24, drop_weak = 0.18, drop_shaded = 0.15, drop_obsolete = 0.15 }
@@ -6202,7 +6202,7 @@ height_m = 20.08
 dbh_cm = 32.9
 generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/library_flare/tmp/bl/cherry_forest/wild_cherry/r10/Wild_Cherry_r10_h20m_d33cm_full_growth_data.json"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_WildCherry_Bark01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_wild_cherry_branch_bark"
 bark_trunk = "grove"
 bark_branch = "grove"
 structure_settings = { drop_decay = 0.24, drop_weak = 0.18, drop_shaded = 0.15, drop_obsolete = 0.15 }
@@ -6226,7 +6226,7 @@ height_m = 20.08
 dbh_cm = 32.9
 generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/library_flare/tmp/bl/cherry_forest/wild_cherry/r10/Wild_Cherry_r10_h20m_d33cm_full_growth_data.json"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_WildCherry_Bark01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_wild_cherry_branch_bark"
 bark_trunk = "grove"
 bark_branch = "grove"
 structure_settings = { drop_decay = 0.24, drop_weak = 0.18, drop_shaded = 0.15, drop_obsolete = 0.15 }
@@ -6252,7 +6252,7 @@ height_m = 25.09
 dbh_cm = 47.6
 generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/library_flare/tmp/bl/cherry_forest/wild_cherry/r10/Wild_Cherry_r10_h25m_d48cm_full_growth_data.json"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_WildCherry_Bark01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_wild_cherry_branch_bark"
 bark_trunk = "grove"
 bark_branch = "grove"
 structure_settings = { drop_decay = 0.24, drop_weak = 0.18, drop_shaded = 0.15, drop_obsolete = 0.15 }
@@ -6276,7 +6276,7 @@ height_m = 25.09
 dbh_cm = 47.6
 generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/library_flare/tmp/bl/cherry_forest/wild_cherry/r10/Wild_Cherry_r10_h25m_d48cm_full_growth_data.json"
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/wild_cherry/MI_WildCherry_Bark01"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_wild_cherry_branch_bark"
 bark_trunk = "grove"
 bark_branch = "grove"
 structure_settings = { drop_decay = 0.24, drop_weak = 0.18, drop_shaded = 0.15, drop_obsolete = 0.15 }
