@@ -35,3 +35,19 @@ wild_cherry = { status = "accepted", origin = "legacy-r46" }
 "small_leaved_linden.winter" = { status = "accepted", origin = "E210" }
 "sycamore_maple.winter" = { status = "accepted", origin = "E210" }
 "wild_cherry.winter" = { status = "accepted", origin = "E210" }
+
+# E262 switch (OD-087 owner 'switch' 2026-12-17, sandbox r190): own Douglas fir trees, r07/r10 x h10-h40
+"douglas_fir.r07_h10m" = { status = "accepted", origin = "E262" }
+"douglas_fir.r07_h15m" = { status = "accepted", origin = "E262" }
+"douglas_fir.r07_h20m" = { status = "accepted", origin = "E262" }
+"douglas_fir.r07_h25m" = { status = "accepted", origin = "E262" }
+"douglas_fir.r07_h30m" = { status = "accepted", origin = "E262" }
+"douglas_fir.r07_h35m" = { status = "accepted", origin = "E262" }
+"douglas_fir.r07_h40m" = { status = "accepted", origin = "E262" }
+"douglas_fir.r10_h10m" = { status = "accepted", origin = "E262" }
+"douglas_fir.r10_h15m" = { status = "accepted", origin = "E262" }
+"douglas_fir.r10_h20m" = { status = "accepted", origin = "E262" }
+"douglas_fir.r10_h25m" = { status = "accepted", origin = "E262" }
+"douglas_fir.r10_h30m" = { status = "accepted", origin = "E262" }
+"douglas_fir.r10_h35m" = { status = "accepted", origin = "E262" }
+"douglas_fir.r10_h40m" = { status = "accepted", origin = "E262" }
