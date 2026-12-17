@@ -2267,6 +2267,7 @@ status = "accepted"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/european_oak/PVG_EuropeanOak_19"
 twig_parts = ["SM_european_oak_foliage_apical_ZUP", "SM_european_oak_foliage_lateral_ZUP"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_oak/MI_european_oak_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_leaf_1_TwoSided"]
+static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/european_oak/SM_EuropeanOak_r07_h05m"
 origin = "legacy-r46"
 
 [trees.european_oak.r07_h05m_leafoff]
@@ -2293,6 +2294,7 @@ graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/european_oak/PVG_Europea
 twig_parts = ["SM_european_oak_foliage_apical_ZUP", "SM_european_oak_foliage_lateral_ZUP"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_oak/MI_european_oak_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_leaf_1_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/european_oak/SK_EuropeanOak_r07_h05m"
+static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/european_oak/SM_EuropeanOak_r07_h05m_LeafOff"
 status = "accepted"
 origin = "E210"
 
@@ -2321,6 +2323,7 @@ status = "accepted"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/european_oak/PVG_EuropeanOak_18"
 twig_parts = ["SM_european_oak_foliage_apical_ZUP", "SM_european_oak_foliage_lateral_ZUP"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_oak/MI_european_oak_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_leaf_1_TwoSided"]
+static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/european_oak/SM_EuropeanOak_r07_h10m"
 origin = "legacy-r46"
 
 [trees.european_oak.r07_h10m_leafoff]
@@ -2347,6 +2350,7 @@ graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/european_oak/PVG_Europea
 twig_parts = ["SM_european_oak_foliage_apical_ZUP", "SM_european_oak_foliage_lateral_ZUP"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_oak/MI_european_oak_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_leaf_1_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/european_oak/SK_EuropeanOak_r07_h10m"
+static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/european_oak/SM_EuropeanOak_r07_h10m_LeafOff"
 status = "accepted"
 origin = "E210"
 
@@ -2375,6 +2379,7 @@ status = "accepted"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/european_oak/PVG_EuropeanOak_13"
 twig_parts = ["SM_european_oak_foliage_apical_ZUP", "SM_european_oak_foliage_lateral_ZUP"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_oak/MI_european_oak_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_leaf_1_TwoSided"]
+static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/european_oak/SM_EuropeanOak_r07_h15m"
 origin = "legacy-r46"
 
 [trees.european_oak.r07_h15m_leafoff]
@@ -2401,6 +2406,7 @@ graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/european_oak/PVG_Europea
 twig_parts = ["SM_european_oak_foliage_apical_ZUP", "SM_european_oak_foliage_lateral_ZUP"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_oak/MI_european_oak_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_leaf_1_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/european_oak/SK_EuropeanOak_r07_h15m"
+static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/european_oak/SM_EuropeanOak_r07_h15m_LeafOff"
 status = "accepted"
 origin = "E210"
 
@@ -2429,6 +2435,7 @@ status = "accepted"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/european_oak/PVG_EuropeanOak_4"
 twig_parts = ["SM_european_oak_foliage_apical_ZUP", "SM_european_oak_foliage_lateral_ZUP"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_oak/MI_european_oak_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_leaf_1_TwoSided"]
+static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/european_oak/SM_EuropeanOak_r07_h20m"
 origin = "legacy-r46"
 
 [trees.european_oak.r07_h20m_leafoff]
@@ -2455,6 +2462,7 @@ graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/european_oak/PVG_Europea
 twig_parts = ["SM_european_oak_foliage_apical_ZUP", "SM_european_oak_foliage_lateral_ZUP"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_oak/MI_european_oak_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_leaf_1_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/european_oak/SK_EuropeanOak_r07_h20m"
+static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/european_oak/SM_EuropeanOak_r07_h20m_LeafOff"
 status = "accepted"
 origin = "E210"
 
@@ -2595,6 +2603,7 @@ status = "accepted"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/european_oak/PVG_EuropeanOak_5"
 twig_parts = ["SM_european_oak_foliage_apical_ZUP", "SM_european_oak_foliage_lateral_ZUP"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_oak/MI_european_oak_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_leaf_1_TwoSided"]
+static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/european_oak/SM_EuropeanOak_r07_h35m"
 origin = "legacy-r46"
 
 [trees.european_oak.r07_h35m_leafoff]
@@ -2621,6 +2630,7 @@ graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/european_oak/PVG_Europea
 twig_parts = ["SM_european_oak_foliage_apical_ZUP", "SM_european_oak_foliage_lateral_ZUP"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_oak/MI_european_oak_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_leaf_1_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/european_oak/SK_EuropeanOak_r07_h35m"
+static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/european_oak/SM_EuropeanOak_r07_h35m_LeafOff"
 status = "accepted"
 origin = "E210"
 
@@ -2649,6 +2659,7 @@ status = "accepted"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/european_oak/PVG_EuropeanOak_19"
 twig_parts = ["SM_european_oak_foliage_apical_ZUP", "SM_european_oak_foliage_lateral_ZUP"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_oak/MI_european_oak_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_leaf_1_TwoSided"]
+static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/european_oak/SM_EuropeanOak_r10_h05m"
 origin = "legacy-r46"
 
 [trees.european_oak.r10_h05m_leafoff]
@@ -2675,6 +2686,7 @@ graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/european_oak/PVG_Europea
 twig_parts = ["SM_european_oak_foliage_apical_ZUP", "SM_european_oak_foliage_lateral_ZUP"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_oak/MI_european_oak_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_leaf_1_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/european_oak/SK_EuropeanOak_r10_h05m"
+static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/european_oak/SM_EuropeanOak_r10_h05m_LeafOff"
 status = "accepted"
 origin = "E210"
 
@@ -2703,6 +2715,7 @@ status = "accepted"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/european_oak/PVG_EuropeanOak_17"
 twig_parts = ["SM_european_oak_foliage_apical_ZUP", "SM_european_oak_foliage_lateral_ZUP"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_oak/MI_european_oak_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_leaf_1_TwoSided"]
+static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/european_oak/SM_EuropeanOak_r10_h10m"
 origin = "legacy-r46"
 
 [trees.european_oak.r10_h10m_leafoff]
@@ -2729,6 +2742,7 @@ graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/european_oak/PVG_Europea
 twig_parts = ["SM_european_oak_foliage_apical_ZUP", "SM_european_oak_foliage_lateral_ZUP"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_oak/MI_european_oak_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_leaf_1_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/european_oak/SK_EuropeanOak_r10_h10m"
+static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/european_oak/SM_EuropeanOak_r10_h10m_LeafOff"
 status = "accepted"
 origin = "E210"
 
@@ -2757,6 +2771,7 @@ status = "accepted"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/european_oak/PVG_EuropeanOak_14"
 twig_parts = ["SM_european_oak_foliage_apical_ZUP", "SM_european_oak_foliage_lateral_ZUP"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_oak/MI_european_oak_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_leaf_1_TwoSided"]
+static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/european_oak/SM_EuropeanOak_r10_h15m"
 origin = "legacy-r46"
 
 [trees.european_oak.r10_h15m_leafoff]
@@ -2783,6 +2798,7 @@ graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/european_oak/PVG_Europea
 twig_parts = ["SM_european_oak_foliage_apical_ZUP", "SM_european_oak_foliage_lateral_ZUP"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_oak/MI_european_oak_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_leaf_1_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/european_oak/SK_EuropeanOak_r10_h15m"
+static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/european_oak/SM_EuropeanOak_r10_h15m_LeafOff"
 status = "accepted"
 origin = "E210"
 
@@ -2811,6 +2827,7 @@ status = "accepted"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/european_oak/PVG_EuropeanOak_3"
 twig_parts = ["SM_european_oak_foliage_apical_ZUP", "SM_european_oak_foliage_lateral_ZUP"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_oak/MI_european_oak_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_leaf_1_TwoSided"]
+static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/european_oak/SM_EuropeanOak_r10_h20m"
 origin = "legacy-r46"
 
 [trees.european_oak.r10_h20m_leafoff]
@@ -2837,6 +2854,7 @@ graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/european_oak/PVG_Europea
 twig_parts = ["SM_european_oak_foliage_apical_ZUP", "SM_european_oak_foliage_lateral_ZUP"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_oak/MI_european_oak_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_leaf_1_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/european_oak/SK_EuropeanOak_r10_h20m"
+static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/european_oak/SM_EuropeanOak_r10_h20m_LeafOff"
 status = "accepted"
 origin = "E210"
 
@@ -2865,6 +2883,7 @@ status = "accepted"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/european_oak/PVG_EuropeanOak_2"
 twig_parts = ["SM_european_oak_foliage_apical_ZUP", "SM_european_oak_foliage_lateral_ZUP"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_oak/MI_european_oak_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_leaf_1_TwoSided"]
+static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/european_oak/SM_EuropeanOak_r10_h25m"
 origin = "legacy-r46"
 
 [trees.european_oak.r10_h25m_leafoff]
@@ -2891,6 +2910,7 @@ graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/european_oak/PVG_Europea
 twig_parts = ["SM_european_oak_foliage_apical_ZUP", "SM_european_oak_foliage_lateral_ZUP"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_oak/MI_european_oak_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_leaf_1_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/european_oak/SK_EuropeanOak_r10_h25m"
+static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/european_oak/SM_EuropeanOak_r10_h25m_LeafOff"
 status = "accepted"
 origin = "E210"
 
@@ -2919,6 +2939,7 @@ status = "accepted"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/european_oak/PVG_EuropeanOak_6"
 twig_parts = ["SM_european_oak_foliage_apical_ZUP", "SM_european_oak_foliage_lateral_ZUP"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_oak/MI_european_oak_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_leaf_1_TwoSided"]
+static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/european_oak/SM_EuropeanOak_r10_h30m"
 origin = "legacy-r46"
 
 [trees.european_oak.r10_h30m_leafoff]
@@ -2945,6 +2966,7 @@ graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/european_oak/PVG_Europea
 twig_parts = ["SM_european_oak_foliage_apical_ZUP", "SM_european_oak_foliage_lateral_ZUP"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_oak/MI_european_oak_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_leaf_1_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/european_oak/SK_EuropeanOak_r10_h30m"
+static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/european_oak/SM_EuropeanOak_r10_h30m_LeafOff"
 status = "accepted"
 origin = "E210"
 
@@ -2973,6 +2995,7 @@ status = "accepted"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/european_oak/PVG_EuropeanOak_12"
 twig_parts = ["SM_european_oak_foliage_apical_ZUP", "SM_european_oak_foliage_lateral_ZUP"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_oak/MI_european_oak_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_leaf_1_TwoSided"]
+static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/european_oak/SM_EuropeanOak_r10_h35m"
 origin = "legacy-r46"
 
 [trees.european_oak.r10_h35m_leafoff]
@@ -2999,6 +3022,7 @@ graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/european_oak/PVG_Europea
 twig_parts = ["SM_european_oak_foliage_apical_ZUP", "SM_european_oak_foliage_lateral_ZUP"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_oak/MI_european_oak_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_apical/Materials/MI_european_oak_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/european_oak/european_oak_foliage_lateral/Materials/MI_european_oak_leaf_1_TwoSided"]
 summer = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/european_oak/SK_EuropeanOak_r10_h35m"
+static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/european_oak/SM_EuropeanOak_r10_h35m_LeafOff"
 status = "accepted"
 origin = "E210"
 
