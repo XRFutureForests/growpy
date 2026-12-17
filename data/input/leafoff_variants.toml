@@ -144,18 +144,22 @@ bones = 6667
 
 [european_oak.r07_h05m]
 mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/european_oak/SK_EuropeanOak_r07_h05m_LeafOff"
+static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/european_oak/SM_EuropeanOak_r07_h05m_LeafOff"
 bones = 6575
 
 [european_oak.r07_h10m]
 mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/european_oak/SK_EuropeanOak_r07_h10m_LeafOff"
+static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/european_oak/SM_EuropeanOak_r07_h10m_LeafOff"
 bones = 11945
 
 [european_oak.r07_h15m]
 mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/european_oak/SK_EuropeanOak_r07_h15m_LeafOff"
+static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/european_oak/SM_EuropeanOak_r07_h15m_LeafOff"
 bones = 8603
 
 [european_oak.r07_h20m]
 mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/european_oak/SK_EuropeanOak_r07_h20m_LeafOff"
+static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/european_oak/SM_EuropeanOak_r07_h20m_LeafOff"
 bones = 6240
 
 [european_oak.r07_h25m]
@@ -170,34 +174,42 @@ bones = 10731
 
 [european_oak.r07_h35m]
 mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/european_oak/SK_EuropeanOak_r07_h35m_LeafOff"
+static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/european_oak/SM_EuropeanOak_r07_h35m_LeafOff"
 bones = 11044
 
 [european_oak.r10_h05m]
 mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/european_oak/SK_EuropeanOak_r10_h05m_LeafOff"
+static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/european_oak/SM_EuropeanOak_r10_h05m_LeafOff"
 bones = 6259
 
 [european_oak.r10_h10m]
 mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/european_oak/SK_EuropeanOak_r10_h10m_LeafOff"
+static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/european_oak/SM_EuropeanOak_r10_h10m_LeafOff"
 bones = 10677
 
 [european_oak.r10_h15m]
 mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/european_oak/SK_EuropeanOak_r10_h15m_LeafOff"
+static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/european_oak/SM_EuropeanOak_r10_h15m_LeafOff"
 bones = 9727
 
 [european_oak.r10_h20m]
 mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/european_oak/SK_EuropeanOak_r10_h20m_LeafOff"
+static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/european_oak/SM_EuropeanOak_r10_h20m_LeafOff"
 bones = 6345
 
 [european_oak.r10_h25m]
 mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/european_oak/SK_EuropeanOak_r10_h25m_LeafOff"
+static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/european_oak/SM_EuropeanOak_r10_h25m_LeafOff"
 bones = 10074
 
 [european_oak.r10_h30m]
 mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/european_oak/SK_EuropeanOak_r10_h30m_LeafOff"
+static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/european_oak/SM_EuropeanOak_r10_h30m_LeafOff"
 bones = 13694
 
 [european_oak.r10_h35m]
 mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/european_oak/SK_EuropeanOak_r10_h35m_LeafOff"
+static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/european_oak/SM_EuropeanOak_r10_h35m_LeafOff"
 bones = 11875
 
 [silver_birch.r07_h05m]
