@@ -720,97 +720,73 @@ target.crown_radius_m = { value = 1.971, p25 = 1.268, p75 = 1.567, inside = fals
 species = "douglas_fir"
 tree_id = "r07_h10m"
 radius = 7
-height_m = 10.3
-dbh_cm = 9.5
+height_m = 10.01
+dbh_cm = 9.1
 generator = "grove"
-growth_json = "D:/Git/work/growpy/data/output/library_flare/output/forest_douglas_young_2026-11-19/douglas_fir/r07/Douglas_Fir_r07_h10m_d09cm_full_growth_data.json"
-twig_set = "twigs"
-twig_entries = ["douglas_fir__pacific_silver_fir_foliage", "douglas_fir__pacific_silver_fir_foliage_a", "douglas_fir__pacific_silver_fir_foliage_b", "douglas_fir__pacific_silver_fir_foliage_c", "douglas_fir__pacific_silver_fir_foliage_d", "douglas_fir__pacific_silver_fir_foliage_e", "douglas_fir__pacific_silver_fir_foliage_f", "douglas_fir__pacific_silver_fir_foliage_g", "douglas_fir__pacific_silver_fir_foliage_h"]
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/douglas_fir/MI_douglas_fir_bark_f_r07_h10m"
+growth_json = "D:/Git/work/growpy/data/output/e262_dfir_lib/forest/douglas_fir/r60/Douglas_Fir_r60_h10m_n600_s1_growth_data.json"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/douglas_fir/MI_douglas_fir_bark"
 bark_trunk = "fab_douglas_fir_bark"
 bark_branch = "fab_douglas_fir_bark"
 structure_settings = { drop_shaded = 0.15, drop_obsolete = 0.15, turn_up_in_shade = 0.0, turn_to_horizon = 0.1, add_angle = 0.8, add_only_on_end = 0.8, bend_mass = 0.7, shade_area = 2.0 }
 settings_since = "2026-11-18T22:21:40+01:00"
-grown = "2026-11-19T11:47:01+01:00"
+grown = "2026-12-16T21:30:20+01:00"
 variant = "summer"
 mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/douglas_fir/SK_DouglasFir_r07_h10m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/douglas_fir/SM_DouglasFir_r07_h10m"
-twigs = 1431
-leaf_area_m2 = 50.0
-leaf_area_target_m2 = 50.3
-bones = 1708
+bones = 2689
 status = "accepted"
-graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/douglas_fir/PVG_DouglasFir_12"
-twig_parts = ["SM_douglas_fir_compound_M_p00_ZUP_s400", "SM_douglas_fir_compound_S_p00_ZUP_s400", "SM_pacific_silver_fir_foliage_ZUP", "SM_pacific_silver_fir_foliage_a_ZUP", "SM_pacific_silver_fir_foliage_b_ZUP", "SM_pacific_silver_fir_foliage_c_ZUP", "SM_pacific_silver_fir_foliage_d_ZUP", "SM_pacific_silver_fir_foliage_e_ZUP", "SM_pacific_silver_fir_foliage_f_ZUP", "SM_pacific_silver_fir_foliage_g_ZUP", "SM_pacific_silver_fir_foliage_h_ZUP"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/douglas_fir/MI_douglas_fir_bark_f_r07_h10m", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p00/Materials/MI_douglas_fir_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p00/Materials/MI_pacific_silver_fir_leaf_10_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_S_p00/Materials/MI_douglas_fir_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_S_p00/Materials/MI_pacific_silver_fir_leaf_9_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage/Materials/MI_pacific_silver_fir_leaf_8_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_a/Materials/MI_pacific_silver_fir_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_b/Materials/MI_pacific_silver_fir_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_c/Materials/MI_pacific_silver_fir_leaf_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_d/Materials/MI_pacific_silver_fir_leaf_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_e/Materials/MI_pacific_silver_fir_leaf_4_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_f/Materials/MI_pacific_silver_fir_leaf_5_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_g/Materials/MI_pacific_silver_fir_leaf_6_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_h/Materials/MI_pacific_silver_fir_leaf_7_TwoSided"]
-origin = "E207"
-target.dbh_m = { value = 0.094, p25 = 0.088, p75 = 0.096, inside = true, n = 0 }
-target.crown_base_m = { value = 0.5, p25 = 2.022, p75 = 6.105, inside = false, n = 0 }
-target.crown_radius_m = { value = 3.501, p25 = 1.88, p75 = 2.323, inside = false, n = 0 }
+graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/douglas_fir/PVG_DouglasFir_Own_11"
+twig_parts = ["SM_douglas_fir_compound_M_p01_ZUP", "SM_douglas_fir_compound_M_p02_ZUP", "SM_pacific_silver_fir_foliage_a_ZUP", "SM_pacific_silver_fir_foliage_b_ZUP", "SM_pacific_silver_fir_foliage_h_ZUP"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/douglas_fir/MI_douglas_fir_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p01/Materials/MI_douglas_fir_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p01/Materials/MI_pacific_silver_fir_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p02/Materials/MI_douglas_fir_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p02/Materials/MI_pacific_silver_fir_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_a/Materials/MI_pacific_silver_fir_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_b/Materials/MI_pacific_silver_fir_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_h/Materials/MI_pacific_silver_fir_leaf_7_TwoSided"]
+origin = "E262"
 
 [trees.douglas_fir.r07_h15m]
 species = "douglas_fir"
 tree_id = "r07_h15m"
 radius = 7
-height_m = 15.1
-dbh_cm = 15.1
+height_m = 15.4
+dbh_cm = 15.5
 generator = "grove"
-growth_json = "D:/Git/work/growpy/data/output/forest_douglas_young_2026-11-19/douglas_fir/r07/Douglas_Fir_r07_h15m_d15cm_full_growth_data.json"
-twig_set = "twigs"
-twig_entries = ["douglas_fir__pacific_silver_fir_foliage", "douglas_fir__pacific_silver_fir_foliage_a", "douglas_fir__pacific_silver_fir_foliage_b", "douglas_fir__pacific_silver_fir_foliage_c", "douglas_fir__pacific_silver_fir_foliage_d", "douglas_fir__pacific_silver_fir_foliage_e", "douglas_fir__pacific_silver_fir_foliage_f", "douglas_fir__pacific_silver_fir_foliage_g", "douglas_fir__pacific_silver_fir_foliage_h"]
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/douglas_fir/MI_douglas_fir_bark_f_r07_h15m"
+growth_json = "D:/Git/work/growpy/data/output/e262_dfir_lib/forest/douglas_fir/r60/Douglas_Fir_r60_h15m_n600_s1_growth_data.json"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/douglas_fir/MI_douglas_fir_bark"
 bark_trunk = "fab_douglas_fir_bark"
 bark_branch = "fab_douglas_fir_bark"
 structure_settings = { drop_shaded = 0.15, drop_obsolete = 0.15, turn_up_in_shade = 0.0, turn_to_horizon = 0.1, add_angle = 0.8, add_only_on_end = 0.8, bend_mass = 0.7, shade_area = 2.0 }
 settings_since = "2026-11-18T22:21:40+01:00"
-grown = "2026-11-19T11:47:01+01:00"
+grown = "2026-12-16T21:30:21+01:00"
 variant = "summer"
 mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/douglas_fir/SK_DouglasFir_r07_h15m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/douglas_fir/SM_DouglasFir_r07_h15m"
-twigs = 2119
-leaf_area_m2 = 122.7
-leaf_area_target_m2 = 122.6
-bones = 1188
+bones = 4315
 status = "accepted"
-graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/douglas_fir/PVG_DouglasFir_10"
-twig_parts = ["SM_douglas_fir_compound_M_p00_ZUP_s400", "SM_douglas_fir_compound_S_p00_ZUP_s400", "SM_pacific_silver_fir_foliage_ZUP", "SM_pacific_silver_fir_foliage_a_ZUP", "SM_pacific_silver_fir_foliage_b_ZUP", "SM_pacific_silver_fir_foliage_c_ZUP", "SM_pacific_silver_fir_foliage_d_ZUP", "SM_pacific_silver_fir_foliage_e_ZUP", "SM_pacific_silver_fir_foliage_f_ZUP", "SM_pacific_silver_fir_foliage_g_ZUP", "SM_pacific_silver_fir_foliage_h_ZUP"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/douglas_fir/MI_douglas_fir_bark_f_r07_h15m", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p00/Materials/MI_douglas_fir_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p00/Materials/MI_pacific_silver_fir_leaf_10_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_S_p00/Materials/MI_douglas_fir_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_S_p00/Materials/MI_pacific_silver_fir_leaf_9_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage/Materials/MI_pacific_silver_fir_leaf_8_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_a/Materials/MI_pacific_silver_fir_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_b/Materials/MI_pacific_silver_fir_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_c/Materials/MI_pacific_silver_fir_leaf_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_d/Materials/MI_pacific_silver_fir_leaf_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_e/Materials/MI_pacific_silver_fir_leaf_4_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_f/Materials/MI_pacific_silver_fir_leaf_5_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_g/Materials/MI_pacific_silver_fir_leaf_6_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_h/Materials/MI_pacific_silver_fir_leaf_7_TwoSided"]
-origin = "E207"
-target.dbh_m = { value = 0.151, p25 = 0.144, p75 = 0.157, inside = true, n = 2 }
-target.crown_base_m = { value = 5.0, p25 = 2.467, p75 = 7.451, inside = true, n = 2 }
-target.crown_radius_m = { value = 3.314, p25 = 2.366, p75 = 2.925, inside = false, n = 2 }
+graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/douglas_fir/PVG_DouglasFir_Own_9"
+twig_parts = ["SM_douglas_fir_compound_M_p01_ZUP", "SM_douglas_fir_compound_M_p02_ZUP", "SM_pacific_silver_fir_foliage_a_ZUP", "SM_pacific_silver_fir_foliage_b_ZUP", "SM_pacific_silver_fir_foliage_h_ZUP"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/douglas_fir/MI_douglas_fir_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p01/Materials/MI_douglas_fir_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p01/Materials/MI_pacific_silver_fir_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p02/Materials/MI_douglas_fir_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p02/Materials/MI_pacific_silver_fir_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_a/Materials/MI_pacific_silver_fir_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_b/Materials/MI_pacific_silver_fir_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_h/Materials/MI_pacific_silver_fir_leaf_7_TwoSided"]
+origin = "E262"
 
 [trees.douglas_fir.r07_h20m]
 species = "douglas_fir"
 tree_id = "r07_h20m"
 radius = 7
-height_m = 20.2
-dbh_cm = 21.6
+height_m = 20.0
+dbh_cm = 21.3
 generator = "grove"
-growth_json = "D:/Git/work/growpy/data/output/forest_douglas_young_2026-11-19/douglas_fir/r07/Douglas_Fir_r07_h20m_d22cm_full_growth_data.json"
-twig_set = "twigs"
-twig_entries = ["douglas_fir__pacific_silver_fir_foliage", "douglas_fir__pacific_silver_fir_foliage_a", "douglas_fir__pacific_silver_fir_foliage_b", "douglas_fir__pacific_silver_fir_foliage_c", "douglas_fir__pacific_silver_fir_foliage_d", "douglas_fir__pacific_silver_fir_foliage_e", "douglas_fir__pacific_silver_fir_foliage_f", "douglas_fir__pacific_silver_fir_foliage_g", "douglas_fir__pacific_silver_fir_foliage_h"]
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/douglas_fir/MI_douglas_fir_bark_f_r07_h20m"
+growth_json = "D:/Git/work/growpy/data/output/e262_dfir_lib/forest/douglas_fir/r60/Douglas_Fir_r60_h20m_n600_s1_growth_data.json"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/douglas_fir/MI_douglas_fir_bark"
 bark_trunk = "fab_douglas_fir_bark"
 bark_branch = "fab_douglas_fir_bark"
 structure_settings = { drop_shaded = 0.15, drop_obsolete = 0.15, turn_up_in_shade = 0.0, turn_to_horizon = 0.1, add_angle = 0.8, add_only_on_end = 0.8, bend_mass = 0.7, shade_area = 2.0 }
 settings_since = "2026-11-18T22:21:40+01:00"
-grown = "2026-11-19T11:47:01+01:00"
+grown = "2026-12-16T21:30:22+01:00"
 variant = "summer"
 mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/douglas_fir/SK_DouglasFir_r07_h20m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/douglas_fir/SM_DouglasFir_r07_h20m"
-twigs = 3467
-leaf_area_m2 = 242.0
-leaf_area_target_m2 = 242.6
-bones = 792
+bones = 5204
 status = "accepted"
-graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/douglas_fir/PVG_DouglasFir_9"
-twig_parts = ["SM_douglas_fir_compound_M_p00_ZUP_s400", "SM_douglas_fir_compound_S_p00_ZUP_s400", "SM_pacific_silver_fir_foliage_ZUP", "SM_pacific_silver_fir_foliage_a_ZUP", "SM_pacific_silver_fir_foliage_b_ZUP", "SM_pacific_silver_fir_foliage_c_ZUP", "SM_pacific_silver_fir_foliage_d_ZUP", "SM_pacific_silver_fir_foliage_e_ZUP", "SM_pacific_silver_fir_foliage_f_ZUP", "SM_pacific_silver_fir_foliage_g_ZUP", "SM_pacific_silver_fir_foliage_h_ZUP"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/douglas_fir/MI_douglas_fir_bark_f_r07_h20m", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p00/Materials/MI_douglas_fir_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p00/Materials/MI_pacific_silver_fir_leaf_10_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_S_p00/Materials/MI_douglas_fir_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_S_p00/Materials/MI_pacific_silver_fir_leaf_9_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage/Materials/MI_pacific_silver_fir_leaf_8_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_a/Materials/MI_pacific_silver_fir_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_b/Materials/MI_pacific_silver_fir_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_c/Materials/MI_pacific_silver_fir_leaf_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_d/Materials/MI_pacific_silver_fir_leaf_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_e/Materials/MI_pacific_silver_fir_leaf_4_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_f/Materials/MI_pacific_silver_fir_leaf_5_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_g/Materials/MI_pacific_silver_fir_leaf_6_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_h/Materials/MI_pacific_silver_fir_leaf_7_TwoSided"]
-origin = "E207"
-target.dbh_m = { value = 0.216, p25 = 0.205, p75 = 0.224, inside = true, n = 3 }
-target.crown_base_m = { value = 10.0, p25 = 2.842, p75 = 8.581, inside = false, n = 3 }
-target.crown_radius_m = { value = 3.376, p25 = 2.786, p75 = 3.444, inside = true, n = 3 }
+graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/douglas_fir/PVG_DouglasFir_Own_7"
+twig_parts = ["SM_douglas_fir_compound_M_p01_ZUP", "SM_douglas_fir_compound_M_p02_ZUP", "SM_pacific_silver_fir_foliage_a_ZUP", "SM_pacific_silver_fir_foliage_b_ZUP", "SM_pacific_silver_fir_foliage_h_ZUP"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/douglas_fir/MI_douglas_fir_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p01/Materials/MI_douglas_fir_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p01/Materials/MI_pacific_silver_fir_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p02/Materials/MI_douglas_fir_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p02/Materials/MI_pacific_silver_fir_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_a/Materials/MI_pacific_silver_fir_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_b/Materials/MI_pacific_silver_fir_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_h/Materials/MI_pacific_silver_fir_leaf_7_TwoSided"]
+origin = "E262"
 
 [trees.douglas_fir.r07_h25m]
 species = "douglas_fir"
@@ -822,7 +798,7 @@ generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/forest/douglas_fir/r07/Douglas_Fir_r07_h25m_d30cm_full_growth_data.json"
 twig_set = "twigs"
 twig_entries = ["douglas_fir__pacific_silver_fir_foliage", "douglas_fir__pacific_silver_fir_foliage_a", "douglas_fir__pacific_silver_fir_foliage_b", "douglas_fir__pacific_silver_fir_foliage_c", "douglas_fir__pacific_silver_fir_foliage_d", "douglas_fir__pacific_silver_fir_foliage_e", "douglas_fir__pacific_silver_fir_foliage_f", "douglas_fir__pacific_silver_fir_foliage_g", "douglas_fir__pacific_silver_fir_foliage_h"]
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/douglas_fir/MI_douglas_fir_bark_f_r07_h25m"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/douglas_fir/MI_douglas_fir_bark"
 bark_trunk = "fab_douglas_fir_bark"
 bark_branch = "fab_douglas_fir_bark"
 structure_settings = { drop_shaded = 0.15, drop_obsolete = 0.15, turn_up_in_shade = 0.0, turn_to_horizon = 0.1, add_angle = 0.8, add_only_on_end = 0.8, bend_mass = 0.7, shade_area = 2.0 }
@@ -834,12 +810,12 @@ static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/douglas_fir/SM_Do
 twigs = 2151
 leaf_area_m2 = 153.3
 leaf_area_target_m2 = 153.2
-bones = 590
+bones = 2483
 status = "accepted"
-graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/douglas_fir/PVG_DouglasFir_11"
-twig_parts = ["SM_douglas_fir_compound_M_p00_ZUP_s400", "SM_douglas_fir_compound_S_p00_ZUP_s400", "SM_pacific_silver_fir_foliage_ZUP", "SM_pacific_silver_fir_foliage_a_ZUP", "SM_pacific_silver_fir_foliage_b_ZUP", "SM_pacific_silver_fir_foliage_c_ZUP", "SM_pacific_silver_fir_foliage_d_ZUP", "SM_pacific_silver_fir_foliage_e_ZUP", "SM_pacific_silver_fir_foliage_f_ZUP", "SM_pacific_silver_fir_foliage_g_ZUP", "SM_pacific_silver_fir_foliage_h_ZUP"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/douglas_fir/MI_douglas_fir_bark_f_r07_h25m", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p00/Materials/MI_douglas_fir_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p00/Materials/MI_pacific_silver_fir_leaf_10_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_S_p00/Materials/MI_douglas_fir_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_S_p00/Materials/MI_pacific_silver_fir_leaf_9_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage/Materials/MI_pacific_silver_fir_leaf_8_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_a/Materials/MI_pacific_silver_fir_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_b/Materials/MI_pacific_silver_fir_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_c/Materials/MI_pacific_silver_fir_leaf_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_d/Materials/MI_pacific_silver_fir_leaf_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_e/Materials/MI_pacific_silver_fir_leaf_4_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_f/Materials/MI_pacific_silver_fir_leaf_5_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_g/Materials/MI_pacific_silver_fir_leaf_6_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_h/Materials/MI_pacific_silver_fir_leaf_7_TwoSided"]
-origin = "E207"
+graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/douglas_fir/PVG_DouglasFir_Own_12"
+twig_parts = ["SM_douglas_fir_compound_M_p01_ZUP", "SM_douglas_fir_compound_M_p02_ZUP", "SM_pacific_silver_fir_foliage_a_ZUP", "SM_pacific_silver_fir_foliage_b_ZUP", "SM_pacific_silver_fir_foliage_h_ZUP"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/douglas_fir/MI_douglas_fir_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p01/Materials/MI_douglas_fir_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p01/Materials/MI_pacific_silver_fir_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p02/Materials/MI_douglas_fir_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p02/Materials/MI_pacific_silver_fir_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_a/Materials/MI_pacific_silver_fir_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_b/Materials/MI_pacific_silver_fir_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_h/Materials/MI_pacific_silver_fir_leaf_7_TwoSided"]
+origin = "E262"
 target.dbh_m = { value = 0.303, p25 = 0.281, p75 = 0.338, inside = true, n = 10 }
 target.crown_base_m = { value = 15.0, p25 = 2.75, p75 = 11.88, inside = false, n = 10 }
 target.crown_radius_m = { value = 3.399, p25 = 2.892, p75 = 3.68, inside = true, n = 10 }
@@ -848,97 +824,73 @@ target.crown_radius_m = { value = 3.399, p25 = 2.892, p75 = 3.68, inside = true,
 species = "douglas_fir"
 tree_id = "r07_h30m"
 radius = 7
-height_m = 30.1
-dbh_cm = 46.9
+height_m = 30.22
+dbh_cm = 47.8
 generator = "grove"
-growth_json = "D:/xrff/e207/lib2/foot/output/forest/douglas_fir/r07/Douglas_Fir_r07_h30m_d47cm_full_growth_data.json"
-twig_set = "twigs"
-twig_entries = ["douglas_fir__pacific_silver_fir_foliage", "douglas_fir__pacific_silver_fir_foliage_a", "douglas_fir__pacific_silver_fir_foliage_b", "douglas_fir__pacific_silver_fir_foliage_c", "douglas_fir__pacific_silver_fir_foliage_d", "douglas_fir__pacific_silver_fir_foliage_e", "douglas_fir__pacific_silver_fir_foliage_f", "douglas_fir__pacific_silver_fir_foliage_g", "douglas_fir__pacific_silver_fir_foliage_h"]
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/douglas_fir/MI_douglas_fir_bark_f_r07_h30m"
+growth_json = "D:/Git/work/growpy/data/output/e262_dfir_lib/forest/douglas_fir/r60/Douglas_Fir_r60_h30m_n600_s1_growth_data.json"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/douglas_fir/MI_douglas_fir_bark"
 bark_trunk = "fab_douglas_fir_bark"
 bark_branch = "fab_douglas_fir_bark"
 structure_settings = { drop_shaded = 0.15, drop_obsolete = 0.15, turn_up_in_shade = 0.0, turn_to_horizon = 0.1, add_angle = 0.8, add_only_on_end = 0.8, bend_mass = 0.7, shade_area = 2.0 }
 settings_since = "2026-11-18T22:21:40+01:00"
-grown = "2026-11-19T00:53:56+01:00"
+grown = "2026-12-16T21:30:26+01:00"
 variant = "summer"
 mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/douglas_fir/SK_DouglasFir_r07_h30m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/douglas_fir/SM_DouglasFir_r07_h30m"
-twigs = 4859
-leaf_area_m2 = 351.7
-leaf_area_target_m2 = 351.9
-bones = 742
+bones = 1008
 status = "accepted"
-graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/douglas_fir/PVG_DouglasFir_7"
-twig_parts = ["SM_douglas_fir_compound_M_p00_ZUP_s400", "SM_douglas_fir_compound_S_p00_ZUP_s400", "SM_pacific_silver_fir_foliage_ZUP", "SM_pacific_silver_fir_foliage_a_ZUP", "SM_pacific_silver_fir_foliage_b_ZUP", "SM_pacific_silver_fir_foliage_c_ZUP", "SM_pacific_silver_fir_foliage_d_ZUP", "SM_pacific_silver_fir_foliage_e_ZUP", "SM_pacific_silver_fir_foliage_f_ZUP", "SM_pacific_silver_fir_foliage_g_ZUP", "SM_pacific_silver_fir_foliage_h_ZUP"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/douglas_fir/MI_douglas_fir_bark_f_r07_h30m", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p00/Materials/MI_douglas_fir_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p00/Materials/MI_pacific_silver_fir_leaf_10_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_S_p00/Materials/MI_douglas_fir_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_S_p00/Materials/MI_pacific_silver_fir_leaf_9_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage/Materials/MI_pacific_silver_fir_leaf_8_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_a/Materials/MI_pacific_silver_fir_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_b/Materials/MI_pacific_silver_fir_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_c/Materials/MI_pacific_silver_fir_leaf_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_d/Materials/MI_pacific_silver_fir_leaf_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_e/Materials/MI_pacific_silver_fir_leaf_4_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_f/Materials/MI_pacific_silver_fir_leaf_5_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_g/Materials/MI_pacific_silver_fir_leaf_6_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_h/Materials/MI_pacific_silver_fir_leaf_7_TwoSided"]
-origin = "E207"
-target.dbh_m = { value = 0.469, p25 = 0.455, p75 = 0.551, inside = true, n = 31 }
-target.crown_base_m = { value = 19.0, p25 = 3.5, p75 = 10.0, inside = false, n = 31 }
-target.crown_radius_m = { value = 4.328, p25 = 3.834, p75 = 4.512, inside = true, n = 31 }
+graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/douglas_fir/PVG_DouglasFir_Own_5"
+twig_parts = ["SM_douglas_fir_compound_M_p01_ZUP", "SM_douglas_fir_compound_M_p02_ZUP", "SM_pacific_silver_fir_foliage_a_ZUP", "SM_pacific_silver_fir_foliage_b_ZUP", "SM_pacific_silver_fir_foliage_h_ZUP"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/douglas_fir/MI_douglas_fir_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p01/Materials/MI_douglas_fir_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p01/Materials/MI_pacific_silver_fir_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p02/Materials/MI_douglas_fir_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p02/Materials/MI_pacific_silver_fir_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_a/Materials/MI_pacific_silver_fir_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_b/Materials/MI_pacific_silver_fir_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_h/Materials/MI_pacific_silver_fir_leaf_7_TwoSided"]
+origin = "E262"
 
 [trees.douglas_fir.r07_h35m]
 species = "douglas_fir"
 tree_id = "r07_h35m"
 radius = 7
-height_m = 35.2
-dbh_cm = 53.0
+height_m = 35.29
+dbh_cm = 53.3
 generator = "grove"
-growth_json = "D:/xrff/e207/lib2/foot/output/forest/douglas_fir/r07/Douglas_Fir_r07_h35m_d53cm_full_growth_data.json"
-twig_set = "twigs"
-twig_entries = ["douglas_fir__pacific_silver_fir_foliage", "douglas_fir__pacific_silver_fir_foliage_a", "douglas_fir__pacific_silver_fir_foliage_b", "douglas_fir__pacific_silver_fir_foliage_c", "douglas_fir__pacific_silver_fir_foliage_d", "douglas_fir__pacific_silver_fir_foliage_e", "douglas_fir__pacific_silver_fir_foliage_f", "douglas_fir__pacific_silver_fir_foliage_g", "douglas_fir__pacific_silver_fir_foliage_h"]
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/douglas_fir/MI_douglas_fir_bark_f_r07_h35m"
+growth_json = "D:/Git/work/growpy/data/output/e262_dfir_lib/forest/douglas_fir/r60/Douglas_Fir_r60_h35m_n200_s2_growth_data.json"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/douglas_fir/MI_douglas_fir_bark"
 bark_trunk = "fab_douglas_fir_bark"
 bark_branch = "fab_douglas_fir_bark"
 structure_settings = { drop_shaded = 0.15, drop_obsolete = 0.15, turn_up_in_shade = 0.0, turn_to_horizon = 0.1, add_angle = 0.8, add_only_on_end = 0.8, bend_mass = 0.7, shade_area = 2.0 }
 settings_since = "2026-11-18T22:21:40+01:00"
-grown = "2026-11-19T00:57:17+01:00"
+grown = "2026-12-16T21:35:23+01:00"
 variant = "summer"
 mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/douglas_fir/SK_DouglasFir_r07_h35m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/douglas_fir/SM_DouglasFir_r07_h35m"
-twigs = 5818
-leaf_area_m2 = 443.2
-leaf_area_target_m2 = 443.6
-bones = 1570
+bones = 2392
 status = "accepted"
-graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/douglas_fir/PVG_DouglasFir_5"
-twig_parts = ["SM_douglas_fir_compound_M_p00_ZUP_s400", "SM_douglas_fir_compound_S_p00_ZUP_s400", "SM_pacific_silver_fir_foliage_ZUP", "SM_pacific_silver_fir_foliage_a_ZUP", "SM_pacific_silver_fir_foliage_b_ZUP", "SM_pacific_silver_fir_foliage_c_ZUP", "SM_pacific_silver_fir_foliage_d_ZUP", "SM_pacific_silver_fir_foliage_e_ZUP", "SM_pacific_silver_fir_foliage_f_ZUP", "SM_pacific_silver_fir_foliage_g_ZUP", "SM_pacific_silver_fir_foliage_h_ZUP"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/douglas_fir/MI_douglas_fir_bark_f_r07_h35m", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p00/Materials/MI_douglas_fir_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p00/Materials/MI_pacific_silver_fir_leaf_10_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_S_p00/Materials/MI_douglas_fir_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_S_p00/Materials/MI_pacific_silver_fir_leaf_9_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage/Materials/MI_pacific_silver_fir_leaf_8_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_a/Materials/MI_pacific_silver_fir_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_b/Materials/MI_pacific_silver_fir_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_c/Materials/MI_pacific_silver_fir_leaf_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_d/Materials/MI_pacific_silver_fir_leaf_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_e/Materials/MI_pacific_silver_fir_leaf_4_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_f/Materials/MI_pacific_silver_fir_leaf_5_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_g/Materials/MI_pacific_silver_fir_leaf_6_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_h/Materials/MI_pacific_silver_fir_leaf_7_TwoSided"]
-origin = "E207"
-target.dbh_m = { value = 0.529, p25 = 0.469, p75 = 0.563, inside = true, n = 20 }
-target.crown_base_m = { value = 21.0, p25 = 4.625, p75 = 11.25, inside = false, n = 20 }
-target.crown_radius_m = { value = 6.015, p25 = 3.577, p75 = 4.668, inside = false, n = 20 }
+graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/douglas_fir/PVG_DouglasFir_Own_4"
+twig_parts = ["SM_douglas_fir_compound_M_p01_ZUP", "SM_douglas_fir_compound_M_p02_ZUP", "SM_pacific_silver_fir_foliage_a_ZUP", "SM_pacific_silver_fir_foliage_b_ZUP", "SM_pacific_silver_fir_foliage_h_ZUP"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/douglas_fir/MI_douglas_fir_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p01/Materials/MI_douglas_fir_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p01/Materials/MI_pacific_silver_fir_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p02/Materials/MI_douglas_fir_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p02/Materials/MI_pacific_silver_fir_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_a/Materials/MI_pacific_silver_fir_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_b/Materials/MI_pacific_silver_fir_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_h/Materials/MI_pacific_silver_fir_leaf_7_TwoSided"]
+origin = "E262"
 
 [trees.douglas_fir.r07_h40m]
 species = "douglas_fir"
 tree_id = "r07_h40m"
 radius = 7
-height_m = 40.3
-dbh_cm = 66.9
+height_m = 40.18
+dbh_cm = 66.5
 generator = "grove"
-growth_json = "D:/xrff/e207/lib2/foot/output/forest/douglas_fir/r07/Douglas_Fir_r07_h40m_d67cm_full_growth_data.json"
-twig_set = "twigs"
-twig_entries = ["douglas_fir__pacific_silver_fir_foliage", "douglas_fir__pacific_silver_fir_foliage_a", "douglas_fir__pacific_silver_fir_foliage_b", "douglas_fir__pacific_silver_fir_foliage_c", "douglas_fir__pacific_silver_fir_foliage_d", "douglas_fir__pacific_silver_fir_foliage_e", "douglas_fir__pacific_silver_fir_foliage_f", "douglas_fir__pacific_silver_fir_foliage_g", "douglas_fir__pacific_silver_fir_foliage_h"]
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/douglas_fir/MI_douglas_fir_bark_f_r07_h40m"
+growth_json = "D:/Git/work/growpy/data/output/e262_dfir_lib/forest/douglas_fir/r60/Douglas_Fir_r60_h40m_n200_s2_growth_data.json"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/douglas_fir/MI_douglas_fir_bark"
 bark_trunk = "fab_douglas_fir_bark"
 bark_branch = "fab_douglas_fir_bark"
 structure_settings = { drop_shaded = 0.15, drop_obsolete = 0.15, turn_up_in_shade = 0.0, turn_to_horizon = 0.1, add_angle = 0.8, add_only_on_end = 0.8, bend_mass = 0.7, shade_area = 2.0 }
 settings_since = "2026-11-18T22:21:40+01:00"
-grown = "2026-11-19T01:01:59+01:00"
+grown = "2026-12-16T21:35:26+01:00"
 variant = "summer"
 mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/douglas_fir/SK_DouglasFir_r07_h40m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/douglas_fir/SM_DouglasFir_r07_h40m"
-twigs = 9007
-leaf_area_m2 = 690.4
-leaf_area_target_m2 = 691.4
-bones = 2081
+bones = 2620
 status = "accepted"
-graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/douglas_fir/PVG_DouglasFir_4"
-twig_parts = ["SM_douglas_fir_compound_M_p00_ZUP_s400", "SM_douglas_fir_compound_S_p00_ZUP_s400", "SM_pacific_silver_fir_foliage_ZUP", "SM_pacific_silver_fir_foliage_a_ZUP", "SM_pacific_silver_fir_foliage_b_ZUP", "SM_pacific_silver_fir_foliage_c_ZUP", "SM_pacific_silver_fir_foliage_d_ZUP", "SM_pacific_silver_fir_foliage_e_ZUP", "SM_pacific_silver_fir_foliage_f_ZUP", "SM_pacific_silver_fir_foliage_g_ZUP", "SM_pacific_silver_fir_foliage_h_ZUP"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/douglas_fir/MI_douglas_fir_bark_f_r07_h40m", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p00/Materials/MI_douglas_fir_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p00/Materials/MI_pacific_silver_fir_leaf_10_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_S_p00/Materials/MI_douglas_fir_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_S_p00/Materials/MI_pacific_silver_fir_leaf_9_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage/Materials/MI_pacific_silver_fir_leaf_8_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_a/Materials/MI_pacific_silver_fir_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_b/Materials/MI_pacific_silver_fir_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_c/Materials/MI_pacific_silver_fir_leaf_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_d/Materials/MI_pacific_silver_fir_leaf_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_e/Materials/MI_pacific_silver_fir_leaf_4_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_f/Materials/MI_pacific_silver_fir_leaf_5_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_g/Materials/MI_pacific_silver_fir_leaf_6_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_h/Materials/MI_pacific_silver_fir_leaf_7_TwoSided"]
-origin = "E207"
-target.dbh_m = { value = 0.669, p25 = 0.645, p75 = 0.827, inside = true, n = 0 }
-target.crown_base_m = { value = 20.5, p25 = 3.994, p75 = 12.06, inside = false, n = 1 }
-target.crown_radius_m = { value = 8.474, p25 = 4.13, p75 = 5.105, inside = false, n = 1 }
+graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/douglas_fir/PVG_DouglasFir_Own_1"
+twig_parts = ["SM_douglas_fir_compound_M_p01_ZUP", "SM_douglas_fir_compound_M_p02_ZUP", "SM_pacific_silver_fir_foliage_a_ZUP", "SM_pacific_silver_fir_foliage_b_ZUP", "SM_pacific_silver_fir_foliage_h_ZUP"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/douglas_fir/MI_douglas_fir_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p01/Materials/MI_douglas_fir_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p01/Materials/MI_pacific_silver_fir_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p02/Materials/MI_douglas_fir_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p02/Materials/MI_pacific_silver_fir_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_a/Materials/MI_pacific_silver_fir_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_b/Materials/MI_pacific_silver_fir_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_h/Materials/MI_pacific_silver_fir_leaf_7_TwoSided"]
+origin = "E262"
 
 [trees.douglas_fir.r07_h45m]
 species = "douglas_fir"
@@ -1008,97 +960,73 @@ target.crown_radius_m = { value = 1.95, p25 = 1.268, p75 = 1.567, inside = false
 species = "douglas_fir"
 tree_id = "r10_h10m"
 radius = 10
-height_m = 10.3
-dbh_cm = 9.5
+height_m = 10.44
+dbh_cm = 9.6
 generator = "grove"
-growth_json = "D:/Git/work/growpy/data/output/forest_douglas_young_2026-11-19/douglas_fir/r10/Douglas_Fir_r10_h10m_d09cm_full_growth_data.json"
-twig_set = "twigs"
-twig_entries = ["douglas_fir__pacific_silver_fir_foliage", "douglas_fir__pacific_silver_fir_foliage_a", "douglas_fir__pacific_silver_fir_foliage_b", "douglas_fir__pacific_silver_fir_foliage_c", "douglas_fir__pacific_silver_fir_foliage_d", "douglas_fir__pacific_silver_fir_foliage_e", "douglas_fir__pacific_silver_fir_foliage_f", "douglas_fir__pacific_silver_fir_foliage_g", "douglas_fir__pacific_silver_fir_foliage_h"]
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/douglas_fir/MI_douglas_fir_bark_f_r10_h10m"
+growth_json = "D:/Git/work/growpy/data/output/e262_dfir_lib/forest/douglas_fir/r20/Douglas_Fir_r20_h10m_n200_s1_growth_data.json"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/douglas_fir/MI_douglas_fir_bark"
 bark_trunk = "fab_douglas_fir_bark"
 bark_branch = "fab_douglas_fir_bark"
 structure_settings = { drop_shaded = 0.15, drop_obsolete = 0.15, turn_up_in_shade = 0.0, turn_to_horizon = 0.1, add_angle = 0.8, add_only_on_end = 0.8, bend_mass = 0.7, shade_area = 2.0 }
 settings_since = "2026-11-18T22:21:40+01:00"
-grown = "2026-11-19T11:47:02+01:00"
+grown = "2026-12-16T21:30:34+01:00"
 variant = "summer"
 mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/douglas_fir/SK_DouglasFir_r10_h10m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/douglas_fir/SM_DouglasFir_r10_h10m"
-twigs = 1436
-leaf_area_m2 = 49.9
-leaf_area_target_m2 = 50.3
-bones = 2101
+bones = 2528
 status = "accepted"
-graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/douglas_fir/PVG_DouglasFir_12"
-twig_parts = ["SM_douglas_fir_compound_M_p00_ZUP_s400", "SM_douglas_fir_compound_S_p00_ZUP_s400", "SM_pacific_silver_fir_foliage_ZUP", "SM_pacific_silver_fir_foliage_a_ZUP", "SM_pacific_silver_fir_foliage_b_ZUP", "SM_pacific_silver_fir_foliage_c_ZUP", "SM_pacific_silver_fir_foliage_d_ZUP", "SM_pacific_silver_fir_foliage_e_ZUP", "SM_pacific_silver_fir_foliage_f_ZUP", "SM_pacific_silver_fir_foliage_g_ZUP", "SM_pacific_silver_fir_foliage_h_ZUP"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/douglas_fir/MI_douglas_fir_bark_f_r10_h10m", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p00/Materials/MI_douglas_fir_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p00/Materials/MI_pacific_silver_fir_leaf_10_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_S_p00/Materials/MI_douglas_fir_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_S_p00/Materials/MI_pacific_silver_fir_leaf_9_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage/Materials/MI_pacific_silver_fir_leaf_8_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_a/Materials/MI_pacific_silver_fir_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_b/Materials/MI_pacific_silver_fir_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_c/Materials/MI_pacific_silver_fir_leaf_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_d/Materials/MI_pacific_silver_fir_leaf_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_e/Materials/MI_pacific_silver_fir_leaf_4_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_f/Materials/MI_pacific_silver_fir_leaf_5_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_g/Materials/MI_pacific_silver_fir_leaf_6_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_h/Materials/MI_pacific_silver_fir_leaf_7_TwoSided"]
-origin = "E207"
-target.dbh_m = { value = 0.094, p25 = 0.088, p75 = 0.096, inside = true, n = 0 }
-target.crown_base_m = { value = 0.5, p25 = 2.022, p75 = 6.105, inside = false, n = 0 }
-target.crown_radius_m = { value = 4.368, p25 = 1.88, p75 = 2.323, inside = false, n = 0 }
+graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/douglas_fir/PVG_DouglasFir_Own_13"
+twig_parts = ["SM_douglas_fir_compound_M_p01_ZUP", "SM_douglas_fir_compound_M_p02_ZUP", "SM_pacific_silver_fir_foliage_a_ZUP", "SM_pacific_silver_fir_foliage_b_ZUP", "SM_pacific_silver_fir_foliage_h_ZUP"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/douglas_fir/MI_douglas_fir_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p01/Materials/MI_douglas_fir_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p01/Materials/MI_pacific_silver_fir_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p02/Materials/MI_douglas_fir_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p02/Materials/MI_pacific_silver_fir_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_a/Materials/MI_pacific_silver_fir_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_b/Materials/MI_pacific_silver_fir_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_h/Materials/MI_pacific_silver_fir_leaf_7_TwoSided"]
+origin = "E262"
 
 [trees.douglas_fir.r10_h15m]
 species = "douglas_fir"
 tree_id = "r10_h15m"
 radius = 10
-height_m = 15.1
-dbh_cm = 15.1
+height_m = 15.42
+dbh_cm = 15.5
 generator = "grove"
-growth_json = "D:/Git/work/growpy/data/output/forest_douglas_young_2026-11-19/douglas_fir/r10/Douglas_Fir_r10_h15m_d15cm_full_growth_data.json"
-twig_set = "twigs"
-twig_entries = ["douglas_fir__pacific_silver_fir_foliage", "douglas_fir__pacific_silver_fir_foliage_a", "douglas_fir__pacific_silver_fir_foliage_b", "douglas_fir__pacific_silver_fir_foliage_c", "douglas_fir__pacific_silver_fir_foliage_d", "douglas_fir__pacific_silver_fir_foliage_e", "douglas_fir__pacific_silver_fir_foliage_f", "douglas_fir__pacific_silver_fir_foliage_g", "douglas_fir__pacific_silver_fir_foliage_h"]
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/douglas_fir/MI_douglas_fir_bark_f_r10_h15m"
+growth_json = "D:/Git/work/growpy/data/output/e262_dfir_lib/forest/douglas_fir/r20/Douglas_Fir_r20_h15m_n200_s1_growth_data.json"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/douglas_fir/MI_douglas_fir_bark"
 bark_trunk = "fab_douglas_fir_bark"
 bark_branch = "fab_douglas_fir_bark"
 structure_settings = { drop_shaded = 0.15, drop_obsolete = 0.15, turn_up_in_shade = 0.0, turn_to_horizon = 0.1, add_angle = 0.8, add_only_on_end = 0.8, bend_mass = 0.7, shade_area = 2.0 }
 settings_since = "2026-11-18T22:21:40+01:00"
-grown = "2026-11-19T11:47:02+01:00"
+grown = "2026-12-16T21:30:35+01:00"
 variant = "summer"
 mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/douglas_fir/SK_DouglasFir_r10_h15m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/douglas_fir/SM_DouglasFir_r10_h15m"
-twigs = 2109
-leaf_area_m2 = 121.7
-leaf_area_target_m2 = 122.6
-bones = 1718
+bones = 4053
 status = "accepted"
-graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/douglas_fir/PVG_DouglasFir_9"
-twig_parts = ["SM_douglas_fir_compound_M_p00_ZUP_s400", "SM_douglas_fir_compound_S_p00_ZUP_s400", "SM_pacific_silver_fir_foliage_ZUP", "SM_pacific_silver_fir_foliage_a_ZUP", "SM_pacific_silver_fir_foliage_b_ZUP", "SM_pacific_silver_fir_foliage_c_ZUP", "SM_pacific_silver_fir_foliage_d_ZUP", "SM_pacific_silver_fir_foliage_e_ZUP", "SM_pacific_silver_fir_foliage_f_ZUP", "SM_pacific_silver_fir_foliage_g_ZUP", "SM_pacific_silver_fir_foliage_h_ZUP"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/douglas_fir/MI_douglas_fir_bark_f_r10_h15m", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p00/Materials/MI_douglas_fir_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p00/Materials/MI_pacific_silver_fir_leaf_10_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_S_p00/Materials/MI_douglas_fir_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_S_p00/Materials/MI_pacific_silver_fir_leaf_9_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage/Materials/MI_pacific_silver_fir_leaf_8_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_a/Materials/MI_pacific_silver_fir_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_b/Materials/MI_pacific_silver_fir_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_c/Materials/MI_pacific_silver_fir_leaf_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_d/Materials/MI_pacific_silver_fir_leaf_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_e/Materials/MI_pacific_silver_fir_leaf_4_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_f/Materials/MI_pacific_silver_fir_leaf_5_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_g/Materials/MI_pacific_silver_fir_leaf_6_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_h/Materials/MI_pacific_silver_fir_leaf_7_TwoSided"]
-origin = "E207"
-target.dbh_m = { value = 0.151, p25 = 0.144, p75 = 0.157, inside = true, n = 2 }
-target.crown_base_m = { value = 3.5, p25 = 2.467, p75 = 7.451, inside = true, n = 2 }
-target.crown_radius_m = { value = 4.712, p25 = 2.366, p75 = 2.925, inside = false, n = 2 }
+graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/douglas_fir/PVG_DouglasFir_Own_10"
+twig_parts = ["SM_douglas_fir_compound_M_p01_ZUP", "SM_douglas_fir_compound_M_p02_ZUP", "SM_pacific_silver_fir_foliage_a_ZUP", "SM_pacific_silver_fir_foliage_b_ZUP", "SM_pacific_silver_fir_foliage_h_ZUP"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/douglas_fir/MI_douglas_fir_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p01/Materials/MI_douglas_fir_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p01/Materials/MI_pacific_silver_fir_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p02/Materials/MI_douglas_fir_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p02/Materials/MI_pacific_silver_fir_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_a/Materials/MI_pacific_silver_fir_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_b/Materials/MI_pacific_silver_fir_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_h/Materials/MI_pacific_silver_fir_leaf_7_TwoSided"]
+origin = "E262"
 
 [trees.douglas_fir.r10_h20m]
 species = "douglas_fir"
 tree_id = "r10_h20m"
 radius = 10
-height_m = 20.2
-dbh_cm = 21.6
+height_m = 20.03
+dbh_cm = 21.4
 generator = "grove"
-growth_json = "D:/Git/work/growpy/data/output/forest_douglas_young_2026-11-19/douglas_fir/r10/Douglas_Fir_r10_h20m_d22cm_full_growth_data.json"
-twig_set = "twigs"
-twig_entries = ["douglas_fir__pacific_silver_fir_foliage", "douglas_fir__pacific_silver_fir_foliage_a", "douglas_fir__pacific_silver_fir_foliage_b", "douglas_fir__pacific_silver_fir_foliage_c", "douglas_fir__pacific_silver_fir_foliage_d", "douglas_fir__pacific_silver_fir_foliage_e", "douglas_fir__pacific_silver_fir_foliage_f", "douglas_fir__pacific_silver_fir_foliage_g", "douglas_fir__pacific_silver_fir_foliage_h"]
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/douglas_fir/MI_douglas_fir_bark_f_r10_h20m"
+growth_json = "D:/Git/work/growpy/data/output/e262_dfir_lib/forest/douglas_fir/r20/Douglas_Fir_r20_h20m_n200_s1_growth_data.json"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/douglas_fir/MI_douglas_fir_bark"
 bark_trunk = "fab_douglas_fir_bark"
 bark_branch = "fab_douglas_fir_bark"
 structure_settings = { drop_shaded = 0.15, drop_obsolete = 0.15, turn_up_in_shade = 0.0, turn_to_horizon = 0.1, add_angle = 0.8, add_only_on_end = 0.8, bend_mass = 0.7, shade_area = 2.0 }
 settings_since = "2026-11-18T22:21:40+01:00"
-grown = "2026-11-19T11:47:02+01:00"
+grown = "2026-12-16T21:30:36+01:00"
 variant = "summer"
 mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/douglas_fir/SK_DouglasFir_r10_h20m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/douglas_fir/SM_DouglasFir_r10_h20m"
-twigs = 3424
-leaf_area_m2 = 241.9
-leaf_area_target_m2 = 242.6
-bones = 1196
+bones = 5365
 status = "accepted"
-graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/douglas_fir/PVG_DouglasFir_10"
-twig_parts = ["SM_douglas_fir_compound_M_p00_ZUP_s400", "SM_douglas_fir_compound_S_p00_ZUP_s400", "SM_pacific_silver_fir_foliage_ZUP", "SM_pacific_silver_fir_foliage_a_ZUP", "SM_pacific_silver_fir_foliage_b_ZUP", "SM_pacific_silver_fir_foliage_c_ZUP", "SM_pacific_silver_fir_foliage_d_ZUP", "SM_pacific_silver_fir_foliage_e_ZUP", "SM_pacific_silver_fir_foliage_f_ZUP", "SM_pacific_silver_fir_foliage_g_ZUP", "SM_pacific_silver_fir_foliage_h_ZUP"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/douglas_fir/MI_douglas_fir_bark_f_r10_h20m", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p00/Materials/MI_douglas_fir_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p00/Materials/MI_pacific_silver_fir_leaf_10_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_S_p00/Materials/MI_douglas_fir_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_S_p00/Materials/MI_pacific_silver_fir_leaf_9_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage/Materials/MI_pacific_silver_fir_leaf_8_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_a/Materials/MI_pacific_silver_fir_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_b/Materials/MI_pacific_silver_fir_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_c/Materials/MI_pacific_silver_fir_leaf_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_d/Materials/MI_pacific_silver_fir_leaf_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_e/Materials/MI_pacific_silver_fir_leaf_4_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_f/Materials/MI_pacific_silver_fir_leaf_5_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_g/Materials/MI_pacific_silver_fir_leaf_6_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_h/Materials/MI_pacific_silver_fir_leaf_7_TwoSided"]
-origin = "E207"
-target.dbh_m = { value = 0.216, p25 = 0.205, p75 = 0.224, inside = true, n = 3 }
-target.crown_base_m = { value = 7.0, p25 = 2.842, p75 = 8.581, inside = true, n = 3 }
-target.crown_radius_m = { value = 4.537, p25 = 2.786, p75 = 3.444, inside = false, n = 3 }
+graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/douglas_fir/PVG_DouglasFir_Own_6"
+twig_parts = ["SM_douglas_fir_compound_M_p01_ZUP", "SM_douglas_fir_compound_M_p02_ZUP", "SM_pacific_silver_fir_foliage_a_ZUP", "SM_pacific_silver_fir_foliage_b_ZUP", "SM_pacific_silver_fir_foliage_h_ZUP"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/douglas_fir/MI_douglas_fir_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p01/Materials/MI_douglas_fir_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p01/Materials/MI_pacific_silver_fir_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p02/Materials/MI_douglas_fir_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p02/Materials/MI_pacific_silver_fir_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_a/Materials/MI_pacific_silver_fir_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_b/Materials/MI_pacific_silver_fir_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_h/Materials/MI_pacific_silver_fir_leaf_7_TwoSided"]
+origin = "E262"
 
 [trees.douglas_fir.r10_h25m]
 species = "douglas_fir"
@@ -1110,7 +1038,7 @@ generator = "grove"
 growth_json = "D:/Git/work/growpy/data/output/forest/douglas_fir/r10/Douglas_Fir_r10_h25m_d30cm_full_growth_data.json"
 twig_set = "twigs"
 twig_entries = ["douglas_fir__pacific_silver_fir_foliage", "douglas_fir__pacific_silver_fir_foliage_a", "douglas_fir__pacific_silver_fir_foliage_b", "douglas_fir__pacific_silver_fir_foliage_c", "douglas_fir__pacific_silver_fir_foliage_d", "douglas_fir__pacific_silver_fir_foliage_e", "douglas_fir__pacific_silver_fir_foliage_f", "douglas_fir__pacific_silver_fir_foliage_g", "douglas_fir__pacific_silver_fir_foliage_h"]
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/douglas_fir/MI_douglas_fir_bark_f_r10_h25m"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/douglas_fir/MI_douglas_fir_bark"
 bark_trunk = "fab_douglas_fir_bark"
 bark_branch = "fab_douglas_fir_bark"
 structure_settings = { drop_shaded = 0.15, drop_obsolete = 0.15, turn_up_in_shade = 0.0, turn_to_horizon = 0.1, add_angle = 0.8, add_only_on_end = 0.8, bend_mass = 0.7, shade_area = 2.0 }
@@ -1122,12 +1050,12 @@ static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/douglas_fir/SM_Do
 twigs = 2002
 leaf_area_m2 = 153.1
 leaf_area_target_m2 = 153.2
-bones = 674
+bones = 3723
 status = "accepted"
-graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/douglas_fir/PVG_DouglasFir_11"
-twig_parts = ["SM_douglas_fir_compound_M_p00_ZUP_s400", "SM_douglas_fir_compound_S_p00_ZUP_s400", "SM_pacific_silver_fir_foliage_ZUP", "SM_pacific_silver_fir_foliage_a_ZUP", "SM_pacific_silver_fir_foliage_b_ZUP", "SM_pacific_silver_fir_foliage_c_ZUP", "SM_pacific_silver_fir_foliage_d_ZUP", "SM_pacific_silver_fir_foliage_e_ZUP", "SM_pacific_silver_fir_foliage_f_ZUP", "SM_pacific_silver_fir_foliage_g_ZUP", "SM_pacific_silver_fir_foliage_h_ZUP"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/douglas_fir/MI_douglas_fir_bark_f_r10_h25m", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p00/Materials/MI_douglas_fir_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p00/Materials/MI_pacific_silver_fir_leaf_10_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_S_p00/Materials/MI_douglas_fir_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_S_p00/Materials/MI_pacific_silver_fir_leaf_9_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage/Materials/MI_pacific_silver_fir_leaf_8_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_a/Materials/MI_pacific_silver_fir_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_b/Materials/MI_pacific_silver_fir_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_c/Materials/MI_pacific_silver_fir_leaf_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_d/Materials/MI_pacific_silver_fir_leaf_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_e/Materials/MI_pacific_silver_fir_leaf_4_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_f/Materials/MI_pacific_silver_fir_leaf_5_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_g/Materials/MI_pacific_silver_fir_leaf_6_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_h/Materials/MI_pacific_silver_fir_leaf_7_TwoSided"]
-origin = "E207"
+graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/douglas_fir/PVG_DouglasFir_Own_12"
+twig_parts = ["SM_douglas_fir_compound_M_p01_ZUP", "SM_douglas_fir_compound_M_p02_ZUP", "SM_pacific_silver_fir_foliage_a_ZUP", "SM_pacific_silver_fir_foliage_b_ZUP", "SM_pacific_silver_fir_foliage_h_ZUP"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/douglas_fir/MI_douglas_fir_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p01/Materials/MI_douglas_fir_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p01/Materials/MI_pacific_silver_fir_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p02/Materials/MI_douglas_fir_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p02/Materials/MI_pacific_silver_fir_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_a/Materials/MI_pacific_silver_fir_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_b/Materials/MI_pacific_silver_fir_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_h/Materials/MI_pacific_silver_fir_leaf_7_TwoSided"]
+origin = "E262"
 target.dbh_m = { value = 0.303, p25 = 0.281, p75 = 0.338, inside = true, n = 10 }
 target.crown_base_m = { value = 12.5, p25 = 2.75, p75 = 11.88, inside = false, n = 10 }
 target.crown_radius_m = { value = 4.458, p25 = 2.892, p75 = 3.68, inside = false, n = 10 }
@@ -1136,97 +1064,73 @@ target.crown_radius_m = { value = 4.458, p25 = 2.892, p75 = 3.68, inside = false
 species = "douglas_fir"
 tree_id = "r10_h30m"
 radius = 10
-height_m = 30.1
-dbh_cm = 46.9
+height_m = 30.17
+dbh_cm = 47.6
 generator = "grove"
-growth_json = "D:/xrff/e207/lib2/foot/output/forest/douglas_fir/r10/Douglas_Fir_r10_h30m_d47cm_full_growth_data.json"
-twig_set = "twigs"
-twig_entries = ["douglas_fir__pacific_silver_fir_foliage", "douglas_fir__pacific_silver_fir_foliage_a", "douglas_fir__pacific_silver_fir_foliage_b", "douglas_fir__pacific_silver_fir_foliage_c", "douglas_fir__pacific_silver_fir_foliage_d", "douglas_fir__pacific_silver_fir_foliage_e", "douglas_fir__pacific_silver_fir_foliage_f", "douglas_fir__pacific_silver_fir_foliage_g", "douglas_fir__pacific_silver_fir_foliage_h"]
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/douglas_fir/MI_douglas_fir_bark_f_r10_h30m"
+growth_json = "D:/Git/work/growpy/data/output/e262_dfir_lib/forest/douglas_fir/r20/Douglas_Fir_r20_h30m_n200_s1_growth_data.json"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/douglas_fir/MI_douglas_fir_bark"
 bark_trunk = "fab_douglas_fir_bark"
 bark_branch = "fab_douglas_fir_bark"
 structure_settings = { drop_shaded = 0.15, drop_obsolete = 0.15, turn_up_in_shade = 0.0, turn_to_horizon = 0.1, add_angle = 0.8, add_only_on_end = 0.8, bend_mass = 0.7, shade_area = 2.0 }
 settings_since = "2026-11-18T22:21:40+01:00"
-grown = "2026-11-19T00:54:18+01:00"
+grown = "2026-12-16T21:30:40+01:00"
 variant = "summer"
 mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/douglas_fir/SK_DouglasFir_r10_h30m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/douglas_fir/SM_DouglasFir_r10_h30m"
-twigs = 4899
-leaf_area_m2 = 352.6
-leaf_area_target_m2 = 351.8
-bones = 779
+bones = 1981
 status = "accepted"
-graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/douglas_fir/PVG_DouglasFir_8"
-twig_parts = ["SM_douglas_fir_compound_M_p00_ZUP_s400", "SM_douglas_fir_compound_S_p00_ZUP_s400", "SM_pacific_silver_fir_foliage_ZUP", "SM_pacific_silver_fir_foliage_a_ZUP", "SM_pacific_silver_fir_foliage_b_ZUP", "SM_pacific_silver_fir_foliage_c_ZUP", "SM_pacific_silver_fir_foliage_d_ZUP", "SM_pacific_silver_fir_foliage_e_ZUP", "SM_pacific_silver_fir_foliage_f_ZUP", "SM_pacific_silver_fir_foliage_g_ZUP", "SM_pacific_silver_fir_foliage_h_ZUP"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/douglas_fir/MI_douglas_fir_bark_f_r10_h30m", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p00/Materials/MI_douglas_fir_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p00/Materials/MI_pacific_silver_fir_leaf_10_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_S_p00/Materials/MI_douglas_fir_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_S_p00/Materials/MI_pacific_silver_fir_leaf_9_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage/Materials/MI_pacific_silver_fir_leaf_8_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_a/Materials/MI_pacific_silver_fir_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_b/Materials/MI_pacific_silver_fir_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_c/Materials/MI_pacific_silver_fir_leaf_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_d/Materials/MI_pacific_silver_fir_leaf_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_e/Materials/MI_pacific_silver_fir_leaf_4_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_f/Materials/MI_pacific_silver_fir_leaf_5_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_g/Materials/MI_pacific_silver_fir_leaf_6_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_h/Materials/MI_pacific_silver_fir_leaf_7_TwoSided"]
-origin = "E207"
-target.dbh_m = { value = 0.469, p25 = 0.455, p75 = 0.551, inside = true, n = 31 }
-target.crown_base_m = { value = 16.5, p25 = 3.5, p75 = 10.0, inside = false, n = 31 }
-target.crown_radius_m = { value = 5.381, p25 = 3.834, p75 = 4.512, inside = false, n = 31 }
+graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/douglas_fir/PVG_DouglasFir_Own_8"
+twig_parts = ["SM_douglas_fir_compound_M_p01_ZUP", "SM_douglas_fir_compound_M_p02_ZUP", "SM_pacific_silver_fir_foliage_a_ZUP", "SM_pacific_silver_fir_foliage_b_ZUP", "SM_pacific_silver_fir_foliage_h_ZUP"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/douglas_fir/MI_douglas_fir_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p01/Materials/MI_douglas_fir_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p01/Materials/MI_pacific_silver_fir_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p02/Materials/MI_douglas_fir_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p02/Materials/MI_pacific_silver_fir_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_a/Materials/MI_pacific_silver_fir_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_b/Materials/MI_pacific_silver_fir_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_h/Materials/MI_pacific_silver_fir_leaf_7_TwoSided"]
+origin = "E262"
 
 [trees.douglas_fir.r10_h35m]
 species = "douglas_fir"
 tree_id = "r10_h35m"
 radius = 10
-height_m = 35.2
-dbh_cm = 53.0
+height_m = 35.3
+dbh_cm = 53.3
 generator = "grove"
-growth_json = "D:/xrff/e207/lib2/foot/output/forest/douglas_fir/r10/Douglas_Fir_r10_h35m_d53cm_full_growth_data.json"
-twig_set = "twigs"
-twig_entries = ["douglas_fir__pacific_silver_fir_foliage", "douglas_fir__pacific_silver_fir_foliage_a", "douglas_fir__pacific_silver_fir_foliage_b", "douglas_fir__pacific_silver_fir_foliage_c", "douglas_fir__pacific_silver_fir_foliage_d", "douglas_fir__pacific_silver_fir_foliage_e", "douglas_fir__pacific_silver_fir_foliage_f", "douglas_fir__pacific_silver_fir_foliage_g", "douglas_fir__pacific_silver_fir_foliage_h"]
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/douglas_fir/MI_douglas_fir_bark_f_r10_h35m"
+growth_json = "D:/Git/work/growpy/data/output/e262_dfir_lib/forest/douglas_fir/r20/Douglas_Fir_r20_h35m_n200_s1_growth_data.json"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/douglas_fir/MI_douglas_fir_bark"
 bark_trunk = "fab_douglas_fir_bark"
 bark_branch = "fab_douglas_fir_bark"
 structure_settings = { drop_shaded = 0.15, drop_obsolete = 0.15, turn_up_in_shade = 0.0, turn_to_horizon = 0.1, add_angle = 0.8, add_only_on_end = 0.8, bend_mass = 0.7, shade_area = 2.0 }
 settings_since = "2026-11-18T22:21:40+01:00"
-grown = "2026-11-19T00:57:58+01:00"
+grown = "2026-12-16T21:30:44+01:00"
 variant = "summer"
 mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/douglas_fir/SK_DouglasFir_r10_h35m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/douglas_fir/SM_DouglasFir_r10_h35m"
-twigs = 5836
-leaf_area_m2 = 443.4
-leaf_area_target_m2 = 443.6
-bones = 1554
+bones = 2345
 status = "accepted"
-graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/douglas_fir/PVG_DouglasFir_6"
-twig_parts = ["SM_douglas_fir_compound_M_p00_ZUP_s400", "SM_douglas_fir_compound_S_p00_ZUP_s400", "SM_pacific_silver_fir_foliage_ZUP", "SM_pacific_silver_fir_foliage_a_ZUP", "SM_pacific_silver_fir_foliage_b_ZUP", "SM_pacific_silver_fir_foliage_c_ZUP", "SM_pacific_silver_fir_foliage_d_ZUP", "SM_pacific_silver_fir_foliage_e_ZUP", "SM_pacific_silver_fir_foliage_f_ZUP", "SM_pacific_silver_fir_foliage_g_ZUP", "SM_pacific_silver_fir_foliage_h_ZUP"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/douglas_fir/MI_douglas_fir_bark_f_r10_h35m", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p00/Materials/MI_douglas_fir_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p00/Materials/MI_pacific_silver_fir_leaf_10_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_S_p00/Materials/MI_douglas_fir_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_S_p00/Materials/MI_pacific_silver_fir_leaf_9_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage/Materials/MI_pacific_silver_fir_leaf_8_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_a/Materials/MI_pacific_silver_fir_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_b/Materials/MI_pacific_silver_fir_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_c/Materials/MI_pacific_silver_fir_leaf_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_d/Materials/MI_pacific_silver_fir_leaf_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_e/Materials/MI_pacific_silver_fir_leaf_4_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_f/Materials/MI_pacific_silver_fir_leaf_5_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_g/Materials/MI_pacific_silver_fir_leaf_6_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_h/Materials/MI_pacific_silver_fir_leaf_7_TwoSided"]
-origin = "E207"
-target.dbh_m = { value = 0.529, p25 = 0.469, p75 = 0.563, inside = true, n = 20 }
-target.crown_base_m = { value = 18.5, p25 = 4.625, p75 = 11.25, inside = false, n = 20 }
-target.crown_radius_m = { value = 6.813, p25 = 3.577, p75 = 4.668, inside = false, n = 20 }
+graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/douglas_fir/PVG_DouglasFir_Own_3"
+twig_parts = ["SM_douglas_fir_compound_M_p01_ZUP", "SM_douglas_fir_compound_M_p02_ZUP", "SM_pacific_silver_fir_foliage_a_ZUP", "SM_pacific_silver_fir_foliage_b_ZUP", "SM_pacific_silver_fir_foliage_h_ZUP"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/douglas_fir/MI_douglas_fir_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p01/Materials/MI_douglas_fir_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p01/Materials/MI_pacific_silver_fir_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p02/Materials/MI_douglas_fir_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p02/Materials/MI_pacific_silver_fir_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_a/Materials/MI_pacific_silver_fir_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_b/Materials/MI_pacific_silver_fir_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_h/Materials/MI_pacific_silver_fir_leaf_7_TwoSided"]
+origin = "E262"
 
 [trees.douglas_fir.r10_h40m]
 species = "douglas_fir"
 tree_id = "r10_h40m"
 radius = 10
-height_m = 40.3
-dbh_cm = 66.9
+height_m = 40.25
+dbh_cm = 66.8
 generator = "grove"
-growth_json = "D:/xrff/e207/lib2/foot/output/forest/douglas_fir/r10/Douglas_Fir_r10_h40m_d67cm_full_growth_data.json"
-twig_set = "twigs"
-twig_entries = ["douglas_fir__pacific_silver_fir_foliage", "douglas_fir__pacific_silver_fir_foliage_a", "douglas_fir__pacific_silver_fir_foliage_b", "douglas_fir__pacific_silver_fir_foliage_c", "douglas_fir__pacific_silver_fir_foliage_d", "douglas_fir__pacific_silver_fir_foliage_e", "douglas_fir__pacific_silver_fir_foliage_f", "douglas_fir__pacific_silver_fir_foliage_g", "douglas_fir__pacific_silver_fir_foliage_h"]
-material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/douglas_fir/MI_douglas_fir_bark_f_r10_h40m"
+growth_json = "D:/Git/work/growpy/data/output/e262_dfir_lib/forest/douglas_fir/r20/Douglas_Fir_r20_h40m_open_s1_growth_data.json"
+material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/douglas_fir/MI_douglas_fir_bark"
 bark_trunk = "fab_douglas_fir_bark"
 bark_branch = "fab_douglas_fir_bark"
 structure_settings = { drop_shaded = 0.15, drop_obsolete = 0.15, turn_up_in_shade = 0.0, turn_to_horizon = 0.1, add_angle = 0.8, add_only_on_end = 0.8, bend_mass = 0.7, shade_area = 2.0 }
 settings_since = "2026-11-18T22:21:40+01:00"
-grown = "2026-11-19T01:03:16+01:00"
+grown = "2026-12-16T21:34:55+01:00"
 variant = "summer"
 mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/douglas_fir/SK_DouglasFir_r10_h40m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/douglas_fir/SM_DouglasFir_r10_h40m"
-twigs = 9005
-leaf_area_m2 = 691.9
-leaf_area_target_m2 = 691.3
-bones = 2068
+bones = 3037
 status = "accepted"
-graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/douglas_fir/PVG_DouglasFir_3"
-twig_parts = ["SM_douglas_fir_compound_M_p00_ZUP_s400", "SM_douglas_fir_compound_S_p00_ZUP_s400", "SM_pacific_silver_fir_foliage_ZUP", "SM_pacific_silver_fir_foliage_a_ZUP", "SM_pacific_silver_fir_foliage_b_ZUP", "SM_pacific_silver_fir_foliage_c_ZUP", "SM_pacific_silver_fir_foliage_d_ZUP", "SM_pacific_silver_fir_foliage_e_ZUP", "SM_pacific_silver_fir_foliage_f_ZUP", "SM_pacific_silver_fir_foliage_g_ZUP", "SM_pacific_silver_fir_foliage_h_ZUP"]
-materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/douglas_fir/MI_douglas_fir_bark_f_r10_h40m", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p00/Materials/MI_douglas_fir_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p00/Materials/MI_pacific_silver_fir_leaf_10_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_S_p00/Materials/MI_douglas_fir_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_S_p00/Materials/MI_pacific_silver_fir_leaf_9_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage/Materials/MI_pacific_silver_fir_leaf_8_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_a/Materials/MI_pacific_silver_fir_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_b/Materials/MI_pacific_silver_fir_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_c/Materials/MI_pacific_silver_fir_leaf_2_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_d/Materials/MI_pacific_silver_fir_leaf_3_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_e/Materials/MI_pacific_silver_fir_leaf_4_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_f/Materials/MI_pacific_silver_fir_leaf_5_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_g/Materials/MI_pacific_silver_fir_leaf_6_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_h/Materials/MI_pacific_silver_fir_leaf_7_TwoSided"]
-origin = "E207"
-target.dbh_m = { value = 0.668, p25 = 0.645, p75 = 0.827, inside = true, n = 0 }
-target.crown_base_m = { value = 20.0, p25 = 3.994, p75 = 12.06, inside = false, n = 1 }
-target.crown_radius_m = { value = 8.344, p25 = 4.13, p75 = 5.105, inside = false, n = 1 }
+graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/douglas_fir/PVG_DouglasFir_Own_2"
+twig_parts = ["SM_douglas_fir_compound_M_p01_ZUP", "SM_douglas_fir_compound_M_p02_ZUP", "SM_pacific_silver_fir_foliage_a_ZUP", "SM_pacific_silver_fir_foliage_b_ZUP", "SM_pacific_silver_fir_foliage_h_ZUP"]
+materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/douglas_fir/MI_douglas_fir_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p01/Materials/MI_douglas_fir_bark_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p01/Materials/MI_pacific_silver_fir_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p02/Materials/MI_douglas_fir_bark_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/douglas_fir_compound_M_p02/Materials/MI_pacific_silver_fir_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_a/Materials/MI_pacific_silver_fir_leaf_0_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_b/Materials/MI_pacific_silver_fir_leaf_1_TwoSided", "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/douglas_fir/pacific_silver_fir_foliage_h/Materials/MI_pacific_silver_fir_leaf_7_TwoSided"]
+origin = "E262"
 
 [trees.douglas_fir.r10_h45m]
 species = "douglas_fir"
