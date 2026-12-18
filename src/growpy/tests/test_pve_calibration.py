@@ -1078,11 +1078,13 @@ class TestBarkSource:
 
     def test_the_conifers_leave_the_grove_moss_bark(self, shipped):
         assert shipped.for_species("douglas_fir", "conifer").bark_material_source
-        # owner 2026-12-04 (E212): silver fir is a tile pair, fir scan on the stem, smooth bark on branches
+        # owner 2026-12-04 (E212): silver fir is a tile pair; 2026-12-06: the branches
+        # match the stem -- the library MI_silver_fir_bark_branch wears T_fab_fir_bark_C/_NAH
+        # (sandbox r61, read off the .uasset 2026-12-19), so both name the fir scan
         fir = shipped.for_species("silver_fir", "conifer")
         assert (fir.bark_trunk_source, fir.bark_branch_source) == (
             "fab_fir_bark",
-            "fab_beech_bark_silver_fir",
+            "fab_fir_bark",
         )
         assert fir.bark_upper_source is None and fir.bark_blend_height_by_height is None
         # release 1.1: spruce and pine are tile pairs from the material intake
@@ -1094,6 +1096,20 @@ class TestBarkSource:
             "fab_pine_bark_plated",
             "fab_pine_bark_orange_branch",
         )
+
+
+def test_ash_and_linden_keep_the_library_bark_tiling(shipped, tmp_path):
+    """Every library ash and linden graph (PVG_CommonAsh_*, PVG_SmallLeavedLinden_*,
+    read off the .uasset 2026-12-19) carries one bark setup, U (0, 1): one wrap."""
+    from growpy.io.unreal.pve_graph_plan import bark_wraps_by_generation
+
+    ash = shipped.for_species("common_ash", habit="broadleaf")
+    linden = shipped.for_species("small_leaved_linden", habit="broadleaf")
+    assert linden.derived and not ash.derived  # the table reaches both kinds
+    assert ash.bark_texture_repeat == linden.bark_texture_repeat == 1
+    assert bark_wraps_by_generation(tmp_path / "none.json", 1) == (1,)
+    cherry = shipped.for_species("wild_cherry", habit="broadleaf")
+    assert cherry.bark_texture_repeat == 3  # library cherry graphs wrap the trunk 3x
 
 
 def test_young_bark_needs_a_tile_pair_and_picks_thin_trees(tmp_path):
