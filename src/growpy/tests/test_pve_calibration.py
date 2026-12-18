@@ -195,12 +195,15 @@ class TestShippedCalibration:
         same += tuple(f.name for f in dataclasses.fields(ash) if f.name.startswith("bark_"))
         keep = {n: getattr(broadleaf, n) for n in same}
         assert dataclasses.replace(ash, **keep) == broadleaf
-        # Oak (owner 2026-12-19, E279): own block, base scale 3.0, the rest = defaults
+        # Oak (owner 2026-12-19, E279): own block, base scale 3.0, its library leaf
+        # area as ceiling (TestMaxLeafArea), the rest = defaults
         oak = shipped.for_species("european_oak", habit="broadleaf")
         assert not oak.derived and oak.pose.base_scale == 3.0
-        keep = {n: getattr(broadleaf, n) for n in same}
+        keep = {n: getattr(broadleaf, n) for n in (*same, "max_leaf_area_m2")}
         keep["pose"] = dataclasses.replace(
-            oak.pose, base_scale=broadleaf.pose.base_scale
+            oak.pose,
+            base_scale=broadleaf.pose.base_scale,
+            min_density=broadleaf.pose.min_density,
         )
         assert dataclasses.replace(oak, **keep) == broadleaf
         # its bark: the English oak atlas strips every library oak graph carries
@@ -1202,6 +1205,30 @@ class TestFullnessByHeight:
         assert ladder.top_whorl_buds == (3, 4)
         assert ladder.compound_tiers == ("S_p00", "M_p00")
         assert ladder.bare_radius_quantile == 0.9
+
+
+class TestMaxLeafArea:
+    """Owner 2026-12-19 (E279 option b): each oak keeps its library leaf area."""
+
+    def test_absent_keeps_forrester_times_fullness(self):
+        sp = _species(fullness=6.0)
+        assert sp.max_leaf_area_m2 is None
+        assert sp.leaf_area_target(1000.0, 30.0) == pytest.approx(6000.0)
+
+    def test_the_ceiling_holds_only_the_trees_above_it(self):
+        sp = _species(fullness=6.0, max_leaf_area_m2=1595.0)
+        assert sp.leaf_area_target(1000.0, 30.0) == 1595.0
+        assert sp.leaf_area_target(100.0, 10.0) == pytest.approx(600.0)
+
+    def test_a_ceiling_at_or_below_zero_is_refused(self):
+        with pytest.raises(ValueError, match="max_leaf_area_m2"):
+            _species(max_leaf_area_m2=0.0)
+
+    def test_the_shipped_oak(self):
+        # the library oaks h20-h35 at 1,592-1,600 m2 on the instance cap
+        oak = load_pve_calibration().for_species("european_oak", "broadleaf")
+        assert oak.max_leaf_area_m2 == 1595.0
+        assert (oak.pose.base_scale, oak.pose.min_density) == (3.0, 5)
 
 
 class TestCrownBaseByHeight:

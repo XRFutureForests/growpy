@@ -724,6 +724,11 @@ class SpeciesCalibration:
     # E119): ``[[height_m, fullness], ...]``, piecewise linear and held flat
     # outside the keys; replaces ``fullness`` when set. None keeps the flat value.
     fullness_by_height: tuple[tuple[float, float], ...] | None = None
+    # Ceiling on the leaf-area target in m2 (owner 2026-12-19, E279 option b): the
+    # oak's larger twig parts no longer hit the instance cap, so without it the
+    # h20-h35 oaks would reach 2-4x the leaf area the library trees carry. None: no
+    # ceiling. Offline-built trees only, like ``fullness``.
+    max_leaf_area_m2: float | None = None
     # Crown base by height stage (owner 2026-11-19, E124): ``[[height_m,
     # crown_base_m], ...]``, held flat outside the keys. A species with it gets a
     # PVE Manual Edit node per chain whose RemovedPoints our editor plugin fills
@@ -940,6 +945,11 @@ class SpeciesCalibration:
                 f"species {self.species!r} fullness must be positive, "
                 f"got {self.fullness}"
             )
+        if self.max_leaf_area_m2 is not None and self.max_leaf_area_m2 <= 0.0:
+            raise ValueError(
+                f"species {self.species!r} max_leaf_area_m2 must be positive, "
+                f"got {self.max_leaf_area_m2}"
+            )
         if self.build_from not in _BUILD_SOURCES:
             raise ValueError(
                 f"species {self.species!r} build_from must be one of "
@@ -996,6 +1006,14 @@ class SpeciesCalibration:
         if self.fullness_by_height is None:
             return self.fullness
         return _interp(self.fullness_by_height, height_m)
+
+    def leaf_area_target(self, forrester_m2: float, height_m: float) -> float:
+        """The offline solve's leaf-area target: Forrester x fullness at
+        ``height_m``, held at ``max_leaf_area_m2`` when one is set."""
+        target = forrester_m2 * self.fullness_for(height_m)
+        if self.max_leaf_area_m2 is None:
+            return target
+        return min(target, self.max_leaf_area_m2)
 
     def crown_base_for(self, height_m: float) -> float:
         """Crown base (m) for a tree of ``height_m`` (the caller passes its
@@ -1394,6 +1412,7 @@ def _species(
         palette=str(data.get("palette", "twigs")),
         fullness=float(data.get("fullness", 1.0)),
         fullness_by_height=_ramp(data.get("fullness_by_height")),
+        max_leaf_area_m2=_opt_float(data.get("max_leaf_area_m2")),
         crown_base_by_height=_ramp(data.get("crown_base_by_height")),
         crown_base_max_share=float(data.get("crown_base_max_share", 0.3)),
         mask_fraction=float(data.get("mask_fraction", 0.0)),
