@@ -358,6 +358,47 @@ class TestSteps:
         assert calls == [("run", "a.py", 10.0)]
         assert "FAILED" in capsys.readouterr().out
 
+    def test_keep_going_runs_every_step_and_records_each_result(self, tmp_path):
+        # a bundle: one job's failure must not stop the jobs after it (owner 12-18)
+        done = tmp_path / "b.done"
+        steps = (
+            Step("run", "a.py", 10.0),
+            Step("until", "b.py", 60.0, done),
+            Step("run", "c.py", 10.0),
+        )
+        calls = []
+        results = tmp_path / "results.jsonl"
+        assert not run_steps(
+            steps,
+            tmp_path / "x.log",
+            self._runner(calls, fail={"a.py"}),
+            keep_going=True,
+            results=results,
+        )
+        assert [c[1] for c in calls if c[0] == "run"] == ["a.py", "b.py", "c.py"]
+        lines = [json.loads(x) for x in results.read_text().splitlines()]
+        assert [(x["target"], x["status"]) for x in lines] == [
+            ("a.py", "FAIL"),
+            ("b.py", "PASS"),
+            ("c.py", "PASS"),
+        ]
+
+    def test_a_timeout_is_recorded_as_timeout(self, tmp_path):
+        runner = self._runner([])
+        runner = Runner(
+            run=runner.run, export=runner.export, wait_file=lambda d, t: False
+        )
+        results = tmp_path / "r.jsonl"
+        steps = (Step("until", "t.py", 5.0, tmp_path / "t.done"),)
+        assert not run_steps(steps, tmp_path / "x.log", runner, True, results)
+        assert json.loads(results.read_text())["status"] == "TIMEOUT"
+
+    def test_keep_going_and_results_reach_the_arguments(self, paths):
+        a = parse_args(
+            ["--keep-going", "--results", "r.jsonl", "--run", "x.py"], env=_env(paths)
+        )
+        assert a.keep_going and a.results == Path("r.jsonl")
+
 
 def test_it_never_kills_by_image_name():
     source = Path(ue_session.__file__).read_text(encoding="utf-8")
