@@ -179,6 +179,18 @@ def build_parser() -> argparse.ArgumentParser:
         help="export a PVE graph asset through growpy-pve-export; repeatable",
     )
     parser.add_argument(
+        "--keep-going",
+        action="store_true",
+        help="run every step even after a failure (a bundle of jobs in one "
+        "editor start); exit 1 if any step failed",
+    )
+    parser.add_argument(
+        "--results",
+        metavar="FILE",
+        help="append one JSON line per finished step "
+        "(kind, target, status PASS/FAIL/TIMEOUT)",
+    )
+    parser.add_argument(
         "--no-catalog-print",
         action="store_true",
         help="exports skip the catalog print (growpy-pve-export --no-catalog-print)",
@@ -200,6 +212,8 @@ class SessionArgs:
     steps: tuple[Step, ...] = field(default=())
     map: str = ""
     catalog_print: bool = True
+    keep_going: bool = False
+    results: Path | None = None
 
     @property
     def editor_log(self) -> Path:
@@ -243,6 +257,8 @@ def parse_args(argv: list[str] | None = None, env=None) -> SessionArgs:
         steps=tuple(ns.steps),
         map=ns.map,
         catalog_print=not ns.no_catalog_print,
+        keep_going=ns.keep_going,
+        results=Path(ns.results) if ns.results else None,
     )
 
 
@@ -577,8 +593,34 @@ class Runner:
     wait_file: Callable[[Path, float], bool] = wait_for_file
 
 
-def run_steps(steps: tuple[Step, ...], editor_log: Path, runner: Runner) -> bool:
-    """The steps in order; adjacent exports as one call; stops at the first failure."""
+def _run_one(step: Step, runner: Runner) -> str:
+    """One run / until step: ``PASS``, ``FAIL`` or ``TIMEOUT``."""
+    if step.kind == "until":
+        step.done.unlink(missing_ok=True)  # an old done file would end the wait at once
+        log(f"run {step.target}, then wait for {step.done}")
+        if not print_result(runner.run(step.target, 120.0)):
+            return "FAIL"
+        if not runner.wait_file(step.done, step.timeout):
+            log(f"TIMEOUT: no {step.done} after {step.timeout:.0f} s")
+            return "TIMEOUT"
+        log(f"done: {step.done}")
+        return "PASS"
+    log(f"run {step.target}")
+    return "PASS" if print_result(runner.run(step.target, step.timeout)) else "FAIL"
+
+
+def run_steps(
+    steps: tuple[Step, ...],
+    editor_log: Path,
+    runner: Runner,
+    keep_going: bool = False,
+    results: Path | None = None,
+) -> bool:
+    """The steps in order; adjacent exports as one call. Stops at the first failure,
+    or with ``keep_going`` (a bundle of jobs in one editor start) runs every step.
+    ``results``: one JSON line per step as it ends, so an editor death keeps the
+    steps already done; a step with no line did not run."""
+    ok = True
     i = 0
     while i < len(steps):
         step = steps[i]
@@ -588,27 +630,24 @@ def run_steps(steps: tuple[Step, ...], editor_log: Path, runner: Runner) -> bool
                 graphs.append(steps[i].target)
                 i += 1
             log(f"export {len(graphs)} graph(s)")
-            if not runner.export(graphs, editor_log):
-                log("export FAILED")
-                return False
-            continue
-        if step.kind == "until":
-            step.done.unlink(
-                missing_ok=True
-            )  # an old done file would end the wait at once
-            log(f"run {step.target}, then wait for {step.done}")
-            if not print_result(runner.run(step.target, 120.0)):
-                return False
-            if not runner.wait_file(step.done, step.timeout):
-                log(f"TIMEOUT: no {step.done} after {step.timeout:.0f} s")
-                return False
-            log(f"done: {step.done}")
+            status = "PASS" if runner.export(graphs, editor_log) else "FAIL"
+            target = " ".join(graphs)
         else:
-            log(f"run {step.target}")
-            if not print_result(runner.run(step.target, step.timeout)):
+            status = _run_one(step, runner)
+            target = step.target
+            i += 1
+        if results is not None:
+            with results.open("a", encoding="utf-8") as fh:
+                fh.write(
+                    json.dumps({"kind": step.kind, "target": target, "status": status})
+                    + "\n"
+                )
+        if status != "PASS":
+            log(f"{step.kind} {target} {status}")
+            ok = False
+            if not keep_going:
                 return False
-        i += 1
-    return True
+    return ok
 
 
 # --------------------------------------------------------------- session --
@@ -690,7 +729,9 @@ def session(args: SessionArgs, runner: Runner | None = None) -> bool:
             log(f"editor not ready ({state})")
             return False
         log("editor ready")
-        return run_steps(args.steps, args.editor_log, runner)
+        return run_steps(
+            args.steps, args.editor_log, runner, args.keep_going, args.results
+        )
     finally:
         guard.stop()  # before the quit: a quit editor is not a dead one
         _quit_editor(pid)
