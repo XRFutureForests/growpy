@@ -148,14 +148,17 @@ class TestShippedCalibration:
         assert CALIBRATION_TOML.is_file()
         # spruce has a block since XRFF-681 (2026-11-12): its pose, no measured rows
         # ash has a block since 2026-11-26 (E182): fullness like beech, no measured rows
-        assert set(shipped.species) == {"european_beech", "common_ash", *PROFILE_CONIFERS}
+        # oak has a block since 2026-12-19 (E279): larger twig parts, no measured rows
+        assert set(shipped.species) == {
+            "european_beech", "common_ash", "european_oak", *PROFILE_CONIFERS
+        }  # fmt: skip
         assert sum(len(s.trees) for s in shipped.species.values()) == 27
 
     def test_defaults_synthesise_a_species_per_habit(self, shipped):
         # The nine species without a block build from the defaults, refined by
         # habit; beech and fir keep their own blocks and now build offline.
         conifer = shipped.for_species(DERIVED_CONIFER, habit="conifer")
-        broadleaf = shipped.for_species("european_oak", habit="broadleaf")
+        broadleaf = shipped.for_species("small_leaved_linden", habit="broadleaf")
         assert conifer.derived and broadleaf.derived
         for name in PROFILE_CONIFERS:  # C1-C4: spruce profile, default fullness
             cal = shipped.for_species(name, habit="conifer")
@@ -192,6 +195,21 @@ class TestShippedCalibration:
         same += tuple(f.name for f in dataclasses.fields(ash) if f.name.startswith("bark_"))
         keep = {n: getattr(broadleaf, n) for n in same}
         assert dataclasses.replace(ash, **keep) == broadleaf
+        # Oak (owner 2026-12-19, E279): own block, base scale 3.0, the rest = defaults
+        oak = shipped.for_species("european_oak", habit="broadleaf")
+        assert not oak.derived and oak.pose.base_scale == 3.0
+        keep = {n: getattr(broadleaf, n) for n in same}
+        keep["pose"] = dataclasses.replace(
+            oak.pose, base_scale=broadleaf.pose.base_scale
+        )
+        assert dataclasses.replace(oak, **keep) == broadleaf
+        # its bark: the English oak atlas strips every library oak graph carries
+        # (PVG_EuropeanOak_*, read off the .uasset 2026-12-19), on the library MI
+        assert oak.bark_trunk_source is None and oak.bark_y_scale == 1.0
+        assert oak.bark_u_ranges == (
+            (0.003785, 0.503907), (0.511722, 0.761783), (0.769597, 0.894628)
+        )  # fmt: skip
+        assert oak.bark_material_source.endswith("/european_oak/MI_european_oak_bark")
         assert broadleaf.crown_floor == {}
         assert conifer.ladder is not None and broadleaf.ladder is not None
         assert broadleaf.pose.jitter and not conifer.pose.jitter
@@ -746,10 +764,10 @@ class TestBoneReduction:
 
     def test_the_shipped_per_species_table(self, shipped):
         # Owner decision 2026-10-26. The table reaches the species with a block
-        # (beech, fir) and those built from the defaults (oak, spruce, Douglas).
+        # (beech, fir, oak since 2026-12-19) and those built from the defaults.
         assert shipped.for_species("european_beech").bone_reduction_strength == 0.6
         oak = shipped.for_species("european_oak", "broadleaf")
-        assert oak.derived and oak.bone_reduction_strength == 0.7
+        assert not oak.derived and oak.bone_reduction_strength == 0.7
         # owner 2026-11-12 (XRFF-681, C4): the conifers at Greenleaf's 1.0, sway
         # judged in the twin
         for name in PROFILE_CONIFERS:
