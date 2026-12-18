@@ -1105,6 +1105,9 @@ class PVECalibration:
     # and reaches the species built from the defaults too, which have no
     # block to carry it.
     bone_reduction_per_species: dict[str, float] = field(default_factory=dict)
+    # ``[pve_calibration] bark_texture_repeat_per_species``: species -> bark wraps
+    # around the trunk; wins and reaches derived species like the bone reduction.
+    bark_texture_repeat_per_species: dict[str, int] = field(default_factory=dict)
     # ``[pve_calibration.bark_source_per_species]``: species ->
     # ``{material = <MegaPlants bark MI>, y_scale = <W/H of its texture>}``.
     # A table of its own for the same reason as the bone reduction one.
@@ -1123,6 +1126,13 @@ class PVECalibration:
 
     def has_species(self, species: str) -> bool:
         return species in self.species
+
+    def _overrides(self) -> dict[str, dict[str, float | int]]:
+        """SpeciesCalibration field -> its ``*_per_species`` table."""
+        return {
+            "bone_reduction_strength": self.bone_reduction_per_species,
+            "bark_texture_repeat": self.bark_texture_repeat_per_species,
+        }
 
     def for_species(
         self, species: str, habit: str | None = None
@@ -1155,9 +1165,8 @@ class PVECalibration:
             )
         return _with_bark_master(
             _with_bark_source(
-                _with_bone_reduction(
-                    _species(species, data, derived=True),
-                    self.bone_reduction_per_species,
+                _with_overrides(
+                    _species(species, data, derived=True), self._overrides()
                 ),
                 self.bark_source_per_species,
             ),
@@ -1431,13 +1440,13 @@ def _species(
     )
 
 
-def _with_bone_reduction(
-    species: SpeciesCalibration, per_species: dict[str, float]
+def _with_overrides(
+    species: SpeciesCalibration, per_species: dict[str, dict[str, float | int]]
 ) -> SpeciesCalibration:
-    """The species with its ``bone_reduction_strength_per_species`` entry."""
-    if species.species not in per_species:
-        return species
-    return replace(species, bone_reduction_strength=per_species[species.species])
+    """The species with its ``*_per_species`` entries (field -> species -> value)."""
+    name = species.species
+    got = {f: t[name] for f, t in per_species.items() if name in t}
+    return replace(species, **got) if got else species
 
 
 def _check_master(where: str, path: str | None) -> None:
@@ -1550,6 +1559,10 @@ def load_pve_calibration(path: Path | str | None = None) -> PVECalibration:
         str(k): float(v)
         for k, v in (data.get("bone_reduction_strength_per_species") or {}).items()
     }
+    bark_repeat = {
+        str(k): int(v)
+        for k, v in (data.get("bark_texture_repeat_per_species") or {}).items()
+    }
     bark_sources = {
         str(k): dict(v) for k, v in (data.get("bark_source_per_species") or {}).items()
     }
@@ -1559,20 +1572,28 @@ def load_pve_calibration(path: Path | str | None = None) -> PVECalibration:
         schema_version=int(data.get("schema_version", 0)),
         profile_mean=float(data["profile_mean"]),
         profile_pin=str(data["profile_pin"]),
+        species={},
+        defaults=defaults,
+        bone_reduction_per_species=per_species,
+        bark_texture_repeat_per_species=bark_repeat,
+        bark_source_per_species=bark_sources,
+        bark_master_material=bark_master,
+    )
+    # the blocks take the same per-species tables as the derived species
+    calibration = replace(
+        calibration,
         species={
             name: _with_bark_master(
                 _with_bark_source(
-                    _with_bone_reduction(_species(name, species_data), per_species),
+                    _with_overrides(
+                        _species(name, species_data), calibration._overrides()
+                    ),
                     bark_sources,
                 ),
                 bark_master,
             )
             for name, species_data in sorted(data.get("species", {}).items())
         },
-        defaults=defaults,
-        bone_reduction_per_species=per_species,
-        bark_source_per_species=bark_sources,
-        bark_master_material=bark_master,
     )
     logger.debug(
         "loaded PVE calibration from %s: %d species, %d trees",
