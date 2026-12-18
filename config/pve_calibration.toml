@@ -108,7 +108,12 @@ bone_reduction_strength_per_species = { european_oak = 0.7, silver_fir = 1.0, no
 # Release 2 (owner, 2026-11-14: tiling bark): oak, maple and spruce take the trunk + branch
 # tile pairs judged in TilePairCheck (XRFF-679); spruce keeps its trunk atlas strip (no
 # spruce trunk tile). Release 1 was exported with the MegaPlants atlases above.
-bark_source_per_species.european_oak = { trunk = "fab_oak_bark", branch = "fab_chestnut_bark_oak_branch" }
+# Oak (E279, 2026-12-19): release 2 shipped the oaks as they were (owner 2026-11-26), and every
+# library oak graph still reads the English oak atlas strips on MI_european_oak_bark (its own copy
+# of the MegaPlants maps). A plan from the tile pair put the whole-width wrap on that atlas MI: the
+# yellow cut-end strip ran down the stem and the bark read smoother (E279 board). So the oak names
+# its library MI and the strips its graphs carry; the fab_oak_bark tile pair waits for its own board.
+bark_source_per_species.european_oak = { material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/european_oak/MI_european_oak_bark", y_scale = 1.0, u_ranges = [[0.003785, 0.503907], [0.511722, 0.761783], [0.769597, 0.894628]] }
 # Template only (textures = "grove"): the Grove bark keeps its textures and
 # tiling and takes the MegaPlants instance's normal/AO/roughness/specular values
 # and switches, without its colour tint. Hornbeam: the closest smooth grey bark.
@@ -916,6 +921,41 @@ randomize_axil_angle = [-30.0, 30.0]
 phyllotaxy_additional_angle = 137.5
 
 [pve_calibration.species.common_ash.ladder]
+scale_weight = 1.0
+minimum_candidates = 1
+cutoff_threshold = 0.1
+apex = true
+main_generation_start = 2
+
+# ------------------------------------------------------------------ oak ----
+# Owner 2026-12-19 (E279, XRFF-822: "the larger look is accepted"): the same two oak twig parts
+# at base scale 3.0, the density solved to the same leaf-area target. r07_h20m: 8,178 twigs and
+# 107 M Nanite triangles in place of 30,654 and 400 M; the cold SK + SM export 13 min in place of
+# 34. Everything else restates the broadleaf defaults (a species block replaces them wholesale).
+[pve_calibration.species.european_oak]
+fraction = 0.06
+palette = "twigs"
+fullness = 6.0
+relative_start = 0.85
+relative_start_by_height = [[11.0, 0.85], [25.0, 0.35]]
+phyllotaxy_formation = "PARASTICHOUS"
+max_base_scale = 1.5
+
+[pve_calibration.species.european_oak.pose]
+base_scale = 3.0
+reset_phyllotaxy = true
+axil_angle = 70.0
+jitter = [
+    { mode = "PITCH", degrees = 25.0, seed = 11 },
+    { mode = "ROLL", degrees = 15.0, seed = 12 },
+    { mode = "YAW", degrees = 12.0, seed = 13 },
+]
+spacing_ramp = [[0.0, 0.0], [0.25, 0.366], [0.5, 0.618], [0.75, 0.823], [1.0, 1.0]]
+randomize_scale = [0.6, 1.4]
+randomize_axil_angle = [-30.0, 30.0]
+phyllotaxy_additional_angle = 137.5
+
+[pve_calibration.species.european_oak.ladder]
 scale_weight = 1.0
 minimum_candidates = 1
 cutoff_threshold = 0.1
