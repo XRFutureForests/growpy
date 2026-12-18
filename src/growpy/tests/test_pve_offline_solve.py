@@ -370,6 +370,62 @@ class TestOfflineFlatMask:
             self._plan(tmp_path, 0.3)
 
 
+class TestLeafAreaCeilingAndCappedScale:
+    """E279 (2026-12-19): the oak's leaf-area ceiling, and the area a capped tree
+    reports when its pose already scales the twigs (oak: base scale 3.0)."""
+
+    def _plan(self, tmp_path, pose_scale=1.0, cap=None, **calibration_kwargs):
+        from growpy.config.pve_calibration import SpeciesCalibration, TwigPose
+        from growpy.io.unreal.pve_asset_script import build_species_asset_spec
+        from growpy.io.unreal.pve_graph_plan import (
+            GrowthJson,
+            _offline_chain,
+            prototype_leaf_areas,
+        )
+
+        assets = build_species_asset_spec("european_beech")
+        calibration = SpeciesCalibration(
+            species="european_beech",
+            relative_start=0.4,
+            fraction=0.03,
+            prototype_leaf_area_m2=None,
+            palette_flat_mean_triangles=None,
+            history_relative_start=0.4,
+            trees={},
+            fullness=2.0,
+            build_from="offline",
+            pose=TwigPose(base_scale=pose_scale),
+            **calibration_kwargs,
+        )
+        entry = GrowthJson(
+            path=_tree(tmp_path, branches=12),
+            species="european_beech",
+            tree_id="r08_h10m",
+        )
+        areas = prototype_leaf_areas(assets)
+        return _offline_chain(
+            entry, calibration, "SK_Beech", assets, areas, PROFILE_MEAN, cap
+        )
+
+    def test_the_ceiling_becomes_the_target(self, tmp_path):
+        free = self._plan(tmp_path)
+        held = self._plan(tmp_path, max_leaf_area_m2=free.detail["target_m2"] / 2)
+        assert held.detail["target_m2"] == pytest.approx(free.detail["target_m2"] / 2)
+        assert held.instances < free.instances
+
+    def test_a_capped_tree_with_a_pose_scale_reports_its_real_area(self, tmp_path):
+        free = self._plan(tmp_path, pose_scale=2.0)
+        cap = max(1, free.instances // 4)
+        capped = self._plan(tmp_path, pose_scale=2.0, cap=cap, max_base_scale=10.0)
+        # the scale fills the gap to the target, so the area is the target, not
+        # target x pose scale^2 (the 12-19 oak plan showed 9x on two trees)
+        assert capped.detail["capped"]
+        assert capped.detail["predicted_m2"] == pytest.approx(
+            capped.detail["target_m2"], rel=0.02
+        )
+        assert capped.chain.distributor.base_scale > 2.0
+
+
 class TestCompoundLayout:
     def test_fill_cap_and_apex_are_laid_out_and_counted(self, tmp_path):
         path = _tree(tmp_path)

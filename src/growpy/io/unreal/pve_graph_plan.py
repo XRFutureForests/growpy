@@ -1006,10 +1006,9 @@ def _offline_chain(
     # Keyed on the stage, not the skeleton height (an h20 Douglas stands 20.2 m):
     # the owner sets fullness per catalog stage (E119: h05-h20 at 3.6).
     stage = _TREE_ID_HEIGHT.search(entry.tree_id)
-    fullness = calibration.fullness_for(
-        float(stage.group(1)) if stage else stats.height_m
-    )
-    target_m2 = forrester_m2 * fullness
+    stage_m = float(stage.group(1)) if stage else stats.height_m
+    fullness = calibration.fullness_for(stage_m)
+    target_m2 = calibration.leaf_area_target(forrester_m2, stage_m)
     meshes = assets.palette_meshes
     names = [p.name for p in assets.prototypes]
     # Height-keyed per-tree start (XRFF-475): a fraction of each branch, so
@@ -1196,10 +1195,10 @@ def _offline_chain(
         # on the gap (XRFF-474). Area goes as scale squared and the density
         # at the cap does not move, so the solve is rescaled, not re-run. The
         # solved area already carries the pose's scale, so the gap multiplies it.
-        base_scale *= min(
-            calibration.max_base_scale, math.sqrt(target_m2 / solved.area_m2)
-        )
-        scaled_area = solved.area_m2 * base_scale * base_scale
+        factor = min(calibration.max_base_scale, math.sqrt(target_m2 / solved.area_m2))
+        base_scale *= factor
+        # the solved area already carries the pose's scale: only the gap's factor adds
+        scaled_area = solved.area_m2 * factor * factor
         solved = dataclasses.replace(
             solved,
             area_m2=scaled_area,
@@ -1207,7 +1206,6 @@ def _offline_chain(
                 scaled_area / solved.instances if solved.instances else None
             ),
         )
-        factor = base_scale / distributor.base_scale
         distributor = dataclasses.replace(distributor, base_scale=base_scale)
         layers = tuple(
             dataclasses.replace(

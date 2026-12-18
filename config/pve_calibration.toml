@@ -932,10 +932,16 @@ main_generation_start = 2
 # at base scale 3.0, the density solved to the same leaf-area target. r07_h20m: 8,178 twigs and
 # 107 M Nanite triangles in place of 30,654 and 400 M; the cold SK + SM export 13 min in place of
 # 34. Everything else restates the broadleaf defaults (a species block replaces them wholesale).
+# Owner 2026-12-19 (option b): each oak keeps the leaf area the library tree carries. The library
+# oaks from h20 up sat on the ~30,600-instance cap at 1,592-1,600 m2 (re-plan of the old recipe),
+# so the target is held at 1,595 m2; h05-h15 stay under it and keep their own targets. Small trees
+# on the one-spray-per-branch floor overshoot their target with the big parts, so min_density
+# steps their scale down (r07_h10m: density 2 at scale 3.0, twice its 411 m2 target).
 [pve_calibration.species.european_oak]
 fraction = 0.06
 palette = "twigs"
 fullness = 6.0
+max_leaf_area_m2 = 1595.0
 relative_start = 0.85
 relative_start_by_height = [[11.0, 0.85], [25.0, 0.35]]
 phyllotaxy_formation = "PARASTICHOUS"
@@ -943,6 +949,7 @@ max_base_scale = 1.5
 
 [pve_calibration.species.european_oak.pose]
 base_scale = 3.0
+min_density = 5
 reset_phyllotaxy = true
 axil_angle = 70.0
 jitter = [
