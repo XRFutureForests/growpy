@@ -9,6 +9,7 @@ from pathlib import Path
 import pytest
 
 from growpy.config.pve_calibration import (
+    CrownCut,
     LimbDressingSpec,
     _limb_dressing,
     load_pve_calibration,
@@ -86,7 +87,7 @@ SPEC = {
     "face_up": 1.0,
     "roll_deg": 25.0,
     "tilt_jitter_deg": 7.5,
-    "crown_cut": 0.0,
+    "crown_cut": CrownCut(((0.0, 0.0),)),
 }
 SPRAY = Part("/Game/a", 0.0136, 8673)
 SYSTEM = Part("/Game/S_p01", 0.0623, 60816)
@@ -197,18 +198,18 @@ def test_spec_rejects_bad_windows_and_loader_rejects_unknown_keys():
         LimbDressingSpec(**{**SPEC, "roll_deg": 0.0})
     with pytest.raises(ValueError):
         LimbDressingSpec(**{**SPEC, "tilt_jitter_deg": 90.0})
-    with pytest.raises(ValueError):
-        LimbDressingSpec(**{**SPEC, "crown_cut": 1.0})
+    for classes in (
+        ((0.0, 1.0),),
+        ((5.0, 0.5),),
+        ((0.0, 0.1), (10.0, 0.2), (5.0, 0.3)),
+    ):
+        with pytest.raises(ValueError):
+            CrownCut(classes)
+    raw = {k: list(v) if isinstance(v, tuple) else v for k, v in SPEC.items()}
+    raw["crown_cut"] = [[0.0, 0.0]]
     with pytest.raises(TypeError):
-        _limb_dressing(
-            {
-                **{k: list(v) if isinstance(v, tuple) else v for k, v in SPEC.items()},
-                "typo": 1,
-            }
-        )
-    assert _limb_dressing(
-        {k: list(v) if isinstance(v, tuple) else v for k, v in SPEC.items()}
-    ) == LimbDressingSpec(**SPEC)
+        _limb_dressing({**raw, "typo": 1})
+    assert _limb_dressing(raw) == LimbDressingSpec(**SPEC)
 
 
 def _cut_tree() -> dict:
@@ -257,7 +258,8 @@ def test_crown_cut_keeps_live_limbs_above_half_height_and_their_hanging_twigs():
     # E277 B3a_cut (owner 2026-12-19): cut line 0.5 x 20 m = 10 m. The limb at 4 m goes
     # with its lateral; the dead limb at 14 m goes; the limb at 12 m stays with its
     # lateral, although both hang below 10 m (higher orders follow their limb).
-    out = crown_cut(_cut_tree(), 0.5, 9)
+    halves = CrownCut(((0.0, 0.1), (17.5, 0.5)))  # the 20 m tree is in the 0.5 class
+    out = crown_cut(_cut_tree(), halves, 9)
     prims = out["primitives"]
     assert prims["attributes"]["branchParentNumber"]["values"] == [0, 1, 2]
     assert [out["points"]["positions"][p[0]] for p in prims["points"]] == [
@@ -266,18 +268,26 @@ def test_crown_cut_keeps_live_limbs_above_half_height_and_their_hanging_twigs():
         [2, 9.5, 0],
     ]
     # without a dead generation the dead limb is an ordinary live limb above the line
-    assert len(crown_cut(_cut_tree(), 0.5, None)["primitives"]["points"]) == 4
+    assert len(crown_cut(_cut_tree(), halves, None)["primitives"]["points"]) == 4
+    # in a 0.1 class (line at 2 m) the limb at 4 m and its lateral stay; the dead limb goes
+    low = crown_cut(_cut_tree(), CrownCut(((0.0, 0.1), (25.0, 0.5))), 9)
+    assert len(low["primitives"]["points"]) == 5
     data = _cut_tree()
-    assert crown_cut(data, 0.0, 9) is data
+    assert crown_cut(data, CrownCut(((0.0, 0.0),)), 9) is data
 
 
 def test_douglas_fir_dressing_is_b3a_cut():
     # lab book E277 verdict (owner 2026-12-19 "b3a cut go ahead as proposed"): sprays at
-    # 2x the E231 base scale 2.0, same count rule, crown cut at 0.5 H
+    # 2x the E231 base scale 2.0, same count rule, crown cut at 0.5 H from h25 up; young
+    # firs lower (owner 12-19): Grove library crown base h10 0.05-0.08, h15 0.19-0.32,
+    # h20 0.41-0.53
     spec = load_pve_calibration().for_species("douglas_fir").limb_dressing
     assert spec.spray_base_scale == 2 * 2.0
     assert spec.spray_per_m == 8.0 and spec.system_base_scale == 1.0
-    assert spec.crown_cut == 0.5
+    # the grown trees: h10 10.0-10.4 m, h15 15.4 m, h20 20.0 m, h40 40.25 m (E277 plan)
+    cut = spec.crown_cut
+    heights = (10.0, 10.44, 15.4, 20.0, 25.1, 40.25)
+    assert [cut.fraction_at(h) for h in heights] == [0.1, 0.1, 0.25, 0.4, 0.5, 0.5]
 
 
 def test_pick_parts_needs_exactly_one_match():

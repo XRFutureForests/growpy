@@ -555,6 +555,27 @@ class CompoundSpec:
 
 
 @dataclass(frozen=True)
+class CrownCut:
+    """Crown-raise line by tree height class (E277): ``classes`` = ((min height m,
+    fraction of tree height), ...), ascending from 0 m; a tree takes the last class whose
+    minimum height it reaches. Fractions in [0, 1); 0 keeps every limb."""
+
+    classes: tuple[tuple[float, float], ...]
+
+    def __post_init__(self) -> None:
+        heights = [h for h, _ in self.classes]
+        if not heights or heights[0] != 0.0 or heights != sorted(set(heights)):
+            raise ValueError(
+                f"crown_cut classes need ascending distinct heights from 0, got {self.classes}"
+            )
+        if any(not 0.0 <= f < 1.0 for _, f in self.classes):
+            raise ValueError(f"crown_cut fractions must be in [0, 1), got {self.classes}")
+
+    def fraction_at(self, height_m: float) -> float:
+        return [f for h, f in self.classes if h <= height_m][-1]
+
+
+@dataclass(frozen=True)
 class LimbDressingSpec:
     """Per-metre limb dressing for grower trees (E231, fitted to the MegaPlants spruce).
 
@@ -578,8 +599,8 @@ class LimbDressingSpec:
     which PVE sets from the normal (``GetFoliageTransform``).
 
     ``crown_cut`` (E277, owner 2026-12-19) raises the crown before dressing: first-order
-    limbs attached below that fraction of the tree height and dead limbs go
-    (``pve_limb_dressing.crown_cut``); 0 keeps every limb.
+    limbs attached below a fraction of the tree height, set per height class
+    (:class:`CrownCut`), and dead limbs go (``pve_limb_dressing.crown_cut``).
 
     Leaf area is reported, not solved. Over ``max_triangles`` both tiers thin by one
     factor f and the parts grow by 1/sqrt(f), at most ``max_upscale``. Read only by
@@ -602,7 +623,7 @@ class LimbDressingSpec:
     face_up: float
     roll_deg: float
     tilt_jitter_deg: float
-    crown_cut: float
+    crown_cut: CrownCut
 
     def __post_init__(self) -> None:
         if not self.spray_tiers or not self.system_tiers:
@@ -625,7 +646,6 @@ class LimbDressingSpec:
         for name, rs in (
             ("spray_relative_start", self.spray_relative_start),
             ("system_relative_start", self.system_relative_start),
-            ("crown_cut", self.crown_cut),  # a fraction of the tree height
         ):
             if not 0.0 <= rs < 1.0:
                 raise ValueError(f"{name} must be in [0, 1), got {rs}")
@@ -1347,12 +1367,14 @@ def _suffixes(value: Any) -> tuple[str, ...]:
 
 
 def _limb_dressing(data: dict[str, Any] | None) -> LimbDressingSpec | None:
-    """Every field required; an unknown key raises (TypeError), lists become tuples."""
+    """Every field required; an unknown key raises (TypeError), lists become tuples,
+    ``crown_cut`` a :class:`CrownCut` from its [[min height m, fraction], ...] list."""
     if data is None:
         return None
-    return LimbDressingSpec(
-        **{k: tuple(v) if isinstance(v, list) else v for k, v in data.items()}
-    )
+    kw = {k: tuple(v) if isinstance(v, list) else v for k, v in data.items()}
+    if "crown_cut" in kw:
+        kw["crown_cut"] = CrownCut(tuple((float(h), float(f)) for h, f in kw["crown_cut"]))
+    return LimbDressingSpec(**kw)
 
 
 def _compound(data: dict[str, Any] | None) -> CompoundSpec | None:

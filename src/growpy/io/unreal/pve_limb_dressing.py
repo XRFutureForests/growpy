@@ -15,7 +15,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
-from growpy.config.pve_calibration import LimbDressingSpec
+from growpy.config.pve_calibration import CrownCut, LimbDressingSpec
 from growpy.io.unreal.pve_carve_model import dead_branches
 from growpy.io.unreal.pve_distributor_model import (
     expected_area_factor,
@@ -75,28 +75,31 @@ def pick_parts(
     return tuple(out)
 
 
-def crown_cut(data: dict, fraction: float, dead_generation: int | None) -> dict:
-    """The skeleton with the crown raised to ``fraction`` of the tree height (E277
-    B3a_cut, owner 2026-12-19).
+def crown_cut(data: dict, cut: CrownCut, dead_generation: int | None) -> dict:
+    """The skeleton with the crown raised to its height class's fraction (E277 B3a_cut,
+    owner 2026-12-19).
 
-    Every first-order limb attached below ``fraction`` x height (from the lowest point,
-    JSON y = up) goes with its subtree, and so does every dead first-order limb
+    H = the skeleton's height (JSON y = up, metres), f = ``cut.fraction_at(H)``. Every
+    first-order limb attached below f x H (from the lowest point) goes with its subtree,
+    and so does every dead first-order limb
     (``dead_generation`` on its last point, as PVE and :func:`dead_branches` read it).
     The trunk stays; higher orders follow their limb, so a twig hanging below the line
     from a kept limb stays. Parent numbers are 1-based, 0 = no parent (the trunk).
-    ``fraction`` 0 returns ``data`` unchanged.
+    f = 0 returns ``data`` unchanged.
 
     Order as built in E277: :func:`limb_dressing_layout` is solved on the uncut skeleton
     (so the cap thinning and upscale are r190's), then the graph reads the cut skeleton
     with those loop counts; L_max is the trunk, so the per-metre density holds.
     """
+    pos = data["points"]["positions"]
+    y0 = min(p[1] for p in pos)
+    height = max(p[1] for p in pos) - y0
+    fraction = cut.fraction_at(height)
     if fraction <= 0.0:
         return data
-    pos = data["points"]["positions"]
     branch_points = data["primitives"]["points"]
     parent = data["primitives"]["attributes"]["branchParentNumber"]["values"]
-    y0 = min(p[1] for p in pos)
-    cut_y = y0 + fraction * (max(p[1] for p in pos) - y0)
+    cut_y = y0 + fraction * height
     dead = dead_branches(data, dead_generation)
     trunk = {b for b, p in enumerate(parent) if p == 0}
 

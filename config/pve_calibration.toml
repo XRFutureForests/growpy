@@ -472,8 +472,12 @@ spray_base_scale = 4.0             # E277 B3a_cut (owner 2026-12-19 "b3a cut go 
                                    # 2.0 (placed 0.43 / 0.27 m, mean 0.35 = MegaPlants hanging 0.22 m x 1.6) at the same
                                    # count; r190 had "not enough or big enough twigs" (owner 12-19 ~00:35). Whole-tree
                                    # wood share h30 / h40 32.6 / 34.0 -> 23.6 / 25.1 % with crown_cut (lab book E277)
-crown_cut = 0.5                    # E277: first-order limbs below 0.5 H and dead limbs removed (ECOSENSE data crown ratio
-                                   # ~0.49, 71 Douglas firs; owner 12-19 on B3b h35: "twigs all the way to the bottom")
+# E277 crown cut by height class [min height m, fraction of H]: first-order limbs below the line and dead limbs removed.
+# From 22.5 m (h25+): 0.5 = ECOSENSE data crown ratio ~0.49 (71 Douglas firs, median 33 m; owner 12-19 on B3b h35:
+# "twigs all the way to the bottom"). Below (owner 12-19: young firs at a lower height): the crown base of the Grove
+# Douglas fir library trees, measured on the E277 14-slot board (e277_crownbase.py, r07 / r10): h10 0.08 / 0.05,
+# h15 0.32 / 0.19, h20 0.53 / 0.41, h25-h40 0.56-0.65; classes h10 0.10, h15 0.25, h20 0.40 (inside those ranges).
+crown_cut = [[0.0, 0.10], [12.5, 0.25], [17.5, 0.40], [22.5, 0.50]]
 spray_generations = [2, 2]         # limbs only: PVE's one-per-branch floor put a spray on every short lateral
                                    # (E231 round 1: 55-57 % of parts at h10; MegaPlants 2-16 % on order 2)
 system_tiers = ["M_p01", "M_p02"]  # foliated compound systems, 0.56 / 0.83 m natural, 12-15 shoots
