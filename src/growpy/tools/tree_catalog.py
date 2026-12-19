@@ -6,6 +6,7 @@
     growpy-tree-catalog status    # re-apply tree_status.toml, no rebuild
     growpy-tree-catalog check
     growpy-tree-catalog graphs <dump.json>   # rewrite each tree from its library graph
+    growpy-tree-catalog plan <plan dir> <species.tree_id> ...   # re-export: twigs + leaf area
 
 (Called the tree catalog manifest until 2026-11-27; the tree library is the set of
 finished trees, the catalogs are the part inventories it is built from.)
@@ -207,6 +208,15 @@ def twig_entries_for(species: str, palette: str | None) -> list[str]:
     return entries_for(species, palette) if palette else []
 
 
+def planned_fields(row: dict) -> dict:
+    """The twig count and leaf area a plan row predicts for its tree."""
+    return {
+        "twigs": row.get("predicted_instances"),
+        "leaf_area_m2": round(float(row.get("predicted_m2", 0.0)), 1),
+        "leaf_area_target_m2": round(float(row.get("target_m2", 0.0)), 1),
+    }
+
+
 def entry(
     row: dict,
     materials: dict[str, str],
@@ -241,9 +251,7 @@ def entry(
         "variant": "summer",
         "mesh": row.get("asset"),
         "static_mesh": row.get("static_asset"),
-        "twigs": row.get("predicted_instances"),
-        "leaf_area_m2": round(float(row.get("predicted_m2", 0.0)), 1),
-        "leaf_area_target_m2": round(float(row.get("target_m2", 0.0)), 1),
+        **planned_fields(row),
         "plan": row["plan"],
     }
     name = row.get("mesh_name") or Path(row.get("asset", "")).name
@@ -390,6 +398,44 @@ def restamp(
     with out.open("rb") as fh:
         species = tomllib.load(fh).get("trees", {})
     trees = {f"{sp}.{tid}": t for sp, ts in species.items() for tid, t in ts.items()}
+    add_winter(trees)
+    apply_status(trees, read_status(status))
+    write_manifest(trees, out, twigs, forest)
+    return trees
+
+
+def from_plan(
+    plan: Path,
+    keys: list[str],
+    out: Path = MANIFEST,
+    status: Path = STATUS,
+    twigs: Path = TWIG_ROOT,
+    forest: Path = FOREST,
+) -> dict:
+    """Rewrite the planned fields of the named trees (``<species>.<tree_id>``) from one plan.
+
+    For a re-export of library trees with a new twig recipe (E279, 2026-12-19): the
+    structure, graph, meshes and bones stay; twig count and leaf area follow the plan.
+    Refuses a key the plan or the manifest lacks, and a tree the plan grew from another
+    growth file (that is a new tree: ``build`` or ``graphs``).
+    """
+    rows = {f"{r['species']}.{r['tree_id']}": r for r in plan_rows(Path(plan))}
+    with out.open("rb") as fh:
+        species = tomllib.load(fh).get("trees", {})
+    trees = {f"{sp}.{tid}": t for sp, ts in species.items() for tid, t in ts.items()}
+    errors = [f"{k}: not in the plan" for k in keys if k not in rows]
+    errors += [f"{k}: not in the manifest" for k in keys if k not in trees]
+    errors += [
+        f"{k}: plan grows {Path(rows[k]['growth_json']).name}, "
+        f"manifest {Path(trees[k].get('growth_json', '')).name}"
+        for k in keys
+        if k in rows and k in trees
+        and Path(rows[k]["growth_json"]).name != Path(trees[k].get("growth_json", "")).name
+    ]
+    if errors:
+        raise ValueError("; ".join(errors))
+    for k in keys:
+        trees[k] = {**trees[k], **planned_fields(rows[k])}
     add_winter(trees)
     apply_status(trees, read_status(status))
     write_manifest(trees, out, twigs, forest)
@@ -725,8 +771,16 @@ def main(argv: list[str] | None = None) -> int:
     gr = sub.add_parser("graphs", help="rewrite each tree from the graph exporting it")
     gr.add_argument("dump", type=Path, help="ue_scripts/dump_library_graphs.py JSON")
     gr.add_argument("--manifest", type=Path, default=MANIFEST)
+    pl = sub.add_parser("plan", help="rewrite twig count and leaf area of named trees")
+    pl.add_argument("plan", type=Path, help="the plan folder of a re-export")
+    pl.add_argument("keys", nargs="+", help="<species>.<tree_id> of each re-exported tree")
+    pl.add_argument("--manifest", type=Path, default=MANIFEST)
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(message)s")
+    if args.command == "plan":
+        from_plan(args.plan, args.keys, args.manifest)
+        logger.info("%d trees take twig count and leaf area from %s", len(args.keys), args.plan)
+        return 0
     if args.command == "graphs":
         trees, changed = from_graphs(args.dump, args.manifest)
         gens = [t.get("generator") for t in trees.values()]
