@@ -16,6 +16,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from growpy.config.pve_calibration import LimbDressingSpec
+from growpy.io.unreal.pve_carve_model import dead_branches
 from growpy.io.unreal.pve_distributor_model import (
     expected_area_factor,
     simulate_placements,
@@ -27,6 +28,7 @@ from growpy.io.unreal.pve_graph_builder import (
     JitterSpec,
     PaletteEntry,
 )
+from growpy.io.unreal.pve_growth_data_exporter import _keep_branches
 
 # the one-per-branch floor makes counts sub-linear in density: a few passes land the cap
 THIN_PASSES = 4
@@ -71,6 +73,40 @@ def pick_parts(
             )
         out.append(hits[0])
     return tuple(out)
+
+
+def crown_cut(data: dict, fraction: float, dead_generation: int | None) -> dict:
+    """The skeleton with the crown raised to ``fraction`` of the tree height (E277
+    B3a_cut, owner 2026-12-19).
+
+    Every first-order limb attached below ``fraction`` x height (from the lowest point,
+    JSON y = up) goes with its subtree, and so does every dead first-order limb
+    (``dead_generation`` on its last point, as PVE and :func:`dead_branches` read it).
+    The trunk stays; higher orders follow their limb, so a twig hanging below the line
+    from a kept limb stays. Parent numbers are 1-based, 0 = no parent (the trunk).
+    ``fraction`` 0 returns ``data`` unchanged.
+
+    Order as built in E277: :func:`limb_dressing_layout` is solved on the uncut skeleton
+    (so the cap thinning and upscale are r190's), then the graph reads the cut skeleton
+    with those loop counts; L_max is the trunk, so the per-metre density holds.
+    """
+    if fraction <= 0.0:
+        return data
+    pos = data["points"]["positions"]
+    branch_points = data["primitives"]["points"]
+    parent = data["primitives"]["attributes"]["branchParentNumber"]["values"]
+    y0 = min(p[1] for p in pos)
+    cut_y = y0 + fraction * (max(p[1] for p in pos) - y0)
+    dead = dead_branches(data, dead_generation)
+    trunk = {b for b, p in enumerate(parent) if p == 0}
+
+    def survives(b: int) -> bool:
+        if b in trunk or parent[b] - 1 not in trunk:
+            return True
+        pts = branch_points[b]
+        return bool(pts) and pos[pts[0]][1] >= cut_y and b not in dead
+
+    return _keep_branches(data, survives, f"crown cut at {fraction:.2f} H + dead limbs")
 
 
 def density_for(per_m: float, longest_branch_m: float) -> int:

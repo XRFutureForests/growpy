@@ -468,7 +468,12 @@ spray_per_m = 8.0                  # top of MegaPlants A-C all parts 5.5-8.4 per
                                    # E235: 5 per m read skeletal once systems left short limbs (in-crown cover h10
                                    # 0.52-0.54 -> 0.60-0.64 at 8, MegaPlants 0.66-0.71)
 spray_relative_start = 0.20        # bare inner 0.19 of limb length, Weiskittel & Maguire 2006 (MegaPlants 0.25)
-spray_base_scale = 2.0             # placed 0.43 / 0.27 m, mean 0.35 = MegaPlants hanging (0.22 m x 1.6)
+spray_base_scale = 4.0             # E277 B3a_cut (owner 2026-12-19 "b3a cut go ahead as proposed"): 2x the E231 value
+                                   # 2.0 (placed 0.43 / 0.27 m, mean 0.35 = MegaPlants hanging 0.22 m x 1.6) at the same
+                                   # count; r190 had "not enough or big enough twigs" (owner 12-19 ~00:35). Whole-tree
+                                   # wood share h30 / h40 32.6 / 34.0 -> 23.6 / 25.1 % with crown_cut (lab book E277)
+crown_cut = 0.5                    # E277: first-order limbs below 0.5 H and dead limbs removed (ECOSENSE data crown ratio
+                                   # ~0.49, 71 Douglas firs; owner 12-19 on B3b h35: "twigs all the way to the bottom")
 spray_generations = [2, 2]         # limbs only: PVE's one-per-branch floor put a spray on every short lateral
                                    # (E231 round 1: 55-57 % of parts at h10; MegaPlants 2-16 % on order 2)
 system_tiers = ["M_p01", "M_p02"]  # foliated compound systems, 0.56 / 0.83 m natural, 12-15 shoots

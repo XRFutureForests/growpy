@@ -577,6 +577,10 @@ class LimbDressingSpec:
     the sprays are not all perfectly flat. Every part is flattest along its mesh Y,
     which PVE sets from the normal (``GetFoliageTransform``).
 
+    ``crown_cut`` (E277, owner 2026-12-19) raises the crown before dressing: first-order
+    limbs attached below that fraction of the tree height and dead limbs go
+    (``pve_limb_dressing.crown_cut``); 0 keeps every limb.
+
     Leaf area is reported, not solved. Over ``max_triangles`` both tiers thin by one
     factor f and the parts grow by 1/sqrt(f), at most ``max_upscale``. Read only by
     ``io/unreal/pve_limb_dressing.py``; the library plan does not use it.
@@ -598,6 +602,7 @@ class LimbDressingSpec:
     face_up: float
     roll_deg: float
     tilt_jitter_deg: float
+    crown_cut: float
 
     def __post_init__(self) -> None:
         if not self.spray_tiers or not self.system_tiers:
@@ -618,11 +623,12 @@ class LimbDressingSpec:
                 f"tilt_jitter_deg must be in (0, 90), got {self.tilt_jitter_deg}"
             )
         for name, rs in (
-            ("spray", self.spray_relative_start),
-            ("system", self.system_relative_start),
+            ("spray_relative_start", self.spray_relative_start),
+            ("system_relative_start", self.system_relative_start),
+            ("crown_cut", self.crown_cut),  # a fraction of the tree height
         ):
             if not 0.0 <= rs < 1.0:
-                raise ValueError(f"{name}_relative_start must be in [0, 1), got {rs}")
+                raise ValueError(f"{name} must be in [0, 1), got {rs}")
         if self.spray_base_scale <= 0.0 or self.system_base_scale <= 0.0:
             raise ValueError("base scales must be positive")
         g0, g1 = self.spray_generations
