@@ -539,6 +539,38 @@ class TestGenerateScript:
             exec(loop, ns)
         eal.delete_asset.assert_called_once_with("/Game/G/PVG_X")
 
+    def test_preflight_refuses_a_graph_that_already_exists(self, tmp_path):
+        # E279 re-export 2026-12-19: delete + create in one session left the
+        # library graph PVG_EuropeanOak_4 in place, the builder made
+        # PVG_EuropeanOak_4_b, and the export clicked the old graph (390.7 M
+        # triangles = the old ~30k twigs instead of the planned 99.8 M).
+        from unittest import mock
+
+        path = generate_pve_graph_builder_script(tmp_path, [_graph()])
+        body = path.read_text(encoding="utf-8")
+        preflight = "def preflight():" + body.split("def preflight():", 1)[1].split("\npreflight()", 1)[0]
+        graph = "/Game/PVE/Graphs/PVG_Test"
+        eal = mock.Mock(does_asset_exist=lambda p: True)
+        spec = {
+            "graph_folder": "/Game/PVE/Graphs",
+            "graph_name": "PVG_Test",
+            "palette_meshes": [],
+            "chains": [],
+            "bark_material": "/Game/Bark/MI_bark",
+        }
+        ns = {"GRAPHS": [spec], "eal": eal}
+        exec(preflight, ns)
+        with pytest.raises(RuntimeError, match="1 graph\\(s\\) already exist"):
+            ns["preflight"]()
+        # a free name passes
+        eal.does_asset_exist = lambda p: p != graph
+        ns["preflight"]()
+
+    def test_a_graph_is_built_under_its_own_name_only(self, tmp_path):
+        path = generate_pve_graph_builder_script(tmp_path, [_graph()])
+        body = path.read_text(encoding="utf-8")
+        assert '"_b"' not in body
+
     def test_embeds_chain_settings(self, tmp_path):
         path = generate_pve_graph_builder_script(
             tmp_path, [_graph(chains=(_chain("SK_Beech_r05", density=42),))]

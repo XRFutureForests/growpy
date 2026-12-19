@@ -1007,6 +1007,21 @@ def preflight():
         for chain in spec["chains"]:
             if not eal.does_asset_exist(chain["wind_settings"]):
                 missing.append("wind settings %s" % chain["wind_settings"])
+    # delete_asset + create_asset in one session leaves the old package loaded:
+    # the graph cannot be rebuilt under its own name (E279 re-export, 2026-12-19).
+    taken = [
+        "%s/%s" % (spec["graph_folder"], spec["graph_name"])
+        for spec in GRAPHS
+        if eal.does_asset_exist("%s/%s" % (spec["graph_folder"], spec["graph_name"]))
+    ]
+    if taken:
+        for path in taken:
+            print("EXISTS: %s" % path)
+        raise RuntimeError(
+            "%d graph(s) already exist. Remove their .uasset files before the "
+            "editor starts; a graph is never rebuilt over itself in one session."
+            % len(taken)
+        )
     if missing:
         for item in sorted(set(missing)):
             print("MISSING: %s" % item)
@@ -1124,34 +1139,27 @@ def open_graph(asset):
 
 
 def make_graph(folder, name):
-    """Create the asset and return (graph, actual_name).
+    """Create the graph asset under exactly this name and return its PCG graph.
 
-    get_mutable_pcg_graph() intermittently returns None on a freshly created
-    asset; retrying under a suffixed name is cheaper than failing the batch.
+    No other name: a graph built under a fallback name (the old ``_b`` retry)
+    left the graph of that name unchanged, and the export clicked it (E279
+    re-export, 2026-12-19). The preflight has checked that the name is free.
     """
-    for candidate in (name, name + "_b"):
-        full = "%s/%s" % (folder, candidate)
-        if eal.does_asset_exist(full):
-            existing = eal.load_asset(full)
-            if existing is not None:
-                editors.close_all_editors_for_asset(existing)
-            eal.delete_asset(full)
-            unreal.SystemLibrary.collect_garbage()
-        asset = tools.create_asset(
-            candidate,
-            folder,
-            unreal.load_class(None, PV + "ProceduralVegetation"),
-            unreal.new_object(
-                unreal.load_class(None, PVE_ED + "ProceduralVegetationFactory")
-            ),
-        )
-        if asset is None:
-            continue
-        graph = open_graph(asset)
-        if graph is not None:
-            return graph, candidate
-        unreal.SystemLibrary.collect_garbage()
-    raise RuntimeError("could not create a usable graph for %s" % name)
+    full = "%s/%s" % (folder, name)
+    asset = tools.create_asset(
+        name,
+        folder,
+        unreal.load_class(None, PV + "ProceduralVegetation"),
+        unreal.new_object(
+            unreal.load_class(None, PVE_ED + "ProceduralVegetationFactory")
+        ),
+    )
+    if asset is None:
+        raise RuntimeError("could not create graph asset %s" % full)
+    graph = open_graph(asset)
+    if graph is None:
+        raise RuntimeError("graph %s has no mutable PCG graph" % full)
+    return graph
 
 
 def apply_vector_group(dist_settings, spec, group_prop, list_prop, entry_cls,
@@ -1185,7 +1193,8 @@ def apply_vector_group(dist_settings, spec, group_prop, list_prop, entry_cls,
 
 
 def build(spec):
-    graph, name = make_graph(spec["graph_folder"], spec["graph_name"])
+    name = spec["graph_name"]
+    graph = make_graph(spec["graph_folder"], name)
     full = "%s/%s" % (spec["graph_folder"], name)
 
     profile_node, profile_settings = graph.add_node_of_type(
@@ -1723,12 +1732,11 @@ for graph_spec in GRAPHS:
         built.append(build(graph_spec))
     except Exception:
         # a half-built graph makes growpy-pve-export wait forever (2026-11-16); leave none behind
-        for n in (graph_spec["graph_name"], graph_spec["graph_name"] + "_b"):
-            stale = "%s/%s" % (graph_spec["graph_folder"], n)
-            if eal.does_asset_exist(stale):
-                editors.close_all_editors_for_asset(eal.load_asset(stale))
-                eal.delete_asset(stale)
-                unreal.log_warning("[PVE] deleted half-built graph %s" % stale)
+        stale = "%s/%s" % (graph_spec["graph_folder"], graph_spec["graph_name"])
+        if eal.does_asset_exist(stale):
+            editors.close_all_editors_for_asset(eal.load_asset(stale))
+            eal.delete_asset(stale)
+            unreal.log_warning("[PVE] deleted half-built graph %s" % stale)
         raise
 
 unreal.log("[PVE] built %d graph(s):" % len(built))
@@ -1911,8 +1919,9 @@ _RETUNE_TEMPLATE = '''\
 Sets branch_density on existing graphs IN PLACE. Never deletes and recreates a
 graph asset: delete_asset + create_asset leaves the package pending-kill, then
 get_mutable_pcg_graph() returns None on the recreated asset and the builder's
-recovery renames it under a _b suffix -- which happened twice on 2026-09-11 and
-left superseded graphs behind to be clicked by mistake.
+old recovery renamed it under a _b suffix -- which happened on 2026-09-11 and
+2026-12-19 and left superseded graphs behind to be clicked by mistake. The
+builder now refuses a graph name that is taken.
 
     growpy-ue-exec <this file> --restart-ram-limit 0
 """
