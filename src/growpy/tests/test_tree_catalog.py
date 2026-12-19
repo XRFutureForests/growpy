@@ -76,6 +76,43 @@ def test_build_writes_one_entry_per_tree_and_a_later_plan_wins(tmp_path):
     assert tree["target"]["crown_radius_m"]["inside"] is False
 
 
+def test_a_re_export_plan_rewrites_only_twigs_and_leaf_area(tmp_path):
+    # E279 2026-12-19: the oaks kept structure, graph and bones; the twig recipe changed
+    # (r07_h20m: 29,968 twigs -> 7,653, leaf area 1,564.5 -> 1,598.4 m2).
+    growth = tmp_path / "Norway_Spruce_r07_h20m_d27cm_full_growth_data.json"
+    growth.write_text("{}")
+    bones = tmp_path / "bones.json"
+    bones.write_text(json.dumps({"SK_NorwaySpruce_r07_h20m": 2307}))
+    out = tmp_path / "tree_catalog.toml"
+    status = _status(tmp_path)
+    tree_catalog.build([_plan(tmp_path / "lib", "r07_h20m", growth, instances=29968)], bones,
+                       [], out, status=status)  # fmt: skip
+    relib = _plan(tmp_path / "relib", "r07_h20m", growth, instances=7653)
+    manifest = json.loads((relib / "pve_export_manifest.json").read_text())
+    manifest["graphs"][0]["meshes"][0].update(predicted_m2=1598.4, target_m2=1595.0)
+    (relib / "pve_export_manifest.json").write_text(json.dumps(manifest))
+
+    tree_catalog.from_plan(relib, ["norway_spruce.r07_h20m"], out, status=status)
+
+    tree = tomllib.loads(out.read_text(encoding="utf-8"))["trees"]["norway_spruce"]["r07_h20m"]
+    assert (tree["twigs"], tree["leaf_area_m2"], tree["leaf_area_target_m2"]) == (7653, 1598.4, 1595.0)
+    assert (tree["bones"], tree["plan"], tree["status"]) == (2307, "lib", "accepted")
+
+
+def test_a_re_export_plan_refuses_another_tree_or_an_unknown_key(tmp_path):
+    growth = tmp_path / "Norway_Spruce_r07_h20m_d27cm_full_growth_data.json"
+    growth.write_text("{}")
+    out = tmp_path / "tree_catalog.toml"
+    status = _status(tmp_path)
+    tree_catalog.build([_plan(tmp_path / "lib", "r07_h20m", growth)], None, [], out, status=status)
+    other = tmp_path / "Norway_Spruce_r07_h20m_d30cm_full_growth_data.json"
+    regrown = _plan(tmp_path / "regrown", "r07_h20m", other)
+    with pytest.raises(ValueError, match="plan grows"):
+        tree_catalog.from_plan(regrown, ["norway_spruce.r07_h20m"], out, status=status)
+    with pytest.raises(ValueError, match="not in the plan"):
+        tree_catalog.from_plan(regrown, ["norway_spruce.r10_h20m"], out, status=status)
+
+
 def test_check_reports_gaps_and_out_of_target_traits(tmp_path):
     growth = tmp_path / "Norway_Spruce_r07_h20m_d27cm_full_growth_data.json"
     growth.write_text("{}")
