@@ -39,6 +39,8 @@
 #include "LandscapeLayerInfoObject.h"
 #include "Materials/MaterialExpressionComment.h"
 #include "StructUtils/UserDefinedStruct.h"
+#include "PCGGraph.h"
+#include "StructUtils/PropertyBag.h"
 #include "UObject/Package.h"
 #include "UserDefinedStructure/UserDefinedStructEditorData.h"
 
@@ -1304,14 +1306,23 @@ bool UXRFFBlueprintScripting::AddLandscapeTargetLayer(ALandscapeProxy* Proxy, FN
 	{
 		return Fail(TEXT("AddLandscapeTargetLayer: landscape, name and layer info are required"));
 	}
-	if (Proxy->HasTargetLayer(Name))
+	const FLandscapeTargetLayerSettings* Existing = Proxy->GetTargetLayers().Find(Name);
+	if (Existing && Existing->LayerInfoObj)
 	{
 		return true;
 	}
 	Proxy->Modify();
 	FLandscapeTargetLayerSettings Settings;
 	Settings.LayerInfoObj = LayerInfo;
-	Proxy->AddTargetLayer(Name, Settings, true);
+	if (Existing)
+	{
+		// a layer the material declared but no LayerInfo assigned yet (e.g. after a heightmap-only import)
+		Proxy->UpdateTargetLayer(Name, Settings, true);
+	}
+	else
+	{
+		Proxy->AddTargetLayer(Name, Settings, true);
+	}
 	if (ULandscapeInfo* Info = Proxy->GetLandscapeInfo())
 	{
 		Info->UpdateLayerInfoMap(Proxy);
@@ -1389,4 +1400,42 @@ bool UXRFFBlueprintScripting::SetMaterialCommentSize(UMaterialExpressionComment*
 	Comment->SizeX = Width;
 	Comment->SizeY = Height;
 	return true;
+}
+
+
+FString UXRFFBlueprintScripting::AddPCGGraphIntParameter(UPCGGraph* Graph, FName Name, int32 DefaultValue)
+{
+	if (!Graph || Name.IsNone())
+	{
+		Fail(TEXT("AddPCGGraphIntParameter: no graph or name"));
+		return FString();
+	}
+	const FInstancedPropertyBag* Bag = Graph->GetUserParametersStruct();
+	const FPropertyBagPropertyDesc* Desc = Bag ? Bag->FindPropertyDescByName(Name) : nullptr;
+	if (!Desc)
+	{
+		TArray<FPropertyBagPropertyDesc> Descs;
+		Descs.Emplace(Name, EPropertyBagPropertyType::Int32);
+		if (Graph->AddUserParameters(Descs) != EPropertyBagAlterationResult::Success)
+		{
+			Fail(TEXT("AddPCGGraphIntParameter: AddUserParameters failed"));
+			return FString();
+		}
+		Bag = Graph->GetUserParametersStruct();
+		Desc = Bag ? Bag->FindPropertyDescByName(Name) : nullptr;
+	}
+	if (!Desc || Desc->ValueType != EPropertyBagPropertyType::Int32)
+	{
+		Fail(TEXT("AddPCGGraphIntParameter: parameter missing or not int32"));
+		return FString();
+	}
+	const FGuid Id = Desc->ID;  // the bag may be rebuilt by the set below
+	if (Graph->SetGraphParameter<int32>(Name, DefaultValue) != EPropertyBagResult::Success)
+	{
+		Fail(TEXT("AddPCGGraphIntParameter: default not set"));
+		return FString();
+	}
+	Graph->Modify();
+	Graph->MarkPackageDirty();
+	return Id.ToString();
 }

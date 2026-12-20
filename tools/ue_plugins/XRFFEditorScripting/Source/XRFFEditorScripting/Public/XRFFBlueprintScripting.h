@@ -17,6 +17,7 @@ class UMaterialExpressionComment;
 class UEdGraphNode;
 class UUserDefinedEnum;
 class UUserDefinedStruct;
+class UPCGGraph;
 
 USTRUCT(BlueprintType)
 struct FXRFFStructField
@@ -231,7 +232,7 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "XRFF|Landscape")
 	static int32 BuildLandscapeGrassMaps(ALandscapeProxy* Proxy);
 
-	/** Add a paint target layer Name with LayerInfo to the landscape (the TargetLayers map is read-only to scripts). True if it exists afterwards. */
+	/** Add a paint target layer Name with LayerInfo to the landscape, or fill in the LayerInfo of an existing one that has none (the TargetLayers map is read-only to scripts). True if it exists afterwards. */
 	UFUNCTION(BlueprintCallable, Category = "XRFF|Landscape")
 	static bool AddLandscapeTargetLayer(ALandscapeProxy* Proxy, FName Name, ULandscapeLayerInfoObject* LayerInfo);
 
@@ -251,4 +252,9 @@ public:
 	/** Size of a material comment box (SizeX/SizeY are not exposed to Python). */
 	UFUNCTION(BlueprintCallable, Category = "XRFF|Material")
 	static bool SetMaterialCommentSize(UMaterialExpressionComment* Comment, int32 Width, int32 Height);
+
+	/** Add an int32 graph parameter (user parameter) Name with DefaultValue to a PCG graph, or set the default of an existing
+	 *  int32 one. Returns the parameter's GUID as text ("" on failure). Python cannot edit the graph's property bag. */
+	UFUNCTION(BlueprintCallable, Category = "XRFF|PCG")
+	static FString AddPCGGraphIntParameter(UPCGGraph* Graph, FName Name, int32 DefaultValue);
 };
