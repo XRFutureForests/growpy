@@ -935,7 +935,7 @@ class TestCompoundBark:
         built = loop.index("build_bark_material(spec, master, spec_master)")
         assert built < loop.index("repoint_compound_bark(spec)")
 
-    def _repoint(self, tmp_path, eal):
+    def _repoint(self, tmp_path, eal, scalars=("TrunkNormalOffset",)):
         from unittest import mock
 
         script = generate_pve_asset_script(tmp_path, _plan())
@@ -944,9 +944,29 @@ class TestCompoundBark:
         unreal = mock.MagicMock()
         unreal.MaterialInstanceConstant = _Asset
         mel = mock.MagicMock()
+        # UE 5.8 MaterialEditingLibrary.cpp: the scalar setter sets the value and
+        # returns False on every call; the names come from the parent chain.
+        mel.set_material_instance_scalar_parameter_value.return_value = False
+        mel.get_scalar_parameter_names.return_value = list(scalars)
         ns = {"unreal": unreal, "eal": eal, "mel": mel, "failures": [], "PLAN": {}}
         exec("USD_STUB = " + defs, ns)
         return ns["repoint_compound_bark"], mel
+
+    def test_a_limb_bark_without_the_offset_parameter_is_reported(self, tmp_path):
+        folder = f"{self.TWIGS}/douglas_fir"
+        parent = f"{LIBRARY_MATERIALS}/douglas_fir/MI_douglas_fir_bark"
+        wood = f"{folder}/douglas_fir_compound_L_p00/Materials/MI_douglas_fir_bark"
+        eal = _Folder({parent: _Asset(parent), wood: _Asset(wood, _Asset(self.USD))})
+        repoint, mel = self._repoint(tmp_path, eal, scalars=("Roughness",))
+        spec = {
+            "species": "douglas_fir",
+            "foliage_folder": folder,
+            "bark_material": parent,
+            "bark_branch_source_material": "",
+            "prototypes": [{"name": "douglas_fir_compound_L_p00", "compound": True}],
+        }
+        assert repoint(spec) == [f"{wood}: no TrunkNormalOffset on {parent}"]
+        mel.set_material_instance_scalar_parameter_value.assert_not_called()
 
     @pytest.mark.parametrize(
         "species,branch,parent",

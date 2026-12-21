@@ -1281,10 +1281,14 @@ def repoint_compound_bark(spec):
             mi.set_editor_property("parent", parent)
             # the new parent's parameters are known to the instance only after an update
             mel.update_material_instance(mi)
-            if not mel.set_material_instance_scalar_parameter_value(
-                    mi, "TrunkNormalOffset", 0.0):
+            # Ask for the name: the scalar setter returns False on every call
+            # (UE 5.8 MaterialEditingLibrary.cpp never sets its result).
+            if "TrunkNormalOffset" not in set(
+                    str(n) for n in mel.get_scalar_parameter_names(mi)):
                 problems.append("%s: no TrunkNormalOffset on %s" % (path, want))
                 continue
+            mel.set_material_instance_scalar_parameter_value(
+                mi, "TrunkNormalOffset", 0.0)
             mel.update_material_instance(mi)
             eal.save_asset(path, only_if_is_dirty=False)
             moved += 1
