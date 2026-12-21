@@ -29,6 +29,6 @@ def test_a_destination_past_260_characters_is_copied(tmp_path):
     root.mkdir()
     (root / ("f" * 30 + ".txt")).write_text("x")
     dst = tmp_path / ("d" * (240 - len(str(tmp_path))))  # folder fits, files not
-    assert long_path(Path(r"\\host\share\x")) == Path(r"\\?\UNC\host\share\x")
+    assert long_path(Path(r"\\a\b\x")) == Path(r"\\?\UNC\a\b\x")
     assert backup([(root, "sub", lambda r: True)], dst) == (1, 1, 1)
     assert (long_path(dst) / "sub" / ("f" * 30 + ".txt")).read_text() == "x"
