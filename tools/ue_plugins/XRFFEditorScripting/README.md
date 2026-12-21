@@ -28,6 +28,9 @@ The host project is Blueprint-only, so the plugin is built on its own and the bi
 3. Copy `<staging folder>\Binaries` into the project's `Plugins\XRFFEditorScripting\Binaries` (keep the old ones
    until the editor has started once with the new build).
 
+`growpy-plugin-deploy --project <project folder> --staging <staging folder>` does the source copy and steps 2 and 3
+in one go (`--dry-run` prints them); step 1 stays yours.
+
 ## Which copy is canonical
 
 This folder is the canonical source (owner decision 2026-11-19). The plugin folder inside a project is a deployed
