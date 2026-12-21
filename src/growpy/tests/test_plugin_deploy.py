@@ -113,6 +113,30 @@ def test_dry_run_changes_nothing(tmp_path, capsys):
     assert plugin_deploy.main(["--project", str(tmp_path), *args[2:]]) == 1
 
 
+def test_build_on_one_machine_install_on_another(tmp_path, capsys):
+    canon = plugin(tmp_path / "canon", b"int b;\n")
+    copy = plugin(tmp_path / "proj" / "Plugins" / P)
+    common = ["--canonical", str(canon), "--engine", str(tmp_path / "no_engine")]
+    project = ["--project", str(tmp_path / "proj")]
+
+    # the build machine needs the engine and no project
+    build_only = ["--staging", str(tmp_path / "pkg"), *common, "--build-only"]
+    assert plugin_deploy.main(build_only) == 1
+    assert "RunUAT.bat" in capsys.readouterr().err
+
+    # the other machine needs no engine; without the module nothing is synced
+    prebuilt = [*project, "--staging", str(tmp_path / "pkg"), *common, "--prebuilt"]
+    assert plugin_deploy.main(prebuilt) == 1
+    assert (copy / "Source" / P / "Private" / "A.cpp").read_bytes() == b"int a;\n"
+
+    staged(tmp_path / "pkg")
+    assert plugin_deploy.main(prebuilt) == 0
+    assert "build:" not in capsys.readouterr().out
+    assert (copy / "Source" / P / "Private" / "A.cpp").read_bytes() == b"int b;\n"
+    assert (copy / "Binaries" / "Win64" / DLL).read_bytes() == b"new dll"
+    assert plugin_deploy.main(["--staging", str(tmp_path / "pkg"), *common]) == 1
+
+
 # One node as the editor exported it (sandbox BP_XRFF_SeasonDriver.StampSeasonDay,
 # 2026-12-21; pin type fields shortened). NodePosY is absent when it is 0.
 EXPORTED = """Begin Object Class=/Script/BlueprintGraph.K2Node_IfThenElse Name="T_Br"
