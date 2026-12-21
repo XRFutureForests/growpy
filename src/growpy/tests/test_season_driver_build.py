@@ -1,9 +1,9 @@
 """The season driver build (ue_scripts/season_driver_build.py) on a fake editor.
 
-Spec (lab book E282, design D1): a plot generation is counted and stamped with the
-driver's day; a finished plot starts the surround refresh; ``SetDayOfYear`` ends
-with ``WatchPlots``, which binds both on every plot component; a second run adds
-nothing."""
+Spec (lab book E282, design D1; way (a), owner 12-21): a plot generation is counted
+and stamped with the driver's day; ``SetDayOfYear`` ends with ``WatchPlots``, which
+binds that on every plot component; the driver has no surround part (the scenario
+manager keeps it); a second run adds nothing."""
 
 import importlib.util
 import re
@@ -138,38 +138,27 @@ def test_build_wires_the_design_and_is_idempotent(build):
     bp, log = Blueprint(), []
     build.build(bp, log.append)
 
-    assert set(build.GRAPHS) <= set(bp.graphs)
-    new = ("SurroundGraph", "PlotGenerationCount", "SurroundRefreshCount")
-    assert bp.vars[3:] == list(new)
+    assert set(bp.graphs) == {"StampSeasonDay", "SetDayOfYear", *build.GRAPHS}
+    assert bp.vars[3:] == ["PlotGenerationCount"]  # no surround variable
     gen = bp.graphs["OnPlotGenerating"].links
     assert ("Entry", "then", "C_Set", "execute") in gen  # count first
     assert ("C_Set", "then", "O_Stamp", "execute") in gen  # then stamp
     assert ("Entry", "PCGComponent", "O_Stamp", "PCGComponent") in gen
-    done = bp.graphs["OnPlotGenerated"]
-    assert ("Entry", "then", "G_Timer", "execute") in done.links
-    ring = bp.graphs["RefreshSurround"].links
-    for link in (
-        ("Entry", "then", "R_Br0", "execute"),  # nothing without a SurroundGraph
-        ("R_Br0", "then", "C_Set", "execute"),
-        ("R_Sur", "SurroundGraph", "R_Eq", "B"),
-        ("R_Br", "then", "R_Stamp", "execute"),  # only volumes running that graph
-        ("R_Stamp", "then", "R_Ref", "execute"),
-        ("R_Comp", "ReturnValue", "R_Ref", "InComponent"),
-    ):
-        assert link in ring
+    assert not any(
+        "Surround" in x for x in bp.graphs["OnPlotGenerating"].nodes.values()
+    )
     watch = bp.graphs["WatchPlots"]
     assert ("W_Br", "then", "W_Bind0", "execute") in watch.links
-    assert ("W_Bind0", "then", "W_Bind1", "execute") in watch.links
-    for i, (member, func) in enumerate(build.BINDINGS):
-        assert f'MemberName="{member}"' in watch.nodes[f"W_Bind{i}"]
-        assert f'SelectedFunctionName="{func}"' in watch.nodes[f"W_Del{i}"]
+    assert 'MemberName="OnPCGGraphStartGeneratingExternal"' in watch.nodes["W_Bind0"]
+    assert 'SelectedFunctionName="OnPlotGenerating"' in watch.nodes["W_Del0"]
+    assert not any("GeneratedExternal" in x for x in watch.nodes.values())
     day = bp.graphs["SetDayOfYear"]
     assert day.links == [("D_Mpc", "then", "D_Watch", "execute")]
 
     sizes = {k: (len(g.nodes), len(g.links)) for k, g in bp.graphs.items()}
     build.build(bp, log.append)
     assert sizes == {k: (len(g.nodes), len(g.links)) for k, g in bp.graphs.items()}
-    assert len(bp.vars) == 6 and len(log) == 8
+    assert len(bp.vars) == 4 and len(log) == 4
 
 
 def test_build_stops_on_a_driver_without_the_stamp(build):

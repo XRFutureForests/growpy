@@ -1,4 +1,4 @@
-"""Plot binding and surround refresh of the library season driver (E282 stage 2b).
+"""Plot binding of the library season driver (E282 stage 2b, way (a)).
 
 Editor Python; put this folder on ``sys.path``, then::
 
@@ -6,20 +6,20 @@ Editor Python; put this folder on ``sys.path``, then::
     season_driver_build.build(unreal.load_asset(season_driver_build.DRIVER), log)
 
 ``BP_XRFF_SeasonDriver`` is the one writer of the season state (design D1). After
-``build`` it also carries its day into every tree generation and the surround:
+``build`` it also carries its day into every tree generation:
 
 - ``OnPlotGenerating(PCGComponent)``: counts, then ``StampSeasonDay``. Bound to
   ``OnPCGGraphStartGeneratingExternal``, which the engine broadcasts inside
   ``Generate`` before the graph executes. The plot's owner still regenerates.
-- ``OnPlotGenerated(PCGComponent)``: starts ``RefreshSurround`` 1 s later (bound to
-  ``OnPCGGraphGeneratedExternal``; a new call restarts the timer).
-- ``RefreshSurround``: every PCG volume that runs ``SurroundGraph`` gets the day
-  (``StampSeasonDay``) and a full runtime refresh. ``SurroundGraph`` is set on the
-  level instance, so the library names no project graph; unset = nothing happens.
-- ``WatchPlots``: binds the two functions on the PCG component of every
-  ``PlotClass`` actor (bind is AddUnique). ``SetDayOfYear`` ends with it, so the
-  binding exists before the regeneration its caller starts next.
-- ``PlotGenerationCount`` / ``SurroundRefreshCount``: how often each ran, for checks.
+- ``WatchPlots``: binds it on the PCG component of every ``PlotClass`` actor (bind
+  is AddUnique). ``SetDayOfYear`` ends with it, so the binding exists before the
+  regeneration its caller starts next.
+- ``PlotGenerationCount``: how often it ran, for checks.
+
+The surround is not the driver's (owner 12-21, way (a)): the scenario manager sets
+its day before the plot regenerates and refreshes it after. Moved to the driver, the
+day came after the plot generation and surround cells rebuilt by the plot kept the
+old day (E282 stage 2b run 3).
 
 Idempotent: a graph that exists is left alone. ``build`` neither compiles for the
 verdict nor saves; the caller does both with its own compile check.
@@ -32,20 +32,12 @@ import unreal as u
 
 DRIVER = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Season/BP_XRFF_SeasonDriver"
 PARAM = "SeasonDay"
-DELAY_S = 1.0
-GRAPHS = ("OnPlotGenerating", "OnPlotGenerated", "RefreshSurround", "WatchPlots")
-BINDINGS = (  # (delegate of the PCG component, function of the driver)
-    ("OnPCGGraphStartGeneratingExternal", "OnPlotGenerating"),
-    ("OnPCGGraphGeneratedExternal", "OnPlotGenerated"),
-)
+GRAPHS = ("OnPlotGenerating", "WatchPlots")
+# (delegate of the PCG component, function of the driver)
+BINDING = ("OnPCGGraphStartGeneratingExternal", "OnPlotGenerating")
 TIPS = {
-    "SurroundGraph": "The PCG graph of the surrounding forest. Set it on the level "
-    "instance: the library names no project graph. RefreshSurround gives every "
-    "PCG volume that runs it the day and rebuilds it. Not set: no surround refresh.",
     "PlotGenerationCount": "How often a PlotClass component started generating "
     "since BeginPlay (OnPlotGenerating). Read by the season checks.",
-    "SurroundRefreshCount": "How often RefreshSurround ran with a SurroundGraph "
-    "since BeginPlay. Read by the season checks.",
     "PlotClass": "Actors whose PCG component draws the trees. Set it on the level "
     "instance. Their graph needs the int32 parameter SeasonDay and "
     "PCGSub_XRFF_LeafOff before the mesh spawner. Their owner regenerates them; "
@@ -94,17 +86,11 @@ def _counter(graph, bp, member, x, y):
 def variables(bp, say):
     have = {x.split("|")[0] for x in S.describe_variables(bp)}
     T.need("PlotClass" in have and "DayOfYear" in have, f"driver variables: {have}")
-    kinds = {
-        "SurroundGraph": BEL.get_object_reference_type(u.PCGGraph.static_class()),
-        "PlotGenerationCount": BEL.get_basic_type_by_name("int"),
-        "SurroundRefreshCount": BEL.get_basic_type_by_name("int"),
-    }
-    for name, kind in kinds.items():
-        if name not in have:
-            T.need(BEL.add_member_variable(bp, name, kind), "add variable " + name)
-            say(f"variable {name} added")
-    for name in ("SurroundGraph", "PlotClass"):
-        BEL.set_blueprint_variable_instance_editable(bp, name, True)
+    if "PlotGenerationCount" not in have:
+        kind = BEL.get_basic_type_by_name("int")
+        T.need(BEL.add_member_variable(bp, "PlotGenerationCount", kind), "add variable")
+        say("variable PlotGenerationCount added")
+    BEL.set_blueprint_variable_instance_editable(bp, "PlotClass", True)
     for name, tip in TIPS.items():
         T.need(S.set_variable_tooltip(bp, name, tip), "tooltip " + name)
 
@@ -114,9 +100,8 @@ def on_plot_generating(bp, say):
     if not g:
         return
     count, new = _counter(g, bp, "PlotGenerationCount", 300, 0)
-    n, more = T.import_named(
-        g, bp, T.call("O_Stamp", "StampSeasonDay", 900, 0), {"stamp": (900, 0)}
-    )
+    want = {"stamp": (900, 0)}
+    n, more = T.import_named(g, bp, T.call("O_Stamp", "StampSeasonDay", 900, 0), want)
     T.link(g, entry, "then", count, "execute")
     T.link(g, count, "then", n["stamp"], "execute")
     T.link(g, entry, "PCGComponent", n["stamp"], "PCGComponent")
@@ -129,99 +114,6 @@ def on_plot_generating(bp, say):
         "Season",
     )
     say("OnPlotGenerating built")
-
-
-def on_plot_generated(bp, say):
-    g, entry = _function(bp, "OnPlotGenerated", component_param=True)
-    if not g:
-        return
-    text = T.call("G_Timer", "K2_SetTimer", 300, 0, T.SYSTEM)
-    n, new = T.import_named(g, bp, text, {"timer": (300, 0)})
-    T.default(g, n["timer"], "FunctionName", "RefreshSurround")
-    T.default(g, n["timer"], "Time", DELAY_S)
-    T.link(g, entry, "then", n["timer"], "execute")
-    _comment(g, new, f"the plot has generated -> the surround {DELAY_S:.0f} s later")
-    S.set_function_description(
-        bp,
-        "OnPlotGenerated",
-        "Bound by WatchPlots to OnPCGGraphGeneratedExternal of a plot: starts "
-        f"RefreshSurround {DELAY_S:.0f} s later; a new call restarts the timer. "
-        "Surround cells built while the plot was empty stayed empty (XRFF-803).",
-        "Season",
-    )
-    say("OnPlotGenerated built")
-
-
-def refresh_surround(bp, say):
-    g, entry = _function(bp, "RefreshSurround")
-    if not g:
-        return
-    count, counted = _counter(g, bp, "SurroundRefreshCount", 600, 0)
-    want = {
-        "sur": (300, 400),
-        "valid": (300, 250),
-        "br0": (300, 0),
-        "all": (1200, 0),
-        "loop": (1500, 0),
-        "comp": (1800, 0),
-        "graph": (1800, 300),
-        "eq": (2100, 300),
-        "br": (2100, 0),
-        "stamp": (2400, 0),
-        "ref": (2700, 0),
-    }
-    text = (
-        T.var("R_Sur", "Get", "SurroundGraph", *want["sur"])
-        + T.call("R_Valid", "IsValid", *want["valid"], T.SYSTEM)
-        + T.branch("R_Br0", *want["br0"])
-        + T.call("R_All", "GetAllActorsOfClass", *want["all"], T.STATICS)
-        + T.foreach("R_Loop", *want["loop"])
-        + T.call("R_Comp", "GetComponentByClass", *want["comp"], T.ACTOR)
-        + T.call("R_Graph", "GetGraph", *want["graph"], T.PCG_COMPONENT)
-        + T.call("R_Eq", "EqualEqual_ObjectObject", *want["eq"], T.MATHS)
-        + T.branch("R_Br", *want["br"])
-        + T.call("R_Stamp", "StampSeasonDay", *want["stamp"])
-        + T.call("R_Ref", "RefreshPCGRuntimeComponent", *want["ref"], T.PCG_HELPERS)
-    )
-    n, new = T.import_named(g, bp, text, want)
-    T.default_obj(g, n["all"], "ActorClass", u.PCGVolume.static_class())
-    T.default_obj(g, n["comp"], "ComponentClass", u.PCGComponent.static_class())
-    S.refresh_all_nodes(bp)
-    for a, pa, b, pb in (
-        (n["sur"], "SurroundGraph", n["valid"], "Object"),
-        (n["valid"], "ReturnValue", n["br0"], "Condition"),
-        (n["all"], "OutActors", n["loop"], "Array"),
-        (n["loop"], "Array Element", n["comp"], "self"),
-        (n["comp"], "ReturnValue", n["graph"], "self"),
-        (n["graph"], "ReturnValue", n["eq"], "A"),
-        (n["sur"], "SurroundGraph", n["eq"], "B"),
-        (n["eq"], "ReturnValue", n["br"], "Condition"),
-        (n["comp"], "ReturnValue", n["stamp"], "PCGComponent"),
-        (n["comp"], "ReturnValue", n["ref"], "InComponent"),
-        (entry, "then", n["br0"], "execute"),
-        (n["br0"], "then", count, "execute"),
-        (count, "then", n["all"], "execute"),
-        (n["all"], "then", n["loop"], "Exec"),  # macro tunnel pin name
-        (n["br"], "then", n["stamp"], "execute"),
-        (n["stamp"], "then", n["ref"], "execute"),
-    ):
-        T.link(g, a, pa, b, pb)
-    _loop_body(g, n["loop"], n["comp"], n["br"])
-    me = T.world_self(g, [n["all"]], 1200, 400)
-    _comment(
-        g,
-        counted + new + ([me] if me else []),
-        "the day into every PCG volume that runs SurroundGraph, then rebuild it",
-    )
-    S.set_function_description(
-        bp,
-        "RefreshSurround",
-        "Stamps DayOfYear into every PCGVolume whose graph is SurroundGraph and "
-        "refreshes it (Refresh PCG Runtime Component: full cleanup and "
-        "regeneration). Started by OnPlotGenerated through a timer.",
-        "Season",
-    )
-    say("RefreshSurround built")
 
 
 def _loop_body(graph, loop, comp, then):
@@ -248,8 +140,6 @@ def watch_plots(bp, say):
         "br": (1200, 0),
         "del0": (1200, 300),
         "bind0": (1500, 0),
-        "del1": (1500, 600),
-        "bind1": (1800, 0),
     }
     text = (
         T.var("W_Cls", "Get", "PlotClass", *want["cls"])
@@ -259,10 +149,10 @@ def watch_plots(bp, say):
         + T.call("W_Valid", "IsValid", *want["valid"], T.SYSTEM)
         + T.branch("W_Br", *want["br"])
     )
-    for i, (member, func) in enumerate(BINDINGS):
-        text += T.bound_delegate(
-            f"W_Del{i}", func, want[f"del{i}"], f"W_Bind{i}", member, want[f"bind{i}"]
-        )
+    member, func = BINDING
+    text += T.bound_delegate(
+        "W_Del0", func, want["del0"], "W_Bind0", member, want["bind0"]
+    )
     n, new = T.import_named(g, bp, text, want)
     T.default_obj(g, n["comp"], "ComponentClass", u.PCGComponent.static_class())
     S.refresh_all_nodes(bp)
@@ -273,11 +163,9 @@ def watch_plots(bp, say):
         (n["comp"], "ReturnValue", n["valid"], "Object"),
         (n["valid"], "ReturnValue", n["br"], "Condition"),
         (n["comp"], "ReturnValue", n["bind0"], "self"),
-        (n["comp"], "ReturnValue", n["bind1"], "self"),
         (entry, "then", n["all"], "execute"),
         (n["all"], "then", n["loop"], "Exec"),
         (n["br"], "then", n["bind0"], "execute"),
-        (n["bind0"], "then", n["bind1"], "execute"),
     ):
         T.link(g, a, pa, b, pb)
     _loop_body(g, n["loop"], n["comp"], n["br"])
@@ -287,13 +175,13 @@ def watch_plots(bp, say):
         g,
         new + ([me] if me else []),
         "every PlotClass PCG component calls OnPlotGenerating when it starts "
-        "generating and OnPlotGenerated when it is done (bind is AddUnique)",
+        "generating (bind is AddUnique)",
     )
     S.set_function_description(
         bp,
         "WatchPlots",
-        "Binds OnPlotGenerating and OnPlotGenerated to the PCG component of every "
-        "PlotClass actor. Called at the end of SetDayOfYear.",
+        "Binds OnPlotGenerating to the PCG component of every PlotClass actor. "
+        "Called at the end of SetDayOfYear.",
         "Season",
     )
     say("WatchPlots built")
@@ -333,24 +221,19 @@ def check(bp):
     for name in GRAPHS:
         T.need(BEL.find_graph(bp, name), "driver lacks " + name)
     text = S.export_nodes(BEL.find_graph(bp, "WatchPlots"), [])
-    for member, func in BINDINGS:
-        T.need(
-            f'MemberName="{member}"' in text,
-            "WatchPlots does not bind " + member,
-        )
-        named = re.search(rf'SelectedFunctionName="?{func}\b', text)
-        T.need(named, "a Create Event lost its function name " + func)
+    member, func = BINDING
+    T.need(f'MemberName="{member}"' in text, "WatchPlots does not bind " + member)
+    named = re.search(rf'SelectedFunctionName="?{func}\b', text)
+    T.need(named, "a Create Event lost its function name " + func)
     day = S.export_nodes(BEL.find_graph(bp, "SetDayOfYear"), [])
     T.need('"WatchPlots"' in day, "SetDayOfYear does not call WatchPlots")
 
 
 def build(bp, say=print):
-    """Add the plot binding and the surround refresh to the driver Blueprint."""
+    """Add the plot binding to the driver Blueprint."""
     T.need(BEL.find_graph(bp, "StampSeasonDay"), "driver has no StampSeasonDay")
     variables(bp, say)
     on_plot_generating(bp, say)
-    on_plot_generated(bp, say)
-    refresh_surround(bp, say)
     watch_plots(bp, say)
     day_calls_watch(bp, say)
     S.refresh_all_nodes(bp)
