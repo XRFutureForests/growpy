@@ -13,7 +13,11 @@ Three steps, the build recipe of the plugin's README as one command:
 3. install: the built editor module and its ``.modules`` file go into the project
    copy's ``Binaries/Win64``. The ``.pdb`` is not copied (never committed).
 
-Close the project's editor first. ``--dry-run`` prints the three steps and changes
+A machine without the C++ toolchain takes the module from one that has it:
+``--build-only`` there (step 2, no project touched), then ``--prebuilt`` here with
+the copied staging folder (steps 1 and 3, no build).
+
+Close the project's editor first. ``--dry-run`` prints the steps and changes
 nothing. Exit 1 on any failure; the project copy is then left as far as it got, so
 the caller restores it from version control.
 """
@@ -96,33 +100,54 @@ def install(staging: Path, copy: Path) -> list[Path]:
     return [Path(shutil.copyfile(f, target / f.name)) for f in built_binaries(staging)]
 
 
+def _build_step(args, command: list[str], log: Path) -> None:
+    """--build-only: step 2, no project touched."""
+    print("build: " + " ".join(command))
+    if not args.dry_run:
+        build(command, args.staging, log)
+
+
+def _deploy(args, command: list[str], log: Path) -> None:
+    """Sync, build (unless --prebuilt) and install into the project copy."""
+    if not args.project:
+        raise DeployError("--project is needed to sync and install")
+    copy = args.project / "Plugins" / PLUGIN
+    if not copy.is_dir():
+        raise DeployError(f"no {copy}")
+    if args.prebuilt:  # before the project copy is touched
+        built_binaries(args.staging)
+    for rel in sync(args.canonical, copy, args.dry_run):
+        print(f"sync: {rel}")
+    if not args.prebuilt:
+        print("build: " + " ".join(command))
+    if args.dry_run:
+        for name in BINARIES:
+            print(f"install: {name} -> {copy / 'Binaries' / 'Win64'}")
+        return
+    if not args.prebuilt:
+        build(command, args.staging, log)
+    for f in install(args.staging, copy):
+        print(f"installed: {f}")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    parser.add_argument("--project", type=Path, required=True, help="project folder")
+    parser.add_argument("--project", type=Path, help="project folder")
     parser.add_argument("--staging", type=Path, required=True, help="build folder")
     parser.add_argument("--engine", type=Path, default=ENGINE, help="engine root")
     parser.add_argument("--canonical", type=Path, default=CANONICAL)
     parser.add_argument("--log", type=Path, help="build log (default: beside staging)")
     parser.add_argument("--dry-run", action="store_true")
+    part = parser.add_mutually_exclusive_group()
+    part.add_argument("--build-only", action="store_true", help="step 2 alone")
+    part.add_argument("--prebuilt", action="store_true", help="steps 1 and 3")
     args = parser.parse_args(argv)
-    copy = args.project / "Plugins" / PLUGIN
     log = args.log or args.staging.with_suffix(".log")
     command = build_command(args.engine, args.canonical, args.staging)
     try:
-        if not copy.is_dir():
-            raise DeployError(f"no {copy}")
-        if not Path(command[0]).is_file():
+        if not args.prebuilt and not Path(command[0]).is_file():
             raise DeployError(f"no {command[0]}")
-        for rel in sync(args.canonical, copy, args.dry_run):
-            print(f"sync: {rel}")
-        print("build: " + " ".join(command))
-        if args.dry_run:
-            for name in BINARIES:
-                print(f"install: {name} -> {copy / 'Binaries' / 'Win64'}")
-            return 0
-        build(command, args.staging, log)
-        for f in install(args.staging, copy):
-            print(f"installed: {f}")
+        (_build_step if args.build_only else _deploy)(args, command, log)
     except DeployError as e:
         print(f"FAILED: {e}", file=sys.stderr)
         return 1
