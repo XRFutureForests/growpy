@@ -1707,6 +1707,121 @@ leaf_area_m2 = 1.129827064010556
 faces = 1107236
 span_m = 1.4969625056121303
 
+[twigs.small_leaved_linden__small_leaved_linden_compound_p00]
+species = "small_leaved_linden"
+part_kind = "compound"
+size_bin = "-"
+cut_diameter_mm = [0.0, 30.0]
+source = "compound"
+source_ref = "compound_parts/small_leaved_linden_compound_p00_static.usda"
+licence = "own: harvested from the lab's Grove growth (growpy harvest_compound_parts)"
+leaf_area_m2 = 0.09347376470887785
+faces = 36255
+span_m = 0.3569572942719296
+
+[twigs.small_leaved_linden__small_leaved_linden_compound_p01]
+species = "small_leaved_linden"
+part_kind = "compound"
+size_bin = "-"
+cut_diameter_mm = [0.0, 30.0]
+source = "compound"
+source_ref = "compound_parts/small_leaved_linden_compound_p01_static.usda"
+licence = "own: harvested from the lab's Grove growth (growpy harvest_compound_parts)"
+leaf_area_m2 = 0.15578960784812973
+faces = 60372
+span_m = 0.5679653779038714
+
+[twigs.small_leaved_linden__small_leaved_linden_compound_p02]
+species = "small_leaved_linden"
+part_kind = "compound"
+size_bin = "-"
+cut_diameter_mm = [0.0, 30.0]
+source = "compound"
+source_ref = "compound_parts/small_leaved_linden_compound_p02_static.usda"
+licence = "own: harvested from the lab's Grove growth (growpy harvest_compound_parts)"
+leaf_area_m2 = 0.2388773987004656
+faces = 92768
+span_m = 0.8410649809019426
+
+[twigs.small_leaved_linden__small_leaved_linden_compound_p03]
+species = "small_leaved_linden"
+part_kind = "compound"
+size_bin = "-"
+cut_diameter_mm = [0.0, 30.0]
+source = "compound"
+source_ref = "compound_parts/small_leaved_linden_compound_p03_static.usda"
+licence = "own: harvested from the lab's Grove growth (growpy harvest_compound_parts)"
+leaf_area_m2 = 0.3635090849789694
+faces = 141005
+span_m = 1.2092825280710153
+
+[twigs.small_leaved_linden__small_leaved_linden_compound_p04]
+species = "small_leaved_linden"
+part_kind = "compound"
+size_bin = "-"
+cut_diameter_mm = [0.0, 30.0]
+source = "compound"
+source_ref = "compound_parts/small_leaved_linden_compound_p04_static.usda"
+licence = "own: harvested from the lab's Grove growth (growpy harvest_compound_parts)"
+leaf_area_m2 = 0.581614535966351
+faces = 226382
+span_m = 1.5732857640673934
+
+[twigs.small_leaved_linden__small_leaved_linden_foliage_apical]
+species = "small_leaved_linden"
+part_kind = "twig"
+size_bin = "-"
+cut_diameter_mm = []
+source = "grove"
+source_ref = "twigs/small_leaved_linden_twig/small_leaved_linden_foliage_apical_static.usda"
+licence = "The Grove 2.3 twig library (licensed to the lab; not redistributed)"
+leaf_area_m2 = 0.012213494477210773
+faces = 5419
+
+[twigs.small_leaved_linden__small_leaved_linden_foliage_lateral]
+species = "small_leaved_linden"
+part_kind = "twig"
+size_bin = "-"
+cut_diameter_mm = []
+source = "grove"
+source_ref = "twigs/small_leaved_linden_twig/small_leaved_linden_foliage_lateral_static.usda"
+licence = "The Grove 2.3 twig library (licensed to the lab; not redistributed)"
+leaf_area_m2 = 0.010497217958811193
+faces = 4000
+
+[twigs.small_leaved_linden__small_leaved_linden_foliage_lateral_a]
+species = "small_leaved_linden"
+part_kind = "twig"
+size_bin = "-"
+cut_diameter_mm = []
+source = "grove"
+source_ref = "twigs/small_leaved_linden_twig/small_leaved_linden_foliage_lateral_a_static.usda"
+licence = "The Grove 2.3 twig library (licensed to the lab; not redistributed)"
+leaf_area_m2 = 0.012031988083790848
+faces = 5295
+
+[twigs.small_leaved_linden__small_leaved_linden_foliage_lateral_b]
+species = "small_leaved_linden"
+part_kind = "twig"
+size_bin = "-"
+cut_diameter_mm = []
+source = "grove"
+source_ref = "twigs/small_leaved_linden_twig/small_leaved_linden_foliage_lateral_b_static.usda"
+licence = "The Grove 2.3 twig library (licensed to the lab; not redistributed)"
+leaf_area_m2 = 0.0036393969779123
+faces = 2684
+
+[twigs.small_leaved_linden__small_leaved_linden_foliage_upward]
+species = "small_leaved_linden"
+part_kind = "twig"
+size_bin = "-"
+cut_diameter_mm = []
+source = "grove"
+source_ref = "twigs/small_leaved_linden_twig/small_leaved_linden_foliage_upward_static.usda"
+licence = "The Grove 2.3 twig library (licensed to the lab; not redistributed)"
+leaf_area_m2 = 0.01269664841144478
+faces = 6243
+
 [twigs.sycamore_maple__gv_branch_a]
 species = "sycamore_maple"
 part_kind = "compound"

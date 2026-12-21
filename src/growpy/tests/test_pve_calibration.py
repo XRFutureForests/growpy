@@ -149,16 +149,18 @@ class TestShippedCalibration:
         # spruce has a block since XRFF-681 (2026-11-12): its pose, no measured rows
         # ash has a block since 2026-11-26 (E182): fullness like beech, no measured rows
         # oak has a block since 2026-12-19 (E279): larger twig parts, no measured rows
+        # linden has a block since 2026-12-21 (E286): compound parts x1.2, no rows
         assert set(shipped.species) == {
-            "european_beech", "common_ash", "european_oak", *PROFILE_CONIFERS
+            "european_beech", "common_ash", "european_oak", "small_leaved_linden",
+            *PROFILE_CONIFERS,
         }  # fmt: skip
         assert sum(len(s.trees) for s in shipped.species.values()) == 27
 
     def test_defaults_synthesise_a_species_per_habit(self, shipped):
-        # The nine species without a block build from the defaults, refined by
+        # The species without a block build from the defaults, refined by
         # habit; beech and fir keep their own blocks and now build offline.
         conifer = shipped.for_species(DERIVED_CONIFER, habit="conifer")
-        broadleaf = shipped.for_species("small_leaved_linden", habit="broadleaf")
+        broadleaf = shipped.for_species("wild_cherry", habit="broadleaf")
         assert conifer.derived and broadleaf.derived
         for name in PROFILE_CONIFERS:  # C1-C4: spruce profile, default fullness
             cal = shipped.for_species(name, habit="conifer")
@@ -1105,7 +1107,7 @@ def test_ash_and_linden_keep_the_library_bark_tiling(shipped, tmp_path):
 
     ash = shipped.for_species("common_ash", habit="broadleaf")
     linden = shipped.for_species("small_leaved_linden", habit="broadleaf")
-    assert linden.derived and not ash.derived  # the table reaches both kinds
+    assert not linden.derived and not ash.derived  # both carry a block (linden: E286)
     assert ash.bark_texture_repeat == linden.bark_texture_repeat == 1
     assert bark_wraps_by_generation(tmp_path / "none.json", 1) == (1,)
     cherry = shipped.for_species("wild_cherry", habit="broadleaf")

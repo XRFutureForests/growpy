@@ -265,62 +265,62 @@ bones = 1871
 [small_leaved_linden.r07_h05m]
 mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/small_leaved_linden/SK_SmallLeavedLinden_r07_h05m_LeafOff"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/small_leaved_linden/SM_SmallLeavedLinden_r07_h05m_LeafOff"
-bones = 5001
+bones = 361
 
 [small_leaved_linden.r07_h10m]
 mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/small_leaved_linden/SK_SmallLeavedLinden_r07_h10m_LeafOff"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/small_leaved_linden/SM_SmallLeavedLinden_r07_h10m_LeafOff"
-bones = 14172
+bones = 654
 
 [small_leaved_linden.r07_h15m]
 mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/small_leaved_linden/SK_SmallLeavedLinden_r07_h15m_LeafOff"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/small_leaved_linden/SM_SmallLeavedLinden_r07_h15m_LeafOff"
-bones = 20753
+bones = 977
 
 [small_leaved_linden.r07_h20m]
 mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/small_leaved_linden/SK_SmallLeavedLinden_r07_h20m_LeafOff"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/small_leaved_linden/SM_SmallLeavedLinden_r07_h20m_LeafOff"
-bones = 22741
+bones = 1548
 
 [small_leaved_linden.r07_h25m]
 mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/small_leaved_linden/SK_SmallLeavedLinden_r07_h25m_LeafOff"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/small_leaved_linden/SM_SmallLeavedLinden_r07_h25m_LeafOff"
-bones = 17488
+bones = 2318
 
 [small_leaved_linden.r07_h30m]
 mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/small_leaved_linden/SK_SmallLeavedLinden_r07_h30m_LeafOff"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/small_leaved_linden/SM_SmallLeavedLinden_r07_h30m_LeafOff"
-bones = 23783
+bones = 3514
 
 [small_leaved_linden.r10_h05m]
 mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/small_leaved_linden/SK_SmallLeavedLinden_r10_h05m_LeafOff"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/small_leaved_linden/SM_SmallLeavedLinden_r10_h05m_LeafOff"
-bones = 7361
+bones = 361
 
 [small_leaved_linden.r10_h10m]
 mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/small_leaved_linden/SK_SmallLeavedLinden_r10_h10m_LeafOff"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/small_leaved_linden/SM_SmallLeavedLinden_r10_h10m_LeafOff"
-bones = 17051
+bones = 720
 
 [small_leaved_linden.r10_h15m]
 mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/small_leaved_linden/SK_SmallLeavedLinden_r10_h15m_LeafOff"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/small_leaved_linden/SM_SmallLeavedLinden_r10_h15m_LeafOff"
-bones = 27350
+bones = 1148
 
 [small_leaved_linden.r10_h20m]
 mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/small_leaved_linden/SK_SmallLeavedLinden_r10_h20m_LeafOff"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/small_leaved_linden/SM_SmallLeavedLinden_r10_h20m_LeafOff"
-bones = 28348
+bones = 2031
 
 [small_leaved_linden.r10_h25m]
 mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/small_leaved_linden/SK_SmallLeavedLinden_r10_h25m_LeafOff"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/small_leaved_linden/SM_SmallLeavedLinden_r10_h25m_LeafOff"
-bones = 22831
+bones = 2287
 
 [small_leaved_linden.r10_h30m]
 mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/small_leaved_linden/SK_SmallLeavedLinden_r10_h30m_LeafOff"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/small_leaved_linden/SM_SmallLeavedLinden_r10_h30m_LeafOff"
-bones = 26913
+bones = 3235
 
 [sycamore_maple.r07_h05m]
 mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/sycamore_maple/SK_SycamoreMaple_r07_h05m_LeafOff"

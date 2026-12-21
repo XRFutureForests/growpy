@@ -712,8 +712,10 @@ class TestCloseSamples:
         from growpy.config.pve_calibration import load_pve_calibration
         from growpy.io.unreal.pve_graph_plan import _pose_distributor
 
+        # E134 planned linden on the broadleaf defaults; linden has its own block since
+        # E286, so read the defaults through a species that still has none
         cal = load_pve_calibration().for_species(
-            "small_leaved_linden", habit=get_species_growth_habit("small_leaved_linden")
+            "wild_cherry", habit=get_species_growth_habit("small_leaved_linden")
         )
         spec = dataclasses.replace(
             _pose_distributor(cal, 1, relative_start=0.85),

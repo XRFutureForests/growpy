@@ -1309,3 +1309,38 @@ fill_tiers = ["p00", "p01", "p02", "p03", "p04", "p05", "p06", "p07"]
 cap_tier = "p03"
 apex_tier = "p06"
 solve_to_target = false
+
+# Small-leaved linden: compound parts p00-p04 (Grove branch tips with the linden twig welded on) at leaf scale 1.2,
+# lab book E286; owner 2026-12-21 on OD-105: "compound x1.2 looks best". Fullness 6.0 under the 858.6 m2 cap gives
+# each seed-4 tree its 12-02 plan leaf area (within 2 % for 10 of 12). Library build: sandbox r265.
+[pve_calibration.species.small_leaved_linden]
+fraction = 0.06
+palette = "compound"
+fullness = 6.0
+max_leaf_area_m2 = 858.6
+relative_start = 0.85
+relative_start_by_height = [[11.0, 0.85], [25.0, 0.35]]
+phyllotaxy_formation = "PARASTICHOUS"
+max_base_scale = 1.5
+
+[pve_calibration.species.small_leaved_linden.pose]
+base_scale = 1.2
+reset_phyllotaxy = true
+axil_angle = 70.0
+jitter = [
+    { mode = "PITCH", degrees = 25.0, seed = 11 },
+    { mode = "ROLL", degrees = 15.0, seed = 12 },
+    { mode = "YAW", degrees = 12.0, seed = 13 },
+]
+spacing_ramp = [[0.0, 0.0], [0.25, 0.366], [0.5, 0.618], [0.75, 0.823], [1.0, 1.0]]
+randomize_scale = [0.6, 1.4]
+randomize_axil_angle = [-30.0, 30.0]
+phyllotaxy_additional_angle = 137.5
+
+[pve_calibration.species.small_leaved_linden.compound]
+fill_tiers = ["p00", "p01", "p02", "p03", "p04"]
+cap_tier = "p00"
+apex_tier = "p02"
+solve_to_target = true
+fill_relative_start = 0.35
+fill_relative_end = 1.0
