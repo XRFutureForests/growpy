@@ -79,6 +79,17 @@ def sha256(path: Path) -> str:
     return h.hexdigest()
 
 
+def long_path(path: Path) -> Path:
+    """The path in Windows' extended form, so a share path past 260 characters copies
+    (2026-12-21: 27 library twig files were longer); unchanged elsewhere."""
+    text = str(path)
+    if os.name != "nt" or text.startswith("\\\\?\\"):
+        return path
+    if text.startswith("\\\\"):
+        return Path("\\\\?\\" + "UNC" + "\\" + text[2:])
+    return Path("\\\\?\\" + str(path.absolute()))
+
+
 def backup(srcs, dst: Path, dry_run: bool = False) -> tuple[int, int, int]:
     """Mirror the kept files to dst; returns (kept, copied, bytes copied)."""
     manifest = dst / "MANIFEST_keep.csv"
@@ -97,7 +108,7 @@ def backup(srcs, dst: Path, dry_run: bool = False) -> tuple[int, int, int]:
                     continue
                 st = src.stat()
                 key = f"{sub}/{rel}"
-                out = dst / key
+                out = long_path(dst / key)
                 same = (
                     out.exists()
                     and out.stat().st_size == st.st_size
