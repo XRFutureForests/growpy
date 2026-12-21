@@ -1,9 +1,10 @@
 """The season driver build (ue_scripts/season_driver_build.py) on a fake editor.
 
-Spec (lab book E282, design D1): a plot generation is counted and stamped with the
-driver's day; a finished plot starts the surround refresh; ``SetDayOfYear`` ends
-with ``WatchPlots``, which binds both on every plot component; a second run adds
-nothing."""
+Spec (lab book E282, design D1; round 3 rule 12-21): a plot generation is counted
+and stamped with the driver's day, and the surround gets the same day at that moment;
+a finished plot starts the surround refresh, which only refreshes (a stamp and a
+refresh in one tick left mixed days, run 3); ``SetDayOfYear`` ends with
+``WatchPlots``, which binds both on every plot component; a second run adds nothing."""
 
 import importlib.util
 import re
@@ -145,18 +146,31 @@ def test_build_wires_the_design_and_is_idempotent(build):
     assert ("Entry", "then", "C_Set", "execute") in gen  # count first
     assert ("C_Set", "then", "O_Stamp", "execute") in gen  # then stamp
     assert ("Entry", "PCGComponent", "O_Stamp", "PCGComponent") in gen
+    assert ("O_Stamp", "then", "O_Sur", "execute") in gen  # then the surround's day
+    assert 'MemberName="StampSurround"' in bp.graphs["OnPlotGenerating"].nodes["O_Sur"]
     done = bp.graphs["OnPlotGenerated"]
     assert ("Entry", "then", "G_Timer", "execute") in done.links
-    ring = bp.graphs["RefreshSurround"].links
+    stamp = bp.graphs["StampSurround"]
     for link in (
-        ("Entry", "then", "R_Br0", "execute"),  # nothing without a SurroundGraph
-        ("R_Br0", "then", "C_Set", "execute"),
-        ("R_Sur", "SurroundGraph", "R_Eq", "B"),
-        ("R_Br", "then", "R_Stamp", "execute"),  # only volumes running that graph
-        ("R_Stamp", "then", "R_Ref", "execute"),
-        ("R_Comp", "ReturnValue", "R_Ref", "InComponent"),
+        ("Entry", "then", "U_Br0", "execute"),  # nothing without a SurroundGraph
+        ("U_Br0", "then", "U_All", "execute"),  # not counted
+        ("U_Sur", "SurroundGraph", "U_Eq", "B"),
+        ("U_Br", "then", "U_Act", "execute"),  # only volumes running that graph
+        ("U_Comp", "ReturnValue", "U_Act", "PCGComponent"),
     ):
-        assert link in ring
+        assert link in stamp.links
+    assert 'MemberName="StampSeasonDay"' in stamp.nodes["U_Act"]
+    ring = bp.graphs["RefreshSurround"]
+    for link in (
+        ("Entry", "then", "R_Br0", "execute"),
+        ("R_Br0", "then", "C_Set", "execute"),  # counted
+        ("C_Set", "then", "R_All", "execute"),
+        ("R_Br", "then", "R_Act", "execute"),
+        ("R_Comp", "ReturnValue", "R_Act", "InComponent"),
+    ):
+        assert link in ring.links
+    assert 'MemberName="RefreshPCGRuntimeComponent"' in ring.nodes["R_Act"]
+    assert not any("StampSeasonDay" in t for t in ring.nodes.values())  # refresh only
     watch = bp.graphs["WatchPlots"]
     assert ("W_Br", "then", "W_Bind0", "execute") in watch.links
     assert ("W_Bind0", "then", "W_Bind1", "execute") in watch.links
@@ -169,7 +183,7 @@ def test_build_wires_the_design_and_is_idempotent(build):
     sizes = {k: (len(g.nodes), len(g.links)) for k, g in bp.graphs.items()}
     build.build(bp, log.append)
     assert sizes == {k: (len(g.nodes), len(g.links)) for k, g in bp.graphs.items()}
-    assert len(bp.vars) == 6 and len(log) == 8
+    assert len(bp.vars) == 6 and len(log) == 9
 
 
 def test_build_stops_on_a_driver_without_the_stamp(build):
