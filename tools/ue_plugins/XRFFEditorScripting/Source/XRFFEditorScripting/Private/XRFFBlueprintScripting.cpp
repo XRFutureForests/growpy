@@ -1403,39 +1403,56 @@ bool UXRFFBlueprintScripting::SetMaterialCommentSize(UMaterialExpressionComment*
 }
 
 
+namespace
+{
+	/** The one rule of the AddPCGGraph*Parameter functions: add parameter Name of type Type (or take the existing one when it
+	 *  has that type) and set its default. T is the C++ type of Type. Returns the GUID as text, "" on failure. */
+	template <typename T>
+	FString AddPCGGraphParameter(UPCGGraph* Graph, FName Name, EPropertyBagPropertyType Type, const T& DefaultValue)
+	{
+		auto Failed = [Name](const TCHAR* Why)
+		{
+			Fail(FString::Printf(TEXT("AddPCGGraphParameter %s: %s"), *Name.ToString(), Why));
+			return FString();
+		};
+		if (!Graph || Name.IsNone())
+		{
+			return Failed(TEXT("no graph or name"));
+		}
+		const FInstancedPropertyBag* Bag = Graph->GetUserParametersStruct();
+		const FPropertyBagPropertyDesc* Desc = Bag ? Bag->FindPropertyDescByName(Name) : nullptr;
+		if (!Desc)
+		{
+			TArray<FPropertyBagPropertyDesc> Descs;
+			Descs.Emplace(Name, Type);
+			if (Graph->AddUserParameters(Descs) != EPropertyBagAlterationResult::Success)
+			{
+				return Failed(TEXT("AddUserParameters failed"));
+			}
+			Bag = Graph->GetUserParametersStruct();
+			Desc = Bag ? Bag->FindPropertyDescByName(Name) : nullptr;
+		}
+		if (!Desc || Desc->ValueType != Type)
+		{
+			return Failed(TEXT("parameter missing or of another type"));
+		}
+		const FGuid Id = Desc->ID;  // the bag may be rebuilt by the set below
+		if (Graph->SetGraphParameter<T>(Name, DefaultValue) != EPropertyBagResult::Success)
+		{
+			return Failed(TEXT("default not set"));
+		}
+		Graph->Modify();
+		Graph->MarkPackageDirty();
+		return Id.ToString();
+	}
+}
+
 FString UXRFFBlueprintScripting::AddPCGGraphIntParameter(UPCGGraph* Graph, FName Name, int32 DefaultValue)
 {
-	if (!Graph || Name.IsNone())
-	{
-		Fail(TEXT("AddPCGGraphIntParameter: no graph or name"));
-		return FString();
-	}
-	const FInstancedPropertyBag* Bag = Graph->GetUserParametersStruct();
-	const FPropertyBagPropertyDesc* Desc = Bag ? Bag->FindPropertyDescByName(Name) : nullptr;
-	if (!Desc)
-	{
-		TArray<FPropertyBagPropertyDesc> Descs;
-		Descs.Emplace(Name, EPropertyBagPropertyType::Int32);
-		if (Graph->AddUserParameters(Descs) != EPropertyBagAlterationResult::Success)
-		{
-			Fail(TEXT("AddPCGGraphIntParameter: AddUserParameters failed"));
-			return FString();
-		}
-		Bag = Graph->GetUserParametersStruct();
-		Desc = Bag ? Bag->FindPropertyDescByName(Name) : nullptr;
-	}
-	if (!Desc || Desc->ValueType != EPropertyBagPropertyType::Int32)
-	{
-		Fail(TEXT("AddPCGGraphIntParameter: parameter missing or not int32"));
-		return FString();
-	}
-	const FGuid Id = Desc->ID;  // the bag may be rebuilt by the set below
-	if (Graph->SetGraphParameter<int32>(Name, DefaultValue) != EPropertyBagResult::Success)
-	{
-		Fail(TEXT("AddPCGGraphIntParameter: default not set"));
-		return FString();
-	}
-	Graph->Modify();
-	Graph->MarkPackageDirty();
-	return Id.ToString();
+	return AddPCGGraphParameter<int32>(Graph, Name, EPropertyBagPropertyType::Int32, DefaultValue);
+}
+
+FString UXRFFBlueprintScripting::AddPCGGraphDoubleParameter(UPCGGraph* Graph, FName Name, double DefaultValue)
+{
+	return AddPCGGraphParameter<double>(Graph, Name, EPropertyBagPropertyType::Double, DefaultValue);
 }

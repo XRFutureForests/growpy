@@ -4,7 +4,8 @@ Editor-only C++ plugin that gives Python access to what the engine's script API 
 
 - `UXRFFBlueprintScripting` (`unreal.XRFFBlueprintScripting`): blueprint edits (pure flags, member, event and pin
   renames, comment boxes, user-defined enums and structs, node copy between graphs, pin links), widget and landscape
-  helpers, and `AddPCGGraphIntParameter` (an int32 graph parameter on a PCG graph, which Python cannot add; E282).
+  helpers, and `AddPCGGraphIntParameter` / `AddPCGGraphDoubleParameter` (an int32 or double graph parameter on a PCG
+  graph, which Python cannot add; E282, E276).
 - `UXRFFPVESkeletonDump` (`unreal.XRFFPVESkeletonDump`, XRFF-655): runs a Procedural Vegetation (PVE) graph on its own
   PCG execution source with inspection on, and writes one node's growth collection as a growpy growth JSON
   (positions in metres y-up, `budLateralMeristem` radius per point, polylines parents first with PVE's point indices,

@@ -1,6 +1,7 @@
 """Plugin deploy (E282 stage 2b) on fake plugin folders, and the Blueprint text
 helpers of ``ue_scripts/bp_text.py`` against text the editor exported."""
 
+import re
 import sys
 from pathlib import Path
 
@@ -135,6 +136,23 @@ def test_build_on_one_machine_install_on_another(tmp_path, capsys):
     assert (copy / "Source" / P / "Private" / "A.cpp").read_bytes() == b"int b;\n"
     assert (copy / "Binaries" / "Win64" / DLL).read_bytes() == b"new dll"
     assert plugin_deploy.main(["--staging", str(tmp_path / "pkg"), *common]) == 1
+
+
+def test_graph_parameter_functions_pass_the_bag_type_of_their_value():
+    # UE StructUtils: EPropertyBagPropertyType::Int32 holds an int32, ::Double a double.
+    # A wrapper that mixes them compiles, but its parameter does not read back.
+    source = plugin_drift.CANONICAL / "Source" / P
+    header = (source / "Public" / "XRFFBlueprintScripting.h").read_text("utf-8")
+    cpp = (source / "Private" / "XRFFBlueprintScripting.cpp").read_text("utf-8")
+    declared = re.findall(
+        r"static FString AddPCGGraph(\w+)Parameter\(.*?, (\w+) DefaultValue\);", header
+    )
+    assert declared == [("Int", "int32"), ("Double", "double")]
+    for name, cpp_type in declared:
+        body = cpp.split(f"::AddPCGGraph{name}Parameter(")[1].split("\n}")[0]
+        call = re.search(r"<(\w+)>\(.*EPropertyBagPropertyType::(\w+)", body)
+        bag_type = {"int32": "Int32", "double": "Double"}[cpp_type]
+        assert call.groups() == (cpp_type, bag_type)
 
 
 # One node as the editor exported it (sandbox BP_XRFF_SeasonDriver.StampSeasonDay,

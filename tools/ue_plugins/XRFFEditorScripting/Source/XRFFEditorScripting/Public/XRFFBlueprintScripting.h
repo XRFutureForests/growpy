@@ -257,4 +257,8 @@ public:
 	 *  int32 one. Returns the parameter's GUID as text ("" on failure). Python cannot edit the graph's property bag. */
 	UFUNCTION(BlueprintCallable, Category = "XRFF|PCG")
 	static FString AddPCGGraphIntParameter(UPCGGraph* Graph, FName Name, int32 DefaultValue);
+
+	/** The same for a double parameter. A parameter of that name with another type is a failure (""), never converted. */
+	UFUNCTION(BlueprintCallable, Category = "XRFF|PCG")
+	static FString AddPCGGraphDoubleParameter(UPCGGraph* Graph, FName Name, double DefaultValue);
 };
