@@ -209,8 +209,10 @@ def twig_entries_for(species: str, palette: str | None) -> list[str]:
 
 
 def planned_fields(row: dict) -> dict:
-    """The twig count and leaf area a plan row predicts for its tree."""
+    """The twig set, twig count and leaf area a plan row predicts for its tree."""
     return {
+        "twig_set": row.get("palette"),
+        "twig_entries": twig_entries_for(row["species"], row.get("palette")) or None,
         "twigs": row.get("predicted_instances"),
         "leaf_area_m2": round(float(row.get("predicted_m2", 0.0)), 1),
         "leaf_area_target_m2": round(float(row.get("target_m2", 0.0)), 1),
@@ -240,8 +242,8 @@ def entry(
         "dbh_cm": round(float(row["dbh_cm"]), 1),
         "generator": "grove",
         "growth_json": growth.as_posix(),
-        "twig_set": row.get("palette"),
-        "twig_entries": twig_entries_for(row["species"], row.get("palette")) or None,
+        "twig_set": None,  # placeholders keep the key order; planned_fields fills them
+        "twig_entries": None,
         "material": materials.get(bark, bark),
         "bark_trunk": trunk,
         "bark_branch": branch,
@@ -435,7 +437,8 @@ def from_plan(
     if errors:
         raise ValueError("; ".join(errors))
     for k in keys:
-        trees[k] = {**trees[k], **planned_fields(rows[k])}
+        merged = {**trees[k], **planned_fields(rows[k])}
+        trees[k] = {f: v for f, v in merged.items() if v is not None}
     add_winter(trees)
     apply_status(trees, read_status(status))
     write_manifest(trees, out, twigs, forest)
