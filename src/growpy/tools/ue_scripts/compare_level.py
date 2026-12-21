@@ -125,7 +125,13 @@ def studio(center):
     sky = spawn(unreal.SkyLight, "StudioSky", center)
     slc = sky.get_component_by_class(unreal.SkyLightComponent)
     slc.set_editor_property("intensity", 1.0)
-    slc.set_editor_property("real_time_capture", True)
+    # Captured scene, not real-time capture: real-time capture takes only a sky atmosphere, clouds and
+    # sky-flagged materials. The studio has none (the dome is plain unlit, the engine sky sphere's material
+    # carries no sky flag), so the sky light was black and every surface the sun missed rendered at 0
+    # (boards 2026-11-17..12-21, found in E286 step 2).
+    slc.set_editor_property("real_time_capture", False)
+    # the ground plane hides the dome's lower half from the capture: the floor's light comes from here
+    slc.set_editor_property("lower_hemisphere_color", unreal.LinearColor(1.0, 1.0, 1.0, 1.0))
     slc.recapture_sky()
 
 
