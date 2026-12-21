@@ -89,13 +89,16 @@ def test_a_re_export_plan_rewrites_only_twigs_and_leaf_area(tmp_path):
                        [], out, status=status)  # fmt: skip
     relib = _plan(tmp_path / "relib", "r07_h20m", growth, instances=7653)
     manifest = json.loads((relib / "pve_export_manifest.json").read_text())
-    manifest["graphs"][0]["meshes"][0].update(predicted_m2=1598.4, target_m2=1595.0)
+    # E286 2026-12-21: linden moved from single twigs to compound parts in a re-export
+    mesh = manifest["graphs"][0]["meshes"][0]
+    mesh.update(predicted_m2=1598.4, target_m2=1595.0, palette="compound")
     (relib / "pve_export_manifest.json").write_text(json.dumps(manifest))
 
     tree_catalog.from_plan(relib, ["norway_spruce.r07_h20m"], out, status=status)
 
     tree = tomllib.loads(out.read_text(encoding="utf-8"))["trees"]["norway_spruce"]["r07_h20m"]
     assert (tree["twigs"], tree["leaf_area_m2"], tree["leaf_area_target_m2"]) == (7653, 1598.4, 1595.0)
+    assert tree["twig_set"] == "compound"
     assert (tree["bones"], tree["plan"], tree["status"]) == (2307, "lib", "accepted")
 
 
