@@ -86,7 +86,7 @@ def long_path(path: Path) -> Path:
     if os.name != "nt" or text.startswith("\\\\?\\"):
         return path
     if text.startswith("\\\\"):
-        return Path("\\\\?\\UNC\\" + text[2:])
+        return Path("\\\\?\\" + "UNC" + "\\" + text[2:])
     return Path("\\\\?\\" + str(path.absolute()))
 
 
