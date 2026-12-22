@@ -3030,55 +3030,55 @@ origin = "E210"
 species = "norway_spruce"
 tree_id = "r07_h05m"
 radius = 7
-height_m = 5.56
+height_m = 5.53
 generator = "pve"
 material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_bark_n1"
 variant = "summer"
 mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/norway_spruce/SK_NorwaySpruce_r07_h05m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/norway_spruce/SM_NorwaySpruce_r07_h05m"
-bones = 96
+bones = 309
 status = "accepted"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/norway_spruce/PVG_swap_norway_spruce_r07_h05m"
-grower = { cycles = 12, seed = 31 }
-twig_parts = ["SM_NorwaySpruce_Branch01", "SM_NorwaySpruce_Branch02", "SM_NorwaySpruce_Branch03", "SM_NorwaySpruce_Branch04", "SM_NorwaySpruce_Branch05", "SM_NorwaySpruce_Branch06", "SM_NorwaySpruce_Branch07", "SM_NorwaySpruce_Branch08", "SM_NorwaySpruce_Branch09", "SM_NorwaySpruce_Branch10", "SM_NorwaySpruce_Branch11", "SM_NorwaySpruce_Branch13", "SM_NorwaySpruce_BranchHanging01", "SM_NorwaySpruce_BranchHanging02", "SM_NorwaySpruce_BranchHanging03", "SM_NorwaySpruce_BranchTop01", "SM_NorwaySpruce_BranchTop02", "SM_NorwaySpruce_Decoration01", "SM_NorwaySpruce_Decoration02", "SM_NorwaySpruce_Decoration03", "SM_NorwaySpruce_Decoration04", "SM_NorwaySpruce_Decoration05", "SM_NorwaySpruce_Decoration06", "SM_NorwaySpruce_Decoration07", "SM_NorwaySpruce_Decoration08", "SM_NorwaySpruce_Decoration09", "SM_NorwaySpruce_Decoration10", "SM_NorwaySpruce_Twig01", "SM_NorwaySpruce_Twig02", "SM_NorwaySpruce_Twig03", "SM_NorwaySpruce_Twig04", "SM_NorwaySpruce_Twig05", "SM_NorwaySpruce_Twig06", "SM_NorwaySpruce_Twig07", "SM_NorwaySpruce_TwigDead01", "SM_NorwaySpruce_TwigDead02", "SM_NorwaySpruce_TwigDead03"]
+grower = { cycles = 24, seed = 31 }
+twig_parts = ["SM_NorwaySpruce_Branch01", "SM_NorwaySpruce_Branch02", "SM_NorwaySpruce_Branch03", "SM_NorwaySpruce_Branch04", "SM_NorwaySpruce_Branch05", "SM_NorwaySpruce_Branch06", "SM_NorwaySpruce_Branch07", "SM_NorwaySpruce_Branch08", "SM_NorwaySpruce_Branch09", "SM_NorwaySpruce_Branch10", "SM_NorwaySpruce_Branch11", "SM_NorwaySpruce_Branch13", "SM_NorwaySpruce_BranchHanging01", "SM_NorwaySpruce_BranchHanging01_D70", "SM_NorwaySpruce_BranchHanging01_U55", "SM_NorwaySpruce_BranchHanging02", "SM_NorwaySpruce_BranchHanging02_D70", "SM_NorwaySpruce_BranchHanging02_U55", "SM_NorwaySpruce_BranchHanging03", "SM_NorwaySpruce_BranchHanging03_D70", "SM_NorwaySpruce_BranchHanging03_U55", "SM_NorwaySpruce_BranchTop01", "SM_NorwaySpruce_BranchTop02", "SM_NorwaySpruce_Decoration01", "SM_NorwaySpruce_Decoration02", "SM_NorwaySpruce_Decoration03", "SM_NorwaySpruce_Decoration04", "SM_NorwaySpruce_Decoration05", "SM_NorwaySpruce_Decoration06", "SM_NorwaySpruce_Decoration07", "SM_NorwaySpruce_Decoration08", "SM_NorwaySpruce_Decoration09", "SM_NorwaySpruce_Decoration10", "SM_NorwaySpruce_Twig01", "SM_NorwaySpruce_Twig02", "SM_NorwaySpruce_Twig03", "SM_NorwaySpruce_Twig04", "SM_NorwaySpruce_Twig05", "SM_NorwaySpruce_Twig06", "SM_NorwaySpruce_Twig07", "SM_NorwaySpruce_TwigDead01", "SM_NorwaySpruce_TwigDead02", "SM_NorwaySpruce_TwigDead03"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_bark_n1", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_decorations", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/_shared/MI_NorwaySpruce_Foliage01"]
-origin = "legacy-r46"
+origin = "E296"
 
 [trees.norway_spruce.r07_h10m]
 species = "norway_spruce"
 tree_id = "r07_h10m"
 radius = 7
-height_m = 11.19
+height_m = 11.16
 generator = "pve"
 material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_bark_n1"
 variant = "summer"
 mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/norway_spruce/SK_NorwaySpruce_r07_h10m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/norway_spruce/SM_NorwaySpruce_r07_h10m"
-bones = 245
+bones = 713
 status = "accepted"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/norway_spruce/PVG_swap_norway_spruce_r07_h10m"
-grower = { cycles = 23, seed = 31 }
-twig_parts = ["SM_NorwaySpruce_Branch01", "SM_NorwaySpruce_Branch02", "SM_NorwaySpruce_Branch03", "SM_NorwaySpruce_Branch04", "SM_NorwaySpruce_Branch05", "SM_NorwaySpruce_Branch06", "SM_NorwaySpruce_Branch07", "SM_NorwaySpruce_Branch08", "SM_NorwaySpruce_Branch09", "SM_NorwaySpruce_Branch10", "SM_NorwaySpruce_Branch11", "SM_NorwaySpruce_Branch13", "SM_NorwaySpruce_BranchHanging01", "SM_NorwaySpruce_BranchHanging02", "SM_NorwaySpruce_BranchHanging03", "SM_NorwaySpruce_BranchTop01", "SM_NorwaySpruce_BranchTop02", "SM_NorwaySpruce_Decoration01", "SM_NorwaySpruce_Decoration02", "SM_NorwaySpruce_Decoration03", "SM_NorwaySpruce_Decoration04", "SM_NorwaySpruce_Decoration05", "SM_NorwaySpruce_Decoration06", "SM_NorwaySpruce_Decoration07", "SM_NorwaySpruce_Decoration08", "SM_NorwaySpruce_Decoration09", "SM_NorwaySpruce_Decoration10", "SM_NorwaySpruce_Twig01", "SM_NorwaySpruce_Twig02", "SM_NorwaySpruce_Twig03", "SM_NorwaySpruce_Twig04", "SM_NorwaySpruce_Twig05", "SM_NorwaySpruce_Twig06", "SM_NorwaySpruce_Twig07", "SM_NorwaySpruce_TwigDead01", "SM_NorwaySpruce_TwigDead02", "SM_NorwaySpruce_TwigDead03"]
+grower = { cycles = 46, seed = 31 }
+twig_parts = ["SM_NorwaySpruce_Branch01", "SM_NorwaySpruce_Branch02", "SM_NorwaySpruce_Branch03", "SM_NorwaySpruce_Branch04", "SM_NorwaySpruce_Branch05", "SM_NorwaySpruce_Branch06", "SM_NorwaySpruce_Branch07", "SM_NorwaySpruce_Branch08", "SM_NorwaySpruce_Branch09", "SM_NorwaySpruce_Branch10", "SM_NorwaySpruce_Branch11", "SM_NorwaySpruce_Branch13", "SM_NorwaySpruce_BranchHanging01", "SM_NorwaySpruce_BranchHanging01_D70", "SM_NorwaySpruce_BranchHanging01_U55", "SM_NorwaySpruce_BranchHanging02", "SM_NorwaySpruce_BranchHanging02_D70", "SM_NorwaySpruce_BranchHanging02_U55", "SM_NorwaySpruce_BranchHanging03", "SM_NorwaySpruce_BranchHanging03_D70", "SM_NorwaySpruce_BranchHanging03_U55", "SM_NorwaySpruce_BranchTop01", "SM_NorwaySpruce_BranchTop02", "SM_NorwaySpruce_Decoration01", "SM_NorwaySpruce_Decoration02", "SM_NorwaySpruce_Decoration03", "SM_NorwaySpruce_Decoration04", "SM_NorwaySpruce_Decoration05", "SM_NorwaySpruce_Decoration06", "SM_NorwaySpruce_Decoration07", "SM_NorwaySpruce_Decoration08", "SM_NorwaySpruce_Decoration09", "SM_NorwaySpruce_Decoration10", "SM_NorwaySpruce_Twig01", "SM_NorwaySpruce_Twig02", "SM_NorwaySpruce_Twig03", "SM_NorwaySpruce_Twig04", "SM_NorwaySpruce_Twig05", "SM_NorwaySpruce_Twig06", "SM_NorwaySpruce_Twig07", "SM_NorwaySpruce_TwigDead01", "SM_NorwaySpruce_TwigDead02", "SM_NorwaySpruce_TwigDead03"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_bark_n1", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_decorations", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/_shared/MI_NorwaySpruce_Foliage01"]
-origin = "legacy-r46"
+origin = "E296"
 
 [trees.norway_spruce.r07_h15m]
 species = "norway_spruce"
 tree_id = "r07_h15m"
 radius = 7
-height_m = 14.88
+height_m = 15.29
 generator = "pve"
 material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_bark_n1"
 variant = "summer"
 mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/norway_spruce/SK_NorwaySpruce_r07_h15m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/norway_spruce/SM_NorwaySpruce_r07_h15m"
-bones = 213
+bones = 706
 status = "accepted"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/norway_spruce/PVG_swap_norway_spruce_r07_h15m"
-grower = { cycles = 31, seed = 31 }
-twig_parts = ["SM_NorwaySpruce_Branch01", "SM_NorwaySpruce_Branch02", "SM_NorwaySpruce_Branch03", "SM_NorwaySpruce_Branch04", "SM_NorwaySpruce_Branch05", "SM_NorwaySpruce_Branch06", "SM_NorwaySpruce_Branch07", "SM_NorwaySpruce_Branch08", "SM_NorwaySpruce_Branch09", "SM_NorwaySpruce_Branch10", "SM_NorwaySpruce_Branch11", "SM_NorwaySpruce_Branch13", "SM_NorwaySpruce_BranchHanging01", "SM_NorwaySpruce_BranchHanging02", "SM_NorwaySpruce_BranchHanging03", "SM_NorwaySpruce_BranchTop01", "SM_NorwaySpruce_BranchTop02", "SM_NorwaySpruce_Decoration01", "SM_NorwaySpruce_Decoration02", "SM_NorwaySpruce_Decoration03", "SM_NorwaySpruce_Decoration04", "SM_NorwaySpruce_Decoration05", "SM_NorwaySpruce_Decoration06", "SM_NorwaySpruce_Decoration07", "SM_NorwaySpruce_Decoration08", "SM_NorwaySpruce_Decoration09", "SM_NorwaySpruce_Decoration10", "SM_NorwaySpruce_Twig01", "SM_NorwaySpruce_Twig02", "SM_NorwaySpruce_Twig03", "SM_NorwaySpruce_Twig04", "SM_NorwaySpruce_Twig05", "SM_NorwaySpruce_Twig06", "SM_NorwaySpruce_Twig07", "SM_NorwaySpruce_TwigDead01", "SM_NorwaySpruce_TwigDead02", "SM_NorwaySpruce_TwigDead03"]
+grower = { cycles = 62, seed = 31 }
+twig_parts = ["SM_NorwaySpruce_Branch01", "SM_NorwaySpruce_Branch02", "SM_NorwaySpruce_Branch03", "SM_NorwaySpruce_Branch04", "SM_NorwaySpruce_Branch05", "SM_NorwaySpruce_Branch06", "SM_NorwaySpruce_Branch07", "SM_NorwaySpruce_Branch08", "SM_NorwaySpruce_Branch09", "SM_NorwaySpruce_Branch10", "SM_NorwaySpruce_Branch11", "SM_NorwaySpruce_Branch13", "SM_NorwaySpruce_BranchHanging01", "SM_NorwaySpruce_BranchHanging01_D70", "SM_NorwaySpruce_BranchHanging01_U55", "SM_NorwaySpruce_BranchHanging02", "SM_NorwaySpruce_BranchHanging02_D70", "SM_NorwaySpruce_BranchHanging02_U55", "SM_NorwaySpruce_BranchHanging03", "SM_NorwaySpruce_BranchHanging03_D70", "SM_NorwaySpruce_BranchHanging03_U55", "SM_NorwaySpruce_BranchTop01", "SM_NorwaySpruce_BranchTop02", "SM_NorwaySpruce_Decoration01", "SM_NorwaySpruce_Decoration02", "SM_NorwaySpruce_Decoration03", "SM_NorwaySpruce_Decoration04", "SM_NorwaySpruce_Decoration05", "SM_NorwaySpruce_Decoration06", "SM_NorwaySpruce_Decoration07", "SM_NorwaySpruce_Decoration08", "SM_NorwaySpruce_Decoration09", "SM_NorwaySpruce_Decoration10", "SM_NorwaySpruce_Twig01", "SM_NorwaySpruce_Twig02", "SM_NorwaySpruce_Twig03", "SM_NorwaySpruce_Twig04", "SM_NorwaySpruce_Twig05", "SM_NorwaySpruce_Twig06", "SM_NorwaySpruce_Twig07", "SM_NorwaySpruce_TwigDead01", "SM_NorwaySpruce_TwigDead02", "SM_NorwaySpruce_TwigDead03"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_bark_n1", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_decorations", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/_shared/MI_NorwaySpruce_Foliage01"]
-origin = "legacy-r46"
+origin = "E296"
 
 [trees.norway_spruce.r07_h20m]
 species = "norway_spruce"
@@ -3174,55 +3174,55 @@ origin = "legacy-r46"
 species = "norway_spruce"
 tree_id = "r10_h05m"
 radius = 10
-height_m = 5.52
+height_m = 5.51
 generator = "pve"
 material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_bark_n1"
 variant = "summer"
 mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/norway_spruce/SK_NorwaySpruce_r10_h05m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/norway_spruce/SM_NorwaySpruce_r10_h05m"
-bones = 124
+bones = 345
 status = "accepted"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/norway_spruce/PVG_swap_norway_spruce_r10_h05m"
-grower = { cycles = 12, seed = 17 }
-twig_parts = ["SM_NorwaySpruce_Branch01", "SM_NorwaySpruce_Branch02", "SM_NorwaySpruce_Branch03", "SM_NorwaySpruce_Branch04", "SM_NorwaySpruce_Branch05", "SM_NorwaySpruce_Branch06", "SM_NorwaySpruce_Branch07", "SM_NorwaySpruce_Branch08", "SM_NorwaySpruce_Branch09", "SM_NorwaySpruce_Branch10", "SM_NorwaySpruce_Branch11", "SM_NorwaySpruce_Branch13", "SM_NorwaySpruce_BranchHanging01", "SM_NorwaySpruce_BranchHanging02", "SM_NorwaySpruce_BranchHanging03", "SM_NorwaySpruce_BranchTop01", "SM_NorwaySpruce_BranchTop02", "SM_NorwaySpruce_Decoration01", "SM_NorwaySpruce_Decoration02", "SM_NorwaySpruce_Decoration03", "SM_NorwaySpruce_Decoration04", "SM_NorwaySpruce_Decoration05", "SM_NorwaySpruce_Decoration06", "SM_NorwaySpruce_Decoration07", "SM_NorwaySpruce_Decoration08", "SM_NorwaySpruce_Decoration09", "SM_NorwaySpruce_Decoration10", "SM_NorwaySpruce_Twig01", "SM_NorwaySpruce_Twig02", "SM_NorwaySpruce_Twig03", "SM_NorwaySpruce_Twig04", "SM_NorwaySpruce_Twig05", "SM_NorwaySpruce_Twig06", "SM_NorwaySpruce_Twig07", "SM_NorwaySpruce_TwigDead01", "SM_NorwaySpruce_TwigDead02", "SM_NorwaySpruce_TwigDead03"]
+grower = { cycles = 24, seed = 17 }
+twig_parts = ["SM_NorwaySpruce_Branch01", "SM_NorwaySpruce_Branch02", "SM_NorwaySpruce_Branch03", "SM_NorwaySpruce_Branch04", "SM_NorwaySpruce_Branch05", "SM_NorwaySpruce_Branch06", "SM_NorwaySpruce_Branch07", "SM_NorwaySpruce_Branch08", "SM_NorwaySpruce_Branch09", "SM_NorwaySpruce_Branch10", "SM_NorwaySpruce_Branch11", "SM_NorwaySpruce_Branch13", "SM_NorwaySpruce_BranchHanging01", "SM_NorwaySpruce_BranchHanging01_D70", "SM_NorwaySpruce_BranchHanging01_U55", "SM_NorwaySpruce_BranchHanging02", "SM_NorwaySpruce_BranchHanging02_D70", "SM_NorwaySpruce_BranchHanging02_U55", "SM_NorwaySpruce_BranchHanging03", "SM_NorwaySpruce_BranchHanging03_D70", "SM_NorwaySpruce_BranchHanging03_U55", "SM_NorwaySpruce_BranchTop01", "SM_NorwaySpruce_BranchTop02", "SM_NorwaySpruce_Decoration01", "SM_NorwaySpruce_Decoration02", "SM_NorwaySpruce_Decoration03", "SM_NorwaySpruce_Decoration04", "SM_NorwaySpruce_Decoration05", "SM_NorwaySpruce_Decoration06", "SM_NorwaySpruce_Decoration07", "SM_NorwaySpruce_Decoration08", "SM_NorwaySpruce_Decoration09", "SM_NorwaySpruce_Decoration10", "SM_NorwaySpruce_Twig01", "SM_NorwaySpruce_Twig02", "SM_NorwaySpruce_Twig03", "SM_NorwaySpruce_Twig04", "SM_NorwaySpruce_Twig05", "SM_NorwaySpruce_Twig06", "SM_NorwaySpruce_Twig07", "SM_NorwaySpruce_TwigDead01", "SM_NorwaySpruce_TwigDead02", "SM_NorwaySpruce_TwigDead03"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_bark_n1", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_decorations", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/_shared/MI_NorwaySpruce_Foliage01"]
-origin = "legacy-r46"
+origin = "E296"
 
 [trees.norway_spruce.r10_h10m]
 species = "norway_spruce"
 tree_id = "r10_h10m"
 radius = 10
-height_m = 11.19
+height_m = 11.18
 generator = "pve"
 material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_bark_n1"
 variant = "summer"
 mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/norway_spruce/SK_NorwaySpruce_r10_h10m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/norway_spruce/SM_NorwaySpruce_r10_h10m"
-bones = 231
+bones = 766
 status = "accepted"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/norway_spruce/PVG_swap_norway_spruce_r10_h10m"
-grower = { cycles = 23, seed = 17 }
-twig_parts = ["SM_NorwaySpruce_Branch01", "SM_NorwaySpruce_Branch02", "SM_NorwaySpruce_Branch03", "SM_NorwaySpruce_Branch04", "SM_NorwaySpruce_Branch05", "SM_NorwaySpruce_Branch06", "SM_NorwaySpruce_Branch07", "SM_NorwaySpruce_Branch08", "SM_NorwaySpruce_Branch09", "SM_NorwaySpruce_Branch10", "SM_NorwaySpruce_Branch11", "SM_NorwaySpruce_Branch13", "SM_NorwaySpruce_BranchHanging01", "SM_NorwaySpruce_BranchHanging02", "SM_NorwaySpruce_BranchHanging03", "SM_NorwaySpruce_BranchTop01", "SM_NorwaySpruce_BranchTop02", "SM_NorwaySpruce_Decoration01", "SM_NorwaySpruce_Decoration02", "SM_NorwaySpruce_Decoration03", "SM_NorwaySpruce_Decoration04", "SM_NorwaySpruce_Decoration05", "SM_NorwaySpruce_Decoration06", "SM_NorwaySpruce_Decoration07", "SM_NorwaySpruce_Decoration08", "SM_NorwaySpruce_Decoration09", "SM_NorwaySpruce_Decoration10", "SM_NorwaySpruce_Twig01", "SM_NorwaySpruce_Twig02", "SM_NorwaySpruce_Twig03", "SM_NorwaySpruce_Twig04", "SM_NorwaySpruce_Twig05", "SM_NorwaySpruce_Twig06", "SM_NorwaySpruce_Twig07", "SM_NorwaySpruce_TwigDead01", "SM_NorwaySpruce_TwigDead02", "SM_NorwaySpruce_TwigDead03"]
+grower = { cycles = 46, seed = 17 }
+twig_parts = ["SM_NorwaySpruce_Branch01", "SM_NorwaySpruce_Branch02", "SM_NorwaySpruce_Branch03", "SM_NorwaySpruce_Branch04", "SM_NorwaySpruce_Branch05", "SM_NorwaySpruce_Branch06", "SM_NorwaySpruce_Branch07", "SM_NorwaySpruce_Branch08", "SM_NorwaySpruce_Branch09", "SM_NorwaySpruce_Branch10", "SM_NorwaySpruce_Branch11", "SM_NorwaySpruce_Branch13", "SM_NorwaySpruce_BranchHanging01", "SM_NorwaySpruce_BranchHanging01_D70", "SM_NorwaySpruce_BranchHanging01_U55", "SM_NorwaySpruce_BranchHanging02", "SM_NorwaySpruce_BranchHanging02_D70", "SM_NorwaySpruce_BranchHanging02_U55", "SM_NorwaySpruce_BranchHanging03", "SM_NorwaySpruce_BranchHanging03_D70", "SM_NorwaySpruce_BranchHanging03_U55", "SM_NorwaySpruce_BranchTop01", "SM_NorwaySpruce_BranchTop02", "SM_NorwaySpruce_Decoration01", "SM_NorwaySpruce_Decoration02", "SM_NorwaySpruce_Decoration03", "SM_NorwaySpruce_Decoration04", "SM_NorwaySpruce_Decoration05", "SM_NorwaySpruce_Decoration06", "SM_NorwaySpruce_Decoration07", "SM_NorwaySpruce_Decoration08", "SM_NorwaySpruce_Decoration09", "SM_NorwaySpruce_Decoration10", "SM_NorwaySpruce_Twig01", "SM_NorwaySpruce_Twig02", "SM_NorwaySpruce_Twig03", "SM_NorwaySpruce_Twig04", "SM_NorwaySpruce_Twig05", "SM_NorwaySpruce_Twig06", "SM_NorwaySpruce_Twig07", "SM_NorwaySpruce_TwigDead01", "SM_NorwaySpruce_TwigDead02", "SM_NorwaySpruce_TwigDead03"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_bark_n1", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_decorations", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/_shared/MI_NorwaySpruce_Foliage01"]
-origin = "legacy-r46"
+origin = "E296"
 
 [trees.norway_spruce.r10_h15m]
 species = "norway_spruce"
 tree_id = "r10_h15m"
 radius = 10
-height_m = 15.34
+height_m = 15.3
 generator = "pve"
 material = "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_bark_n1"
 variant = "summer"
 mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/norway_spruce/SK_NorwaySpruce_r10_h15m"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/norway_spruce/SM_NorwaySpruce_r10_h15m"
-bones = 223
+bones = 883
 status = "accepted"
 graph = "/Game/00_XRFF/30_Forest/TreeLibrary/Structures/norway_spruce/PVG_swap_norway_spruce_r10_h15m"
-grower = { cycles = 31, seed = 17 }
-twig_parts = ["SM_NorwaySpruce_Branch01", "SM_NorwaySpruce_Branch02", "SM_NorwaySpruce_Branch03", "SM_NorwaySpruce_Branch04", "SM_NorwaySpruce_Branch05", "SM_NorwaySpruce_Branch06", "SM_NorwaySpruce_Branch07", "SM_NorwaySpruce_Branch08", "SM_NorwaySpruce_Branch09", "SM_NorwaySpruce_Branch10", "SM_NorwaySpruce_Branch11", "SM_NorwaySpruce_Branch13", "SM_NorwaySpruce_BranchHanging01", "SM_NorwaySpruce_BranchHanging02", "SM_NorwaySpruce_BranchHanging03", "SM_NorwaySpruce_BranchTop01", "SM_NorwaySpruce_BranchTop02", "SM_NorwaySpruce_Decoration01", "SM_NorwaySpruce_Decoration02", "SM_NorwaySpruce_Decoration03", "SM_NorwaySpruce_Decoration04", "SM_NorwaySpruce_Decoration05", "SM_NorwaySpruce_Decoration06", "SM_NorwaySpruce_Decoration07", "SM_NorwaySpruce_Decoration08", "SM_NorwaySpruce_Decoration09", "SM_NorwaySpruce_Decoration10", "SM_NorwaySpruce_Twig01", "SM_NorwaySpruce_Twig02", "SM_NorwaySpruce_Twig03", "SM_NorwaySpruce_Twig04", "SM_NorwaySpruce_Twig05", "SM_NorwaySpruce_Twig06", "SM_NorwaySpruce_Twig07", "SM_NorwaySpruce_TwigDead01", "SM_NorwaySpruce_TwigDead02", "SM_NorwaySpruce_TwigDead03"]
+grower = { cycles = 62, seed = 17 }
+twig_parts = ["SM_NorwaySpruce_Branch01", "SM_NorwaySpruce_Branch02", "SM_NorwaySpruce_Branch03", "SM_NorwaySpruce_Branch04", "SM_NorwaySpruce_Branch05", "SM_NorwaySpruce_Branch06", "SM_NorwaySpruce_Branch07", "SM_NorwaySpruce_Branch08", "SM_NorwaySpruce_Branch09", "SM_NorwaySpruce_Branch10", "SM_NorwaySpruce_Branch11", "SM_NorwaySpruce_Branch13", "SM_NorwaySpruce_BranchHanging01", "SM_NorwaySpruce_BranchHanging01_D70", "SM_NorwaySpruce_BranchHanging01_U55", "SM_NorwaySpruce_BranchHanging02", "SM_NorwaySpruce_BranchHanging02_D70", "SM_NorwaySpruce_BranchHanging02_U55", "SM_NorwaySpruce_BranchHanging03", "SM_NorwaySpruce_BranchHanging03_D70", "SM_NorwaySpruce_BranchHanging03_U55", "SM_NorwaySpruce_BranchTop01", "SM_NorwaySpruce_BranchTop02", "SM_NorwaySpruce_Decoration01", "SM_NorwaySpruce_Decoration02", "SM_NorwaySpruce_Decoration03", "SM_NorwaySpruce_Decoration04", "SM_NorwaySpruce_Decoration05", "SM_NorwaySpruce_Decoration06", "SM_NorwaySpruce_Decoration07", "SM_NorwaySpruce_Decoration08", "SM_NorwaySpruce_Decoration09", "SM_NorwaySpruce_Decoration10", "SM_NorwaySpruce_Twig01", "SM_NorwaySpruce_Twig02", "SM_NorwaySpruce_Twig03", "SM_NorwaySpruce_Twig04", "SM_NorwaySpruce_Twig05", "SM_NorwaySpruce_Twig06", "SM_NorwaySpruce_Twig07", "SM_NorwaySpruce_TwigDead01", "SM_NorwaySpruce_TwigDead02", "SM_NorwaySpruce_TwigDead03"]
 materials = ["/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_bark_n1", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_branch_bark", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/Bark/mp_converted/MI_xrff_mp_norway_spruce_decorations", "/Game/00_XRFF/30_Forest/TreeLibrary/Materials/_shared/MI_NorwaySpruce_Foliage01"]
-origin = "legacy-r46"
+origin = "E296"
 
 [trees.norway_spruce.r10_h20m]
 species = "norway_spruce"
