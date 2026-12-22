@@ -23,6 +23,14 @@ small_leaved_linden = { status = "accepted", origin = "legacy-r46" }
 sycamore_maple = { status = "accepted", origin = "E190" }  # owner 2026-11-30: library maple (own MegaPlants parts, scale by stage) approved over r46
 wild_cherry = { status = "accepted", origin = "legacy-r46" }
 
+# small spruces of E296 (cone of limb lengths, turned twigs): owner 2026-12-22 (OD-041), sandbox r293
+"norway_spruce.r07_h05m" = { status = "accepted", origin = "E296" }
+"norway_spruce.r07_h10m" = { status = "accepted", origin = "E296" }
+"norway_spruce.r07_h15m" = { status = "accepted", origin = "E296" }
+"norway_spruce.r10_h05m" = { status = "accepted", origin = "E296" }
+"norway_spruce.r10_h10m" = { status = "accepted", origin = "E296" }
+"norway_spruce.r10_h15m" = { status = "accepted", origin = "E296" }
+
 # in the manifest but not ported in r46
 "sycamore_maple.r07_h30m" = { status = "candidate", origin = "legacy" }
 
