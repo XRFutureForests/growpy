@@ -5,6 +5,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### 2026-12-22 — Compare boards: exposure acts again
+
+#### Fixed
+
+- **`growpy-ue-compare`**: the capture keeps its view state, so the fixed exposure (+1) acts again.
+  Boards made 2026-11-29 to 2026-12-22 are about one stop too dark; `--old-exposure` repeats one.
+
 ### 2026-12-15 — DT_TreeLibrary.DBH from measured stem widths
 
 #### Changed
