@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+import runpy
+import sys
 from pathlib import Path
+from unittest.mock import MagicMock
 
 import pytest
 
@@ -324,6 +327,28 @@ class TestSessionSteps:
         assert job.top and job.incrown == {"SK_X": 20.0}
         assert ue_compare.main([*argv, "--apex", "--dry-run"]) == 0
         assert CompareJob.read(tmp_path / "o" / "compare_job.json").apex
+
+    @pytest.mark.parametrize("old", [False, True])
+    def test_the_capture_keeps_its_view_state_unless_the_old_look_is_asked_for(
+        self, tmp_path, monkeypatch, old
+    ):
+        # without a view state the engine ignores the exposure bias
+        out = tmp_path / "o"
+        flag = ["--old-exposure"] if old else []
+        assert ue_compare.main(["pine12", "--out", str(out), "--dry-run", *flag]) == 0
+        fake = MagicMock()
+        fake.load_asset.return_value = None
+        actors = fake.get_editor_subsystem.return_value
+        actors.get_all_level_actors.return_value = []
+        monkeypatch.setitem(sys.modules, "unreal", fake)
+        runpy.run_path(
+            str(ue_compare.UE_SCRIPTS / "compare_capture.py"),
+            init_globals={"JOB": str(out / "compare_job.json"), "MODE": "light"},
+        )
+        capture = actors.spawn_actor_from_class.return_value.capture_component2d
+        capture.set_editor_property.assert_any_call(
+            "always_persist_rendering_state", not old
+        )
 
     def test_a_session_run_prints_the_shot_folder_per_context(
         self, tmp_path, capsys, monkeypatch

@@ -238,6 +238,7 @@ class CompareJob:
     incrown: dict[str, float] = field(default_factory=dict)
     base: bool = False
     sweep: list[list] = field(default_factory=list)
+    old_exposure: bool = False
 
     @classmethod
     def for_set(cls, cset: CompareSet, sets_file: Path, out: Path, contexts, **extra):
@@ -397,6 +398,13 @@ def build_parser() -> argparse.ArgumentParser:
         help="exposure test tiles: '<label part> <bias> <brightness>' lines",
     )
     parser.add_argument(
+        "--old-exposure",
+        action="store_true",
+        help="repeat a board made 2026-11-29 to 2026-12-22: exposure without effect, "
+        "about one stop darker (a crown closure read from bright shots comes out lower "
+        "than from those)",
+    )
+    parser.add_argument(
         "--dry-run",
         action="store_true",
         help="write the job and steps, start no editor",
@@ -436,6 +444,7 @@ def main(argv: list[str] | None = None) -> int:
             json.loads(args.incrown.read_text(encoding="utf-8")) if args.incrown else {}
         ),
         sweep=_sweep(args.sweep),
+        old_exposure=args.old_exposure,
         base=args.base,
     )
     job_path = job.write(out / "compare_job.json")

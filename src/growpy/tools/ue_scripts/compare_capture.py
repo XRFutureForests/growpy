@@ -9,7 +9,7 @@ shot is exported. Shooting everything inside one Python call gave Nanite no fram
 pages, so new meshes came out as their coarsest voxel squares (2026-11-14). The script returns at
 once; it writes <out>/<MODE>/DONE when the last shot is out (the session waits for it).
 
-JOB (runpy init_globals): the job JSON (out, crown_base, sweep); MODE: the context compare_context.py
+JOB (runpy init_globals): the job JSON (out, crown_base, sweep, old_exposure); MODE: the context compare_context.py
 set (light | dark | forest). Ported from capture_compare.py (2026-11-14..19).
 """
 
@@ -71,6 +71,10 @@ cc.set_editor_property(
 # off: tick() calls capture_scene() each tick (one frame per tick, so Nanite streams what it sees); with it on as
 # well every tick rendered twice and logged "major inefficiency" (20k warnings per board, 2026-11-29)
 cc.set_editor_property("capture_every_frame", False)
+# The engine applies exposure only to a capture that keeps its view state (PostProcessing.cpp, bEyeAdaptationEnabled);
+# with capture_every_frame off that needs this flag. Without it (2026-11-29 to 2026-12-22) EXPOSURE_BIAS had no effect and
+# the boards came out about one stop too dark; job "old_exposure" repeats those.
+cc.set_editor_property("always_persist_rendering_state", not job.get("old_exposure", False))
 for a in (
     els.get_all_level_actors()
 ):  # an older build of the level may still hold the foliage actor
