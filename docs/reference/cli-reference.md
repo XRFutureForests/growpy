@@ -52,7 +52,7 @@ Supports forest placement CSV (`x, y, species, height`) or asset lookup CSV
 
 | Flag | Description |
 |---|---|
-| `--all` | Copy ALL 57 Grove assets (ignores CSV filter) |
+| `--all` | Copy ALL 60 Grove species' assets (ignores CSV filter) |
 
 **TOML-configurable:** `grove_dir`, `csv_file`, `resize_textures` (see `[assets]` and `[general]`).
 
@@ -76,7 +76,7 @@ twigs directory configured by `twigs.custom_twigs_dir` (default: `data/input/cus
          ScotsPine.png
    ```
 
-2. Update the `Twig` column in `src/growpy/config/tree_asset_lookup.csv` for the
+2. Update the `Twig` column in `config/tree_asset_lookup.csv` for the
    species that should use the custom twig:
 
    ```text
@@ -88,11 +88,6 @@ twigs directory configured by `twigs.custom_twigs_dir` (default: `data/input/cus
 
 **Resolution order:** custom twigs dir (CamelCase match) > Grove source (CamelCase) >
 Grove reverse lookup (snake_case). Custom twigs override Grove twigs when names match.
-
-**Included custom twigs** (from Tom's Helios branch): `SelectedEuropeanBeechTwig`,
-`SelectedEuropeanOakTwigTom`, `SelectedPacificSilverFirTwigTom`,
-`SelectedPaparBirchVarATwig`, `SelectedScotsPineTwig` (with fruit material),
-`SelectedSycamoreMapleTwig`.
 
 ## Step 2: convert_twigs.py
 
@@ -133,8 +128,7 @@ Both variants are created by default for each twig:
 | `path` (positional, optional) | Path to twig directory or `.blend` file (default: from TOML `twigs.path`) |
 | `--densify` / `--no-densify` | Force mesh densification on/off (default: from TOML `twigs.densify`) |
 
-**TOML-configurable:** `path`, `densify`, `alpha_trim`, `smooth_boundary`, `smooth_iterations`,
-`smooth_factor`, `boundary_edge_mm` (see `[twigs]`).
+**TOML-configurable:** `path`, `densify`, `alpha_trim`, `boundary_edge_mm`, `interior_edge_mm` (see `[twigs]`).
 
 ## Step 3: create_growth_models.py
 
@@ -183,7 +177,7 @@ Enabled with `--height-interval`. Each species gets snapshots at height mileston
 | Type | Flag | Description |
 |---|---|---|
 | Skeletal (default) | -- | Geometry + skeleton only. Supports animation. Smaller file size. |
-| Static | `--include-static` | Full PBR materials. No animation. Better visual quality for static placement. |
+| Static | `--static` | Full PBR materials. No animation. Better visual quality for static placement. |
 
 ### Skeleton Simplification
 
@@ -205,9 +199,6 @@ python src/growpy/cli/generate_forest.py --quality ultra --skeleton-reduce 0.5
 
 ### Preset Overrides (prevent tree death)
 
-`--longevity-mode` applies pre-configured overrides (`drop_decay=0.1`, `drop_weak=0.1`, etc.)
-to prevent trees from dying at high growth cycles.
-
 `--preset-override PARAM=VALUE` overrides individual preset parameters.
 Common: `drop_decay`, `drop_weak`, `drop_shaded`, `drop_obsolete` (0.0-1.0, lower = less dropping).
 
@@ -223,22 +214,23 @@ data/output/forest/{species}/tree_####/{species}_stems_skeletal.usda
 **Multi-stage mode:**
 
 ```
-data/output/forest/{species}/tree_####/{species}_c{cycle}_h{height}_d{dbh}_assembly.usda
+data/output/forest/{species}/r{RR}/{Species}_r{RR}_h{HH}m_d{DD}cm_{density}_assembly.usda
 ```
 
-Format: `{species}_c{cycle:03d}_h{meters}m{tenths}_d{dbh_cm}cm_assembly`
+The `r{RR}` directory and token exist for dataset runs with a stand radius; see
+[naming-conventions.md](naming-conventions.md).
 
 **CLI-only flags:**
 
 | Flag | Description |
 |---|---|
 | `--height-interval FLOAT` | Export every N meters of height (enables multi-stage mode) |
-| `--max-cycles INT` | Cap maximum cycles (default: height-derived) |
+| `--growth-cycle-limit INT` | Cap on growth cycles |
 | `--export-trees IDs` | Comma-separated fids to export (others still compete for light) |
 | `--preset-override P=V` | Override preset parameter (repeatable) |
 
 **TOML-configurable:** `csv_file`, `output_dir`, `quality`, `growth_cycle_limit`,
-`smooth_iterations`, `include_grove_attributes`, `longevity_mode`, skeleton parameters,
+`smooth_iterations`, `include_grove_attributes`, skeleton parameters,
 export flags, unreal settings (see `[forest]`, `[export]`, `[unreal]`).
 
 ## Helios++ OBJ Export
@@ -247,7 +239,7 @@ OBJ/MTL export for Helios++ LiDAR simulation runs automatically in Step 4
 when `helios.export_obj = true` in `helios.toml`. Configuration is in the `[helios]`
 section of `helios.toml`.
 
-**TOML-configurable:** `export_obj`, `helios_scene`, `combined_obj` (see `[helios]`).
+**TOML-configurable:** `export_obj`, `helios_scene`, `individual_obj` (see `[helios]`).
 
 `--classification` (or `[helios] classification = true`) enables per-tree Helios++
 classification codes for labeled point clouds -- see
@@ -293,7 +285,7 @@ python src/growpy/cli/dataset_pipeline.py --generate-csvs --output-dir data/inpu
 
 | File | Contents |
 |---|---|
-| `data/input/dataset/{species}_merged.csv` | Open tree (fid=1) + surround tree (fid=2) |
+| `data/input/dataset/{species}_merged.csv` | One stand per `[surround] radii` entry (centre tree plus neighbours) |
 | `data/input/dataset/all_species.csv` | One row per species |
 
 **Forest Production:**

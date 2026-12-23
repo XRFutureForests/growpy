@@ -248,8 +248,8 @@ The Hazel reference PVE JSON confirms Y-up format - positions grow along +Y axis
 ### Internal Code
 
 - `src/growpy/io/twig_placement.py` - Coordinate conversion functions
-- `src/growpy/io/blender_export.py` - FBX/USD export with transformations
-- `src/growpy/io/unreal_nanite_assembly.py` - Assembly creation
+- `src/growpy/io/usd/tree_export.py` - Tree USD export
+- `src/growpy/io/usd/assembly_export.py` - Assembly creation
 
 ### External Documentation
 

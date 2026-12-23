@@ -1,5 +1,9 @@
 # GrowPy Naming Conventions and Standards
 
+> **Partly outdated.** `generate_species_library.py`, `blender_export.py`, `config/settings.py` and
+> `unreal_nanite_assembly.py` no longer exist; the naming code is in `src/growpy/utils/naming.py`
+> and `src/growpy/utils/export_naming.py`.
+
 ## Overview
 
 This document defines the standardized naming conventions used across all GrowPy scripts to ensure consistency when creating files, directories, and referencing species.
