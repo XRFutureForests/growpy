@@ -22,7 +22,7 @@ Reference and workflow detail. Start with [README.md](../README.md) for what gro
 | [reference/module-reference.md](reference/module-reference.md) | Package modules and their responsibilities |
 | [reference/module-graph.md](reference/module-graph.md) | Import graph (snapshot of 2026-04; layering rule still holds) |
 | [reference/package-api.md](reference/package-api.md) | Public Python API |
-| [reference/usd-builder.md](reference/usd-builder.md) | How USD stages are assembled |
+| [reference/usd-builder.md](reference/usd-builder.md) | How USD stages are assembled (historical design note) |
 | [reference/coordinate-systems.md](reference/coordinate-systems.md) | Axis and unit conventions across the pipeline |
 | [reference/naming-conventions.md](reference/naming-conventions.md) | Asset and file naming |
 | [reference/tamf.md](reference/tamf.md) | TAMF metadata record written next to every exported asset (schema in `schemas/`) |
@@ -38,7 +38,7 @@ Reference and workflow detail. Start with [README.md](../README.md) for what gro
 
 | Document | Contents |
 |----------|----------|
-| [internals/nanite-assembly-readme.md](internals/nanite-assembly-readme.md) | How a Nanite assembly is structured |
+| [internals/nanite-assembly-readme.md](internals/nanite-assembly-readme.md) | How a Nanite assembly is structured (historical, 2025-01) |
 | [internals/pve-json-reverse-engineering.md](internals/pve-json-reverse-engineering.md) | The PVE JSON format, as reverse-engineered |
 
 ## Dataset
@@ -46,7 +46,7 @@ Reference and workflow detail. Start with [README.md](../README.md) for what gro
 | Document | Contents |
 |----------|----------|
 | [dataset/dataset-specification.md](dataset/dataset-specification.md) | Species catalogue and the full spec |
-| [dataset/dataset-overview.md](dataset/dataset-overview.md) | The configured run and the species ladder; production status itself is the generated `data/output/forest/dataset_run_summary.md` |
+| [dataset/dataset-overview.md](dataset/dataset-overview.md) | The configured run and the species ladder; the produced trees are listed in `data/input/tree_catalog.toml` |
 
 ---
 

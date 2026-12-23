@@ -1,6 +1,6 @@
 # Unreal Engine Import Guide
 
-GrowPy emits USD Nanite Assemblies ready for UE 5.7+. This guide covers the full import path: plugins, settings, auto-import scripts, DynamicWind, PVE presets, and Nanite voxelization. Architectural details live in [architecture/processing-logic.md#unreal-handoff-scripts](../README.md#unreal-handoff-scripts).
+GrowPy emits USD Nanite Assemblies ready for UE 5.7+. This guide covers the full import path: plugins, settings, auto-import scripts, DynamicWind, PVE presets, and Nanite voxelization.
 
 ## Prerequisites
 
@@ -73,26 +73,18 @@ spawn graph at `/Game/XRFF/Forest/Trees/PCG_Trees`, gallery levels under
 [unreal]
 import_to_unreal         = true
 project_path             = "/Game/00_XRFF/30_Forest/TreeLibrary"
-db_path                  = "/Game/XRFF/Forest/Data"   # ST_TreeCatalogEntry lives here; keep it out of project_path, which gets wiped
-pcg_trees_graph          = "/Game/XRFF/Forest/Trees/PCG_Trees"   # graph growpy-pve-catalog points at DT_TreeLibrary
+db_path                  = "/Game/00_XRFF/20_DigitalTwinDatabase"   # ST_TreeCatalogEntry lives here; keep it out of project_path, which gets wiped
+pcg_trees_graph          = "/Game/00_XRFF/30_Forest/PCG/Trees/PCG_Trees"   # graph growpy-pve-catalog points at DT_TreeLibrary
 voxelization             = true
 generate_wind_data       = true
 generate_pve_presets     = false   # deprecated Preset-Loader route; leave false
-generate_pve_graphs      = false   # the live PVE route (growth JSON → authored graphs); XRFF-452 decides the default
-pve_static_twins         = false   # also export SM_<name> to <pve_content_root>/TreesStatic/<species> (surround forest)
+generate_pve_graphs      = true    # the live PVE route (growth JSON → authored graphs)
+pve_static_twins         = true    # also export SM_<name> to <pve_content_root>/TreesStatic/<species> (surround forest)
 pve_import_base          = ""                  # empty = follow project_path
 
-[unreal.nanite]
-fallback_percent         = 1.0
-fallback_target          = "PercentTriangles"
-fallback_relative_error  = 0.0
-trim_relative_error      = 0.0
-target_residency_kb      = 1024
-lerp_uvs                 = false
-max_edge_length_factor   = 0.0
-explicit_tangents        = false
-position_precision       = -1
-normal_precision         = -1
+nanite_fallback_percent  = 0.01
+nanite_fallback_target   = "percent_triangles"
+nanite_lerp_uvs          = true
 ```
 
 ### Run the import scripts
@@ -126,7 +118,7 @@ growpy-ue-exec data/output/forest/unreal_scripts/growpy_nanite_voxelize.py
 3. Logs RSS + VRAM bars per file (`_log_rss`, `_vram_bar`).
 4. Applies Nanite config to assemblies via `_configure_nanite_assembly`.
 
-If a batch OOMs, reduce `target_residency_kb` or split species manually.
+If a batch OOMs, split species manually.
 
 ### Auto-restart watchdog
 
@@ -158,6 +150,9 @@ Useful when debugging or when the importer strips the prim attributes.
 
 ## PVE (Procedural Vegetation Editor)
 
+This section describes the superseded preset route (`generate_pve_presets = false`); for the live
+route see [reference/pve-python-api.md](../reference/pve-python-api.md).
+
 PVE preset JSONs (`<tree>_NNNN.json`) describe foliage-type parameters: scatter density, cull distance, billboard distance, material channels. GrowPy generates them alongside assemblies.
 
 Scripts:
@@ -177,7 +172,7 @@ Voxelization gives Nanite streaming at distance (fallback mesh representation). 
 growpy-ue-exec data/output/forest/unreal_scripts/growpy_nanite_voxelize.py
 ```
 
-Configured via `[unreal.nanite]` in `unreal.toml`. The script walks every assembly under `project_path` and calls `_set_nanite_shape_voxelize`.
+Switched on by `[unreal] voxelization`; the `nanite_*` keys there set the fallback mesh. The script walks every assembly under `project_path` and calls `_set_nanite_shape_voxelize`.
 
 ## Troubleshooting
 
@@ -185,7 +180,7 @@ Configured via `[unreal.nanite]` in `unreal.toml`. The script walks every assemb
 - **Twigs missing after import**: the shared-foliage batch must run first. Check Content Browser at `{project_path}/Twigs/` (default `/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/`). Note the on-disk export folder is still called `Instances/`; only the UE destination is `Twigs/`.
 - **Materials pink / "Parent material not found"**: `import_batch_98_materials.py` uses `MA_Foliage_Trees` at `{db_path}/MA_Foliage_Trees` (default `/Game/XRFF/Forest/Data/MA_Foliage_Trees`) when the project keeps a copy there, else the ProceduralVegetationEditor plugin's own (`/ProceduralVegetationEditor/SampleAssets/Materials/MasterMaterials/MA_Foliage_Trees`). The error means neither exists: enable the Procedural Vegetation Editor plugin, then re-run the batch. XRFF_Twin keeps no copy and needs none.
 - **DataTable missing / "ST_TreeCatalogEntry struct not found"**: `import_batch_100_datatable.py` expects the struct at `{db_path}/ST_TreeCatalogEntry`. If it exists elsewhere in the project, duplicate it to that path (or set `config.unreal_db_path` to wherever it already lives) before re-running.
-- **VRAM climbs until crash**: lower `target_residency_kb`, split per-species batches, or disable voxelization on first pass.
+- **VRAM climbs until crash**: split per-species batches, or disable voxelization on first pass.
 - **DynamicWind attributes stripped**: re-enable USD Importer → Preserve Custom Prims. Fallback: `wind_import.py` applies JSON sidecars.
 - **Redirectors in destination**: generated scripts call `_fixup_dest_redirectors` to clean stale references. Re-run if renames leave dangling paths.
 

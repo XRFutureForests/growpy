@@ -268,6 +268,4 @@ for root_model in root_models:
 
 ## See Also
 
-- `docs/guides/grove-api-usage.md` - Grove API usage patterns
-- `src/the-grove-output-complete.py` - Complete attribute extraction example
-- `src/growpy/io/tree_export.py` - USD export implementation
+- `src/growpy/io/usd/tree_export.py` - USD export implementation

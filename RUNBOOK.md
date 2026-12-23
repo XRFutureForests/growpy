@@ -125,7 +125,7 @@ growpy-generate-forest --preset-override drop_decay=0.1
 `individual_type`).
 
 Produces `data/output/forest/` — per-species directories with USD assemblies, skeletal
-meshes, twig USD, wind data, preview images, PVE presets, and optional Unreal import scripts
+meshes, twig USD, wind data, preview images, PVE growth JSON and graph scripts, and optional Unreal import scripts
 or Helios OBJ/scene files.
 
 ### Quality presets
@@ -136,7 +136,7 @@ branch; `skeleton_reduce` is the effective lever on bone count.
 | Preset | `resolution` | Skeleton | Use |
 |--------|-------------|----------|-----|
 | `ultra` | — | — | Maximum fidelity |
-| `high` | 16 | length 1.0, reduce 0.333 | USD Nanite export (the dataset default) |
+| `high` | 16 | length 0.5, reduce 0.333 | USD Nanite export (the dataset default) |
 | `medium` | 12 | — | |
 | `low` | — | — | |
 | `performance` | — | — | Lowest cost |
@@ -173,16 +173,17 @@ nothing reads them back.
 ### Dataset configuration as it is run today
 
 The tracked `config/` is the production configuration; the values that define the
-catalog (66 assemblies, 2026-09-14) are:
+catalog are:
 
 ```toml
 [forest]
 quality = "high"
 height_interval = 5
-max_height = 15            # the export cap; growth_models.toml caps calibration separately
+max_height = 45            # export cap; each species also stops at its Max Height
 
 [surround]
-radii = [8.0, 16.0]        # no r00 open-grown variant by decision
+radii = [7.0, 10.0]        # neighbour distance (m); no r00 open-grown trees
+neighbours = 6             # real neighbour trees per stand
 
 [export]
 density_variants = []      # off: crown density is calibrated in PVE, not baked in
@@ -246,7 +247,8 @@ Python from an editor.
 **Wind** is embedded in the USD skeleton. Each tree also exports `*_DynamicWind.json` for
 older workflows — import it via the right-click scripted asset action on the SkeletalMesh.
 
-PVE integration: [docs/guides/pve-preset-workflow.md](docs/guides/pve-preset-workflow.md).
+PVE integration (growth JSON to PVE graphs): [docs/reference/pve-python-api.md](docs/reference/pve-python-api.md).
+The [preset guide](docs/guides/pve-preset-workflow.md) describes the superseded Preset-Loader route.
 Import settings: [docs/reference/nanite-import-settings.md](docs/reference/nanite-import-settings.md).
 
 **PVE export without a hand on the mouse.** A PVE graph's Export button is a toolkit action
