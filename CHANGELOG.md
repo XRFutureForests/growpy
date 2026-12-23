@@ -5,6 +5,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### 2026-12-23 — Export sessions save only their own packages
+
+#### Fixed
+
+- **`foot_library` / `pve_limb_pose` export sessions**: the closing save step writes the job's own
+  graphs and meshes only and stops, before writing anything, when another package is dirty; the job
+  names such a package in `save` or `leave_dirty`. The blanket save rewrote shared twig parts of the
+  tree library during an experiment export.
+
 ### 2026-12-22 — Compare boards: exposure acts again
 
 #### Fixed
