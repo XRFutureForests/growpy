@@ -61,23 +61,24 @@ same way:
 ## The dataset
 
 11 southern German species — 4 conifer, 7 broadleaf — chosen as the dominant trees of
-Bavaria and Baden-Württemberg. Each species is grown under two **surround radii**, Grove's
-statistical shell of virtual neighbours that gives the tall, self-pruned form of a
-forest-grown tree without simulating real neighbours:
+Bavaria and Baden-Württemberg. Each species is grown in two **stand radii** (`[surround] radii`):
+the dataset tree with six real neighbour trees on a ring, competing for light. Only the centre
+tree is exported.
 
-- **r08** — an 8 m shell, the tighter competition
-- **r16** — a 16 m shell, weaker competition (a weaker shell came out nearly indistinguishable
-  from open-grown, so there is deliberately no r00 open-grown variant)
+- **r07** — neighbours at 7 m, the dense stand
+- **r10** — neighbours at 10 m, the middle stand
 
-Every tree is exported at each height milestone up to the cap, `h05`, `h10`, `h15` today,
-so the catalog is **11 species × 3 stages × 2 radii = 66 Nanite assemblies**
-(`data/output/forest/dataset_run_summary.md` records the last run). Density variants
-(`full`/`reduced`/`bare`) exist in the config but are off: crown density is calibrated on
-the PVE side, and nothing downstream consumes a density axis.
+Open-grown trees (r00) are dropped for now.
 
-> **11 species is 10 distinct forms.** `norway_spruce` and `silver_fir` share a Grove preset,
-> twig and texture set, so they produce identical geometry. That matters for any published
-> species count.
+Every tree is exported at each 5 m height milestone up to the species' `Max Height` (25 to 45 m,
+`config/tree_asset_lookup.csv`). The library manifest `data/input/tree_catalog.toml` is the
+record of what is in the catalog: 233 entries on 2026-12-23, of which 148 are summer trees and
+85 their leaf-off (winter) variants. Density variants (`full`/`reduced`/`bare`) exist in the
+config but are off: crown density is calibrated on the PVE side.
+
+> `norway_spruce` and `silver_fir` share a Grove preset, twig and texture set. Separate preset
+> patches (`config/preset_patches.json`) give them different branch structure, but keep the
+> shared assets in mind for any species count.
 
 Species catalogue and full specification: [docs/dataset/dataset-specification.md](docs/dataset/dataset-specification.md).
 
@@ -150,7 +151,7 @@ tests/
 |----------|------|
 | Install, the four steps, dataset production, Unreal import, troubleshooting | [RUNBOOK.md](RUNBOOK.md) |
 | CLI flags, configuration, module reference, USD builder, coordinate systems | [docs/reference/](docs/README.md) |
-| Workflow guides — dataset, forest generation, PVE presets, Helios, Unreal | [docs/guides/](docs/README.md) |
+| Workflow guides — dataset, forest generation, Helios, Unreal (the PVE preset guide is superseded) | [docs/guides/](docs/README.md) |
 | Nanite assembly internals, PVE JSON format | [docs/internals/](docs/README.md) |
 | Why The Grove, why USD, the calibration record, Grove API analysis | XR Future Forests Lab knowledge hub — `04-LOGIC-TIER/growpy*`, `99-RESOURCES/vendor/the-grove/` |
 | Contributing | [CONTRIBUTING.md](CONTRIBUTING.md) |

@@ -1,5 +1,8 @@
 # USD Builder - Direct Grove API Integration
 
+> **Historical design note.** `usd_builder.py`, `blender_export.py`, `unreal_nanite_assembly.py`
+> and `test_usd_builder.py` no longer exist. The USD exporters are in `src/growpy/io/usd/`.
+
 ## Overview
 
 The `usd_builder.py` module replaces Grove's `model_to_usda_string()` export with direct Grove API geometry access. This eliminates coordinate transformation issues and simplifies the USD export pipeline.

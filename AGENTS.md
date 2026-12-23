@@ -51,6 +51,10 @@ Structure evaluation (QSM readers, descriptors, reference store, gate, point-clo
 | `growpy-derive-twig-ladder` | Derive a twig size ladder from a Grove twig |
 | `growpy-pack-pve-textures` | Pack twig textures into the two maps PVE's tree material expects |
 | `growpy-pve-assets` | Generate the UE script that imports PVE twig palettes and bark materials |
+| `growpy-pve-plan` | Re-plan the PVE graph scripts of a finished forest export without re-running step 4 |
+| `growpy-pve-catalog` | Build `DT_TreeLibrary` from the PVE exports, audit coverage and point `PCG_Trees` at it |
+| `growpy-bake-compound-parts` | Bake a species' compound foliage parts for the PVE palette |
+| `growpy-pve-shots` | Screenshot every exported PVE tree from fixed framings |
 | `growpy-material-intake` | Bark material intake (XRFF-679): `fab` / `grove` / `set` (any folder of texture maps) write an intake folder under `data/input/materials/<id>/`; `build` checks it, packs the `_NAH` map, writes the UE script for `MI_<id>` and regenerates `data/input/materials/catalog.toml` |
 | `growpy-pve-leaf-area` | Report scale-corrected leaf area for the calibrated PVE trees |
 | `growpy-pve-export` | Trigger the Export of PVE graphs in the running editor (posted Ctrl+E + UI Automation; works with the workstation locked) |
@@ -114,4 +118,4 @@ Workspace rules (decision rights, commits, Linear, tool preferences) are in the 
 - [ ] CLI script table matches `pyproject.toml` entry points
 - [ ] Canonical docs listed here still exist
 
-**Last Updated:** 2026-11-17
+**Last Updated:** 2026-12-23

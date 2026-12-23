@@ -1,4 +1,8 @@
 ````markdown
+
+> **Historical (2025-01).** `generate_species_library.py`, `blender_export.py`, `data/unreal_schema/`
+> and `test_nanite_assembly.py` no longer exist, so the commands below do not run. For the current
+> pipeline see [RUNBOOK.md](../../RUNBOOK.md) and `src/growpy/io/usd/`.
 # Nanite Assembly USD Export - Quick Start
 
 This document provides a quick overview of the Nanite Assembly integration for Unreal Engine 5.7+.
