@@ -2,12 +2,17 @@
 """Foot re-export planning (E213): the foot copy, the base radius the bark MI carries, the session steps."""
 
 import json
+import runpy
+import sys
+from types import SimpleNamespace
+from unittest.mock import MagicMock
 
 import pytest
 
 from growpy.io.unreal.pve_growth_data_exporter import build_growth_data_json
 from growpy.tests.test_pve_growth_data_exporter import _make_skeleton
 from growpy.tools import foot_library as fl
+from growpy.tools.ue_compare import UE_SCRIPTS
 
 SETTINGS = {
     "profile_mean": 0.8,
@@ -62,3 +67,37 @@ def test_chunks_and_steps(tmp_path):
         fl.session_steps(tmp_path / "job.json", job, None, mi=True).count("--export")
         == 0
     )
+
+
+GRAPH, MESH = "/Game/Experiments/E/PVG_1", "/Game/Experiments/E/SK_1"
+TWIG = "/Game/00_XRFF/30_Forest/TreeLibrary/Twigs/_shared/SKM_twig"
+
+
+@pytest.mark.parametrize(
+    ("dirty", "extra", "saved"),
+    [
+        ([GRAPH, MESH, "/Temp/Untitled_1"], {}, [GRAPH, MESH]),
+        ([MESH, TWIG], {}, None),  # the E293 case: a shared twig part the export touched
+        ([MESH, TWIG], {"leave_dirty": [TWIG]}, [MESH]),
+        ([MESH, TWIG], {"save": [TWIG]}, [TWIG, MESH]),
+    ],
+)
+def test_save_step_writes_only_the_jobs_packages(tmp_path, monkeypatch, dirty, extra, saved):
+    job = {"chunks": [[GRAPH]], "trees": [{"tree_id": "1", "sk": MESH, "sm": None}], **extra}
+    (tmp_path / "job.json").write_text(json.dumps(job))
+    ue = MagicMock()
+    utils = ue.EditorLoadingAndSavingUtils
+    utils.get_dirty_content_packages.return_value = [SimpleNamespace(get_name=lambda p=p: p) for p in dirty]
+    utils.get_dirty_map_packages.return_value = []
+    monkeypatch.setitem(sys.modules, "unreal", ue)
+
+    def run():
+        runpy.run_path(str(UE_SCRIPTS / "foot_library.py"), init_globals={"JOB": str(tmp_path / "job.json"), "MODE": "save"})
+
+    if saved is None:
+        with pytest.raises(RuntimeError, match="SKM_twig"):
+            run()
+    else:
+        run()
+    assert [c.args[0] for c in ue.EditorAssetLibrary.save_asset.call_args_list] == (saved or [])
+    utils.save_dirty_packages.assert_not_called()

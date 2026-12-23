@@ -2,8 +2,11 @@
 """Foot re-export steps run inside the editor through ``growpy-foot-library`` stubs (E213, XRFF-744).
 
 MODE ``repoint:<i>``: every growth-data importer of chunk i's graphs reads its foot copy (matched by
-file name against job["trees"]), the graph is force-saved. MODE ``save``: save every dirty package (the
-PVE export leaves its foliage parts unsaved). MODE ``mi``: per tree a bark material copy
+file name against job["trees"]), the graph is force-saved. MODE ``save``: save the
+job's own packages (graphs, sk, sm, and what job["save"] names) and stop, before writing anything, when any
+other package is dirty: an export under another root re-creates the shared twig parts in memory, and a blanket
+save wrote 26 of them into the library (E293). A package that may stay unsaved is named in job["leave_dirty"].
+MODE ``mi``: per tree a bark material copy
 ``<bark MI>_f_<tree id>`` with ``TrunkFootR`` and ``TrunkNormalOffset`` (job["mode"]) on the SK and SM slots
 whose material runs on a TrunkDBH master; refuses a mesh older than job["started"] (not re-exported).
 Writes ``<out>/results.json``; raises when any tree has a problem.
@@ -156,12 +159,36 @@ def build_mi():
         raise RuntimeError(f"foot_library mi: {bad}")
 
 
+def save():
+    own = {g for chunk in job["chunks"] for g in chunk} | set(job.get("save", []))
+    own |= {t[k] for t in job["trees"] for k in ("sk", "sm") if t.get(k)}
+    lib = unreal.EditorLoadingAndSavingUtils
+    dirty = {
+        str(p.get_name())
+        for p in [*lib.get_dirty_content_packages(), *lib.get_dirty_map_packages()]
+    }
+    foreign = sorted(
+        p
+        for p in dirty - own - set(job.get("leave_dirty", []))
+        if not p.startswith("/Temp/")
+    )
+    if foreign:
+        raise RuntimeError(
+            f"nothing saved: {len(foreign)} dirty packages are not this job's; name each in"
+            f' job["save"] or job["leave_dirty"]: {foreign}'
+        )
+    failed = [
+        p for p in sorted(dirty & own) if not eal.save_asset(p, only_if_is_dirty=True)
+    ]
+    if failed:
+        raise RuntimeError(f"save failed: {failed}")
+    print("SAVED", len(dirty & own))
+
+
 if MODE.startswith("repoint:"):
     repoint(int(MODE.split(":")[1]))
 elif MODE == "save":
-    print(
-        "SAVE_DIRTY", unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)
-    )
+    save()
 elif MODE == "mi":
     build_mi()
 else:

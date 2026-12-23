@@ -7,7 +7,7 @@ species, so a foot needs three things this module plans and drives:
 1. foot copies of the unflared growth JSONs (``base_flare_profile = "foot"`` rows, the same
    ``_apply_base_flare`` the export runs), written under ``--out/output/forest``;
 2. per graph chunk: repoint every growth-data importer at its foot copy (by file name, so a graph
-   built on another host repoints too), export the graph, save the dirty export parts;
+   built on another host repoints too), export the graph, save the job's own packages (stops when any other is dirty);
 3. per tree a bark material copy ``<bark MI>_f_<tree id>`` on the SK and SM slots that run on the
    TrunkDBH master, carrying ``TrunkFootR`` = trunk base radius / (A / 2) (A = the
    ``DT_TreeLibrary`` DBH column, the shader's A) and ``TrunkNormalOffset`` 0 or 1.
