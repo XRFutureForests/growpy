@@ -6,12 +6,15 @@ the exporter's own cut functions on one real h20 growth JSON per broadleaf, the 
 that kept the most bones under the cut (E121 / E132 regrow arms, seeds 512/1/2/3/4,
 r07/r10). Each fixture is that tree pre-cut at
 radius 6 mm, the loosest cut any species uses; that step is exact for any cut at or
-above it, so the counts below are the real ones. ``tests/data/bonecut/`` holds gzipped
-JSON of branch polylines and radii only (positions rounded to mm).
+above it, so the counts below are the real ones. The fixtures are gzipped JSON of branch
+polylines and radii only (positions rounded to mm). They are not distributed with this
+repo: they are read from the team's private ``tree-structure`` checkout, and the budget
+test skips where that is absent. ``GROWPY_PRIVATE_FIXTURES`` points at another copy.
 """
 
 import gzip
 import json
+import os
 import tomllib
 from pathlib import Path
 
@@ -29,7 +32,14 @@ from growpy.pipelines.forest_stages import (
 )
 
 REPO = Path(__file__).resolve().parents[3]
-FIXTURES = Path(__file__).parent / "data" / "bonecut"
+_SHARED = Path("tree-structure", "data", "input", "growpy_bonecut")
+# beside the main checkout, or under work/ when run from a lane worktree
+FIXTURES = next(
+    (p for p in (REPO.parent / _SHARED, REPO.parents[1] / "work" / _SHARED) if p.is_dir()),
+    REPO.parent / _SHARED,
+)
+if "GROWPY_PRIVATE_FIXTURES" in os.environ:
+    FIXTURES = Path(os.environ["GROWPY_PRIVATE_FIXTURES"])
 BONE_BUDGET = 2200
 BROADLEAVES = [
     "common_ash",
@@ -61,6 +71,8 @@ def _cut(data: dict, settings: dict, species: str) -> tuple[int, float]:
 
 @pytest.mark.parametrize("species", BROADLEAVES)
 def test_h20_bones_within_budget(settings, species):
+    if not FIXTURES.is_dir():
+        pytest.skip(f"private fixtures not found: {FIXTURES}")
     with gzip.open(FIXTURES / f"{species}_h20.json.gz", "rt", encoding="utf-8") as fh:
         data = json.load(fh)
     bones, cut_mm = _cut(data, settings, species)

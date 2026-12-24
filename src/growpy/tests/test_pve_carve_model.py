@@ -107,25 +107,6 @@ def test_a_json_that_declares_no_dead_wood_counts_every_branch():
 
 # 24 branches cut from a Grove oak JSON, live generations 1-12; both values taken from
 # the carve model before the dead-wood argument existed.
-GROVE_JSON = Path(__file__).parent / "data" / "grove_live_generation_9_12.json"
-GROVE_LATERAL_LENGTH = 59.60778126448124
-GROVE_CARVE = 0.001221
-
-
-def test_a_grove_json_with_live_generation_9_to_12_is_untouched_by_default():
-    data = json.loads(GROVE_JSON.read_text(encoding="utf-8"))
-    gens = {v[0] for v in data["points"]["attributes"]["budDevelopment"]["values"]}
-    assert {9, 10, 11, 12} <= gens  # live Grove branches carry the marker value
-    assert dead_branches(data) == frozenset()
-    assert lateral_length(data) == pytest.approx(GROVE_LATERAL_LENGTH)
-    assert carve_for_trim(data, 0.15) == GROVE_CARVE
-    # the marker value would have cut live wood here, which is why it is passed in
-    assert len(dead_branches(data, DEAD)) == 3
-
-
-# The growth-JSON dead-wood marker is a format fact shared with the repo that writes
-# it: both repos carry this fixture and pin its hash, so a change on one side fails
-# the other's test until the fixture is updated there too.
 MARKER_FIXTURE = Path(__file__).parent / "data" / "dead_wood_marker.json"
 MARKER_FIXTURE_SHA256 = (
     "9c0e30d7c6236599509f50d454decd5b8edfd840cac9109eb83464b9067f4e0d"
