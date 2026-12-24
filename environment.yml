@@ -25,7 +25,7 @@ dependencies:
       - bpy==5.1.2 # Blender Python API with bundled USD, MaterialX, OpenImageIO, etc. (pinned: latest with cp313 wheels for win_amd64, manylinux_2_28_x86_64, macosx_11_0_arm64)
       - tabula-py # PDF yield table extraction (requires Java runtime)
       - python-dotenv>=1.0.0
-      - pylometree @ git+https://github.com/XRFutureForests/pylometree.git
+      - pylometree @ git+https://github.com/XRFutureForests/pylometree.git@v0.5.0
 
 variables:
   PYTHONPATH: ./src:./src/the_grove_23/modules
