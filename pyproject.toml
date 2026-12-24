@@ -24,10 +24,9 @@ dependencies = [
     # Pinned to a release tag, not the default branch. Unpinned this resolved
     # to `main`, which lagged `dev` between releases -- so the pipeline once
     # ran 14 commits behind, without the Forrester leaf-area equations the
-    # crown-density calibration needs. v0.4.0 is the first release carrying
-    # them. Repin when pylometree next releases, and in the same commit switch
-    # calibrate_crown_density._covers to entry.in_range (test_forrester_leaf_area).
-    "pylometree @ git+https://github.com/XRFutureForests/pylometree.git@v0.4.0",
+    # crown-density calibration needs. v0.5.0 is the first release with their
+    # fitted DBH range on the entry (`ModelEntry.in_range`).
+    "pylometree @ git+https://github.com/XRFutureForests/pylometree.git@v0.5.0",
 ]
 
 [project.optional-dependencies]

@@ -178,15 +178,6 @@ def measure_assembly(
     return leaf_area, instances, unmatched, used
 
 
-def _covers(entry: Any, dbh_cm: float) -> bool:
-    """Was this equation fitted over a range that includes `dbh_cm`?"""
-    d_min = entry.parameters.get("d_min")
-    d_max = entry.parameters.get("d_max")
-    if d_min is None or d_max is None:
-        return True  # no range recorded: nothing to test against
-    return d_min <= dbh_cm <= d_max
-
-
 def forrester_leaf_area(scientific_name: str, dbh_cm: float) -> tuple[float, str, bool]:
     """Published one-sided leaf area. Returns ``(m2, model id, extrapolated)``.
 
@@ -213,9 +204,9 @@ def forrester_leaf_area(scientific_name: str, dbh_cm: float) -> tuple[float, str
         if entry.species
     ]
     entry = matches[0] if matches else pooled
-    if not _covers(entry, dbh_cm) and _covers(pooled, dbh_cm):
+    if not entry.in_range(dbh_cm) and pooled.in_range(dbh_cm):
         entry = pooled
-    return float(entry.fn(dsob=dbh_cm)), entry.model_id, not _covers(entry, dbh_cm)
+    return float(entry.fn(dsob=dbh_cm)), entry.model_id, not entry.in_range(dbh_cm)
 
 
 def calibrate_compound(
