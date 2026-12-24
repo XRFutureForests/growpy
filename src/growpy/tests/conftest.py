@@ -35,6 +35,7 @@ except Exception:  # pragma: no cover - bpy missing (e.g. CI without Blender)
 _GROVE_DEPENDENT = [
     "test_analysis.py",
     "test_assembly_export.py",
+    "test_broadleaf_bone_cut.py",
     "test_forest_exports.py",
     "test_forest_stages.py",
     "test_generate_forest.py",

@@ -5,6 +5,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### 2026-12-24 — pylometree 0.5.0
+
+#### Changed
+
+- **Dependency:** `pylometree` is pinned to `v0.5.0`. The crown-density calibration reads the fitted
+  diameter range from the equation itself (`ModelEntry.in_range`).
+
 ### 2026-12-23 — Stem widths as a tape reads them, one row per export
 
 #### Changed
