@@ -57,6 +57,7 @@ from pathlib import Path
 
 from growpy.io.unreal.pve_graph_builder import static_twin_name
 from growpy.io.unreal.pve_graph_plan import intake_dbh, young_bark
+from growpy.io.unreal.stem_width import STEM_WIDTHS, MissingStemWidth, StemWidths
 from growpy.tools.material_intake import CATALOG as MATERIAL_CATALOG
 from growpy.tools.material_intake import _toml_value
 from growpy.tools.twig_catalog import ASSETS as TWIG_ASSETS
@@ -508,7 +509,7 @@ def from_graphs(
     DBH from that skeleton) or pve (PVE's own grower: ``grower`` seed and cycles, height
     from the static twin's bounds, no DBH), ``twig_parts`` (the part meshes it depends
     on), ``materials`` (the mesh's saved slot materials; ``material`` = the bark among
-    them) and ``bones``. When the structure differs from the entry's, the planned fields
+    them), ``bones`` and ``triangles`` (both tell an export from the one before it). When the structure differs from the entry's, the planned fields
     (twig count, leaf area, target result, twig set) belonged to the replaced tree and
     are dropped. A graph that exports several trees (a plan graph: one importer chain
     per tree, the dump keeps one file) keeps the plan's structure fields. Trees no graph
@@ -590,8 +591,9 @@ def from_graphs(
             bark = barks[0] if barks else None
             if bark:
                 new["material"] = materials.get(bark, bark)
-        if mesh.get("Bones"):
-            new["bones"] = int(mesh["Bones"])
+        for tag in ("Bones", "Triangles"):
+            if mesh.get(tag):
+                new[tag.lower()] = int(mesh[tag])
         new = {k: v for k, v in new.items() if v is not None}
         if new != t:
             trees[key] = new
@@ -705,6 +707,31 @@ def grown_before(grown: str, since: str) -> bool:
     return datetime.fromisoformat(grown) < datetime.fromisoformat(since)
 
 
+def stale_stems(
+    manifest: Path = MANIFEST, stem_widths: Path = STEM_WIDTHS
+) -> list[str]:
+    """Accepted summer trees whose stem was not measured since their last export.
+
+    Their ``DT_TreeLibrary`` DBH, and so the stem the plot shows, is the old mesh's
+    (24 rows went stale this way between 2026-12-15 and 2026-12-22).
+    """
+    widths = StemWidths.load(stem_widths)
+    with manifest.open("rb") as fh:
+        species = tomllib.load(fh).get("trees", {})
+    stale = []
+    for sp, trees in sorted(species.items()):
+        for tree_id, tree in sorted(trees.items()):
+            if tree["status"] != "accepted" or tree.get("variant", "summer") != "summer":
+                continue
+            try:
+                widths.row(
+                    tree["mesh"].rsplit("/", 1)[1], (tree.get("triangles"), tree.get("bones"))
+                )
+            except MissingStemWidth as exc:
+                stale.append(f"{sp}.{tree_id}: {exc.args[0]}")
+    return stale
+
+
 def check(manifest: Path = MANIFEST) -> tuple[list[str], list[str]]:
     """(missing entries, out-of-target traits), one line each."""
     with manifest.open("rb") as fh:
@@ -747,6 +774,14 @@ def check(manifest: Path = MANIFEST) -> tuple[list[str], list[str]]:
     return missing, out_of_target
 
 
+def update_widths(dump: Path, source: str, out: Path = STEM_WIDTHS) -> None:
+    """Rows of ``out`` for every tree mesh in a ``measure_stem_sections.py`` dump."""
+    today = datetime.now().date().isoformat()
+    widths = StemWidths.load(out).updated(dump, today, source)
+    widths.save(out)
+    logger.info("%d stem widths -> %s", len(widths.rows), out)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     sub = parser.add_subparsers(dest="command", required=True)
@@ -771,9 +806,14 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--manifest", type=Path, default=MANIFEST)
     c = sub.add_parser("check", help="list missing entries and out-of-target traits")
     c.add_argument("--manifest", type=Path, default=MANIFEST)
+    c.add_argument("--stem-widths", type=Path, default=STEM_WIDTHS)
     gr = sub.add_parser("graphs", help="rewrite each tree from the graph exporting it")
     gr.add_argument("dump", type=Path, help="ue_scripts/dump_library_graphs.py JSON")
     gr.add_argument("--manifest", type=Path, default=MANIFEST)
+    wi = sub.add_parser("widths", help="stem widths from measured stem sections")
+    wi.add_argument("dump", type=Path, help="ue_scripts/measure_stem_sections.py JSON")
+    wi.add_argument("--source", required=True, help="what measured it, for the rows")
+    wi.add_argument("--out", type=Path, default=STEM_WIDTHS)
     pl = sub.add_parser("plan", help="rewrite twig count and leaf area of named trees")
     pl.add_argument("plan", type=Path, help="the plan folder of a re-export")
     pl.add_argument("keys", nargs="+", help="<species>.<tree_id> of each re-exported tree")
@@ -784,13 +824,19 @@ def main(argv: list[str] | None = None) -> int:
         from_plan(args.plan, args.keys, args.manifest)
         logger.info("%d trees take twig count and leaf area from %s", len(args.keys), args.plan)
         return 0
+    if args.command == "widths":
+        update_widths(args.dump, args.source, args.out)
+        return 0
     if args.command == "graphs":
         trees, changed = from_graphs(args.dump, args.manifest)
         gens = [t.get("generator") for t in trees.values()]
         kinds = {g: gens.count(g) for g in ("grove", "pve")}
         logger.info("%d of %d trees rewritten from their graphs %s -> %s",
                     len(changed), len(trees), kinds, args.manifest)  # fmt: skip
-        return 0
+        stale = stale_stems(args.manifest)
+        for line in stale:
+            logger.error("STEM %s", line)
+        return 1 if stale else 0
     if args.command in ("build", "status"):
         if args.command == "build":
             out, trees = args.out, build(args.plan, args.bones, args.scores, args.out)
@@ -800,6 +846,7 @@ def main(argv: list[str] | None = None) -> int:
         logger.info("%d tree assets %s -> %s", len(trees), counts, out)
         return 0
     missing, out_of_target = check(args.manifest)
+    missing += stale_stems(args.manifest, args.stem_widths)
     for line in missing:
         logger.info("MISSING %s", line)
     for line in out_of_target:

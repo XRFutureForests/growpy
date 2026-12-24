@@ -5,6 +5,23 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### 2026-12-23 — Stem widths as a tape reads them, one row per export
+
+#### Changed
+
+- **`data/input/stem_width_1p3m.csv`**: the width is the stem's girth / pi at 1.3 m, as the inventory
+  tape reads it, no longer the mean of the x and y calipers (up to 4 % more on the ridged bark
+  profile). New columns: narrowest and widest view, UV2.y, triangles, bones. All 146 meshes measured
+  again; 54 rows were older than their mesh.
+- **`growpy-pve-catalog`** and **`growpy-tree-catalog graphs` / `check`** stop on a width measured before
+  the mesh's last export. The foot materials' `TrunkFootR` is 1 / UV2.y at 1.3 m, so a stem in normal
+  offset mode is drawn at the database width.
+
+#### Added
+
+- **`growpy-tree-catalog widths <dump.json>`** writes the rows from the new editor script
+  `ue_scripts/measure_stem_sections.py`.
+
 ### 2026-12-23 — Export sessions save only their own packages
 
 #### Fixed

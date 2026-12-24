@@ -50,12 +50,13 @@ SK_PATH = (
 # file is tested in test_stem_width).
 WIDTHS = StemWidths(
     {
-        "SK_EuropeanBeech_r07_h05m": StemWidth(
-            "SK_EuropeanBeech_r07_h05m", 5.1, 4.9, "2026-12-15", "test"
-        ),
-        "SK_EuropeanBeech_r10_h10m": StemWidth(
-            "SK_EuropeanBeech_r10_h10m", 12.0, 12.4, "2026-12-15", "test"
-        ),
+        name: StemWidth(
+            name, width, width - 0.5, width + 0.5, 0.8, 900, 40, "2026-12-23", "test"
+        )
+        for name, width in (
+            ("SK_EuropeanBeech_r07_h05m", 5.0),
+            ("SK_EuropeanBeech_r10_h10m", 12.2),
+        )
     }
 )
 
@@ -105,6 +106,7 @@ class TestEditorScript:
     def test_loads_meshes_by_default(self, tmp_path):
         text = _script(tmp_path)
         assert "LOAD_MESHES = True" in text
+        assert "'foot_r': 1.25" in text  # 1 / UV2.y, what the foot MIs are set to
         ast.parse(text)  # the template renders to valid python
 
     def test_no_load_switches_the_bounds_read_off(self, tmp_path):
@@ -161,6 +163,8 @@ tree_id = "r07_h05m"
 variant = "summer"
 status = "accepted"
 dbh_cm = 7.04
+bones = 40
+triangles = 900
 mesh = "/Game/T/Trees/european_beech/SK_EuropeanBeech_r07_h05m"
 static_mesh = "/Game/T/TreesStatic/european_beech/SM_EuropeanBeech_r07_h05m"
 
@@ -191,6 +195,12 @@ mesh = "/Game/T/Trees/european_beech/SK_EuropeanBeech_r10_h10m"
             rows[0]["static"]
             == "/Game/T/TreesStatic/european_beech/SM_EuropeanBeech_r07_h05m"
         )
+
+    def test_a_tree_re_exported_since_its_measurement_stops_the_build(self, tmp_path):
+        lib = tmp_path / "tree_catalog.toml"
+        lib.write_text(self.LIBRARY.replace("= 900", "= 901"), encoding="utf-8")
+        with pytest.raises(MissingStemWidth, match="re-exported"):
+            library_rows(lib, WIDTHS)
 
     def test_main_library_mode_writes_script_and_inventory(self, tmp_path):
         lib = tmp_path / "tree_catalog.toml"
