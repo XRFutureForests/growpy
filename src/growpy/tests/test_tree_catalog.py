@@ -6,6 +6,7 @@ import tomllib
 
 import pytest
 
+from growpy.io.unreal.stem_width import StemWidth, StemWidths
 from growpy.tools import tree_catalog
 
 
@@ -116,6 +117,12 @@ def test_a_re_export_plan_refuses_another_tree_or_an_unknown_key(tmp_path):
         tree_catalog.from_plan(regrown, ["norway_spruce.r10_h20m"], out, status=status)
 
 
+def _stem_widths(path, mesh, bones):
+    row = StemWidth(mesh, 14.4, 13.9, 14.9, 0.8, 900, bones, "2026-12-15", "m1")
+    StemWidths({mesh: row}).save(path)
+    return path
+
+
 def test_check_reports_gaps_and_out_of_target_traits(tmp_path):
     growth = tmp_path / "Norway_Spruce_r07_h20m_d27cm_full_growth_data.json"
     growth.write_text("{}")
@@ -131,7 +138,9 @@ def test_check_reports_gaps_and_out_of_target_traits(tmp_path):
         "norway_spruce.r07_h20m: crown_base_m 8.5 outside [5.0, 9.0]",
         "norway_spruce.r07_h20m: crown_radius_m 2.67 outside [1.86, 2.33]",
     ]
-    assert tree_catalog.main(["check", "--manifest", str(out)]) == 1
+    widths = _stem_widths(tmp_path / "w.csv", "SK_NorwaySpruce_r07_h20m", 2307)
+    args = ["check", "--manifest", str(out), "--stem-widths", str(widths)]
+    assert tree_catalog.main(args) == 1
 
 
 def test_a_planned_tree_missing_from_the_bones_dump_is_not_a_catalog_asset(tmp_path):
@@ -164,7 +173,12 @@ def test_a_tree_without_scores_is_a_finding_not_a_gap(tmp_path):
 
     assert missing == []
     assert out_of_target == ["norway_spruce.r10_h05m: no target-sheet result"]
-    assert tree_catalog.main(["check", "--manifest", str(out)]) == 0
+    # no gap once the stem of this export is measured
+    text = out.read_text(encoding="utf-8")
+    out.write_text(text.replace("bones = 877", "bones = 877\ntriangles = 900"), "utf-8")
+    widths = _stem_widths(tmp_path / "w.csv", "SK_NorwaySpruce_r10_h05m", 877)
+    args = ["check", "--manifest", str(out), "--stem-widths", str(widths)]
+    assert tree_catalog.main(args) == 0
 
 
 def test_grown_reads_the_tamf_sidecar_not_a_rewritten_growth_json(tmp_path):
@@ -378,6 +392,25 @@ def test_status_restamps_the_manifest_and_the_index_follows(tmp_path):
     assert got["Norway_Spruce_r07_h20m_d27cm"] == ("accepted", "legacy")
 
 
+def test_a_tree_re_exported_since_its_stem_was_measured_is_stale(tmp_path):
+    out = tmp_path / "tree_catalog.toml"
+    out.write_text("".join(
+        f'[trees.common_ash.{tid}]\nmesh = "/Game/L/SK_A_r07_h10m"\n'
+        f'status = "{status}"\nvariant = "{variant}"\nbones = 40\ntriangles = {n}\n'
+        for tid, status, variant, n in (
+            ("measured", "accepted", "summer", 900),
+            ("exported_again", "accepted", "summer", 901),
+            ("winter", "accepted", "winter", 1),  # shows its summer tree's row
+            ("held", "candidate", "summer", 1),
+        )
+    ), encoding="utf-8")  # fmt: skip
+    widths = _stem_widths(tmp_path / "w.csv", "SK_A_r07_h10m", 40)
+
+    stale = tree_catalog.stale_stems(out, widths)
+
+    assert [s.split(":")[0] for s in stale] == ["common_ash.exported_again"]
+
+
 def test_graphs_rewrites_each_tree_from_the_graph_that_exports_it(tmp_path):
     lib = "/Game/L"
     out = tmp_path / "tree_catalog.toml"
@@ -425,7 +458,7 @@ def test_graphs_rewrites_each_tree_from_the_graph_that_exports_it(tmp_path):
                             export("TreesStatic", "SM_P2", "StaticMesh")], "deps": []},
         },
         "meshes": {
-            f"{lib}/Trees/SK_S": {"Bones": "327", "materials": [
+            f"{lib}/Trees/SK_S": {"Bones": "327", "Triangles": "2700", "materials": [
                 f"{lib}/Materials/MI_Spruce_Bark", f"{lib}/Materials/MI_F"]},
             f"{lib}/TreesStatic/SM_S": {"ApproxSize": "704x624x1489"},
         },
@@ -448,6 +481,7 @@ def test_graphs_rewrites_each_tree_from_the_graph_that_exports_it(tmp_path):
         assert gone not in s, gone
     assert (s["graph"], "plan" in s) == (f"{lib}/Structures/PVG_S", False)
     assert (s["twig_parts"], s["bones"]) == (["SM_Branch01"], 327)
+    assert s["triangles"] == 2700
     assert s["material"] == f"{lib}/Materials/MI_Spruce_Bark"
     a = got["common_ash"]["r10_h25m"]
     assert (a["generator"], a["twigs"], a["twig_parts"]) == ("grove", 900, ["SM_leaf"])

@@ -357,13 +357,18 @@ The PVE plan (`growpy-pve-plan`) builds its manifest by scanning `data/output/fo
 entering the catalog. Move it out of the tree (r00 was parked in
 `data/tmp/r00_parked_2026-10-05/`) before regenerating the plan.
 
-**`growpy-pve-catalog` stops with "no measured stem width"**
+**`growpy-pve-catalog` stops with "no measured stem width" or "re-exported"**
 The `DBH` column of `DT_TreeLibrary` is the trunk-DBH shader's A: the mesh's own stem width at
-1.3 m, from `data/input/stem_width_1p3m.csv`, never the growth's DBH label (E206, 2026-12-15). A
-new or re-exported mesh needs its row first: measure it in the editor (hub lab book E206 item 19,
-`m1_measure.py`), add the row, then build. Rebuild the whole library table with
-`growpy-pve-catalog --library --out <dir> --no-pcg --no-load --script-only` and run the script
-in the editor; it also rescales the per-tree foot MIs (`TrunkFootR`) when A changes.
+1.3 m as a tape reads it (girth / pi), from `data/input/stem_width_1p3m.csv`, never the growth's
+DBH label (E206). A row belongs to one export of its mesh (triangle and bone count). After every
+export into the library:
+
+1. editor: run `ue_scripts/measure_stem_sections.py` (all tree meshes, or some with
+   `GROWPY_STEM_ONLY`); it writes `<project>/Saved/growpy_stem_sections.json`;
+2. `growpy-tree-catalog graphs <dump.json>` (it lists every row that is now out of date), then
+   `growpy-tree-catalog widths <sections.json> --source "<run>"`;
+3. `growpy-pve-catalog --library --out <dir> --no-pcg --no-load --script-only` and run the script
+   in the editor; it also sets the per-tree foot materials (`TrunkFootR` = 1 / UV2.y at 1.3 m).
 
 **`growpy-…` is not on PATH**
 `pip install -e .` was not run in the active environment, or you are in the wrong one. The

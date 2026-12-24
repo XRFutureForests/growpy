@@ -30,9 +30,9 @@ collapsed r00 and r07 onto one key and called the open-grown tree competed.
 THE DBH COLUMN (E206, owner 2026-12-15) is the trunk-DBH shader's A: the mesh's own
 stem width at 1.3 m, from the measured widths in ``data/input/stem_width_1p3m.csv``
 (:mod:`growpy.io.unreal.stem_width`), never the growth's DBH label. A mesh without a
-measured width stops the build. Per-tree foot materials (``<bark MI>_f_<tree id>``,
-E213) carry ``TrunkFootR`` = base radius / (A / 2); when A changes the editor step
-rescales them by A_old / A_new so the base radius in cm stays.
+measured width, or re-exported since it was measured, stops the build. The editor step
+sets ``TrunkFootR`` of the per-tree stem materials (``<bark MI>_f_<tree id>``) to
+1 / UV2.y at 1.3 m, so those stems show the database width there.
 
 Usage::
 
@@ -56,7 +56,7 @@ from pathlib import Path
 
 from growpy.config.ue_layout import PCG_TREES_GRAPH, SCHEMA_ROOT, TREES_ROOT
 from growpy.io.unreal.pve_graph_builder import static_twin_name
-from growpy.io.unreal.stem_width import STEM_WIDTHS, StemWidths
+from growpy.io.unreal.stem_width import STEM_WIDTHS, StemWidth, StemWidths
 from growpy.tools.tree_catalog import MANIFEST as LIBRARY_MANIFEST
 
 logger = logging.getLogger("growpy.pve_catalog")
@@ -94,7 +94,7 @@ def parse_tree_id(tree_id: str) -> tuple[float, float]:
 
 
 def _row(
-    mesh_name: str, asset: str, species: str, tree_id: str, widths: StemWidths, **extra
+    mesh_name: str, asset: str, species: str, tree_id: str, stem: StemWidth, **extra
 ) -> dict:
     """One catalog row; DBH = the measured stem width of the mesh (the shader's A)."""
     radius_m, height_m = parse_tree_id(tree_id)
@@ -103,11 +103,12 @@ def _row(
         "SkeletalMesh": f"{asset}.{mesh_name}",
         "Species": species_display_name(species),
         "Height": height_m,
-        "DBH": widths.width_cm(mesh_name),
+        "DBH": stem.width_cm,
         "Radius": int(radius_m),
         # Not catalog columns; kept in the inventory beside it.
         "species": species,
         "tree_id": tree_id,
+        "foot_r": round(stem.foot_r, 5),
         "radius_m": radius_m,
         "asset": asset,
         **extra,
@@ -132,7 +133,7 @@ def catalog_rows(manifest: dict, widths: StemWidths) -> list[dict]:
                     mesh["asset"],
                     species,
                     tree_id,
-                    widths,
+                    widths.row(mesh["mesh_name"]),
                     static=None,
                     graph=graph["graph_asset"],
                     density_source=mesh.get("density_source"),
@@ -170,7 +171,7 @@ def library_rows(library: Path, widths: StemWidths) -> list[dict]:
                     asset,
                     tree["species"],
                     tree["tree_id"],
-                    widths,
+                    widths.row(name, (tree["triangles"], tree["bones"])),
                     static=static,
                     graph=tree.get("graph"),
                 )
@@ -309,8 +310,8 @@ if not eal.save_asset(CATALOG, only_if_is_dirty=False):
 report["dbh"] = {{r["Name"]: [old_a.get(r["Name"]), r["DBH"]] for r in present}}
 unreal.log("PVECATALOG %s: %d rows" % (CATALOG, len(names)))
 
-# 2b. per-tree foot MIs (E213: TrunkFootR = base radius / (A / 2)) keep their base
-# radius in cm when A changes: TrunkFootR *= A_old / A_new, once per MI.
+# 2b. per-tree foot MIs: TrunkFootR = 1 / UV2.y at 1.3 m, so a stem in normal offset
+# mode shows the database width there (E206 item 29), once per MI.
 MASTERS = ("MA_Foliage_Trees_TrunkDBH", "MA_Foliage_Trees_TwoBarkBlend_TrunkDBH")
 mel = unreal.MaterialEditingLibrary
 foot = {{}}
@@ -334,12 +335,9 @@ for row in present:
                 cur = cur.get_editor_property("parent")
             if cur is None or cur.get_name() not in MASTERS:
                 raise RuntimeError("%s: foot MI not on a TrunkDBH master" % mi_path)
-            a_old = old_a.get(row["Name"])
-            if not a_old:
-                raise RuntimeError("%s: no old A for %s" % (mi_path, row["Name"]))
             get_scalar = mel.get_material_instance_scalar_parameter_value
             f_old = float(get_scalar(mi, "TrunkFootR"))
-            f_new = f_old * a_old / row["DBH"]
+            f_new = row["foot_r"]
             mel.set_material_instance_scalar_parameter_value(mi, "TrunkFootR", f_new)
             mel.update_material_instance(mi)
             if not eal.save_asset(mi_path, only_if_is_dirty=False):
@@ -351,7 +349,7 @@ for row in present:
                 )
             foot[mi_path] = [round(f_old, 5), round(f_new, 5), row["Name"]]
 report["foot"] = foot
-unreal.log("PVECATALOG foot MIs rescaled: %d" % len(foot))
+unreal.log("PVECATALOG foot MIs set: %d" % len(foot))
 
 # 3. point PCG_Trees at it
 if SET_PCG:
