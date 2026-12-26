@@ -155,7 +155,9 @@ for a in trees:
     h = max(2 * extent.z, 100.0)
     p = a.get_actor_location()
     name = a.get_actor_label()[len("COMPARE_") :]
-    dist = 0.6 * h / math.tan(math.radians(17.5))
+    # a crown wider than the tree is tall (hornbeam, oak) was cut at the sides when framed by height alone
+    span = max(h, 2.0 * (abs(origin.y - p.y) + extent.y))
+    dist = 0.6 * span / math.tan(math.radians(17.5))
     shots.append(
         (a, unreal.Vector(p.x - dist, p.y, 0.5 * h), zero, 35.0, name + "_tree")
     )
@@ -249,7 +251,8 @@ def aim(i):
         for t in trees:
             t.set_is_temporarily_hidden_in_editor(t != actor)
             t.set_actor_hidden_in_game(t != actor)
-        state["settle"] = NEW_TREE_S
+        # the first shot of a session also waits for streaming to start: two small trees came out as squares
+        state["settle"] = NEW_TREE_S * (3 if i == 0 else 1)
     if mpc:  # Health 10 as in the twin: at Health 1 Seasons-ON leaves render brown at any Season Strength
         # (E183 diagnosis 2026-11-26); foliage is opaque now, so the old masked-square limit no longer applies
         unreal.MaterialLibrary.set_scalar_parameter_value(world, mpc, "Health", float(job.get("health", 10.0)))
