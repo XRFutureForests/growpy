@@ -236,8 +236,6 @@ if sweep:  # test tiles: the tree and below views of the matching trees once per
         if part in s[4]
     ]
 shots = [s if len(s) == 7 else s + (EXPOSURE_BIAS, BRIGHTNESS) for s in shots]
-# the first export of a session can come out as voxel squares however long it settles: take it twice, the second wins
-shots = shots[:1] + shots
 
 state = {"i": -1, "since": 0.0, "handle": None, "settle": SETTLE_S}
 
@@ -253,7 +251,8 @@ def aim(i):
         for t in trees:
             t.set_is_temporarily_hidden_in_editor(t != actor)
             t.set_actor_hidden_in_game(t != actor)
-        state["settle"] = NEW_TREE_S
+        # the first shot of a session also waits for streaming to start: two small trees came out as squares
+        state["settle"] = NEW_TREE_S * (3 if i == 0 else 1)
     if mpc:  # Health 10 as in the twin: at Health 1 Seasons-ON leaves render brown at any Season Strength
         # (E183 diagnosis 2026-11-26); foliage is opaque now, so the old masked-square limit no longer applies
         unreal.MaterialLibrary.set_scalar_parameter_value(world, mpc, "Health", float(job.get("health", 10.0)))
