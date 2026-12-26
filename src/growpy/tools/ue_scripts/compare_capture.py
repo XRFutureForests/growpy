@@ -155,7 +155,9 @@ for a in trees:
     h = max(2 * extent.z, 100.0)
     p = a.get_actor_location()
     name = a.get_actor_label()[len("COMPARE_") :]
-    dist = 0.6 * h / math.tan(math.radians(17.5))
+    # a crown wider than the tree is tall (hornbeam, oak) was cut at the sides when framed by height alone
+    span = max(h, 2.0 * (abs(origin.y - p.y) + extent.y))
+    dist = 0.6 * span / math.tan(math.radians(17.5))
     shots.append(
         (a, unreal.Vector(p.x - dist, p.y, 0.5 * h), zero, 35.0, name + "_tree")
     )
