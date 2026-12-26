@@ -251,8 +251,7 @@ def aim(i):
         for t in trees:
             t.set_is_temporarily_hidden_in_editor(t != actor)
             t.set_actor_hidden_in_game(t != actor)
-        # the first shot of a session also waits for streaming to start: two small trees came out as squares
-        state["settle"] = NEW_TREE_S * (3 if i == 0 else 1)
+        state["settle"] = NEW_TREE_S
     if mpc:  # Health 10 as in the twin: at Health 1 Seasons-ON leaves render brown at any Season Strength
         # (E183 diagnosis 2026-11-26); foliage is opaque now, so the old masked-square limit no longer applies
         unreal.MaterialLibrary.set_scalar_parameter_value(world, mpc, "Health", float(job.get("health", 10.0)))
