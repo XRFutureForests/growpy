@@ -4,7 +4,10 @@ from types import SimpleNamespace
 
 import pytest
 
-from growpy.io.unreal.pve_growth_data_exporter import build_growth_data_json
+from growpy.io.unreal.pve_growth_data_exporter import (
+    build_growth_data_json,
+    straighten_trunk_base,
+)
 
 
 def _make_skeleton(points, poly_lines):
@@ -444,3 +447,14 @@ def test_profile_mean_divides_trunk_radii_only():
     data = build_growth_data_json(skel, profile_mean=0.8)
     r = [m[0] for m in data["points"]["attributes"]["budLateralMeristem"]["values"]]
     assert r == pytest.approx([0.25, 0.25, 0.25, 0.1])
+
+
+def test_straighten_trunk_base_moves_by_trunk_offset_up_to_height():
+    # trunk leans 0.5 m per metre of height up to 2 m, then rises; one branch at 3 m
+    data = {
+        "points": {"positions": [[1.0, 0.0, 0.0], [1.5, 1.0, 0.0], [2.0, 2.0, 0.0], [2.0, 4.0, 0.0], [3.0, 4.0, 1.0]]},
+        "primitives": {"points": [[0, 1, 2, 3], [3, 4]]},
+    }
+    got = straighten_trunk_base(data, 2.0)["points"]["positions"]
+    # the trunk stands over its base point; above 2 m every point moves by the same 1 m
+    assert got == [[1.0, 0.0, 0.0], [1.0, 1.0, 0.0], [1.0, 2.0, 0.0], [1.0, 4.0, 0.0], [2.0, 4.0, 1.0]]
