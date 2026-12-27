@@ -112,6 +112,42 @@ def crown_cut(data: dict, cut: CrownCut, dead_generation: int | None) -> dict:
     return _keep_branches(data, survives, f"crown cut at {fraction:.2f} H + dead limbs")
 
 
+def drop_outlier_limb(data: dict, below: float = 0.45, ratio: float = 10.0) -> dict:
+    """The skeleton without its one outsized low limb (XRFF-536, owner 2026-12-27).
+
+    Candidates are the first-order limbs attached below ``below`` x H (from the lowest
+    point, JSON y = up). The one with the most branch length in its subtree goes, with
+    that subtree, if it has more than ``ratio`` times the length of the next candidate.
+    Otherwise, and with fewer than two candidates, ``data`` is returned unchanged.
+    """
+    pos = data["points"]["positions"]
+    y0 = min(p[1] for p in pos)
+    line = y0 + below * (max(p[1] for p in pos) - y0)
+    branch_points = data["primitives"]["points"]
+    attrs = data["primitives"]["attributes"]
+    parent = attrs["branchParentNumber"]["values"]
+    order = attrs["branchHierarchyNumber"]["values"]
+    total = [
+        sum(math.dist(pos[a], pos[b]) for a, b in zip(pts, pts[1:], strict=False))
+        for pts in branch_points
+    ]
+    for b in sorted(range(len(parent)), key=lambda b: order[b], reverse=True):
+        if parent[b]:
+            total[parent[b] - 1] += total[b]
+    low = sorted(
+        (
+            b
+            for b, p in enumerate(parent)
+            if p and parent[p - 1] == 0 and branch_points[b]
+            and pos[branch_points[b][0]][1] < line
+        ),
+        key=total.__getitem__,
+    )
+    if len(low) < 2 or total[low[-1]] <= ratio * total[low[-2]]:
+        return data
+    return _keep_branches(data, lambda b: b != low[-1], "outsized low limb dropped")
+
+
 def density_for(per_m: float, longest_branch_m: float) -> int:
     """PVE loop count for ``per_m`` parts per metre of branch (a branch gets
     ``int(density * L / L_max)`` loops)."""
