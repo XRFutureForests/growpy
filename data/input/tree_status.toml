@@ -47,6 +47,13 @@ wild_cherry = { status = "accepted", origin = "legacy-r46" }
 "silver_birch.r10_h20m" = { status = "accepted", origin = "E321" }
 "silver_birch.r10_h25m" = { status = "accepted", origin = "E321" }
 
+# E318 (OD-150, owner 2026-12-27): common ash r10 h20 to h30 regrown with bend_mass 0.5 (radii 7 and 10, seed 512), export
+# cut and branch radii as the rest of the ash, radii scaled to the old DBH, h25 and h30 twigs thinned to the 30000 cap.
+# h05 (shares the r07 graph), h10 and h15 unchanged; h10 and h15 wait for the owner's look at the board.
+"common_ash.r10_h20m" = { status = "accepted", origin = "E318" }
+"common_ash.r10_h25m" = { status = "accepted", origin = "E318" }
+"common_ash.r10_h30m" = { status = "accepted", origin = "E318" }
+
 # Leaf-off (winter) variants, E210 (XRFF-682): method accepted 2026-12-03, boards passed 2026-12-04
 # (ash verdict pass 12-04). Accepted by the owner 2026-12-04 (ash verdict pass; the other six 12-03).
 "common_ash.winter" = { status = "accepted", origin = "E210" }

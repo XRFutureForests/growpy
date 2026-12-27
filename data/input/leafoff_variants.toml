@@ -50,17 +50,17 @@ bones = 14710
 [common_ash.r10_h20m]
 mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/common_ash/SK_CommonAsh_r10_h20m_LeafOff"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/common_ash/SM_CommonAsh_r10_h20m_LeafOff"
-bones = 14757
+bones = 14312
 
 [common_ash.r10_h25m]
 mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/common_ash/SK_CommonAsh_r10_h25m_LeafOff"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/common_ash/SM_CommonAsh_r10_h25m_LeafOff"
-bones = 7947
+bones = 17313
 
 [common_ash.r10_h30m]
 mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/common_ash/SK_CommonAsh_r10_h30m_LeafOff"
 static_mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/TreesStatic/common_ash/SM_CommonAsh_r10_h30m_LeafOff"
-bones = 16741
+bones = 21171
 
 [european_beech.r07_h05m]
 mesh = "/Game/00_XRFF/30_Forest/TreeLibrary/Trees/european_beech/SK_EuropeanBeech_r07_h05m_LeafOff"
