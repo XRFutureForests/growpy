@@ -19,6 +19,7 @@ from growpy.io.unreal.pve_growth_data_exporter import _attr
 from growpy.io.unreal.pve_limb_dressing import (
     Part,
     crown_cut,
+    drop_outlier_limb,
     density_for,
     limb_dressing_layout,
     pick_parts,
@@ -212,8 +213,38 @@ def test_spec_rejects_bad_windows_and_loader_rejects_unknown_keys():
     assert _limb_dressing(raw) == LimbDressingSpec(**SPEC)
 
 
+def _skeleton(branches, parents, gens=None) -> dict:
+    """A growth JSON from polylines (y = up) and 1-based parent numbers (0 = trunk)."""
+    positions, branch_points, gen_of_point, chains = [], [], [], []
+    for b, pts in enumerate(branches):
+        branch_points.append(list(range(len(positions), len(positions) + len(pts))))
+        positions.extend(pts)
+        gen_of_point.extend([[gens[b] if gens else 1]] * len(pts))
+        chains.append(chains[parents[b] - 1] + [parents[b]] if parents[b] else [0])
+    n = len(branches)
+    children = [[c + 1 for c, p in enumerate(parents) if p == b + 1] for b in range(n)]
+    return {
+        "points": {
+            "positions": positions,
+            "attributes": {"budDevelopment": _attr("int", 1, False, gen_of_point)},
+        },
+        "primitives": {
+            "points": branch_points,
+            "attributes": {
+                "parents": _attr("int", 1, True, chains),
+                "children": _attr("int", 1, True, children),
+                "branchNumber": _attr("int", 1, False, list(range(1, n + 1))),
+                "branchSourceBudNumber": _attr("int", 1, False, [0] * n),
+                "branchParentNumber": _attr("int", 1, False, parents),
+                "branchHierarchyNumber": _attr("int", 1, False, [len(c) for c in chains]),
+                "plantNumber": _attr("int", 1, False, [1] * n),
+            },
+        },
+    }
+
+
 def _cut_tree() -> dict:
-    """Hand-worked 20 m tree (JSON y = up, 1-based parents, 0 = trunk; dead = gen 9):
+    """Hand-worked 20 m tree (dead = gen 9):
     0 trunk 0-20 m; 1 live limb at 4 m with 4 its lateral; 2 live limb at 12 m drooping
     to 9 m with 5 its lateral attached at 9.5 m; 3 dead limb at 14 m."""
     branches = [
@@ -224,34 +255,34 @@ def _cut_tree() -> dict:
         [[1, 3.5, 0], [1, 3, 1]],
         [[2, 9.5, 0], [2, 9, 1]],
     ]
-    parents = [0, 1, 1, 1, 2, 3]
-    gens = [1, 2, 2, 9, 3, 3]
-    positions, branch_points, gen_of_point = [], [], []
-    for b, pts in enumerate(branches):
-        branch_points.append(list(range(len(positions), len(positions) + len(pts))))
-        positions.extend(pts)
-        gen_of_point.extend([[gens[b]]] * len(pts))
-    chains = [[0], [0, 1], [0, 1], [0, 1], [0, 1, 2], [0, 1, 3]]
-    return {
-        "points": {
-            "positions": positions,
-            "attributes": {"budDevelopment": _attr("int", 1, False, gen_of_point)},
-        },
-        "primitives": {
-            "points": branch_points,
-            "attributes": {
-                "parents": _attr("int", 1, True, chains),
-                "children": _attr("int", 1, True, [[2, 3, 4], [5], [6], [], [], []]),
-                "branchNumber": _attr("int", 1, False, [1, 2, 3, 4, 5, 6]),
-                "branchSourceBudNumber": _attr("int", 1, False, [0] * 6),
-                "branchParentNumber": _attr("int", 1, False, parents),
-                "branchHierarchyNumber": _attr(
-                    "int", 1, False, [len(c) for c in chains]
-                ),
-                "plantNumber": _attr("int", 1, False, [1] * 6),
-            },
-        },
-    }
+    return _skeleton(branches, [0, 1, 1, 1, 2, 3], [1, 2, 2, 9, 3, 3])
+
+
+def test_drop_outlier_limb_takes_only_a_low_limb_ten_times_the_next():
+    # 20 m trunk, line at 0.45 x 20 = 9 m. Low: a 10 m limb at 4 m with a 5 m lateral
+    # (15 m in its subtree) and a 1 m limb at 6 m. The 20 m limb at 14 m is above the line.
+    def tree(second_m):
+        return _skeleton(
+            [
+                [[0, 0, 0], [0, 20, 0]],
+                [[0, 4, 0], [10, 4, 0]],
+                [[0, 6, 0], [second_m, 6, 0]],
+                [[0, 14, 0], [20, 14, 0]],
+                [[5, 4, 0], [5, 4, 5]],
+            ],
+            [0, 1, 1, 1, 2],
+        )
+
+    out = drop_outlier_limb(tree(1.0))  # 15 > 10 x 1
+    assert [out["points"]["positions"][p[0]] for p in out["primitives"]["points"]] == [
+        [0, 0, 0],
+        [0, 6, 0],
+        [0, 14, 0],
+    ]
+    data = tree(2.0)  # 15 <= 10 x 2: no outlier
+    assert drop_outlier_limb(data) is data
+    lone = _skeleton([[[0, 0, 0], [0, 20, 0]], [[0, 4, 0], [10, 4, 0]]], [0, 1])
+    assert drop_outlier_limb(lone) is lone
 
 
 def test_crown_cut_keeps_live_limbs_above_half_height_and_their_hanging_twigs():
