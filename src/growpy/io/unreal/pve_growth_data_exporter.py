@@ -683,6 +683,31 @@ def _apply_base_flare(
     return data
 
 
+def straighten_trunk_base(data: dict, height_m: float) -> dict:
+    """Stand the trunk upright below ``height_m`` (in place, E321 / OD-151).
+
+    Every point of the tree moves sideways by the trunk's offset from its own
+    base at that point's height, held constant above ``height_m``, so the crown
+    keeps its shape. A labelled fallback: the silver birch stem bends under its
+    own twig load in Grove's first growth, and that cause stays in the growth.
+    """
+    import numpy as np
+
+    pos = data["points"]["positions"]
+    trunk = []
+    for i in data["primitives"]["points"][0]:
+        if not trunk or pos[i][1] > pos[trunk[-1]][1]:  # np.interp needs rising y
+            trunk.append(i)
+    y = [pos[i][1] for i in trunk]
+    at = np.minimum([p[1] for p in pos], height_m)
+    dx, dz = (np.interp(at, y, [pos[i][k] - pos[trunk[0]][k] for i in trunk]) for k in (0, 2))
+    data["points"]["positions"] = [
+        [p[0] - float(a), p[1], p[2] - float(b)]
+        for p, a, b in zip(pos, dx, dz, strict=True)
+    ]
+    return data
+
+
 def derive_engine_attributes(data: dict) -> dict:
     """Fill the per-point attributes PVE's hormone-based distributors read, as the
     engine computes them (in place; returns ``data``).
