@@ -34,6 +34,19 @@ wild_cherry = { status = "accepted", origin = "legacy-r46" }
 # in the manifest but not ported in r46
 "sycamore_maple.r07_h30m" = { status = "candidate", origin = "legacy" }
 
+# E321 (OD-151, owner 2026-12-27): silver birch base straightened below 2.5 m, a fallback: the cause is open (the young
+# stem bends under twig load in Grove's first growth; bend_twig_mass 0.2).
+"silver_birch.r07_h05m" = { status = "accepted", origin = "E321" }
+"silver_birch.r07_h10m" = { status = "accepted", origin = "E321" }
+"silver_birch.r07_h15m" = { status = "accepted", origin = "E321" }
+"silver_birch.r07_h20m" = { status = "accepted", origin = "E321" }
+"silver_birch.r07_h25m" = { status = "accepted", origin = "E321" }
+"silver_birch.r10_h05m" = { status = "accepted", origin = "E321" }
+"silver_birch.r10_h10m" = { status = "accepted", origin = "E321" }
+"silver_birch.r10_h15m" = { status = "accepted", origin = "E321" }
+"silver_birch.r10_h20m" = { status = "accepted", origin = "E321" }
+"silver_birch.r10_h25m" = { status = "accepted", origin = "E321" }
+
 # Leaf-off (winter) variants, E210 (XRFF-682): method accepted 2026-12-03, boards passed 2026-12-04
 # (ash verdict pass 12-04). Accepted by the owner 2026-12-04 (ash verdict pass; the other six 12-03).
 "common_ash.winter" = { status = "accepted", origin = "E210" }
